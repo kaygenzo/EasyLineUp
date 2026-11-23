@@ -7,7 +7,6 @@ kotlinxCollectionsImmutableVersion = "0.5.2"
 androidGradlePluginVersion = "9.1.0"
 # Jetpack
 splashscreenVersion = "1.2.0"
-preferenceVersion = "1.2.1"
 documentFileVersion = "1.1.0"
 coreVersion = "1.19.1"
 navigationVersion = "2.9.8"
@@ -65,7 +64,6 @@ tests-uiAutomator = { module = "androidx.test.uiautomator:uiautomator", version.
 tests-junit = { group = "androidx.test.ext", name = "junit", version.ref = "extJUnitVersion" }
 junit4 = { group = "junit", name = "junit", version.ref = "junit4Version" }
 activity = { group = "androidx.activity", name = "activity-ktx", version.ref = "activityVersion" }
-preference = { module = "androidx.preference:preference-ktx", version.ref = "preferenceVersion" }
 viewmodel = { module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "lifecycleVersion" }
 lifecycle-runtime-ktx = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "lifecycleVersion" }
 navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigationVersion" }

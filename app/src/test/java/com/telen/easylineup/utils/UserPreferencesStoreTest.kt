@@ -7,7 +7,6 @@ package com.telen.easylineup.utils
 import android.app.Application
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
-import androidx.preference.PreferenceManager
 import androidx.test.core.app.ApplicationProvider
 import com.telen.easylineup.R
 import com.telen.easylineup.domain.model.Sex
@@ -60,7 +59,7 @@ class UserPreferencesStoreTest {
     @Test
     fun keepsTheKeysEarlierVersionsWrote() {
         // A user upgrading keeps their settings: same file, same keys, same value format.
-        PreferenceManager.getDefaultSharedPreferences(context).edit {
+        context.userPreferences().edit {
             putString(context.getString(R.string.key_day_night_theme), "1")
             putInt(context.getString(R.string.key_women_style), 0x778899)
         }
@@ -73,7 +72,7 @@ class UserPreferencesStoreTest {
 
     @Test
     fun anInvalidStoredThemeFollowsTheSystem() {
-        PreferenceManager.getDefaultSharedPreferences(context).edit {
+        context.userPreferences().edit {
             putString(context.getString(R.string.key_day_night_theme), "night")
         }
 

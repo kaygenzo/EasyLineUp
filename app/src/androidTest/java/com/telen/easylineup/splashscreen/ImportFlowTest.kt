@@ -10,7 +10,6 @@ import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.preference.PreferenceManager
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -29,6 +28,7 @@ import com.telen.easylineup.testing.TestFixtures
 import com.telen.easylineup.testing.inject
 import com.telen.easylineup.testing.string
 import com.telen.easylineup.testing.waitForText
+import com.telen.easylineup.utils.userPreferences
 import java.io.File
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -58,7 +58,7 @@ class ImportFlowTest {
     private val players: PlayerRepository by inject()
 
     private val overwriteKey get() = context.getString(R.string.key_import_data_update_object)
-    private val preferences get() = PreferenceManager.getDefaultSharedPreferences(context)
+    private val preferences get() = context.userPreferences()
 
     @After
     fun cleanUp() {

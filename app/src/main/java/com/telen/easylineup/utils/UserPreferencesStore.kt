@@ -5,10 +5,10 @@
 package com.telen.easylineup.utils
 
 import android.content.Context
+import android.content.SharedPreferences
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
-import androidx.preference.PreferenceManager
 import com.telen.easylineup.R
 import com.telen.easylineup.domain.model.ThemeMode
 
@@ -33,10 +33,17 @@ interface UserPreferencesStore {
     fun setImportOverwriteExisting(value: Boolean)
 }
 
+/**
+ * The file the settings live in: the one androidx.preference's default preferences used, by
+ * name, so the settings saved before that library was dropped are still read.
+ */
+fun Context.userPreferences(): SharedPreferences =
+    getSharedPreferences("${packageName}_preferences", Context.MODE_PRIVATE)
+
 class SharedPreferencesUserPreferencesStore(
     private val context: Context
 ) : UserPreferencesStore {
-    private val preferences by lazy { PreferenceManager.getDefaultSharedPreferences(context) }
+    private val preferences by lazy { context.userPreferences() }
 
     override fun read() = UserPreferences(
         themeMode = ThemeMode.fromPreference(
