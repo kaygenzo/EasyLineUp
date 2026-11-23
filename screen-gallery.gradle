@@ -51,10 +51,17 @@ tasks.register('generateScreenGallery') {
     group = 'Reporting'
     description = 'Builds the HTML screen gallery from the screenshots left by ScreenGalleryTest.'
 
+    // Resolved at configuration time: the configuration cache keeps no project to ask at
+    // execution time.
+    def pulledDirectory = layout.buildDirectory.dir('tmp/screen-gallery')
+    def reportFile = layout.buildDirectory.file('reports/screen-gallery/index.html')
+    def templateFile = rootProject.file('config/screen-gallery/template.html')
+    outputs.upToDateWhen { false }
+
     doLast {
         System.setProperty('java.awt.headless', 'true')
-        def pulled = layout.buildDirectory.dir('tmp/screen-gallery').get().asFile
-        project.delete(pulled)
+        def pulled = pulledDirectory.get().asFile
+        pulled.deleteDir()
         pulled.mkdirs()
 
         def pull = adb('pull', "$deviceDirectory/.", pulled.path)
@@ -71,8 +78,8 @@ tasks.register('generateScreenGallery') {
             configuration + [screen: screen] + toJpegDataUri(file)
         }
 
-        def template = rootProject.file('config/screen-gallery/template.html').text
-        def report = layout.buildDirectory.file('reports/screen-gallery/index.html').get().asFile
+        def template = templateFile.text
+        def report = reportFile.get().asFile
         report.parentFile.mkdirs()
         report.text = template
             .replace('"__SCREENS__"', JsonOutput.toJson(screens))
