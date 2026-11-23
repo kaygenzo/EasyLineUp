@@ -23,21 +23,15 @@
         android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32"/>
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove"/>
-    <!-- Removed from the merged manifest, so it needs no matching uses-feature. -->
-    <uses-permission
-        android:name="android.permission.CAMERA"
-        tools:node="remove"
-        tools:ignore="PermissionImpliesUnsupportedChromeOsHardware"/>
 
     <application
         android:name=".application.App"
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/AppTheme"
-        tools:replace="android:icon,android:allowBackup">
+        android:theme="@style/AppTheme">
         <!-- adjustPan, not adjustResize: forms pin a header and a save bar around their scrolling
              fields, and on a landscape phone resizing above the keyboard leaves those fields no
              height at all (checked at 360x640dp). Panning slides the window so the focused field

@@ -191,6 +191,33 @@ android {
     }
 }
 
+// The Play Store once refused an update over a CAMERA permission a library had brought into the
+// merged manifest. No dependency declares it any more, so a tools:node="remove" for it only made
+// the manifest merger warn; this fails a release build instead, should one bring it back.
+androidComponents {
+    onVariants(selector().withBuildType('release')) { variant ->
+        def manifest = variant.artifacts.get(
+            com.android.build.api.artifact.SingleArtifact.MERGED_MANIFEST.INSTANCE
+        )
+        def taskName = "check${variant.name.capitalize()}ForbiddenPermissions"
+        def check = tasks.register(taskName) {
+            inputs.file(manifest)
+            doLast {
+                if (manifest.get().asFile.text.contains('android.permission.CAMERA')) {
+                    throw new GradleException(
+                        "The merged manifest declares android.permission.CAMERA: a dependency " +
+                            "brought it in. Remove it with tools:node=\"remove\"."
+                    )
+                }
+            }
+        }
+        def variantName = variant.name.capitalize()
+        def guarded = ["assemble$variantName".toString(), "bundle$variantName".toString()]
+        tasks.matching { it.name in guarded }
+            .configureEach { dependsOn(check) }
+    }
+}
+
 composeCompiler {
     stabilityConfigurationFiles.add(project.layout.projectDirectory.file("compose_stability.conf"))
 }
