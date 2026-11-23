@@ -103,6 +103,15 @@ jobs:
       - store_artifacts:
           path: build/reports/jacoco/jacocoFullReport
           destination: coverage
+      # Plain unit test runs skip rendering the screen previews: this compares each one to its
+      # reference image in app/src/test/screenshots, so a visual regression fails the build.
+      # After an intended visual change, regenerate them with recordRoborazziProdDebug.
+      - run: ./gradlew verifyRoborazziProdDebug
+      # Kept on failure too: the comparison images are what shows the difference.
+      - store_artifacts:
+          path: app/build/outputs/roborazzi
+          destination: screenshot-diffs
+          when: always
       # Feeds the Codacy coverage badge. CODACY_PROJECT_TOKEN is the project API token from
       # Codacy (Settings > Integrations > Project API), set in the CircleCI project's
       # environment variables; without it (a fork, or before it is set) the upload is skipped.
