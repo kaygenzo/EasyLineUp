@@ -101,6 +101,7 @@ import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.Tournament
 import com.telen.easylineup.domain.model.getStrategies
 import com.telen.easylineup.domain.model.hasDateWindow
+import com.telen.easylineup.domain.model.matchesSearch
 import com.telen.easylineup.utils.DATE_SKELETON_DAY
 import com.telen.easylineup.utils.DATE_SKELETON_MONTH
 import com.telen.easylineup.utils.DATE_SKELETON_WEEKDAY_DAY_MONTH
@@ -412,11 +413,7 @@ fun TournamentPickerSheet(
 ) {
     var query by rememberSaveable { mutableStateOf("") }
     val filtered = remember(query, tournaments) {
-        if (query.isBlank()) {
-            tournaments
-        } else {
-            tournaments.filter { it.name.contains(query, ignoreCase = true) }
-        }
+        tournaments.filter { it.name.matchesSearch(query) }
     }
 
     DugoutBottomSheet(
@@ -686,11 +683,7 @@ fun RosterPickerContent(
     var query by rememberSaveable { mutableStateOf("") }
     val indexedPlayers = remember(roster) { roster.players.withIndex().toList() }
     val filtered = remember(query, indexedPlayers) {
-        if (query.isBlank()) {
-            indexedPlayers
-        } else {
-            indexedPlayers.filter { it.value.player.name.contains(query, ignoreCase = true) }
-        }
+        indexedPlayers.filter { it.value.player.name.matchesSearch(query) }
     }
     val summary = stringResource(
         R.string.lineup_creation_roster_selected_format,
