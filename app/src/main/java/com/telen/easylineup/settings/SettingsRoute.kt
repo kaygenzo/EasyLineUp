@@ -53,15 +53,17 @@ import com.telen.easylineup.login.LoginViewModel
 import com.telen.easylineup.navigation.Routes
 import com.telen.easylineup.team.TeamViewModel
 import com.telen.easylineup.team.details.TeamDetailsRoute
-import com.telen.easylineup.utils.FirebaseAnalyticsUtils
+import com.telen.easylineup.utils.AnalyticsTracker
 import com.telen.easylineup.utils.applyAsNightMode
 import com.telen.easylineup.utils.startActivityOrNotify
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 import timber.log.Timber
 
 /** The settings, the `navigation_settings` root tab. */
 @Composable
 fun SettingsRoute(navController: NavController) {
+    val analytics = koinInject<AnalyticsTracker>()
     val viewModel = koinViewModel<SettingsViewModel>()
     val loginViewModel = koinViewModel<LoginViewModel>()
     val teamViewModel = koinViewModel<TeamViewModel>()
@@ -81,7 +83,7 @@ fun SettingsRoute(navController: NavController) {
     ) { uri -> uri?.let(viewModel::exportData) }
 
     fun openPlayStore() {
-        FirebaseAnalyticsUtils.onClick(context, "click_settings_play_store")
+        analytics.onClick("click_settings_play_store")
         try {
             val intent = Intent(Intent.ACTION_VIEW).apply {
                 data = "market://details?id=${context.packageName}".toUri()
@@ -103,7 +105,7 @@ fun SettingsRoute(navController: NavController) {
             .collect { event ->
                 when (event) {
                     DeleteAllDataDone -> {
-                        FirebaseAnalyticsUtils.deleteData(context)
+                        analytics.deleteData()
                         val intent = Intent(context, LoginActivity::class.java).apply {
                             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                         }
@@ -117,13 +119,13 @@ fun SettingsRoute(navController: NavController) {
                     ).show()
 
                     ExportSucceeded -> {
-                        FirebaseAnalyticsUtils.exportData(context)
+                        analytics.exportData()
                         Timber.d("Successfully exported data!")
                     }
 
                     ExportFailed -> transferError = TransferError.EXPORT
 
-                    ImportSucceeded -> FirebaseAnalyticsUtils.importData(context)
+                    ImportSucceeded -> analytics.importData()
 
                     ImportFailed -> transferError = TransferError.IMPORT
                 }
@@ -152,7 +154,7 @@ fun SettingsRoute(navController: NavController) {
     }
 
     val onThemeSelected: (String) -> Unit = { newValue ->
-        FirebaseAnalyticsUtils.onClick(context, "click_settings_theme")
+        analytics.onClick("click_settings_theme")
         val mode = ThemeMode.fromPreference(newValue)
         viewModel.onThemeSelected(mode)
         mode.applyAsNightMode()
@@ -178,16 +180,16 @@ fun SettingsRoute(navController: NavController) {
                 onMenColorPicked = viewModel::onMenColorPicked,
                 onWomenColorPicked = viewModel::onWomenColorPicked,
                 onExportClick = {
-                    FirebaseAnalyticsUtils.onClick(context, "click_settings_export_data")
+                    analytics.onClick("click_settings_export_data")
                     viewModel.loadExportPreview()
                 },
                 onImportClick = {
-                    FirebaseAnalyticsUtils.onClick(context, "click_settings_import_data")
+                    analytics.onClick("click_settings_import_data")
                     openFile.launch(arrayOf("application/octet-stream"))
                 },
                 onDeleteAllDataClick = viewModel::onDeleteAllDataClick,
                 onLicensesClick = {
-                    FirebaseAnalyticsUtils.onClick(context, "click_settings_licenses")
+                    analytics.onClick("click_settings_licenses")
                     showLicenses = true
                 },
                 onPlayStoreClick = { openPlayStore() },
@@ -244,7 +246,7 @@ fun SettingsRoute(navController: NavController) {
             cancelLabel = stringResource(R.string.cancel_button),
             onDismiss = viewModel::onDeleteAllDataDismiss,
             onConfirm = {
-                FirebaseAnalyticsUtils.onClick(context, "click_settings_delete_data")
+                analytics.onClick("click_settings_delete_data")
                 viewModel.deleteAllData()
             }
         )
@@ -256,7 +258,7 @@ fun SettingsRoute(navController: NavController) {
             counts = base.toDataCounts(),
             onDismiss = viewModel::onExportPreviewDismiss,
             onConfirm = {
-                FirebaseAnalyticsUtils.onClick(context, "click_export_confirm")
+                analytics.onClick("click_export_confirm")
                 createFile.launch(null)
             }
         )
@@ -279,7 +281,7 @@ fun SettingsRoute(navController: NavController) {
             onOverwriteChanged = viewModel::onImportOverwriteChanged,
             onDismiss = viewModel::onImportPreviewDismiss,
             onConfirm = {
-                FirebaseAnalyticsUtils.onClick(context, "click_import_confirm")
+                analytics.onClick("click_import_confirm")
                 loginViewModel.confirmImport(base, uiState.importOverwriteExisting)
             }
         )

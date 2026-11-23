@@ -8,9 +8,11 @@ import android.os.Bundle
 import androidx.activity.compose.setContent
 import com.telen.easylineup.BaseImportActivity
 import com.telen.easylineup.compose.DugoutTheme
-import com.telen.easylineup.utils.FirebaseAnalyticsUtils
+import com.telen.easylineup.utils.AnalyticsTracker
+import org.koin.android.ext.android.get
 
 class LoginActivity : BaseImportActivity() {
+    private val analytics: AnalyticsTracker by lazy { get() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -18,11 +20,11 @@ class LoginActivity : BaseImportActivity() {
             DugoutTheme {
                 WelcomeScreen(
                     onCreateTeam = {
-                        FirebaseAnalyticsUtils.onClick(this@LoginActivity, "click_login_create")
+                        analytics.onClick("click_login_create")
                         launchTeamCreation()
                     },
                     onImportTeam = {
-                        FirebaseAnalyticsUtils.onClick(this@LoginActivity, "click_login_import")
+                        analytics.onClick("click_login_import")
                         importDataFromBrowser()
                     }
                 )

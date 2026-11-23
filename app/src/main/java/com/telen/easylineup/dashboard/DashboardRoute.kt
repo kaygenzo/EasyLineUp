@@ -19,9 +19,10 @@ import com.telen.easylineup.HomeViewModel
 import com.telen.easylineup.R
 import com.telen.easylineup.compose.LoadFailedState
 import com.telen.easylineup.navigation.Routes
-import com.telen.easylineup.utils.FirebaseAnalyticsUtils
+import com.telen.easylineup.utils.AnalyticsTracker
 import com.telen.easylineup.utils.hideSoftKeyboard
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 
 /**
  * The dashboard, the `navigation_home` root tab. [homeViewModel] is
@@ -36,6 +37,7 @@ import org.koin.androidx.compose.koinViewModel
  */
 @Composable
 fun DashboardRoute(navController: NavController, homeViewModel: HomeViewModel) {
+    val analytics = koinInject<AnalyticsTracker>()
     val viewModel = koinViewModel<DashboardViewModel>()
     val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -63,15 +65,15 @@ fun DashboardRoute(navController: NavController, homeViewModel: HomeViewModel) {
     DashboardScreen(
         state = uiState,
         onSwitchTeamClick = {
-            FirebaseAnalyticsUtils.onClick(context, "click_dashboard_switch_team")
+            analytics.onClick("click_dashboard_switch_team")
             homeViewModel.onSwapButtonClicked()
         },
         onRosterClick = {
-            FirebaseAnalyticsUtils.onClick(context, "click_dashboard_team_size")
+            analytics.onClick("click_dashboard_team_size")
             navController.navigate(Routes.Roster)
         },
         onLastLineupClick = { lineupId ->
-            FirebaseAnalyticsUtils.onClick(context, "click_dashboard_last_lineup")
+            analytics.onClick("click_dashboard_last_lineup")
             navController.navigate(
                 Routes.Lineup(lineupId = lineupId, editable = false, fromShortcut = true)
             )
@@ -79,13 +81,13 @@ fun DashboardRoute(navController: NavController, homeViewModel: HomeViewModel) {
         onShirtNumberQueryChanged = viewModel::onShirtNumberQueryChanged,
         onShirtNumberSearch = {
             if (viewModel.onShirtNumberSearch()) {
-                FirebaseAnalyticsUtils.onClick(context, "click_dashboard_search_player")
+                analytics.onClick("click_dashboard_search_player")
                 (context as? Activity)?.hideSoftKeyboard()
             }
         },
         onShirtNumberHistoryClick = {
             if (viewModel.onShirtNumberHistoryClick()) {
-                FirebaseAnalyticsUtils.onClick(context, "click_dashboard_number_history")
+                analytics.onClick("click_dashboard_number_history")
             }
         }
     )

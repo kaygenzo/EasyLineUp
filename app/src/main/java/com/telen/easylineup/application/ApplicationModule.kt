@@ -26,8 +26,10 @@ import com.telen.easylineup.team.TeamViewModel
 import com.telen.easylineup.team.createTeam.SetupViewModel
 import com.telen.easylineup.tournaments.list.LineupListViewModel
 import com.telen.easylineup.tournaments.statistics.TournamentStatisticsViewModel
+import com.telen.easylineup.utils.AnalyticsTracker
 import com.telen.easylineup.utils.DispatcherProviderImpl
 import com.telen.easylineup.utils.ExportFileWriterImpl
+import com.telen.easylineup.utils.FirebaseAnalyticsTracker
 import com.telen.easylineup.utils.GeocodingProviderImpl
 import com.telen.easylineup.utils.ImportFileReaderImpl
 import com.telen.easylineup.utils.LineupPdfWriter
@@ -51,6 +53,7 @@ val appModules = module {
     single<UserPreferencesStore> { SharedPreferencesUserPreferencesStore(get()) }
     single<ImportFileReader> { ImportFileReaderImpl(get()) }
     single<LineupPdfWriter> { LineupPdfWriterImpl(get(), get(), get()) }
+    single<AnalyticsTracker> { FirebaseAnalyticsTracker(get()) }
     factoryOf(::LineupRosterUseCases)
 
     // Every ViewModel in the app is constructor-injected and registered explicitly here -

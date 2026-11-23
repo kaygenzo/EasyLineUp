@@ -31,13 +31,15 @@ import com.telen.easylineup.lineup.edition.LineupLoadFailed
 import com.telen.easylineup.lineup.edition.LineupUpdateFailed
 import com.telen.easylineup.navigation.Routes
 import com.telen.easylineup.team.TeamViewModel
-import com.telen.easylineup.utils.FirebaseAnalyticsUtils
+import com.telen.easylineup.utils.AnalyticsTracker
 import com.telen.easylineup.utils.startActivityOrNotify
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 
 /** The tournaments and their lineups, the `navigation_lineups` root tab. */
 @Composable
 fun TournamentListRoute(navController: NavController) {
+    val analytics = koinInject<AnalyticsTracker>()
     val viewModel = koinViewModel<LineupListViewModel>()
     val teamViewModel = koinViewModel<TeamViewModel>()
     val editionViewModel = koinViewModel<LineupEditionViewModel>()
@@ -93,16 +95,16 @@ fun TournamentListRoute(navController: NavController) {
         onBackClick = { navController.navigateUp() },
         onSearchQueryChanged = viewModel::onSearchQueryChanged,
         onCreateLineupClick = {
-            FirebaseAnalyticsUtils.onClick(context, "click_tournaments_create")
+            analytics.onClick("click_tournaments_create")
             navController.navigate(Routes.LineupCreation)
         },
         onLineupClick = { lineup ->
-            FirebaseAnalyticsUtils.onClick(context, "click_tournaments_lineup_selected")
+            analytics.onClick("click_tournaments_lineup_selected")
             navController.navigate(Routes.Lineup(lineupId = lineup.id, editable = false))
         },
         onEditLineupClick = { lineup -> editionViewModel.onEditLineup(lineup.id) },
         onStatsClick = { tournament ->
-            FirebaseAnalyticsUtils.onClick(context, "click_tournaments_stats")
+            analytics.onClick("click_tournaments_stats")
             navController.navigate(
                 Routes.TournamentStatistics(
                     tournamentId = tournament.id,
@@ -126,7 +128,7 @@ fun TournamentListRoute(navController: NavController) {
             cancelLabel = stringResource(R.string.cancel_button),
             onDismiss = { tournamentPendingDeletion = null },
             onConfirm = {
-                FirebaseAnalyticsUtils.onClick(context, "click_tournaments_delete")
+                analytics.onClick("click_tournaments_delete")
                 viewModel.onDeleteTournament(tournament)
             }
         )

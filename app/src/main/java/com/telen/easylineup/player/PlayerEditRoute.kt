@@ -24,9 +24,10 @@ import androidx.navigation.NavController
 import com.telen.easylineup.R
 import com.telen.easylineup.compose.ConfirmSheet
 import com.telen.easylineup.domain.model.FieldPosition
-import com.telen.easylineup.utils.FirebaseAnalyticsUtils
+import com.telen.easylineup.utils.AnalyticsTracker
 import com.telen.easylineup.utils.ImagePickerUtils
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 import org.koin.core.parameter.parametersOf
 
 /**
@@ -35,6 +36,7 @@ import org.koin.core.parameter.parametersOf
  */
 @Composable
 fun PlayerEditRoute(navController: NavController, playerId: Long) {
+    val analytics = koinInject<AnalyticsTracker>()
     val viewModel = koinViewModel<PlayerViewModel> { parametersOf(playerId) }
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -52,7 +54,7 @@ fun PlayerEditRoute(navController: NavController, playerId: Long) {
     }
 
     fun showDiscardDialog(trigger: String) {
-        FirebaseAnalyticsUtils.onClick(context, "click_player_edit_cancel_$trigger")
+        analytics.onClick("click_player_edit_cancel_$trigger")
         showDiscardSheet = true
     }
 
@@ -67,11 +69,11 @@ fun PlayerEditRoute(navController: NavController, playerId: Long) {
                     PlayerEvent.SaveRejected -> {
                         val failed = viewModel.uiState.value
                         when {
-                            failed.nameError -> FirebaseAnalyticsUtils.emptyPlayerName(context)
+                            failed.nameError -> analytics.emptyPlayerName()
                             failed.emailError ->
-                                FirebaseAnalyticsUtils.invalidPlayerEmail(context)
+                                analytics.invalidPlayerEmail()
                             failed.phoneError ->
-                                FirebaseAnalyticsUtils.invalidPlayerPhoneNumber(context)
+                                analytics.invalidPlayerPhoneNumber()
                         }
                     }
                     PlayerEvent.SaveFailed -> Toast.makeText(
@@ -122,11 +124,11 @@ fun PlayerEditRoute(navController: NavController, playerId: Long) {
         onShirtNumberChanged = viewModel::onShirtNumberChanged,
         onLicenseNumberChanged = viewModel::onLicenseNumberChanged,
         onAvatarClick = {
-            FirebaseAnalyticsUtils.onClick(context, "click_player_edit_image_pick")
+            analytics.onClick("click_player_edit_image_pick")
             ImagePickerUtils.launchPicker(pickImage)
         },
         onAvatarRemoveClick = {
-            FirebaseAnalyticsUtils.onClick(context, "click_player_edit_image_remove")
+            analytics.onClick("click_player_edit_image_remove")
             viewModel.onImageSelected(null)
         },
         onSexSelected = viewModel::onSexSelected,

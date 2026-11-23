@@ -36,10 +36,11 @@ import com.telen.easylineup.lineup.defense.AvailablePlayersSheet
 import com.telen.easylineup.lineup.defense.DpFlexLinkSheet
 import com.telen.easylineup.lineup.edition.RosterEditSheet
 import com.telen.easylineup.navigation.Routes
-import com.telen.easylineup.utils.FirebaseAnalyticsUtils
+import com.telen.easylineup.utils.AnalyticsTracker
 import com.telen.easylineup.utils.startActivityOrNotify
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 
 /**
  * A lineup, fixed or [editable], as the one [Routes.Lineup] destination.
@@ -53,6 +54,7 @@ fun LineupRoute(
     editable: Boolean,
     fromShortcut: Boolean
 ) {
+    val analytics = koinInject<AnalyticsTracker>()
     val viewModel = koinViewModel<LineupViewModel>()
     val context = LocalContext.current
     val resources = LocalResources.current
@@ -88,7 +90,7 @@ fun LineupRoute(
             viewModel.onPositionClicked(position)
                 .onFailure { throwable ->
                     if (throwable is NeedAssignPitcherFirstException) {
-                        FirebaseAnalyticsUtils.missingPitcher(context)
+                        analytics.missingPitcher()
                     }
                 }
         }
@@ -122,14 +124,14 @@ fun LineupRoute(
                         R.string.error_lineup_share_failed,
                         Toast.LENGTH_LONG
                     ).show()
-                    LineupEvent.DpFlexIncomplete -> FirebaseAnalyticsUtils.missingDpFlex(context)
+                    LineupEvent.DpFlexIncomplete -> analytics.missingDpFlex()
                 }
             }
     }
 
     // Not while the load failed: the discard sheet is not shown then, back just leaves.
     BackHandler(enabled = editable && !state.loadFailed) {
-        FirebaseAnalyticsUtils.onClick(context, "click_lineup_edit_cancel_back_pressed")
+        analytics.onClick("click_lineup_edit_cancel_back_pressed")
         viewModel.onDiscardSheetRequested()
     }
 
@@ -145,17 +147,17 @@ fun LineupRoute(
         onTabSelected = viewModel::onTabSelected,
         onBackClick = { goBack() },
         onCancelClick = {
-            FirebaseAnalyticsUtils.onClick(context, "click_lineup_edit_cancel_cancel")
+            analytics.onClick("click_lineup_edit_cancel_cancel")
             viewModel.onDiscardSheetRequested()
         },
         onSaveClick = viewModel::onSaveClick,
         onShareLineup = viewModel::onShareClick,
         onDeleteClick = {
-            FirebaseAnalyticsUtils.onClick(context, "click_lineup_delete")
+            analytics.onClick("click_lineup_delete")
             viewModel.onDeleteSheetRequested()
         },
         onEditClick = {
-            FirebaseAnalyticsUtils.onClick(context, "click_lineup_edit")
+            analytics.onClick("click_lineup_edit")
             navController.navigate(Routes.Lineup(lineupId = lineupId, editable = true))
         },
         onEditRosterClick = viewModel::onEditRosterClick,

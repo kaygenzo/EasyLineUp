@@ -35,7 +35,8 @@ import com.telen.easylineup.navigation.AppNavHost
 import com.telen.easylineup.navigation.Routes
 import com.telen.easylineup.team.createTeam.TeamCreationActivity
 import com.telen.easylineup.team.swap.SwapTeamSheet
-import com.telen.easylineup.utils.FirebaseAnalyticsUtils
+import com.telen.easylineup.utils.AnalyticsTracker
+import org.koin.android.ext.android.get
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 /**
@@ -44,6 +45,7 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
  * every destination draws its own `ScreenHeader`.
  */
 class HomeActivity : BaseActivity() {
+    private val analytics: AnalyticsTracker by lazy { get() }
     private val viewModel by viewModel<HomeViewModel>()
     private var popToDashboard: (() -> Unit)? = null
     private val createTeam =
@@ -131,17 +133,13 @@ class HomeActivity : BaseActivity() {
                         teams = teams,
                         onDismiss = viewModel::onSwapTeamDismiss,
                         onTeamClick = { team ->
-                            FirebaseAnalyticsUtils.onClick(
-                                this@HomeActivity,
-                                "click_team_swap_selection"
+                            analytics.onClick("click_team_swap_selection"
                             )
                             viewModel.updateCurrentTeam(team)
                             viewModel.onSwapTeamDismiss()
                         },
                         onCreateTeamClick = {
-                            FirebaseAnalyticsUtils.onClick(
-                                this@HomeActivity,
-                                "click_team_swap_create"
+                            analytics.onClick("click_team_swap_create"
                             )
                             onCreateTeamClick()
                             viewModel.onSwapTeamDismiss()
@@ -165,7 +163,7 @@ class HomeActivity : BaseActivity() {
     }
 
     private fun onCreateTeamClick() {
-        FirebaseAnalyticsUtils.startTutorial(this, false)
+        analytics.startTutorial(false)
         val intent = Intent(this, TeamCreationActivity::class.java)
         createTeam.launch(intent)
     }

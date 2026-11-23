@@ -35,14 +35,16 @@ import com.telen.easylineup.domain.model.PlayerSide
 import com.telen.easylineup.navigation.Routes
 import com.telen.easylineup.player.PlayerDeleteFlow
 import com.telen.easylineup.player.PlayerProfilePage
-import com.telen.easylineup.utils.FirebaseAnalyticsUtils
+import com.telen.easylineup.utils.AnalyticsTracker
 import com.telen.easylineup.utils.startActivityOrNotify
 import kotlinx.collections.immutable.toImmutableList
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 
 /** The team roster, the `navigation_team` root tab. */
 @Composable
 fun RosterRoute(navController: NavController) {
+    val analytics = koinInject<AnalyticsTracker>()
     val viewModel = koinViewModel<TeamViewModel>()
     val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -77,7 +79,7 @@ fun RosterRoute(navController: NavController) {
                 onBackClick = { navController.navigateUp() },
                 onSortSelected = viewModel::setSortType,
                 onPlayerClick = { playerId ->
-                    FirebaseAnalyticsUtils.onClick(context, "click_team_players_selected")
+                    analytics.onClick("click_team_players_selected")
                     if (wide) {
                         selectedPlayerId = playerId
                     } else {
@@ -85,11 +87,11 @@ fun RosterRoute(navController: NavController) {
                     }
                 },
                 onAddPlayerClick = {
-                    FirebaseAnalyticsUtils.onClick(context, "click_team_players_create")
+                    analytics.onClick("click_team_players_create")
                     navController.navigate(Routes.PlayerEdit())
                 },
                 onMessageTeamClick = {
-                    FirebaseAnalyticsUtils.onClick(context, "click_team_players_message")
+                    analytics.onClick("click_team_players_message")
                     showMessageSheet = true
                 },
                 selectedPlayerId = if (wide) shownPlayerId else null
@@ -105,7 +107,7 @@ fun RosterRoute(navController: NavController) {
                             playerId = shownPlayerId,
                             onBackClick = null,
                             onEditRequested = { playerId ->
-                                FirebaseAnalyticsUtils.onClick(context, "click_player_details_edit")
+                                analytics.onClick("click_player_details_edit")
                                 navController.navigate(Routes.PlayerEdit(playerId))
                             },
                             onDeleteRequested = { playerId ->
@@ -137,7 +139,7 @@ fun RosterRoute(navController: NavController) {
             players = players,
             onDismiss = { showMessageSheet = false },
             onTextMessageClick = {
-                FirebaseAnalyticsUtils.onClick(context, "click_team_players_message_text")
+                analytics.onClick("click_team_players_message_text")
                 val numbers = players.mapNotNull { it.phone?.takeIf(String::isNotBlank) }
                 if (numbers.isNotEmpty()) {
                     val intent = Intent(
@@ -148,7 +150,7 @@ fun RosterRoute(navController: NavController) {
                 }
             },
             onEmailClick = {
-                FirebaseAnalyticsUtils.onClick(context, "click_team_players_message_email")
+                analytics.onClick("click_team_players_message_email")
                 val emails = players.mapNotNull { it.email?.takeIf(String::isNotBlank) }
                 if (emails.isNotEmpty()) {
                     val intent = Intent(Intent.ACTION_SENDTO, "mailto:".toUri()).apply {
@@ -158,7 +160,7 @@ fun RosterRoute(navController: NavController) {
                 }
             },
             onShareAnotherWayClick = {
-                FirebaseAnalyticsUtils.onClick(context, "click_team_players_message_share")
+                analytics.onClick("click_team_players_message_share")
                 val text = players.joinToString("\n") { row ->
                     listOfNotNull(row.name, row.phone, row.email).joinToString(" · ")
                 }

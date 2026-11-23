@@ -26,13 +26,15 @@ import com.telen.easylineup.compose.DugoutTheme
 import com.telen.easylineup.domain.Constants
 import com.telen.easylineup.domain.model.Team
 import com.telen.easylineup.domain.model.TeamType
-import com.telen.easylineup.utils.FirebaseAnalyticsUtils
+import com.telen.easylineup.utils.AnalyticsTracker
 import com.telen.easylineup.utils.ImagePickerUtils
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import org.koin.android.ext.android.get
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class TeamCreationActivity : BaseActivity() {
+    private val analytics: AnalyticsTracker by lazy { get() }
     private val viewModel by viewModel<SetupViewModel>()
     private val teamToEdit: Team? by lazy {
         IntentCompat.getSerializableExtra(intent, Constants.EXTRA_TEAM, Team::class.java)
@@ -76,13 +78,13 @@ class TeamCreationActivity : BaseActivity() {
             .onEach { event ->
                 when (event) {
                     SetupEvent.TeamSaved -> {
-                        FirebaseAnalyticsUtils.endTutorial(this@TeamCreationActivity)
+                        analytics.endTutorial()
                         setResult(Activity.RESULT_OK)
                         finish()
                     }
                     SetupEvent.TeamNameEmpty -> {
                         nameError = getString(R.string.team_creation_error_name_empty)
-                        FirebaseAnalyticsUtils.emptyTeamName(this@TeamCreationActivity)
+                        analytics.emptyTeamName()
                     }
                     SetupEvent.TeamSaveFailed -> Toast.makeText(
                         this@TeamCreationActivity,
@@ -110,11 +112,11 @@ class TeamCreationActivity : BaseActivity() {
                     ),
                     onCloseClick = { showDiscardDialog("close") },
                     onAvatarClick = {
-                        FirebaseAnalyticsUtils.onClick(this, "click_team_edit_image_pick")
+                        analytics.onClick("click_team_edit_image_pick")
                         ImagePickerUtils.launchPicker(pickImage)
                     },
                     onAvatarRemoveClick = {
-                        FirebaseAnalyticsUtils.onClick(this, "click_team_edit_image_remove")
+                        analytics.onClick("click_team_edit_image_remove")
                         viewModel.setTeamImage(null)
                     },
                     onNameChanged = {
@@ -144,7 +146,7 @@ class TeamCreationActivity : BaseActivity() {
     }
 
     private fun showDiscardDialog(trigger: String) {
-        FirebaseAnalyticsUtils.onClick(this, "click_create_team_cancel_$trigger")
+        analytics.onClick("click_create_team_cancel_$trigger")
         showDiscardSheet = true
     }
 }

@@ -31,8 +31,9 @@ import com.telen.easylineup.team.TeamEvent
 import com.telen.easylineup.team.TeamViewModel
 import com.telen.easylineup.team.createTeam.TeamCreationActivity
 import com.telen.easylineup.tournaments.list.LineupListViewModel
-import com.telen.easylineup.utils.FirebaseAnalyticsUtils
+import com.telen.easylineup.utils.AnalyticsTracker
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 
 /**
  * The current team's details: a screen of its own, or Settings' detail pane on a wide screen
@@ -40,6 +41,7 @@ import org.koin.androidx.compose.koinViewModel
  */
 @Composable
 fun TeamDetailsRoute(navController: NavController, inPane: Boolean = false) {
+    val analytics = koinInject<AnalyticsTracker>()
     val teamViewModel = koinViewModel<TeamViewModel>()
     val lineupListViewModel = koinViewModel<LineupListViewModel>()
     val context = LocalContext.current
@@ -95,9 +97,9 @@ fun TeamDetailsRoute(navController: NavController, inPane: Boolean = false) {
         ),
         onBackClick = if (inPane) null else { { navController.navigateUp() } },
         onEditClick = {
-            FirebaseAnalyticsUtils.onClick(context, "click_team_details_edit")
+            analytics.onClick("click_team_details_edit")
             teamViewModel.team?.let { team ->
-                FirebaseAnalyticsUtils.startTutorial(context, false)
+                analytics.startTutorial(false)
                 val intent = Intent(context, TeamCreationActivity::class.java)
                 intent.putExtra(Constants.EXTRA_TEAM, team)
                 editTeam.launch(intent)
@@ -115,7 +117,7 @@ fun TeamDetailsRoute(navController: NavController, inPane: Boolean = false) {
             onDismiss = { showDeleteSheet = false },
             onConfirm = {
                 teamViewModel.team?.let { team ->
-                    FirebaseAnalyticsUtils.onClick(context, "click_team_details_delete")
+                    analytics.onClick("click_team_details_delete")
                     teamViewModel.onDeleteTeam(team)
                 }
             }

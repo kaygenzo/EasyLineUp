@@ -30,11 +30,13 @@ import com.telen.easylineup.login.ImportPreviewReady
 import com.telen.easylineup.login.ImportSuccessfulEvent
 import com.telen.easylineup.login.LoginViewModel
 import com.telen.easylineup.team.createTeam.TeamCreationActivity
-import com.telen.easylineup.utils.FirebaseAnalyticsUtils
+import com.telen.easylineup.utils.AnalyticsTracker
 import kotlinx.coroutines.launch
+import org.koin.android.ext.android.get
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 abstract class BaseImportActivity : BaseActivity() {
+    private val analytics: AnalyticsTracker by lazy { get() }
     protected val viewModel by viewModel<LoginViewModel>()
 
     private var pendingFileName by mutableStateOf("")
@@ -63,7 +65,7 @@ abstract class BaseImportActivity : BaseActivity() {
                         }
 
                         is ImportSuccessfulEvent -> {
-                            FirebaseAnalyticsUtils.importData(this@BaseImportActivity)
+                            analytics.importData()
                             importPreview = null
                             importResult = it.result
                         }
@@ -108,7 +110,7 @@ abstract class BaseImportActivity : BaseActivity() {
                     onCancelled()
                 },
                 onConfirm = {
-                    FirebaseAnalyticsUtils.onClick(this, "click_import_data_confirm")
+                    analytics.onClick("click_import_data_confirm")
                     viewModel.confirmImport(exportBase, overwriteExisting)
                 }
             )
@@ -142,7 +144,7 @@ abstract class BaseImportActivity : BaseActivity() {
     }
 
     protected fun launchTeamCreation() {
-        FirebaseAnalyticsUtils.startTutorial(this, true)
+        analytics.startTutorial(true)
         createTeam.launch(Intent(this, TeamCreationActivity::class.java))
     }
 

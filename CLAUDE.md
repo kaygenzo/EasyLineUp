@@ -65,6 +65,12 @@ This is a hard rule for any new ViewModel, not just a template to follow
 eventually — there is no longer an old-pattern ViewModel left to use as an
 excuse.
 
+Collaborators outside ViewModels are injected too, never reached through a static
+object: a Route takes them with `koinInject()` (e.g. `AnalyticsTracker`), and an
+Activity - instantiated by the system, so it has no constructor to inject into -
+resolves them once with Koin's `get()` (`private val analytics: AnalyticsTracker by
+lazy { get() }`), the only place a lookup is accepted.
+
 ## Business logic: domain only, never ViewModel or Compose
 
 Any calculation, validation, sort/filter, bitwise operation, or state

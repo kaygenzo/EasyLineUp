@@ -10,7 +10,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -28,7 +27,8 @@ import com.telen.easylineup.team.RosterRoute
 import com.telen.easylineup.team.details.TeamDetailsRoute
 import com.telen.easylineup.tournaments.list.TournamentListRoute
 import com.telen.easylineup.tournaments.statistics.TournamentStatisticsRoute
-import com.telen.easylineup.utils.FirebaseAnalyticsUtils
+import com.telen.easylineup.utils.AnalyticsTracker
+import org.koin.compose.koinInject
 
 private const val SLIDE_DURATION_MILLIS = 300
 
@@ -43,7 +43,7 @@ fun AppNavHost(
     homeViewModel: HomeViewModel,
     modifier: Modifier
 ) {
-    val context = LocalContext.current
+    val analytics = koinInject<AnalyticsTracker>()
     val currentBackStackEntry by navController.currentBackStackEntryAsState()
 
     LaunchedEffect(currentBackStackEntry) {
@@ -70,7 +70,7 @@ fun AppNavHost(
             }
             else -> null
         }
-        screenName?.let { FirebaseAnalyticsUtils.onScreen(context, it) }
+        screenName?.let { analytics.onScreen(it) }
     }
 
     NavHost(

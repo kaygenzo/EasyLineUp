@@ -28,8 +28,9 @@ import com.telen.easylineup.compose.ConfirmSheet
 import com.telen.easylineup.domain.model.getStrategies
 import com.telen.easylineup.navigation.Routes
 import com.telen.easylineup.team.TeamViewModel
-import com.telen.easylineup.utils.FirebaseAnalyticsUtils
+import com.telen.easylineup.utils.AnalyticsTracker
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 import org.koin.core.parameter.parametersOf
 
 /**
@@ -38,8 +39,8 @@ import org.koin.core.parameter.parametersOf
  */
 @Composable
 fun PlayerDetailsRoute(navController: NavController, initialPlayerId: Long) {
+    val analytics = koinInject<AnalyticsTracker>()
     val teamViewModel = koinViewModel<TeamViewModel>()
-    val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val teamUiState by teamViewModel.uiState.collectAsStateWithLifecycle()
 
@@ -63,7 +64,7 @@ fun PlayerDetailsRoute(navController: NavController, initialPlayerId: Long) {
                 playerId = ids[page],
                 onBackClick = { navController.navigateUp() },
                 onEditRequested = { playerId ->
-                    FirebaseAnalyticsUtils.onClick(context, "click_player_details_edit")
+                    analytics.onClick("click_player_details_edit")
                     navController.navigate(Routes.PlayerEdit(playerId))
                 },
                 onDeleteRequested = { playerId ->
@@ -99,6 +100,7 @@ internal fun PlayerDeleteFlow(
     onShowSheetChanged: (Boolean) -> Unit,
     onDeleted: () -> Unit
 ) {
+    val analytics = koinInject<AnalyticsTracker>()
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     // Same key as the pager page's own PlayerViewModel: this is that page's instance, so
@@ -141,7 +143,7 @@ internal fun PlayerDeleteFlow(
                 onPendingChanged(null)
             },
             onConfirm = {
-                FirebaseAnalyticsUtils.onClick(context, "click_player_details_delete")
+                analytics.onClick("click_player_details_delete")
                 onShowSheetChanged(false)
                 // ConfirmSheet calls onDismiss first, in the same click: set the id back
                 // before the next frame, or the collector above goes away with it and the
@@ -165,7 +167,7 @@ internal fun PlayerProfilePage(
     onEditRequested: (Long) -> Unit,
     onDeleteRequested: (Long) -> Unit
 ) {
-    val context = LocalContext.current
+    val analytics = koinInject<AnalyticsTracker>()
     val viewModel = koinViewModel<PlayerViewModel>(key = playerId.toString()) {
         parametersOf(playerId)
     }
@@ -189,7 +191,7 @@ internal fun PlayerProfilePage(
                 .coerceAtLeast(0)
         ),
         onStrategySelected = { index ->
-            FirebaseAnalyticsUtils.onClick(context, "click_player_details_strategy_selected")
+            analytics.onClick("click_player_details_strategy_selected")
             viewModel.onStrategySelected(state.teamType.getStrategies()[index])
         },
         onBackClick = onBackClick,
