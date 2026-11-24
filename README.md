@@ -97,8 +97,10 @@ Clean Architecture split):
   navigation/analytics plumbing) wrapping a stateless `XScreen.kt`. Shared Compose
   infra lives in `app/compose`: `DugoutTheme.kt` (bridges the XML Material3 theme's
   colors into a Compose `ColorScheme` via `MaterialColors.getColor`, plus the
-  shared `Typography` scale), `DugoutComponents.kt` (`ScreenHeader`,
-  `ConfirmSheet`, `ErrorDialog`, form chrome shared across screens),
+  shared `Typography` scale), `DugoutTextStyles.kt` (the text roles every text
+  uses), one file per shared component (`ScreenHeader.kt`, `ConfirmSheet.kt`,
+  `ErrorDialog.kt`, `FormComponents.kt`, `DugoutBottomNav.kt`...), `WideLayout.kt`
+  (the landscape layouts' pieces),
   `DugoutPreviews.kt` (the small/large × portrait/landscape multipreview annotation
   every composable carries), `DataTransferSheets.kt` (the Export/Import
   confirm/success sheets).
