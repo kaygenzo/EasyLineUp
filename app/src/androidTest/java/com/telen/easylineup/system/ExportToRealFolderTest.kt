@@ -64,7 +64,7 @@ class ExportToRealFolderTest {
     private fun writtenFiles(): List<Pair<String, Long>> =
         device.executeShellCommand("ls -l $path").lines()
             .map { it.trim().split(Regex("\\s+")) }
-            .filter { it.size >= 8 && it.last().endsWith(".elu") }
+            .filter { it.size >= 8 && it.last().endsWith(".zip") }
             .map { it.last() to it[4].toLong() }
 
     private fun openFolder(name: String) {
@@ -97,7 +97,7 @@ class ExportToRealFolderTest {
     }
 
     @Test
-    fun exportingWritesAnEluFileIntoThePickedFolder() {
+    fun exportingWritesAnArchiveIntoThePickedFolder() {
         // Before Android 10 the picker opens on Recent and hides the device's storage until
         // "Show internal storage" is turned on in its menu, whose labels follow the device
         // language. The app's side is the same tree-URI write on every version, so the older
