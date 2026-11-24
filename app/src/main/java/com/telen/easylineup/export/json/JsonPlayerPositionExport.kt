@@ -4,7 +4,8 @@
 
 package com.telen.easylineup.export.json
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 import com.telen.easylineup.domain.model.export.PlayerPositionExport
 
 /**
@@ -12,14 +13,15 @@ import com.telen.easylineup.domain.model.export.PlayerPositionExport
  * file format contract - they must not change without a compatibility plan, independently of
  * [PlayerPositionExport] which is free to evolve with the domain's own needs.
  */
+@Serializable
 internal data class JsonPlayerPositionExport(
-    @SerializedName("id") val id: String?,
-    @SerializedName("playerID") val playerId: String?,
-    @SerializedName("position") val position: Int,
-    @SerializedName("x") val x: Float,
-    @SerializedName("y") val y: Float,
-    @SerializedName("flags") val flags: Int,
-    @SerializedName("order") val order: Int
+    @SerialName("id") val id: String? = null,
+    @SerialName("playerID") val playerId: String? = null,
+    @SerialName("position") val position: Int = 0,
+    @SerialName("x") val x: Float = 0f,
+    @SerialName("y") val y: Float = 0f,
+    @SerialName("flags") val flags: Int = 0,
+    @SerialName("order") val order: Int = 0
 )
 
 internal fun PlayerPositionExport.toJson(): JsonPlayerPositionExport {

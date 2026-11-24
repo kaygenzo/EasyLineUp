@@ -4,10 +4,10 @@
 
 package com.telen.easylineup.export.json
 
-import com.google.gson.JsonParseException
 import com.telen.easylineup.domain.model.export.ExportBase
 import com.telen.easylineup.domain.model.export.TeamExport
 import java.io.Reader
+import kotlinx.serialization.SerializationException
 
 /**
  * The `.elu` file is not valid JSON, is empty, misses a field the import cannot do without, or
@@ -19,9 +19,9 @@ internal class InvalidExportFileException(message: String, cause: Throwable? = n
 /**
  * Reads an `.elu` file into the domain's [ExportBase], or throws [InvalidExportFileException].
  *
- * Gson ignores Kotlin nullability: a field missing from the file, or set to `null`, comes out as
- * `null` even in a non-null `String` or `List`, and only blows up later, far from the read. So
- * the wire types declare every reference field nullable, and the mapping to the domain checks
+ * Files written by older versions may miss fields or set them to `null`, whatever their type,
+ * and a hand-edited file anything at all. So the wire types declare every reference field
+ * nullable (a number reads as 0 when missing), and the mapping to the domain checks
  * the ones an import needs (ids, which identify rows, and names) and treats a missing list as
  * empty: older files have no `playerNumberOverlays`, for one.
  *
@@ -30,11 +30,17 @@ internal class InvalidExportFileException(message: String, cause: Throwable? = n
  * import after the user confirmed it. A roster entry with no such player is just left out.
  */
 internal fun parseExportFile(reader: Reader): ExportBase {
+    val text = reader.readText()
+    if (text.isBlank()) {
+        throw InvalidExportFileException("Empty .elu file")
+    }
     val json = try {
-        exportGson.fromJson(reader, JsonExportBase::class.java)
-    } catch (e: JsonParseException) {
+        exportJson.decodeFromString(JsonExportBase.serializer(), text)
+    } catch (e: SerializationException) {
         throw InvalidExportFileException("Not a valid .elu file", e)
-    } ?: throw InvalidExportFileException("Empty .elu file")
+    } catch (e: IllegalArgumentException) {
+        throw InvalidExportFileException("Not a valid .elu file", e)
+    }
     return json.toDomain().also { export -> export.teams.forEach(::checkPlayerReferences) }
 }
 

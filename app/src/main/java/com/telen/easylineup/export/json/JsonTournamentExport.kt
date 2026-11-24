@@ -4,7 +4,8 @@
 
 package com.telen.easylineup.export.json
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 import com.telen.easylineup.domain.model.export.TournamentExport
 
 /**
@@ -12,14 +13,15 @@ import com.telen.easylineup.domain.model.export.TournamentExport
  * contract - they must not change without a compatibility plan, independently of
  * [TournamentExport] which is free to evolve with the domain's own needs.
  */
+@Serializable
 internal data class JsonTournamentExport(
-    @SerializedName("id") val id: String?,
-    @SerializedName("name") val name: String?,
-    @SerializedName("createdAt") val createdAt: Long,
-    @SerializedName("startTime") val startTime: Long,
-    @SerializedName("endTime") val endTime: Long,
-    @SerializedName("address") val address: String?,
-    @SerializedName("lineups") val lineups: List<JsonLineupExport>?
+    @SerialName("id") val id: String? = null,
+    @SerialName("name") val name: String? = null,
+    @SerialName("createdAt") val createdAt: Long = 0L,
+    @SerialName("startTime") val startTime: Long = 0L,
+    @SerialName("endTime") val endTime: Long = 0L,
+    @SerialName("address") val address: String? = null,
+    @SerialName("lineups") val lineups: List<JsonLineupExport>? = null
 )
 
 internal fun TournamentExport.toJson(): JsonTournamentExport {

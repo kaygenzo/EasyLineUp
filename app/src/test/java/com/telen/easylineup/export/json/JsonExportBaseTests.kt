@@ -114,8 +114,8 @@ class JsonExportBaseTests {
     fun roundTripsThroughTheRealWireFormatWithoutLosingData() {
         val original = sampleExportBase()
 
-        val json = exportGson.toJson(original.toJson())
-        val roundTripped = exportGson.fromJson(json, JsonExportBase::class.java).toDomain()
+        val json = exportJson.encodeToString(JsonExportBase.serializer(), original.toJson())
+        val roundTripped = exportJson.decodeFromString(JsonExportBase.serializer(), json).toDomain()
 
         assertEquals(original, roundTripped)
     }
@@ -124,8 +124,8 @@ class JsonExportBaseTests {
     fun roundTripPreservesNullOptionalFields() {
         val original = sampleExportBase()
 
-        val json = exportGson.toJson(original.toJson())
-        val roundTripped = exportGson.fromJson(json, JsonExportBase::class.java).toDomain()
+        val json = exportJson.encodeToString(JsonExportBase.serializer(), original.toJson())
+        val roundTripped = exportJson.decodeFromString(JsonExportBase.serializer(), json).toDomain()
 
         val playerWithNulls = roundTripped.teams.single().players.single { it.id == "player-2" }
         assertNull(playerWithNulls.image)
@@ -208,7 +208,7 @@ class JsonExportBaseTests {
             }
         """.trimIndent()
 
-        val domain = exportGson.fromJson(legacyJson, JsonExportBase::class.java).toDomain()
+        val domain = exportJson.decodeFromString(JsonExportBase.serializer(), legacyJson).toDomain()
 
         val team = domain.teams.single()
         assertEquals("Riverside Hawks", team.name)

@@ -12,7 +12,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * [JsonExportBaseTests] (app/src/test) covers the pure Gson wire-format mapping in isolation -
+ * [JsonExportBaseTests] (app/src/test) covers the pure wire-format mapping in isolation -
  * this covers the glue [ImportFileReaderImpl] itself adds on top (a real
  * `ContentResolver.openInputStream`/file read), which needs an actual [android.content.Context]
  * and so cannot be a plain JVM unit test.

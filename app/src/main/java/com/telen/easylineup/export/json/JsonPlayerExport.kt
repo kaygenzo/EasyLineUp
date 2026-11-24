@@ -4,7 +4,8 @@
 
 package com.telen.easylineup.export.json
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 import com.telen.easylineup.domain.model.export.PlayerExport
 
 /**
@@ -12,18 +13,19 @@ import com.telen.easylineup.domain.model.export.PlayerExport
  * contract - they must not change without a compatibility plan, independently of [PlayerExport]
  * which is free to evolve with the domain's own needs.
  */
+@Serializable
 internal data class JsonPlayerExport(
-    @SerializedName("id") val id: String?,
-    @SerializedName("name") val name: String?,
-    @SerializedName("image") val image: String?,
-    @SerializedName("shirtNumber") val shirtNumber: Int,
-    @SerializedName("licenseNumber") val licenseNumber: String?,
-    @SerializedName("positions") val positions: Int,
-    @SerializedName("pitching") val pitching: Int,
-    @SerializedName("batting") val batting: Int,
-    @SerializedName("email") val email: String?,
-    @SerializedName("phone") val phone: String?,
-    @SerializedName("sex") val sex: Int
+    @SerialName("id") val id: String? = null,
+    @SerialName("name") val name: String? = null,
+    @SerialName("image") val image: String? = null,
+    @SerialName("shirtNumber") val shirtNumber: Int = 0,
+    @SerialName("licenseNumber") val licenseNumber: String? = null,
+    @SerialName("positions") val positions: Int = 0,
+    @SerialName("pitching") val pitching: Int = 0,
+    @SerialName("batting") val batting: Int = 0,
+    @SerialName("email") val email: String? = null,
+    @SerialName("phone") val phone: String? = null,
+    @SerialName("sex") val sex: Int = 0
 )
 
 internal fun PlayerExport.toJson(): JsonPlayerExport {

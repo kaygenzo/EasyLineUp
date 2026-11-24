@@ -19,7 +19,8 @@ import com.telen.easylineup.domain.ports.repository.PlayerRepository
 import com.telen.easylineup.domain.ports.repository.TeamRepository
 import com.telen.easylineup.domain.usecases.DeleteAllData
 import com.telen.easylineup.domain.usecases.ExportData
-import com.telen.easylineup.export.json.exportGson
+import com.telen.easylineup.export.json.JsonExportBase
+import com.telen.easylineup.export.json.exportJson
 import com.telen.easylineup.export.json.toJson
 import com.telen.easylineup.team.createTeam.TeamCreationActivity
 import com.telen.easylineup.testing.ActivityTestUtils
@@ -67,7 +68,12 @@ class ImportFlowTest {
     }
 
     private fun exportToFile(): File {
-        val json = runBlocking { exportGson.toJson(exportData().getOrThrow().toJson()) }
+        val json = runBlocking {
+            exportJson.encodeToString(
+                JsonExportBase.serializer(),
+                exportData().getOrThrow().toJson()
+            )
+        }
         return file(json)
     }
 

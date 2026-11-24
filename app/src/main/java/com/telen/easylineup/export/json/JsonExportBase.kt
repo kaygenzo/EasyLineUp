@@ -4,7 +4,8 @@
 
 package com.telen.easylineup.export.json
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 import com.telen.easylineup.domain.model.export.ExportBase
 
 /**
@@ -12,11 +13,12 @@ import com.telen.easylineup.domain.model.export.ExportBase
  * must not change without a compatibility plan, independently of [ExportBase] which is free to
  * evolve with the domain's own needs.
  *
- * This is the only type Gson should ever see directly: [SettingsViewModel] serializes into it
- * before writing, [LoginViewModel] deserializes it before handing data to `ImportData`.
+ * This is the only type the serializer should ever see directly: [SettingsViewModel] serializes
+ * into it before writing, [LoginViewModel] deserializes it before handing data to `ImportData`.
  */
+@Serializable
 internal data class JsonExportBase(
-    @SerializedName("teams") val teams: List<JsonTeamExport>?
+    @SerialName("teams") val teams: List<JsonTeamExport>? = null
 )
 
 internal fun ExportBase.toJson(): JsonExportBase {

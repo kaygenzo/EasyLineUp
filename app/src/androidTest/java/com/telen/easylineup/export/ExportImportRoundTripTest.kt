@@ -33,7 +33,7 @@ import org.junit.runner.RunWith
 
 /**
  * An `.elu` file is how a coach backs up or moves their whole season, so this runs the real chain
- * end to end - use cases, Gson wire format, a file on disk, real Room database - and compares
+ * end to end - use cases, JSON wire format, a file on disk, real Room database - and compares
  * what comes back row by row. Every piece has its own mocked test elsewhere; only this one proves
  * they agree with each other, for instance that a position still points at the right player
  * once every id has been regenerated.

@@ -33,7 +33,6 @@ annotationVersion = "1.11.0"
 # Google
 firebaseBOMVersion = "34.19.0"
 materialVersion = "1.14.0"
-gsonVersion = "2.15.0"
 #Plugins
 googleServicesPluginVersion = "4.6.0"
 appDistributionPluginVersion = "5.2.1"
@@ -70,7 +69,6 @@ navigation-compose = { module = "androidx.navigation:navigation-compose", versio
 documentFile = { module = "androidx.documentfile:documentfile", version.ref = "documentFileVersion" }
 splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "splashscreenVersion" }
 android-core = { group = "androidx.core", name = "core-ktx", version.ref = "coreVersion" }
-gson = { group = "com.google.code.gson", name = "gson", version.ref = "gsonVersion" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationVersion" }
 timber = { group = "com.jakewharton.timber", name = "timber", version.ref = "timberVersion" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinxCoroutinesVersion" }

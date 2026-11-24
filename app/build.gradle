@@ -125,8 +125,8 @@ android {
                 'proguard-rules.pro'
         }
         // The release R8 configuration on a debug-signed, debuggable build, so instrumented tests
-        // can check what only breaks once minified - Gson reading the export classes by
-        // reflection, above all. Run with -PminifiedTests (see testBuildType below).
+        // can check what only breaks once minified - the export file's serialization above all.
+        // Run with -PminifiedTests (see testBuildType below).
         minified {
             initWith debug
             // R8 skips renaming on a debuggable build, which would hide exactly the bugs this
@@ -279,7 +279,6 @@ dependencies {
     ////////// GOOGLE //////////
 
     implementation libs.material
-    implementation libs.gson
     implementation platform(libs.firebase)
     implementation libs.firebase.crashlytics
     implementation libs.firebase.analytics

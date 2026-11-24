@@ -93,7 +93,6 @@ val openSourceLibraries: List<OpenSourceLibrary> = listOf(
         "https://github.com/firebase/firebase-android-sdk",
         OpenSourceLicense.APACHE2
     ),
-    OpenSourceLibrary("Gson", "https://github.com/google/gson", OpenSourceLicense.APACHE2),
     OpenSourceLibrary("Koin", "https://github.com/InsertKoinIO/koin", OpenSourceLicense.APACHE2),
     OpenSourceLibrary("Coil", "https://github.com/coil-kt/coil", OpenSourceLicense.APACHE2),
     OpenSourceLibrary(

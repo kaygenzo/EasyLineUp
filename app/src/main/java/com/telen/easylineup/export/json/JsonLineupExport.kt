@@ -4,7 +4,8 @@
 
 package com.telen.easylineup.export.json
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 import com.telen.easylineup.domain.model.export.LineupExport
 
 /**
@@ -12,19 +13,20 @@ import com.telen.easylineup.domain.model.export.LineupExport
  * contract - they must not change without a compatibility plan, independently of [LineupExport]
  * which is free to evolve with the domain's own needs.
  */
+@Serializable
 internal data class JsonLineupExport(
-    @SerializedName("id") val id: String?,
-    @SerializedName("name") val name: String?,
-    @SerializedName("eventTime") val eventTime: Long,
-    @SerializedName("createdAt") val createdAt: Long,
-    @SerializedName("editedAt") val editedAt: Long,
-    @SerializedName("mode") val mode: Int,
-    @SerializedName("strategy") val strategy: Int,
-    @SerializedName("extraHitters") val extraHitters: Int,
-    @SerializedName("roster") val roster: List<String>?,
-    @SerializedName("playerPositions") val playerPositions: List<JsonPlayerPositionExport>?,
-    @SerializedName("playerNumberOverlays")
-    val playerNumberOverlays: List<JsonPlayerNumberOverlayExport>?
+    @SerialName("id") val id: String? = null,
+    @SerialName("name") val name: String? = null,
+    @SerialName("eventTime") val eventTime: Long = 0L,
+    @SerialName("createdAt") val createdAt: Long = 0L,
+    @SerialName("editedAt") val editedAt: Long = 0L,
+    @SerialName("mode") val mode: Int = 0,
+    @SerialName("strategy") val strategy: Int = 0,
+    @SerialName("extraHitters") val extraHitters: Int = 0,
+    @SerialName("roster") val roster: List<String>? = null,
+    @SerialName("playerPositions") val playerPositions: List<JsonPlayerPositionExport>? = null,
+    @SerialName("playerNumberOverlays")
+    val playerNumberOverlays: List<JsonPlayerNumberOverlayExport>? = null
 )
 
 internal fun LineupExport.toJson(): JsonLineupExport {
