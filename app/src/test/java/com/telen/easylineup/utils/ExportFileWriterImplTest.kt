@@ -9,6 +9,7 @@ import android.app.Application
 import android.content.pm.ProviderInfo
 import android.database.Cursor
 import android.database.MatrixCursor
+import android.net.Uri
 import android.os.CancellationSignal
 import android.os.ParcelFileDescriptor
 import android.provider.DocumentsContract
@@ -18,7 +19,9 @@ import androidx.test.core.app.ApplicationProvider
 import com.telen.easylineup.domain.model.export.ExportBase
 import com.telen.easylineup.domain.model.export.TeamExport
 import java.io.File
+import java.util.zip.ZipInputStream
 import org.json.JSONObject
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -60,13 +63,14 @@ class ExportFileWriterImplTest {
     }
 
     @Test
-    fun writesTheExportIntoThePickedFolder() {
+    fun writesTheExportArchiveIntoThePickedFolder() {
+        val photo = File(context.cacheDir, "hawks.jpg").apply { writeBytes(PHOTO) }
         val export = ExportBase(
             listOf(
                 TeamExport(
                     id = "team-1",
                     name = "Hawks",
-                    image = null,
+                    image = Uri.fromFile(photo).toString(),
                     type = 0,
                     main = true,
                     players = emptyList(),
@@ -75,13 +79,19 @@ class ExportFileWriterImplTest {
             )
         )
 
-        val written = ExportFileWriterImpl(context).write(export, treeUri.toString(), "a.elu")
+        val written = writer().write(export, treeUri.toString(), "a.zip")
 
-        assertEquals("a.elu", written.fileName)
-        val file = File(FolderProvider.dir, "a.elu")
+        assertEquals("a.zip", written.fileName)
+        val file = File(FolderProvider.dir, "a.zip")
         assertTrue(file.exists())
-        val team = JSONObject(file.readText()).getJSONArray("teams").getJSONObject(0)
+        val entries = ZipInputStream(file.inputStream()).use { zip ->
+            generateSequence { zip.nextEntry }.associate { it.name to zip.readBytes() }
+        }
+        assertArrayEquals(PHOTO, entries.getValue("images/0.jpg"))
+        val team = JSONObject(entries.getValue("a.elu").toString(Charsets.UTF_8))
+            .getJSONArray("teams").getJSONObject(0)
         assertEquals("Hawks", team.getString("name"))
+        assertEquals("images/0.jpg", team.getString("image"))
     }
 
     @Test
@@ -89,12 +99,13 @@ class ExportFileWriterImplTest {
         val missing = DocumentsContract.buildTreeDocumentUri("com.example.missing", ROOT_ID)
 
         val error = runCatching {
-            val writer = ExportFileWriterImpl(context)
-            writer.write(ExportBase(emptyList()), missing.toString(), "a.elu")
+            writer().write(ExportBase(emptyList()), missing.toString(), "a.zip")
         }.exceptionOrNull()
 
         assertTrue(error != null)
     }
+
+    private fun writer() = ExportFileWriterImpl(context, ImageStoreImpl(context))
 
     /** One folder, [dir], holding plain files. Document ids are file names; the root's is ROOT. */
     class FolderProvider : DocumentsProvider() {
@@ -148,6 +159,7 @@ class ExportFileWriterImplTest {
     private companion object {
         const val AUTHORITY = "com.telen.easylineup.test.documents"
         const val ROOT_ID = "ROOT"
-        const val FILE_TYPE = "application/octet-stream"
+        const val FILE_TYPE = "application/zip"
+        val PHOTO = byteArrayOf(1, 2, 3, 4)
     }
 }

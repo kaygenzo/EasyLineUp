@@ -10,25 +10,39 @@ import androidx.documentfile.provider.DocumentFile
 import com.telen.easylineup.domain.model.export.ExportBase
 import com.telen.easylineup.domain.ports.ExportFileWriter
 import com.telen.easylineup.domain.ports.WrittenExportFile
-import com.telen.easylineup.export.json.writeExportFile
+import com.telen.easylineup.export.DATA_FILE_EXTENSION
+import com.telen.easylineup.export.writeExportArchive
 
-class ExportFileWriterImpl(private val context: Context) : ExportFileWriter {
+/**
+ * Writes the export archive (see [writeExportArchive]): the data file and the photos, which
+ * [imageStore] reads, the app's own copies as well as older gallery links.
+ */
+class ExportFileWriterImpl(
+    private val context: Context,
+    private val imageStore: ImageStore
+) : ExportFileWriter {
     override fun write(
         export: ExportBase,
         directoryUri: String,
         fileName: String
     ): WrittenExportFile {
         val dir = DocumentFile.fromTreeUri(context, directoryUri.toUri())
-        val file = dir?.createFile("application/octet-stream", fileName)
+        val file = dir?.createFile(ARCHIVE_MIME_TYPE, fileName)
             ?: throw Exception("Cannot open directory")
         val outputStream = context.contentResolver.openOutputStream(file.uri)
             ?: throw Exception("Cannot write in file")
         outputStream.use { stream ->
-            stream.bufferedWriter().use { writer ->
-                writeExportFile(export, writer)
-                writer.flush()
-            }
+            writeExportArchive(
+                export = export,
+                dataFileName = fileName.substringBeforeLast('.') + DATA_FILE_EXTENSION,
+                output = stream,
+                readImage = imageStore::read
+            )
         }
         return WrittenExportFile(fileName = fileName, folderName = dir.name)
+    }
+
+    private companion object {
+        const val ARCHIVE_MIME_TYPE = "application/zip"
     }
 }

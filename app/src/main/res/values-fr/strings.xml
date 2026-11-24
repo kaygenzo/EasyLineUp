@@ -204,7 +204,7 @@
 
     <string name="export_confirm_title">Exporter toutes les données</string>
     <string name="export_confirm_message">Chaque équipe sur cet appareil — pas seulement %1$s —
-        enregistrée dans un seul fichier .elu</string>
+        enregistrée dans un seul fichier .zip</string>
     <string name="export_confirm_footnote">On te demandera ensuite de choisir un dossier —
         le sélecteur natif d\'Android, qui ne fait pas partie de cette refonte.</string>
     <string name="export_confirm_action">Choisir un dossier</string>
@@ -218,7 +218,7 @@
         appareil seront remplacés au lieu d\'être ignorés</string>
     <string name="import_confirm_footnote">Cette confirmation apparaît maintenant quelle que soit
         la façon dont tu es arrivé ici — en appuyant sur \"Importer les données\" dans les
-        réglages, ou en ouvrant directement un fichier .elu — ce choix n\'est donc jamais fait
+        réglages, ou en ouvrant directement un fichier .zip — ce choix n\'est donc jamais fait
         silencieusement à ta place.</string>
     <string name="import_confirm_action">Importer</string>
     <string name="import_success_title">Import terminé</string>
@@ -227,9 +227,9 @@
     <string name="login_import">Importez une équipe existante</string>
 
     <string name="setting_import_data_description">Importer les données à partir d\'un fichier</string>
-    <string name="setting_import_data_subtitle">Depuis un fichier .elu</string>
+    <string name="setting_import_data_subtitle">Depuis un fichier .zip</string>
     <string name="setting_export_data_description">Exporter les données vers un fichier</string>
-    <string name="setting_export_data_subtitle">Sauvegarde chaque équipe dans un fichier .elu</string>
+    <string name="setting_export_data_subtitle">Sauvegarde chaque équipe dans un fichier .zip</string>
 
     <string name="settings_category_team">Équipe</string>
     <string name="settings_team_row_subtitle">Nom, logo, taille du roster</string>

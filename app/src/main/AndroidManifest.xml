@@ -64,6 +64,16 @@
                     android:pathPattern=".*\\.elu"
                     android:host="*" />
             </intent-filter>
+            <!-- The export archive (a zip holding the .elu data file and its photos), opened from a
+                 file manager or a downloads list that knows its type. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data
+                    android:scheme="content"
+                    android:mimeType="application/zip"
+                    android:host="*" />
+            </intent-filter>
             <!-- .elu is no registered type, so mail and messaging apps hand an attachment over as
                  application/octet-stream behind an opaque URI with no file name in its path:
                  this is the only filter that catches it. A file that turns out not to be an

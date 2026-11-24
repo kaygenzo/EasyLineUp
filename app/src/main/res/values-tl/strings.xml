@@ -165,9 +165,9 @@
     <string name="setting_day_night_style_description">Tema</string>
     <string name="setting_category_about_title">Tungkol dito</string>
     <string name="setting_import_data_description">Mag-import ng data mula sa file</string>
-    <string name="setting_import_data_subtitle">Mula sa isang .elu file</string>
+    <string name="setting_import_data_subtitle">Mula sa isang .zip file</string>
     <string name="setting_export_data_description">Mag-export ng data sa file</string>
-    <string name="setting_export_data_subtitle">Sine-save ang bawat koponan bilang .elu
+    <string name="setting_export_data_subtitle">Sine-save ang bawat koponan bilang .zip
         file</string>
     <string name="setting_delete_data_description">Burahin ang lahat ng data</string>
     <string name="setting_delete_data_subtitle">Bawat koponan sa device na ito</string>
@@ -181,7 +181,7 @@
     <string name="data_transfer_added_updated">%1$d naidagdag · %2$d na-update</string>
     <string name="export_confirm_title">I-export ang lahat ng data</string>
     <string name="export_confirm_message">Bawat koponan sa device na ito — hindi lang ang %1$s —
-        naka-save bilang isang .elu file</string>
+        naka-save bilang isang .zip file</string>
     <string name="export_confirm_footnote">Susunod, hihilingin sa iyong pumili ng folder — sa
         sariling picker ng Android, hindi bahagi ng app na ito.</string>
     <string name="export_confirm_action">Pumili ng folder</string>
@@ -193,7 +193,7 @@
     <string name="import_confirm_overwrite_sub">Papalitan sa halip na lalaktawan ang mga koponan at
         manlalarong nasa device na ito</string>
     <string name="import_confirm_footnote">Lumalabas ang kumpirmasyong ito paano ka man nakarating
-        dito — sa pag-tap ng \"Mag-import ng data\" sa Mga setting o sa direktang pagbukas ng .elu
+        dito — sa pag-tap ng \"Mag-import ng data\" sa Mga setting o sa direktang pagbukas ng .zip
         file — kaya hindi kailanman ito pinipili para sa iyo nang palihim.</string>
     <string name="import_confirm_action">I-import</string>
     <string name="import_success_title">Tapos na ang import</string>

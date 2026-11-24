@@ -22,3 +22,7 @@
 # The one function the export tests call to write a file, which R8 would otherwise inline into
 # its only caller. It holds no field the serializer reads.
 -keep class com.telen.easylineup.export.json.ExportJsonKt { *; }
+# Likewise for the export archive, which the export tests write and read the way the app does,
+# and the photo store they read the photos with: R8 would merge it into its one implementation.
+-keep class com.telen.easylineup.export.ExportArchiveKt { *; }
+-keep interface com.telen.easylineup.utils.ImageStore { *; }

@@ -147,9 +147,9 @@
     <string name="setting_day_night_style_description">테마</string>
     <string name="setting_category_about_title">정보</string>
     <string name="setting_import_data_description">파일에서 데이터 가져오기</string>
-    <string name="setting_import_data_subtitle">.elu 파일에서</string>
+    <string name="setting_import_data_subtitle">.zip 파일에서</string>
     <string name="setting_export_data_description">파일로 데이터 내보내기</string>
-    <string name="setting_export_data_subtitle">모든 팀을 .elu 파일로 저장</string>
+    <string name="setting_export_data_subtitle">모든 팀을 .zip 파일로 저장</string>
     <string name="setting_delete_data_description">모든 데이터 삭제</string>
     <string name="setting_delete_data_subtitle">이 기기의 모든 팀</string>
     <string name="setting_version_title">버전</string>
@@ -161,7 +161,7 @@
     <string name="data_transfer_count_tournaments">대회</string>
     <string name="data_transfer_added_updated">%1$d개 추가 · %2$d개 업데이트</string>
     <string name="export_confirm_title">모든 데이터 내보내기</string>
-    <string name="export_confirm_message">%1$s만이 아니라 이 기기의 모든 팀을 하나의 .elu 파일로 저장합니다</string>
+    <string name="export_confirm_message">%1$s만이 아니라 이 기기의 모든 팀을 하나의 .zip 파일로 저장합니다</string>
     <string name="export_confirm_footnote">다음으로 폴더를 선택합니다. 이 앱이 아닌 Android 기본 선택 화면입니다.</string>
     <string name="export_confirm_action">폴더 선택</string>
     <string name="export_success_title">내보내기 완료</string>
@@ -170,7 +170,7 @@
     <string name="import_confirm_title">이 파일을 가져올까요?</string>
     <string name="import_confirm_overwrite_label">기존 데이터 덮어쓰기</string>
     <string name="import_confirm_overwrite_sub">이 기기에 이미 있는 같은 팀과 선수를 건너뛰지 않고 교체합니다</string>
-    <string name="import_confirm_footnote">설정의 \"데이터 가져오기\"를 누르든 .elu 파일을 바로 열든 이 확인 창은 항상 표시됩니다.
+    <string name="import_confirm_footnote">설정의 \"데이터 가져오기\"를 누르든 .zip 파일을 바로 열든 이 확인 창은 항상 표시됩니다.
         사용자 모르게 결정되는 일은 없습니다.</string>
     <string name="import_confirm_action">가져오기</string>
     <string name="import_success_title">가져오기 완료</string>

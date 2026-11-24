@@ -12,10 +12,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -26,6 +28,10 @@ import com.telen.easylineup.compose.ConfirmSheet
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.utils.AnalyticsTracker
 import com.telen.easylineup.utils.ImagePickerUtils
+import com.telen.easylineup.utils.ImageStore
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import org.koin.core.parameter.parametersOf
@@ -44,12 +50,17 @@ fun PlayerEditRoute(navController: NavController, playerId: Long) {
 
     var showDiscardSheet by rememberSaveable { mutableStateOf(false) }
 
+    val imageStore = koinInject<ImageStore>()
+    val scope = rememberCoroutineScope()
     val pickImage = rememberLauncherForActivityResult(
         ActivityResultContracts.PickVisualMedia()
     ) { uri ->
         uri?.let {
-            ImagePickerUtils.persistImage(context.contentResolver, it)
-            viewModel.onImageSelected(it)
+            // The app keeps its own copy: a link to the gallery's file breaks with it.
+            scope.launch {
+                val copy = withContext(Dispatchers.IO) { imageStore.copyIn(it.toString()) }
+                viewModel.onImageSelected(copy.toUri())
+            }
         }
     }
 

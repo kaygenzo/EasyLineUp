@@ -166,9 +166,9 @@
     <string name="setting_day_night_style_description">Temă</string>
     <string name="setting_category_about_title">Despre</string>
     <string name="setting_import_data_description">Importă date din fișier</string>
-    <string name="setting_import_data_subtitle">Dintr-un fișier .elu</string>
+    <string name="setting_import_data_subtitle">Dintr-un fișier .zip</string>
     <string name="setting_export_data_description">Exportă datele într-un fișier</string>
-    <string name="setting_export_data_subtitle">Salvează toate echipele într-un fișier .elu</string>
+    <string name="setting_export_data_subtitle">Salvează toate echipele într-un fișier .zip</string>
     <string name="setting_delete_data_description">Șterge toate datele</string>
     <string name="setting_delete_data_subtitle">Toate echipele de pe acest dispozitiv</string>
     <string name="setting_version_title">Versiune</string>
@@ -181,7 +181,7 @@
     <string name="data_transfer_added_updated">%1$d adăugate · %2$d actualizate</string>
     <string name="export_confirm_title">Exportă toate datele</string>
     <string name="export_confirm_message">Toate echipele de pe acest dispozitiv — nu doar %1$s —
-        salvate într-un singur fișier .elu</string>
+        salvate într-un singur fișier .zip</string>
     <string name="export_confirm_footnote">Apoi vei alege un dosar — cu selectorul Android, care nu
         face parte din această aplicație.</string>
     <string name="export_confirm_action">Alege dosarul</string>
@@ -193,7 +193,7 @@
     <string name="import_confirm_overwrite_sub">Echipele și jucătorii aflați deja pe acest
         dispozitiv sunt înlocuiți în loc să fie ignorați</string>
     <string name="import_confirm_footnote">Această confirmare apare indiferent cum ai ajuns aici —
-        atingând \"Importă date\" în Setări sau deschizând direct un fișier .elu —, așa că această
+        atingând \"Importă date\" în Setări sau deschizând direct un fișier .zip —, așa că această
         alegere nu se face niciodată pe tăcute în locul tău.</string>
     <string name="import_confirm_action">Importă</string>
     <string name="import_success_title">Import finalizat</string>

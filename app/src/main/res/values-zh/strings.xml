@@ -144,9 +144,9 @@
     <string name="setting_day_night_style_description">主题</string>
     <string name="setting_category_about_title">关于</string>
     <string name="setting_import_data_description">从文件导入数据</string>
-    <string name="setting_import_data_subtitle">从 .elu 文件</string>
+    <string name="setting_import_data_subtitle">从 .zip 文件</string>
     <string name="setting_export_data_description">导出数据到文件</string>
-    <string name="setting_export_data_subtitle">将所有球队保存为一个 .elu 文件</string>
+    <string name="setting_export_data_subtitle">将所有球队保存为一个 .zip 文件</string>
     <string name="setting_delete_data_description">删除所有数据</string>
     <string name="setting_delete_data_subtitle">此设备上的所有球队</string>
     <string name="setting_version_title">版本</string>
@@ -158,7 +158,7 @@
     <string name="data_transfer_count_tournaments">赛事</string>
     <string name="data_transfer_added_updated">新增 %1$d · 更新 %2$d</string>
     <string name="export_confirm_title">导出所有数据</string>
-    <string name="export_confirm_message">此设备上的所有球队(不只是 %1$s)保存为一个 .elu 文件</string>
+    <string name="export_confirm_message">此设备上的所有球队(不只是 %1$s)保存为一个 .zip 文件</string>
     <string name="export_confirm_footnote">接下来需要选择文件夹——使用的是 Android 自带的选择器,而非本应用。</string>
     <string name="export_confirm_action">选择文件夹</string>
     <string name="export_success_title">导出完成</string>
@@ -167,7 +167,7 @@
     <string name="import_confirm_title">导入此文件?</string>
     <string name="import_confirm_overwrite_label">覆盖现有数据</string>
     <string name="import_confirm_overwrite_sub">此设备上已有的相同球队和球员将被替换,而不是跳过</string>
-    <string name="import_confirm_footnote">无论你是从设置中的\"导入数据\"进入,还是直接打开 .elu
+    <string name="import_confirm_footnote">无论你是从设置中的\"导入数据\"进入,还是直接打开 .zip
         文件,都会显示此确认,因此不会在你不知情时替你做出选择。</string>
     <string name="import_confirm_action">导入</string>
     <string name="import_success_title">导入完成</string>

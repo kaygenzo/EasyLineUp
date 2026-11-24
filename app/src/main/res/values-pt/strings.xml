@@ -168,9 +168,9 @@
     <string name="setting_day_night_style_description">Tema</string>
     <string name="setting_category_about_title">Sobre</string>
     <string name="setting_import_data_description">Importar dados de um arquivo</string>
-    <string name="setting_import_data_subtitle">De um arquivo .elu</string>
+    <string name="setting_import_data_subtitle">De um arquivo .zip</string>
     <string name="setting_export_data_description">Exportar dados para um arquivo</string>
-    <string name="setting_export_data_subtitle">Salva todos os times em um arquivo .elu</string>
+    <string name="setting_export_data_subtitle">Salva todos os times em um arquivo .zip</string>
     <string name="setting_delete_data_description">Excluir todos os dados</string>
     <string name="setting_delete_data_subtitle">Todos os times deste dispositivo</string>
     <string name="setting_version_title">Versão</string>
@@ -183,7 +183,7 @@
     <string name="data_transfer_added_updated">%1$d adicionados · %2$d atualizados</string>
     <string name="export_confirm_title">Exportar todos os dados</string>
     <string name="export_confirm_message">Todos os times deste dispositivo — não só %1$s — salvos em
-        um único arquivo .elu</string>
+        um único arquivo .zip</string>
     <string name="export_confirm_footnote">Em seguida, você vai escolher uma pasta com o seletor do
         Android, que não faz parte deste app.</string>
     <string name="export_confirm_action">Escolher pasta</string>
@@ -195,7 +195,7 @@
     <string name="import_confirm_overwrite_sub">Times e jogadores que já estão neste dispositivo são
         substituídos em vez de ignorados</string>
     <string name="import_confirm_footnote">Esta confirmação aparece seja qual for o caminho —
-        tocando em \"Importar dados\" nas Configurações ou abrindo um arquivo .elu diretamente —,
+        tocando em \"Importar dados\" nas Configurações ou abrindo um arquivo .zip diretamente —,
         para que essa escolha nunca seja feita por você sem aviso.</string>
     <string name="import_confirm_action">Importar</string>
     <string name="import_success_title">Importação concluída</string>

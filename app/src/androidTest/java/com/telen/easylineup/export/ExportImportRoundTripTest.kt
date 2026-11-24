@@ -9,6 +9,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.telen.easylineup.domain.model.PlayerNumberOverlay
 import com.telen.easylineup.domain.model.Team
+import com.telen.easylineup.domain.ports.ImportFileReader
 import com.telen.easylineup.domain.ports.repository.LineupRepository
 import com.telen.easylineup.domain.ports.repository.PlayerFieldPositionRepository
 import com.telen.easylineup.domain.ports.repository.PlayerNumberOverlayRepository
@@ -18,10 +19,9 @@ import com.telen.easylineup.domain.ports.repository.TournamentRepository
 import com.telen.easylineup.domain.usecases.DeleteAllData
 import com.telen.easylineup.domain.usecases.ExportData
 import com.telen.easylineup.domain.usecases.ImportData
-import com.telen.easylineup.export.json.writeExportFile
 import com.telen.easylineup.testing.SeedDatabaseRule
 import com.telen.easylineup.testing.inject
-import com.telen.easylineup.utils.ImportFileReaderImpl
+import com.telen.easylineup.utils.ImageStore
 import java.io.File
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -109,14 +109,21 @@ class ExportImportRoundTripTest {
         )
     }
 
+    /** The export archive, as the app writes it: the data file and the photos. */
     private suspend fun exportToFile(): File {
         val export = exportData().getOrThrow()
-        return File(context.cacheDir, "round_trip.elu").apply {
-            bufferedWriter().use { writeExportFile(export, it) }
+        return File(context.cacheDir, "round_trip.zip").apply {
+            outputStream().use {
+                writeExportArchive(export, "round_trip.elu", it, imageStore::read)
+            }
         }
     }
 
-    private fun read(file: File) = ImportFileReaderImpl(context).read(Uri.fromFile(file).toString())
+    // From Koin, as the app gets them: R8 may reshape a constructor the app never calls itself.
+    private val imageStore: ImageStore by inject()
+    private val importFileReader: ImportFileReader by inject()
+
+    private fun read(file: File) = importFileReader.read(Uri.fromFile(file).toString())
 
     @Before
     fun addANumberOverlay() = runBlocking {

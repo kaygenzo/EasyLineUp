@@ -151,9 +151,9 @@
     <string name="setting_day_night_style_description">ธีม</string>
     <string name="setting_category_about_title">เกี่ยวกับ</string>
     <string name="setting_import_data_description">นำเข้าข้อมูลจากไฟล์</string>
-    <string name="setting_import_data_subtitle">จากไฟล์ .elu</string>
+    <string name="setting_import_data_subtitle">จากไฟล์ .zip</string>
     <string name="setting_export_data_description">ส่งออกข้อมูลเป็นไฟล์</string>
-    <string name="setting_export_data_subtitle">บันทึกทุกทีมเป็นไฟล์ .elu</string>
+    <string name="setting_export_data_subtitle">บันทึกทุกทีมเป็นไฟล์ .zip</string>
     <string name="setting_delete_data_description">ลบข้อมูลทั้งหมด</string>
     <string name="setting_delete_data_subtitle">ทุกทีมในอุปกรณ์นี้</string>
     <string name="setting_version_title">เวอร์ชัน</string>
@@ -165,7 +165,7 @@
     <string name="data_transfer_count_tournaments">ทัวร์นาเมนต์</string>
     <string name="data_transfer_added_updated">เพิ่ม %1$d · อัปเดต %2$d</string>
     <string name="export_confirm_title">ส่งออกข้อมูลทั้งหมด</string>
-    <string name="export_confirm_message">ทุกทีมในอุปกรณ์นี้ — ไม่ใช่แค่ %1$s — บันทึกเป็นไฟล์ .elu
+    <string name="export_confirm_message">ทุกทีมในอุปกรณ์นี้ — ไม่ใช่แค่ %1$s — บันทึกเป็นไฟล์ .zip
         ไฟล์เดียว</string>
     <string name="export_confirm_footnote">ขั้นต่อไปคุณจะต้องเลือกโฟลเดอร์ — ด้วยตัวเลือกของ Android
         ซึ่งไม่ใช่ส่วนหนึ่งของแอปนี้</string>
@@ -177,7 +177,7 @@
     <string name="import_confirm_overwrite_label">เขียนทับข้อมูลเดิม</string>
     <string name="import_confirm_overwrite_sub">ทีมและผู้เล่นที่มีอยู่แล้วในอุปกรณ์นี้จะถูกแทนที่แทนการข้าม</string>
     <string name="import_confirm_footnote">การยืนยันนี้จะแสดงไม่ว่าคุณมาถึงที่นี่ทางใด — แตะ
-        \"นำเข้าข้อมูล\" ในการตั้งค่า หรือเปิดไฟล์ .elu โดยตรง —
+        \"นำเข้าข้อมูล\" ในการตั้งค่า หรือเปิดไฟล์ .zip โดยตรง —
         จึงไม่มีการเลือกแทนคุณโดยไม่บอก</string>
     <string name="import_confirm_action">นำเข้า</string>
     <string name="import_success_title">นำเข้าเสร็จแล้ว</string>

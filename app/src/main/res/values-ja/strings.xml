@@ -144,9 +144,9 @@
     <string name="setting_day_night_style_description">テーマ</string>
     <string name="setting_category_about_title">アプリについて</string>
     <string name="setting_import_data_description">ファイルからデータを読み込む</string>
-    <string name="setting_import_data_subtitle">.eluファイルから</string>
+    <string name="setting_import_data_subtitle">.zipファイルから</string>
     <string name="setting_export_data_description">データをファイルに書き出す</string>
-    <string name="setting_export_data_subtitle">すべてのチームを.eluファイルに保存</string>
+    <string name="setting_export_data_subtitle">すべてのチームを.zipファイルに保存</string>
     <string name="setting_delete_data_description">すべてのデータを削除</string>
     <string name="setting_delete_data_subtitle">この端末のすべてのチーム</string>
     <string name="setting_version_title">バージョン</string>
@@ -158,7 +158,7 @@
     <string name="data_transfer_count_tournaments">大会</string>
     <string name="data_transfer_added_updated">%1$d件追加 · %2$d件更新</string>
     <string name="export_confirm_title">すべてのデータを書き出す</string>
-    <string name="export_confirm_message">%1$sだけでなく、この端末のすべてのチームを1つの.eluファイルに保存します</string>
+    <string name="export_confirm_message">%1$sだけでなく、この端末のすべてのチームを1つの.zipファイルに保存します</string>
     <string name="export_confirm_footnote">次に保存先フォルダを選びます。これはこのアプリではなく、Android標準の選択画面です。</string>
     <string name="export_confirm_action">フォルダを選択</string>
     <string name="export_success_title">書き出し完了</string>
@@ -167,7 +167,7 @@
     <string name="import_confirm_title">このファイルを読み込みますか?</string>
     <string name="import_confirm_overwrite_label">既存のデータを上書き</string>
     <string name="import_confirm_overwrite_sub">この端末にすでにある同じチームや選手を、スキップせずに置き換えます</string>
-    <string name="import_confirm_footnote">設定の「データを読み込む」から来ても、.eluファイルを直接開いても、この確認は必ず表示されます。勝手に決められることはありません。</string>
+    <string name="import_confirm_footnote">設定の「データを読み込む」から来ても、.zipファイルを直接開いても、この確認は必ず表示されます。勝手に決められることはありません。</string>
     <string name="import_confirm_action">読み込む</string>
     <string name="import_success_title">読み込み完了</string>
     <string name="welcome_headline">ダッグアウトを\nポケットの中に。</string>

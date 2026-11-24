@@ -9,10 +9,13 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/** The `.elu` export file's name: an ISO-8601-ish timestamp, so exports sort and never collide. */
+/**
+ * The export file's name: an ISO-8601-ish timestamp, so exports sort and never collide. A zip:
+ * the `.elu` data file and the photos it refers to.
+ */
 class GenerateExportFileName(private val clock: Clock) {
     operator fun invoke(): String {
         val formatter = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssZ", Locale.ROOT)
-        return "${formatter.format(Date(clock.nowMillis()))}.elu"
+        return "${formatter.format(Date(clock.nowMillis()))}.zip"
     }
 }

@@ -7,12 +7,12 @@ package com.telen.easylineup.export
 import android.net.Uri
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.telen.easylineup.domain.ports.ImportFileReader
 import com.telen.easylineup.domain.usecases.ExportData
 import com.telen.easylineup.export.json.writeExportFile
 import com.telen.easylineup.testing.SeedDatabaseRule
 import com.telen.easylineup.testing.TestFixtures
 import com.telen.easylineup.testing.inject
-import com.telen.easylineup.utils.ImportFileReaderImpl
 import java.io.File
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
@@ -38,11 +38,14 @@ class ExportFileFormatTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val exportData: ExportData by inject()
 
+    // From Koin, as the app gets it: R8 may reshape a constructor the app never calls itself.
+    private val importFileReader: ImportFileReader by inject()
+
     @Test
     fun readsAFileWrittenByAnEarlierVersion() {
         val file = File(context.cacheDir, "earlier_version.elu").apply { writeText(EARLIER_FILE) }
 
-        val export = ImportFileReaderImpl(context).read(Uri.fromFile(file).toString())
+        val export = importFileReader.read(Uri.fromFile(file).toString())
 
         val team = export.teams.single()
         assertEquals("Riverside Hawks", team.name)

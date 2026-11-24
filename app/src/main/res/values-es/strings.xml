@@ -169,9 +169,9 @@
     <string name="setting_day_night_style_description">Tema</string>
     <string name="setting_category_about_title">Acerca de</string>
     <string name="setting_import_data_description">Importar datos desde un archivo</string>
-    <string name="setting_import_data_subtitle">Desde un archivo .elu</string>
+    <string name="setting_import_data_subtitle">Desde un archivo .zip</string>
     <string name="setting_export_data_description">Exportar datos a un archivo</string>
-    <string name="setting_export_data_subtitle">Guarda todos los equipos en un archivo .elu</string>
+    <string name="setting_export_data_subtitle">Guarda todos los equipos en un archivo .zip</string>
     <string name="setting_delete_data_description">Eliminar todos los datos</string>
     <string name="setting_delete_data_subtitle">Todos los equipos de este dispositivo</string>
     <string name="setting_version_title">Versión</string>
@@ -184,7 +184,7 @@
     <string name="data_transfer_added_updated">%1$d añadidos · %2$d actualizados</string>
     <string name="export_confirm_title">Exportar todos los datos</string>
     <string name="export_confirm_message">Todos los equipos de este dispositivo, no solo %1$s,
-        guardados en un único archivo .elu</string>
+        guardados en un único archivo .zip</string>
     <string name="export_confirm_footnote">A continuación tendrás que elegir una carpeta, con el
         selector de Android, que no forma parte de esta app.</string>
     <string name="export_confirm_action">Elegir carpeta</string>
@@ -196,7 +196,7 @@
     <string name="import_confirm_overwrite_sub">Los equipos y jugadores que ya estén en este
         dispositivo se reemplazan en lugar de omitirse</string>
     <string name="import_confirm_footnote">Esta confirmación aparece llegues por donde llegues:
-        pulsando \"Importar datos\" en Ajustes o abriendo directamente un archivo .elu, así que
+        pulsando \"Importar datos\" en Ajustes o abriendo directamente un archivo .zip, así que
         nunca se decide por ti sin avisar.</string>
     <string name="import_confirm_action">Importar</string>
     <string name="import_success_title">Importación completada</string>

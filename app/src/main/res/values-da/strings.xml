@@ -163,9 +163,9 @@
     <string name="setting_day_night_style_description">Tema</string>
     <string name="setting_category_about_title">Om</string>
     <string name="setting_import_data_description">Importér data fra fil</string>
-    <string name="setting_import_data_subtitle">Fra en .elu-fil</string>
+    <string name="setting_import_data_subtitle">Fra en .zip-fil</string>
     <string name="setting_export_data_description">Eksportér data til fil</string>
-    <string name="setting_export_data_subtitle">Gemmer alle hold som en .elu-fil</string>
+    <string name="setting_export_data_subtitle">Gemmer alle hold som en .zip-fil</string>
     <string name="setting_delete_data_description">Slet alle data</string>
     <string name="setting_delete_data_subtitle">Alle hold på denne enhed</string>
     <string name="setting_version_title">Version</string>
@@ -178,7 +178,7 @@
     <string name="data_transfer_added_updated">%1$d tilføjet · %2$d opdateret</string>
     <string name="export_confirm_title">Eksportér alle data</string>
     <string name="export_confirm_message">Alle hold på denne enhed — ikke kun %1$s — gemt som én
-        .elu-fil</string>
+        .zip-fil</string>
     <string name="export_confirm_footnote">Derefter skal du vælge en mappe — i Androids egen
         mappevælger, der ikke er en del af denne app.</string>
     <string name="export_confirm_action">Vælg mappe</string>
@@ -190,7 +190,7 @@
     <string name="import_confirm_overwrite_sub">Hold og spillere, der allerede findes på enheden,
         erstattes i stedet for at blive sprunget over</string>
     <string name="import_confirm_footnote">Denne bekræftelse vises, uanset hvordan du kom hertil —
-        via \"Importér data\" i Indstillinger eller ved at åbne en .elu-fil direkte — så valget
+        via \"Importér data\" i Indstillinger eller ved at åbne en .zip-fil direkte — så valget
         aldrig træffes stille og roligt for dig.</string>
     <string name="import_confirm_action">Importér</string>
     <string name="import_success_title">Import fuldført</string>

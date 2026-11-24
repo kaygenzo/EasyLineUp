@@ -11,7 +11,7 @@ import org.junit.Test
 internal class GenerateExportFileNameTests {
     @Test
     fun shouldEndWithTheEluExtension() {
-        assertTrue(GenerateExportFileName(fixedClock(0L))().endsWith(".elu"))
+        assertTrue(GenerateExportFileName(fixedClock(0L))().endsWith(".zip"))
     }
 
     @Test
@@ -27,6 +27,6 @@ internal class GenerateExportFileNameTests {
         val name = GenerateExportFileName(fixedClock(86_400_000L))()
 
         // In the device's time zone, with its offset: a day after the epoch, give or take one.
-        assertTrue(name, Regex("""1970-01-0[123]T\d{2}:\d{2}:\d{2}[+-]\d{4}\.elu""").matches(name))
+        assertTrue(name, Regex("""1970-01-0[123]T\d{2}:\d{2}:\d{2}[+-]\d{4}\.zip""").matches(name))
     }
 }

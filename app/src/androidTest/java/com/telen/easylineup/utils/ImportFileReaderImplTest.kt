@@ -6,8 +6,11 @@ package com.telen.easylineup.utils
 
 import android.net.Uri
 import androidx.test.platform.app.InstrumentationRegistry
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
@@ -19,7 +22,7 @@ import java.io.File
  */
 class ImportFileReaderImplTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
-    private val reader = ImportFileReaderImpl(context)
+    private val reader = ImportFileReaderImpl(context, ImageStoreImpl(context))
 
     private fun writeTempFile(name: String, content: String): File {
         val file = File(context.cacheDir, name)
@@ -81,5 +84,28 @@ class ImportFileReaderImplTest {
         val displayName = reader.queryDisplayName(Uri.fromFile(file).toString())
 
         assertEquals("display_name_test.elu", displayName)
+    }
+
+    @Test
+    fun anArchivesPhotosAreStoredOnThisDeviceAndPointedAt() {
+        val photo = byteArrayOf(9, 8, 7, 6)
+        val file = File(context.cacheDir, "with_photo.zip")
+        ZipOutputStream(file.outputStream()).use { zip ->
+            zip.putNextEntry(ZipEntry("images/0.jpg"))
+            zip.write(photo)
+            zip.closeEntry()
+            zip.putNextEntry(ZipEntry("with_photo.elu"))
+            zip.write(
+                """{"teams":[{"id":"team-1","name":"Hawks","image":"images/0.jpg","type":0,
+                    "main":true,"players":[],"tournaments":[]}]}""".toByteArray()
+            )
+            zip.closeEntry()
+        }
+
+        val image = reader.read(Uri.fromFile(file).toString()).teams.single().image
+
+        val stored = File(Uri.parse(image).path!!)
+        assertTrue(stored.path.startsWith(context.filesDir.path))
+        assertTrue(photo.contentEquals(stored.readBytes()))
     }
 }

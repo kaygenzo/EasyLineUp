@@ -140,7 +140,7 @@ abstract class BaseImportActivity : BaseActivity() {
     }
 
     protected fun importDataFromBrowser() {
-        openFile.launch(arrayOf(IMPORT_MIME_TYPE))
+        openFile.launch(IMPORT_MIME_TYPES)
     }
 
     protected fun launchTeamCreation() {
@@ -159,8 +159,11 @@ abstract class BaseImportActivity : BaseActivity() {
         finish()
     }
 
-    private companion object {
-        // What mail and messaging apps hand an .elu attachment over as.
-        const val IMPORT_MIME_TYPE = "application/octet-stream"
+    companion object {
+        /**
+         * The export archive, and what mail and messaging apps hand an attachment over as - an
+         * archive or an older plain .elu file - which the file picker may only know it by.
+         */
+        val IMPORT_MIME_TYPES = arrayOf("application/zip", "application/octet-stream")
     }
 }

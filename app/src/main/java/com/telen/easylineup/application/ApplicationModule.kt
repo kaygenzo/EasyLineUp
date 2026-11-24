@@ -31,6 +31,8 @@ import com.telen.easylineup.utils.DispatcherProviderImpl
 import com.telen.easylineup.utils.ExportFileWriterImpl
 import com.telen.easylineup.utils.FirebaseAnalyticsTracker
 import com.telen.easylineup.utils.GeocodingProviderImpl
+import com.telen.easylineup.utils.ImageStore
+import com.telen.easylineup.utils.ImageStoreImpl
 import com.telen.easylineup.utils.ImportFileReaderImpl
 import com.telen.easylineup.utils.LineupPdfWriter
 import com.telen.easylineup.utils.LineupPdfWriterImpl
@@ -49,9 +51,10 @@ val appModules = module {
     single<StringResourcesProvider> { StringResourcesProviderImpl(get()) }
     single<GeocodingProvider> { GeocodingProviderImpl(Geocoder(get())) }
     single<PhoneNumberValidator> { PhoneNumberValidatorImpl() }
-    single<ExportFileWriter> { ExportFileWriterImpl(get()) }
+    single<ImageStore> { ImageStoreImpl(get()) }
+    single<ExportFileWriter> { ExportFileWriterImpl(get(), get()) }
     single<UserPreferencesStore> { SharedPreferencesUserPreferencesStore(get()) }
-    single<ImportFileReader> { ImportFileReaderImpl(get()) }
+    single<ImportFileReader> { ImportFileReaderImpl(get(), get()) }
     single<LineupPdfWriter> { LineupPdfWriterImpl(get(), get(), get()) }
     single<AnalyticsTracker> { FirebaseAnalyticsTracker(get()) }
     factoryOf(::LineupRosterUseCases)

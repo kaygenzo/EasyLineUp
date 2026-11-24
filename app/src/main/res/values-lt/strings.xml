@@ -174,9 +174,9 @@
     <string name="setting_day_night_style_description">Tema</string>
     <string name="setting_category_about_title">Apie</string>
     <string name="setting_import_data_description">Importuoti duomenis iš failo</string>
-    <string name="setting_import_data_subtitle">Iš .elu failo</string>
+    <string name="setting_import_data_subtitle">Iš .zip failo</string>
     <string name="setting_export_data_description">Eksportuoti duomenis į failą</string>
-    <string name="setting_export_data_subtitle">Išsaugo visas komandas .elu faile</string>
+    <string name="setting_export_data_subtitle">Išsaugo visas komandas .zip faile</string>
     <string name="setting_delete_data_description">Ištrinti visus duomenis</string>
     <string name="setting_delete_data_subtitle">Visos komandos šiame įrenginyje</string>
     <string name="setting_version_title">Versija</string>
@@ -189,7 +189,7 @@
     <string name="data_transfer_added_updated">Pridėta %1$d · atnaujinta %2$d</string>
     <string name="export_confirm_title">Eksportuoti visus duomenis</string>
     <string name="export_confirm_message">Visos komandos šiame įrenginyje — ne tik %1$s — išsaugotos
-        viename .elu faile</string>
+        viename .zip faile</string>
     <string name="export_confirm_footnote">Toliau reikės pasirinkti aplanką — „Android“ aplanko
         parinkiklyje, kuris nėra šios programos dalis.</string>
     <string name="export_confirm_action">Pasirinkti aplanką</string>
@@ -201,7 +201,7 @@
     <string name="import_confirm_overwrite_sub">Šiame įrenginyje jau esančios komandos ir žaidėjai
         pakeičiami, o ne praleidžiami</string>
     <string name="import_confirm_footnote">Šis patvirtinimas rodomas, kad ir kaip čia patekote —
-        paspaudę „Importuoti duomenis“ nustatymuose ar tiesiogiai atidarę .elu failą — todėl šis
+        paspaudę „Importuoti duomenis“ nustatymuose ar tiesiogiai atidarę .zip failą — todėl šis
         pasirinkimas niekada nepadaromas už jus tyliai.</string>
     <string name="import_confirm_action">Importuoti</string>
     <string name="import_success_title">Importavimas baigtas</string>

@@ -28,8 +28,12 @@ import com.telen.easylineup.domain.model.Team
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.utils.AnalyticsTracker
 import com.telen.easylineup.utils.ImagePickerUtils
+import com.telen.easylineup.utils.ImageStore
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.koin.android.ext.android.get
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -47,10 +51,14 @@ class TeamCreationActivity : BaseActivity() {
     private var nameError by mutableStateOf<String?>(null)
     private var showDiscardSheet by mutableStateOf(false)
 
+    private val imageStore: ImageStore by lazy { get() }
     private val pickImage = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) {
         it?.let { uri ->
-            ImagePickerUtils.persistImage(contentResolver, uri)
-            viewModel.setTeamImage(uri.toString())
+            // The app keeps its own copy: a link to the gallery's file breaks with it.
+            lifecycleScope.launch {
+                val copy = withContext(Dispatchers.IO) { imageStore.copyIn(uri.toString()) }
+                viewModel.setTeamImage(copy)
+            }
         }
     }
 

@@ -32,6 +32,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.flowWithLifecycle
 import androidx.navigation.NavController
+import com.telen.easylineup.BaseImportActivity
 import com.telen.easylineup.R
 import com.telen.easylineup.compose.ConfirmSheet
 import com.telen.easylineup.compose.ErrorDialog
@@ -185,7 +186,7 @@ fun SettingsRoute(navController: NavController) {
                 },
                 onImportClick = {
                     analytics.onClick("click_settings_import_data")
-                    openFile.launch(arrayOf("application/octet-stream"))
+                    openFile.launch(BaseImportActivity.IMPORT_MIME_TYPES)
                 },
                 onDeleteAllDataClick = viewModel::onDeleteAllDataClick,
                 onLicensesClick = {
