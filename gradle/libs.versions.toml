@@ -29,6 +29,7 @@ kotlinxCoroutinesVersion = "1.11.0"
 colorPickerVersion = "2.0.6"
 coilVersion = "3.6.3"
 koinVersion = "4.2.2"
+workManagerVersion = "2.11.2"
 annotationVersion = "1.11.0"
 # Google
 firebaseBOMVersion = "34.19.0"
@@ -84,6 +85,8 @@ preview-scanner = { module = "io.github.sergio-sastre.ComposablePreviewScanner:a
 koin-test = { group = "io.insert-koin", name = "koin-test-junit4", version.ref = "koinVersion" }
 koin-core = { group = "io.insert-koin", name = "koin-core", version.ref = "koinVersion" }
 koin-androidx-compose = { module = "io.insert-koin:koin-androidx-compose", version.ref = "koinVersion" }
+koin-androidx-workmanager = { module = "io.insert-koin:koin-androidx-workmanager", version.ref = "koinVersion" }
+work-runtime = { module = "androidx.work:work-runtime-ktx", version.ref = "workManagerVersion" }
 colorPicker = { module = "com.github.skydoves:colorpickerpreference", version.ref = "colorPickerVersion" }
 material = { module = "com.google.android.material:material", version.ref = "materialVersion" }
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBomVersion" }

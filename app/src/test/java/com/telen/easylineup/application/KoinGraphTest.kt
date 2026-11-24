@@ -7,6 +7,7 @@ package com.telen.easylineup.application
 import android.app.Application
 import android.content.Context
 import androidx.lifecycle.SavedStateHandle
+import androidx.work.WorkerParameters
 import org.junit.Test
 import org.koin.core.annotation.KoinExperimentalAPI
 import org.koin.dsl.module
@@ -22,11 +23,13 @@ class KoinGraphTest {
     fun everyDefinitionFindsItsDependencies() {
         module { includes(ModuleProvider.modules) }.verify(
             // Long: PlayerViewModel's player id, passed by its Routes through parametersOf().
+            // WorkerParameters: handed to each worker by WorkManager itself.
             extraTypes = listOf(
                 Context::class,
                 Application::class,
                 SavedStateHandle::class,
-                Long::class
+                Long::class,
+                WorkerParameters::class
             )
         )
     }

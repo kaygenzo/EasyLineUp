@@ -13,6 +13,7 @@ import com.telen.easylineup.domain.usecases.CreateDashboardTiles
 import com.telen.easylineup.domain.usecases.CreateLineup
 import com.telen.easylineup.domain.usecases.DecodePlayerSideFlag
 import com.telen.easylineup.domain.usecases.DeleteAllData
+import com.telen.easylineup.domain.usecases.DeleteOrphanImages
 import com.telen.easylineup.domain.usecases.DeleteLineup
 import com.telen.easylineup.domain.usecases.DeletePlayer
 import com.telen.easylineup.domain.usecases.DeletePlayerFieldPosition
@@ -117,6 +118,7 @@ object DomainModule {
         single { DeleteTeam(get(), get(), get()) }
         single { SwitchPlayersPosition(get(), get()) }
         single { DeleteAllData(get(), get(), get(), get()) }
+        single { DeleteOrphanImages(get(), get(), get(), get(), get()) }
         single { GetTournamentPlayerStats(get(), get(), get(), get()) }
         single { CheckHashData(get(), get(), get(), get(), get(), get(), get()) }
         single { ExportData(get(), get(), get(), get(), get(), get(), get(), get()) }

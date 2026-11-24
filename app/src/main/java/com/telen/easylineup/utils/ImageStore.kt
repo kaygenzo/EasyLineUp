@@ -10,6 +10,8 @@ import android.graphics.ImageDecoder
 import android.net.Uri
 import android.os.Build
 import androidx.core.net.toUri
+import com.telen.easylineup.domain.ports.StoredImage
+import com.telen.easylineup.domain.ports.StoredImages
 import timber.log.Timber
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -35,7 +37,7 @@ interface ImageStore {
     fun save(bytes: ByteArray, extension: String): String
 }
 
-class ImageStoreImpl(private val context: Context) : ImageStore {
+class ImageStoreImpl(private val context: Context) : ImageStore, StoredImages {
     private val directory get() = File(context.filesDir, DIRECTORY).apply { mkdirs() }
 
     override fun copyIn(uri: String): String {
@@ -69,10 +71,26 @@ class ImageStoreImpl(private val context: Context) : ImageStore {
     override fun save(bytes: ByteArray, extension: String): String {
         // Named after the content: the same photo picked or imported twice is stored once.
         val file = File(directory, "${sha256(bytes)}.$extension")
-        if (!file.exists()) {
+        if (file.exists()) {
+            // Reused: stamped as new, so the daily cleanup's grace period covers it again.
+            file.setLastModified(System.currentTimeMillis())
+        } else {
             file.writeBytes(bytes)
         }
         return Uri.fromFile(file).toString()
+    }
+
+    override fun list(): List<StoredImage> = directory.listFiles().orEmpty()
+        .filter { it.isFile }
+        .map { StoredImage(Uri.fromFile(it).toString(), it.lastModified()) }
+
+    override fun delete(uri: String): Boolean {
+        val file = uri.toUri().path?.let(::File) ?: return false
+        // Only ever one of the copies: never a file a URI points at outside the folder.
+        if (file.parentFile?.canonicalPath != directory.canonicalPath) {
+            return false
+        }
+        return file.delete() || !file.exists()
     }
 
     /**

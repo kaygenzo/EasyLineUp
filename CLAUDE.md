@@ -17,8 +17,9 @@ the design rationale behind the visual system.
   `material-colors.xml` tokens via `MaterialColors.getColor`, so both stay in sync.
 - minSdk is 23 (API 21/22 support was dropped to unblock the AndroidX, Compose,
   Coil, Koin and Firebase releases that require it). The next wall is minSdk 24:
-  Navigation 2.10+ and Firebase BOM 35+ require it, so `navigation-compose`
-  stays on 2.9.x and the Firebase BOM on 34.x. Raising minSdk again is a product
+  Navigation 2.10+, WorkManager 2.12+ and Firebase BOM 35+ require it, so
+  `navigation-compose` stays on 2.9.x, WorkManager on 2.11.x and the Firebase
+  BOM on 34.x. Raising minSdk again is a product
   decision (who still runs Android 6), not a side effect of a dependency bump —
   check each new release's AAR manifest before bumping it.
 - compileSdk is 37 (core 1.19 and Coil 3.6 require it); targetSdk stays 36

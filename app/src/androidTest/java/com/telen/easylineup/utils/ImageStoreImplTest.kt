@@ -11,6 +11,7 @@ import android.os.Build
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -58,5 +59,34 @@ class ImageStoreImplTest {
         val missing = Uri.fromFile(File(context.cacheDir, "missing.png")).toString()
 
         assertEquals(missing, store.copyIn(missing))
+    }
+
+    @Test
+    fun aStoredCopyIsListedThenDeleted() {
+        val copy = store.save(byteArrayOf(1, 2, 3), "jpg")
+
+        assertTrue(store.list().any { it.uri == copy })
+        assertTrue(store.delete(copy))
+        assertFalse(store.list().any { it.uri == copy })
+    }
+
+    @Test
+    fun storingTheSameBytesAgainStampsTheCopyAsNew() {
+        val copy = store.save(byteArrayOf(4, 5, 6), "jpg")
+        val file = File(Uri.parse(copy).path!!)
+        file.setLastModified(0)
+
+        store.save(byteArrayOf(4, 5, 6), "jpg")
+
+        assertTrue(file.lastModified() > 0)
+    }
+
+    @Test
+    fun aFileOutsideTheStoredCopiesIsNeverDeleted() {
+        val outside = File(context.filesDir, "not-a-photo.txt").apply { writeText("keep") }
+
+        assertFalse(store.delete(Uri.fromFile(outside).toString()))
+        assertTrue(outside.exists())
+        outside.delete()
     }
 }

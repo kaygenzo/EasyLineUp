@@ -8,6 +8,7 @@ import android.location.Geocoder
 import com.telen.easylineup.HomeViewModel
 import com.telen.easylineup.dashboard.DashboardViewModel
 import com.telen.easylineup.domain.ports.Clock
+import com.telen.easylineup.domain.ports.StoredImages
 import com.telen.easylineup.domain.ports.DispatcherProvider
 import com.telen.easylineup.domain.ports.ExportFileWriter
 import com.telen.easylineup.domain.ports.GeocodingProvider
@@ -33,6 +34,7 @@ import com.telen.easylineup.utils.FirebaseAnalyticsTracker
 import com.telen.easylineup.utils.GeocodingProviderImpl
 import com.telen.easylineup.utils.ImageStore
 import com.telen.easylineup.utils.ImageStoreImpl
+import com.telen.easylineup.utils.OrphanImageCleanupWorker
 import com.telen.easylineup.utils.ImportFileReaderImpl
 import com.telen.easylineup.utils.LineupPdfWriter
 import com.telen.easylineup.utils.LineupPdfWriterImpl
@@ -42,6 +44,7 @@ import com.telen.easylineup.utils.StringResourcesProviderImpl
 import com.telen.easylineup.utils.UserPreferencesStore
 import com.telen.easylineup.utils.WallClock
 import org.koin.androidx.viewmodel.dsl.viewModelOf
+import org.koin.androidx.workmanager.dsl.workerOf
 import org.koin.core.module.dsl.factoryOf
 import org.koin.dsl.module
 
@@ -51,7 +54,10 @@ val appModules = module {
     single<StringResourcesProvider> { StringResourcesProviderImpl(get()) }
     single<GeocodingProvider> { GeocodingProviderImpl(Geocoder(get())) }
     single<PhoneNumberValidator> { PhoneNumberValidatorImpl() }
-    single<ImageStore> { ImageStoreImpl(get()) }
+    single { ImageStoreImpl(get()) }
+    single<ImageStore> { get<ImageStoreImpl>() }
+    single<StoredImages> { get<ImageStoreImpl>() }
+    workerOf(::OrphanImageCleanupWorker)
     single<ExportFileWriter> { ExportFileWriterImpl(get(), get()) }
     single<UserPreferencesStore> { SharedPreferencesUserPreferencesStore(get()) }
     single<ImportFileReader> { ImportFileReaderImpl(get(), get()) }
