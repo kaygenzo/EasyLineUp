@@ -124,7 +124,7 @@ class ExportArchiveTest {
         }
 
         assertEquals("Hawks", imported.teams.single().name)
-        assertEquals("content://old/t.jpg", imported.teams.single().image)
+        assertNull(imported.teams.single().image)
     }
 
     @Test(expected = InvalidExportFileException::class)
@@ -138,5 +138,27 @@ class ExportArchiveTest {
         }.toByteArray()
 
         readExportArchive(ByteArrayInputStream(bytes)) { _, _ -> "unused" }
+    }
+
+    @Test
+    fun aWebLinkTravelsAsIsWithNoPhotoToPack() {
+        val bytes = archive(export("https://example.com/team.jpg", null), emptyMap())
+
+        val imported = readExportArchive(ByteArrayInputStream(bytes)) { _, _ -> "unused" }
+
+        assertEquals("https://example.com/team.jpg", imported.teams.single().image)
+    }
+
+    @Test
+    fun aFileCannotPointAPhotoAtAFileOfThisDevice() {
+        val json = """{"teams":[{"id":"team-1","name":"Hawks",""" +
+            """"image":"file:///data/data/com.telen.easylineup/databases/easylineup_database",""" +
+            """"type":0,"main":true,"players":[],"tournaments":[]}]}"""
+
+        val imported = readExportArchive(ByteArrayInputStream(json.toByteArray())) { _, _ ->
+            "unused"
+        }
+
+        assertNull(imported.teams.single().image)
     }
 }

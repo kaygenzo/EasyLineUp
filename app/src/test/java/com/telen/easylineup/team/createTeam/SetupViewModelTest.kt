@@ -9,7 +9,10 @@ import androidx.lifecycle.SavedStateHandle
 import com.telen.easylineup.domain.model.Team
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.usecases.SaveTeam
+import com.telen.easylineup.domain.usecases.StorePickedImage
+import com.telen.easylineup.domain.usecases.exceptions.ImageCopyException
 import com.telen.easylineup.domain.usecases.exceptions.NameEmptyException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -32,6 +35,10 @@ import org.mockito.Mock
 import org.mockito.Mockito
 import org.mockito.junit.MockitoJUnitRunner
 import org.mockito.kotlin.any
+import org.mockito.kotlin.doSuspendableAnswer
+import org.mockito.kotlin.never
+import org.mockito.kotlin.stub
+import org.mockito.kotlin.verifyBlocking
 
 /**
  * Unit tests for [SetupViewModel]. [SaveTeam] is mocked directly (it has its own domain-level
@@ -47,17 +54,25 @@ internal class SetupViewModelTest {
     @Mock
     lateinit var saveTeam: SaveTeam
 
+    private val storePickedImage = Mockito.mock(StorePickedImage::class.java)
+
     lateinit var viewModel: SetupViewModel
 
     @Before
     fun setup() {
         Dispatchers.setMain(UnconfinedTestDispatcher())
-        viewModel = SetupViewModel(SavedStateHandle(), saveTeam)
+        viewModel = SetupViewModel(SavedStateHandle(), saveTeam, storePickedImage)
     }
 
     @After
     fun tearDown() {
         Dispatchers.resetMain()
+    }
+
+    private fun stubImageCopy(copyIn: suspend () -> Result<String>) {
+        storePickedImage.stub {
+            onBlocking { invoke(any()) } doSuspendableAnswer { copyIn() }
+        }
     }
 
     /** Starts collecting [flow] on the test scheduler, for the rest of the test. */
@@ -82,14 +97,15 @@ internal class SetupViewModelTest {
     }
 
     @Test
-    fun shouldEmitUpdatedImageAfterSetTeamImage() = runTest {
+    fun shouldEmitThePickedImagesCopy() = runTest {
         // android.net.Uri.parse isn't implemented on the unit test JVM - mockStatic intercepts
         // it so observeTeamImage()'s own Uri.parse(...) call doesn't throw "not mocked".
         val mockUri = Mockito.mock(Uri::class.java)
         Mockito.mockStatic(Uri::class.java).use { mockedUri ->
-            mockedUri.`when`<Uri> { Uri.parse("content://photo") }.thenReturn(mockUri)
+            mockedUri.`when`<Uri> { Uri.parse("file:///copy.jpg") }.thenReturn(mockUri)
 
-            viewModel.setTeamImage("content://photo")
+            stubImageCopy { Result.success("file:///copy.jpg") }
+            viewModel.onImagePicked("content://photo")
 
             assertEquals(mockUri, viewModel.observeTeamImage().first())
         }
@@ -97,7 +113,7 @@ internal class SetupViewModelTest {
 
     @Test
     fun shouldEmitNullImageWhenImageIsCleared() = runTest {
-        viewModel.setTeamImage(null)
+        viewModel.onImageRemoved()
 
         assertEquals(null, viewModel.observeTeamImage().first())
     }
@@ -158,13 +174,13 @@ internal class SetupViewModelTest {
     @Test
     fun shouldRestoreTheTypedTeamAfterTheProcessWasKilled() = runTest {
         val handle = SavedStateHandle()
-        SetupViewModel(handle, saveTeam).apply {
+        SetupViewModel(handle, saveTeam, storePickedImage).apply {
             setTeam(null)
             setTeamName("Panthers")
             setTeamType(TeamType.SOFTBALL)
         }
 
-        val restored = SetupViewModel(handle, saveTeam)
+        val restored = SetupViewModel(handle, saveTeam, storePickedImage)
         restored.setTeam(null)
 
         assertEquals("Panthers", restored.observeTeamName().first())
@@ -180,5 +196,34 @@ internal class SetupViewModelTest {
         viewModel.setTeam(edited)
 
         assertEquals("Renamed", viewModel.observeTeamName().first())
+    }
+
+    @Test
+    fun shouldKeepThePreviousImageAndSaySoWhenTheCopyFails() = runTest {
+        val events = collectEvents(viewModel.events)
+        stubImageCopy { Result.failure(ImageCopyException()) }
+
+        viewModel.onImagePicked("content://photo")
+
+        assertEquals(listOf<SetupEvent>(SetupEvent.ImageCopyFailed), events)
+    }
+
+    @Test
+    fun shouldWaitForTheImageBeingCopiedBeforeSaving() = runTest {
+        val copied = CompletableDeferred<Unit>()
+        stubImageCopy {
+            copied.await()
+            Result.failure(ImageCopyException())
+        }
+        runBlocking {
+            Mockito.`when`(saveTeam(any())).thenReturn(Result.failure(NameEmptyException()))
+        }
+
+        viewModel.onImagePicked("content://photo")
+        viewModel.onSaveClicked()
+        verifyBlocking(saveTeam, never()) { invoke(any()) }
+
+        copied.complete(Unit)
+        verifyBlocking(saveTeam) { invoke(any()) }
     }
 }

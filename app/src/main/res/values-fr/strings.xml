@@ -264,6 +264,8 @@
         réessayer.</string>
     <string name="error_player_save_failed">Impossible d\'enregistrer le joueur. Veuillez
         réessayer.</string>
+    <string name="error_image_copy_failed">Impossible d\'ajouter cette photo. Veuillez en essayer
+        une autre.</string>
     <string name="error_team_save_failed">Impossible d\'enregistrer l\'équipe. Veuillez
         réessayer.</string>
     <string name="error_delete_all_data_failed">Impossible de supprimer les données. Rien n\'a été

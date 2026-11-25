@@ -224,6 +224,7 @@
         igen.</string>
     <string name="error_tournament_save_failed">Turneringen kunne ikke oprettes. Prøv igen.</string>
     <string name="error_player_save_failed">Spilleren kunne ikke gemmes. Prøv igen.</string>
+    <string name="error_image_copy_failed">Billedet kunne ikke tilføjes. Prøv et andet.</string>
     <string name="error_team_save_failed">Holdet kunne ikke gemmes. Prøv igen.</string>
     <string name="error_delete_all_data_failed">Dataene kunne ikke slettes. Intet blev slettet, prøv
         igen.</string>

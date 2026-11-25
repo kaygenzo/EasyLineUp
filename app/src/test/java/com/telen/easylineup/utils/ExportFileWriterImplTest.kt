@@ -9,7 +9,6 @@ import android.app.Application
 import android.content.pm.ProviderInfo
 import android.database.Cursor
 import android.database.MatrixCursor
-import android.net.Uri
 import android.os.CancellationSignal
 import android.os.ParcelFileDescriptor
 import android.provider.DocumentsContract
@@ -64,13 +63,13 @@ class ExportFileWriterImplTest {
 
     @Test
     fun writesTheExportArchiveIntoThePickedFolder() {
-        val photo = File(context.cacheDir, "hawks.jpg").apply { writeBytes(PHOTO) }
+        val photo = ImageStoreImpl(context).save(PHOTO, "jpg")
         val export = ExportBase(
             listOf(
                 TeamExport(
                     id = "team-1",
                     name = "Hawks",
-                    image = Uri.fromFile(photo).toString(),
+                    image = photo,
                     type = 0,
                     main = true,
                     players = emptyList(),

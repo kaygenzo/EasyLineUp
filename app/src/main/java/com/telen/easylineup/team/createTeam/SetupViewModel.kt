@@ -12,7 +12,9 @@ import androidx.lifecycle.viewModelScope
 import com.telen.easylineup.domain.model.Team
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.usecases.SaveTeam
+import com.telen.easylineup.domain.usecases.StorePickedImage
 import com.telen.easylineup.domain.usecases.exceptions.NameEmptyException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -28,6 +30,9 @@ sealed interface SetupEvent {
 
     /** Saving failed for a reason the form can't point at: nothing was written. */
     data object TeamSaveFailed : SetupEvent
+
+    /** The picked image couldn't be copied: the previous one, if any, is still there. */
+    data object ImageCopyFailed : SetupEvent
 }
 
 /**
@@ -42,7 +47,8 @@ sealed interface SetupEvent {
  */
 class SetupViewModel(
     private val savedStateHandle: SavedStateHandle,
-    private val saveTeam: SaveTeam
+    private val saveTeam: SaveTeam,
+    private val storePickedImage: StorePickedImage
 ) : ViewModel() {
     private val _team: MutableSharedFlow<Team> =
         MutableSharedFlow(replay = 1, extraBufferCapacity = 1)
@@ -58,6 +64,9 @@ class SetupViewModel(
         set(value) {
             savedStateHandle[KEY_TEAM] = value
         }
+
+    private var imageCopyJob: Job? = null
+    private var saveStarted = false
 
     fun observeTeamName(): Flow<String> {
         return _team.map { it.name }
@@ -76,7 +85,25 @@ class SetupViewModel(
         _team.tryEmit(currentTeam)
     }
 
-    fun setTeamImage(image: String?) {
+    /** Copies the image in, in this ViewModel's scope: a rotation can't cancel it halfway. */
+    fun onImagePicked(uri: String) {
+        imageCopyJob?.cancel()
+        imageCopyJob = viewModelScope.launch {
+            storePickedImage(uri)
+                .onSuccess(::setTeamImage)
+                .onFailure {
+                    Timber.w(it)
+                    _events.send(SetupEvent.ImageCopyFailed)
+                }
+        }
+    }
+
+    fun onImageRemoved() {
+        imageCopyJob?.cancel()
+        setTeamImage(null)
+    }
+
+    private fun setTeamImage(image: String?) {
         currentTeam = currentTeam.copy(image = image)
         _team.tryEmit(currentTeam)
     }
@@ -86,13 +113,22 @@ class SetupViewModel(
         _team.tryEmit(currentTeam)
     }
 
-    /** Saves in this ViewModel's scope, so a rotation or leaving can't cancel it halfway. */
+    /**
+     * Saves in this ViewModel's scope, so a rotation or leaving can't cancel it halfway. Waits
+     * for a picked image still being copied, or it would be left out. Ignored once a save is
+     * running or done: a second tap meanwhile would add a new team twice.
+     */
     fun onSaveClicked() {
-        val team = currentTeam
+        if (saveStarted) {
+            return
+        }
+        saveStarted = true
         viewModelScope.launch {
-            saveTeam(team)
+            imageCopyJob?.join()
+            saveTeam(currentTeam)
                 .onSuccess { _events.send(SetupEvent.TeamSaved) }
                 .onFailure { throwable ->
+                    saveStarted = false
                     if (throwable is NameEmptyException) {
                         _events.send(SetupEvent.TeamNameEmpty)
                     } else {

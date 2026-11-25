@@ -541,4 +541,28 @@ internal class ImportDataTests {
 
         Mockito.verify(teamDao).updateTeam(argThat { id == 1L && main })
     }
+
+    /** Overwriting makes the file the reference for every field, a missing photo included. */
+    @Test
+    fun shouldRemoveTheLocalPhotoWhenOverwritingWithAFileThatHasNone() = runTest {
+        mockAllFound()
+        mockAllUpdatesSucceed()
+        Mockito.`when`(playerDao.getPlayerByHash(playerHash)).thenReturn(
+            Player(
+                id = 1L,
+                teamId = 1L,
+                name = "toto",
+                shirtNumber = 42,
+                licenseNumber = "123",
+                image = "file:///images/1.jpg",
+                hash = playerHash
+            )
+        )
+
+        assertTrue(importData(exportBase, updateIfExists = true).isSuccess)
+
+        val captor = argumentCaptor<Player>()
+        Mockito.verify(playerDao).updatePlayer(captor.capture())
+        assertEquals(null, captor.firstValue.image)
+    }
 }

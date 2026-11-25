@@ -14,7 +14,7 @@ import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderF
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.google.firebase.initialize
 import com.telen.easylineup.BuildConfig
-import com.telen.easylineup.utils.OrphanImageCleanupWorker
+import com.telen.easylineup.utils.ImageMaintenanceWorker
 import com.telen.easylineup.utils.UserPreferencesStore
 import com.telen.easylineup.utils.applyAsNightMode
 import org.koin.android.ext.koin.androidContext
@@ -43,7 +43,7 @@ open class App : Application() {
             workManagerFactory()
             modules(ModuleProvider.modules)
         }
-        OrphanImageCleanupWorker.schedule(this)
+        ImageMaintenanceWorker.schedule(this)
 
         // Before the first Activity is created, so it starts in the right theme.
         koinApp.koin.get<UserPreferencesStore>().read().themeMode.applyAsNightMode()

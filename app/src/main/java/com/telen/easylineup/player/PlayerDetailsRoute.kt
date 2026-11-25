@@ -127,7 +127,8 @@ internal fun PlayerDeleteFlow(
                     }
                     PlayerEvent.Saved,
                     PlayerEvent.SaveRejected,
-                    PlayerEvent.SaveFailed -> Unit
+                    PlayerEvent.SaveFailed,
+                    PlayerEvent.ImageCopyFailed -> Unit
                 }
             }
     }

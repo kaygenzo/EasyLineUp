@@ -4,8 +4,14 @@
 
 package com.telen.easylineup.domain.ports
 
-/** The app's own copies of player and team photos, as files it can list and delete. */
+/**
+ * The app's own copies of player and team photos, as files it can add, list and delete. Every
+ * call touches the disk: make it off the main thread.
+ */
 interface StoredImages {
+    /** Copies the image at [uri] in and returns the copy's URI, or null if it can't be read. */
+    fun copyIn(uri: String): String?
+
     /** Every stored copy. */
     fun list(): List<StoredImage>
 

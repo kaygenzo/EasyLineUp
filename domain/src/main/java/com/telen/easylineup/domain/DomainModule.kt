@@ -9,6 +9,7 @@ import com.telen.easylineup.domain.usecases.AssignPlayerFieldPosition
 import com.telen.easylineup.domain.usecases.CheckHashData
 import com.telen.easylineup.domain.usecases.CheckTeam
 import com.telen.easylineup.domain.usecases.ClearRoster
+import com.telen.easylineup.domain.usecases.CopyGalleryImages
 import com.telen.easylineup.domain.usecases.CreateDashboardTiles
 import com.telen.easylineup.domain.usecases.CreateLineup
 import com.telen.easylineup.domain.usecases.DecodePlayerSideFlag
@@ -73,6 +74,7 @@ import com.telen.easylineup.domain.usecases.SetLineupMode
 import com.telen.easylineup.domain.usecases.SortPlayers
 import com.telen.easylineup.domain.usecases.SortPlayersByPlayingTime
 import com.telen.easylineup.domain.usecases.SortSubstitutesForDisplay
+import com.telen.easylineup.domain.usecases.StorePickedImage
 import com.telen.easylineup.domain.usecases.SwapBattersOrder
 import com.telen.easylineup.domain.usecases.SwitchPlayersPosition
 import com.telen.easylineup.domain.usecases.ToggleFavoritePosition
@@ -119,6 +121,8 @@ object DomainModule {
         single { SwitchPlayersPosition(get(), get()) }
         single { DeleteAllData(get(), get(), get(), get()) }
         single { DeleteOrphanImages(get(), get(), get(), get(), get()) }
+        single { CopyGalleryImages(get(), get(), get(), get(), get()) }
+        single { StorePickedImage(get(), get()) }
         single { GetTournamentPlayerStats(get(), get(), get(), get()) }
         single { CheckHashData(get(), get(), get(), get(), get(), get(), get()) }
         single { ExportData(get(), get(), get(), get(), get(), get(), get(), get()) }

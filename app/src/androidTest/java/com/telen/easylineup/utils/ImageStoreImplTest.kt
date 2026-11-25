@@ -6,12 +6,15 @@ package com.telen.easylineup.utils
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -19,10 +22,11 @@ class ImageStoreImplTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val store = ImageStoreImpl(context)
 
-    private fun picked(width: Int, height: Int): Uri {
-        val file = File(context.cacheDir, "picked_${width}x$height.png")
+    private fun picked(width: Int, height: Int, color: Int = Color.RED): Uri {
+        val file = File(context.cacheDir, "picked_${width}x${height}_$color.png")
         file.outputStream().use {
             Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+                .apply { eraseColor(color) }
                 .compress(Bitmap.CompressFormat.PNG, 100, it)
         }
         return Uri.fromFile(file)
@@ -55,10 +59,53 @@ class ImageStoreImplTest {
     }
 
     @Test
-    fun aPhotoThatCannotBeReadKeepsItsLink() {
+    fun aPhotoThatCannotBeReadIsNotCopied() {
         val missing = Uri.fromFile(File(context.cacheDir, "missing.png")).toString()
 
-        assertEquals(missing, store.copyIn(missing))
+        assertNull(store.copyIn(missing))
+    }
+
+    @Test
+    fun aFileThatIsNotAnImageIsNotCopied() {
+        val text = File(context.cacheDir, "not_an_image.png").apply { writeText("not an image") }
+
+        assertNull(store.copyIn(Uri.fromFile(text).toString()))
+    }
+
+    @Test
+    fun aTransparentLogoStaysTransparent() {
+        val copy = store.copyIn(picked(100, 100, Color.TRANSPARENT).toString())
+
+        val pixel = BitmapFactory.decodeFile(Uri.parse(copy).path).getPixel(50, 50)
+        assertEquals(0, Color.alpha(pixel))
+    }
+
+    @Test
+    fun aCopyCutShortIsWrittenAgain() {
+        val bytes = byteArrayOf(10, 11, 12, 13)
+        val copy = store.save(bytes, "jpg")
+        File(Uri.parse(copy).path!!).writeBytes(byteArrayOf(10))
+
+        store.save(bytes, "jpg")
+
+        assertArrayEquals(bytes, store.read(copy))
+    }
+
+    @Test
+    fun storingLeavesNoTemporaryFileBehind() {
+        store.save(byteArrayOf(20, 21), "jpg")
+        store.save(byteArrayOf(20, 21), "jpg")
+
+        assertTrue(store.list().none { it.uri.endsWith(".tmp") })
+    }
+
+    @Test
+    fun anotherOfTheAppsFilesIsNeverRead() {
+        val outside = File(context.filesDir, "private.txt").apply { writeText("secret") }
+
+        assertNull(store.read(Uri.fromFile(outside).toString()))
+        assertNull(store.read("file://${context.filesDir}/images/../private.txt"))
+        outside.delete()
     }
 
     @Test

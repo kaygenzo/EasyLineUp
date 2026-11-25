@@ -21,10 +21,13 @@ import com.telen.easylineup.domain.usecases.GetPositionsSummaryForPlayer
 import com.telen.easylineup.domain.usecases.GetTeam
 import com.telen.easylineup.domain.usecases.ObservePlayer
 import com.telen.easylineup.domain.usecases.SavePlayer
+import com.telen.easylineup.domain.usecases.StorePickedImage
 import com.telen.easylineup.domain.usecases.ToggleFavoritePosition
+import com.telen.easylineup.domain.usecases.exceptions.ImageCopyException
 import com.telen.easylineup.domain.usecases.exceptions.InvalidEmailException
 import com.telen.easylineup.domain.usecases.exceptions.InvalidPhoneException
 import com.telen.easylineup.domain.usecases.exceptions.NameEmptyException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -50,6 +53,8 @@ import org.mockito.Mockito
 import org.mockito.junit.MockitoJUnitRunner
 import org.mockito.kotlin.any
 import org.mockito.kotlin.anyOrNull
+import org.mockito.kotlin.doSuspendableAnswer
+import org.mockito.kotlin.stub
 
 /**
  * Unit tests for [PlayerViewModel]: every constructor use case is mocked directly (each already
@@ -80,6 +85,8 @@ internal class PlayerViewModelTest {
 
     @Mock
     lateinit var toggleFavoritePositionUseCase: ToggleFavoritePosition
+
+    private val storePickedImage = Mockito.mock(StorePickedImage::class.java)
 
     lateinit var viewModel: PlayerViewModel
 
@@ -119,7 +126,8 @@ internal class PlayerViewModelTest {
             getPlayerPositionsSummaryUseCase,
             encodePlayerSideFlagUseCase,
             decodePlayerSideFlagUseCase,
-            toggleFavoritePositionUseCase
+            toggleFavoritePositionUseCase,
+            storePickedImage
         )
     }
 
@@ -249,22 +257,66 @@ internal class PlayerViewModelTest {
         assertFalse(state.nameError)
     }
 
-    @Test
-    fun shouldUpdateImageUri() {
-        val uri = Mockito.mock(Uri::class.java)
+    /** Runs [block] with `Uri.parse`, not implemented on the JVM, giving [uri]. */
+    private fun withParsedUri(uri: Uri, block: () -> Unit) {
+        Mockito.mockStatic(Uri::class.java).use { mockedUri ->
+            mockedUri.`when`<Uri> { Uri.parse(any()) }.thenReturn(uri)
+            block()
+        }
+    }
 
-        viewModel.onImageSelected(uri)
-
-        assertEquals(uri, viewModel.uiState.value.imageUri)
+    private fun viewModelCopying(copyIn: suspend () -> Result<String>): PlayerViewModel {
+        storePickedImage.stub {
+            onBlocking { invoke(any()) } doSuspendableAnswer { copyIn() }
+        }
+        return buildViewModel()
     }
 
     @Test
-    fun shouldClearImageUriWhenSelectedIsNull() {
-        viewModel.onImageSelected(Mockito.mock(Uri::class.java))
+    fun shouldShowThePickedPhotosCopyThenRemoveIt() {
+        val copy = Mockito.mock(Uri::class.java)
+        val viewModel = viewModelCopying { Result.success("file:///copy.jpg") }
 
-        viewModel.onImageSelected(null)
+        withParsedUri(copy) { viewModel.onImagePicked("content://photo") }
+        assertEquals(copy, viewModel.uiState.value.imageUri)
 
+        viewModel.onImageRemoved()
         assertEquals(null, viewModel.uiState.value.imageUri)
+    }
+
+    @Test
+    fun shouldKeepThePreviousPhotoAndSaySoWhenTheCopyFails() = runTest {
+        val previous = Mockito.mock(Uri::class.java)
+        var result = Result.success("file:///copy.jpg")
+        val viewModel = viewModelCopying { result }
+        val events = collectEvents(viewModel.events)
+        withParsedUri(previous) { viewModel.onImagePicked("content://photo") }
+
+        result = Result.failure(ImageCopyException())
+        viewModel.onImagePicked("content://photo")
+
+        assertEquals(previous, viewModel.uiState.value.imageUri)
+        assertEquals(listOf<PlayerEvent>(PlayerEvent.ImageCopyFailed), events)
+    }
+
+    @Test
+    fun shouldWaitForThePhotoBeingCopiedBeforeSavingAndSaveOnce() = runTest {
+        val copied = CompletableDeferred<Unit>()
+        val viewModel = viewModelCopying {
+            copied.await()
+            Result.failure(ImageCopyException())
+        }
+        stubSaveFailure(IllegalStateException("db error"))
+        val events = collectEvents(viewModel.events)
+
+        viewModel.onImagePicked("content://photo")
+        viewModel.onSaveClick()
+        viewModel.onSaveClick()
+        assertEquals(emptyList<PlayerEvent>(), events)
+
+        copied.complete(Unit)
+
+        assertEquals(listOf(PlayerEvent.ImageCopyFailed, PlayerEvent.SaveFailed), events)
     }
 
     @Test
@@ -426,7 +478,8 @@ internal class PlayerViewModelTest {
         getPlayerPositionsSummaryUseCase,
         encodePlayerSideFlagUseCase,
         decodePlayerSideFlagUseCase,
-        toggleFavoritePositionUseCase
+        toggleFavoritePositionUseCase,
+        storePickedImage
     )
 
     @Test
@@ -559,7 +612,8 @@ internal class PlayerViewModelTest {
         getPlayerPositionsSummaryUseCase,
         encodePlayerSideFlagUseCase,
         decodePlayerSideFlagUseCase,
-        toggleFavoritePositionUseCase
+        toggleFavoritePositionUseCase,
+        storePickedImage
     )
 
     @Test
@@ -585,7 +639,7 @@ internal class PlayerViewModelTest {
     }
 
     @Test
-    fun shouldFollowTheDatabaseAgainAfterTheRestoredInput() = runTest {
+    fun shouldKeepWhatTheUserTypedWhenTheDatabaseChanges() = runTest {
         val handle = SavedStateHandle()
         val dbUpdates = MutableSharedFlow<Player>(replay = 1)
         Mockito.`when`(observePlayer(5L)).thenReturn(dbUpdates)
@@ -594,14 +648,34 @@ internal class PlayerViewModelTest {
                 .thenReturn(Result.success(emptyMap()))
         }
         dbUpdates.emit(player(5L))
-        viewModelWith(handle, 5L).apply {
-            onNameChanged("Typed name")
-        }
+        val viewModel = viewModelWith(handle, 5L)
+        viewModel.onNameChanged("Typed name")
         val restored = viewModelWith(handle, 5L)
 
         dbUpdates.emit(player(5L).copy(name = "Saved elsewhere"))
         advanceUntilIdle()
 
+        assertEquals("Typed name", viewModel.uiState.value.name)
+        assertEquals("Typed name", restored.uiState.value.name)
+    }
+
+    @Test
+    fun shouldFollowTheDatabaseWhileNothingWasTyped() = runTest {
+        val handle = SavedStateHandle()
+        val dbUpdates = MutableSharedFlow<Player>(replay = 1)
+        Mockito.`when`(observePlayer(5L)).thenReturn(dbUpdates)
+        runBlocking {
+            Mockito.`when`(getPlayerPositionsSummaryUseCase(5L))
+                .thenReturn(Result.success(emptyMap()))
+        }
+        dbUpdates.emit(player(5L))
+        val viewModel = viewModelWith(handle, 5L)
+        val restored = viewModelWith(handle, 5L)
+
+        dbUpdates.emit(player(5L).copy(name = "Saved elsewhere"))
+        advanceUntilIdle()
+
+        assertEquals("Saved elsewhere", viewModel.uiState.value.name)
         assertEquals("Saved elsewhere", restored.uiState.value.name)
     }
 

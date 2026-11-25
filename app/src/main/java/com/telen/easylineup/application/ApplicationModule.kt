@@ -34,7 +34,7 @@ import com.telen.easylineup.utils.FirebaseAnalyticsTracker
 import com.telen.easylineup.utils.GeocodingProviderImpl
 import com.telen.easylineup.utils.ImageStore
 import com.telen.easylineup.utils.ImageStoreImpl
-import com.telen.easylineup.utils.OrphanImageCleanupWorker
+import com.telen.easylineup.utils.ImageMaintenanceWorker
 import com.telen.easylineup.utils.ImportFileReaderImpl
 import com.telen.easylineup.utils.LineupPdfWriter
 import com.telen.easylineup.utils.LineupPdfWriterImpl
@@ -57,7 +57,7 @@ val appModules = module {
     single { ImageStoreImpl(get()) }
     single<ImageStore> { get<ImageStoreImpl>() }
     single<StoredImages> { get<ImageStoreImpl>() }
-    workerOf(::OrphanImageCleanupWorker)
+    workerOf(::ImageMaintenanceWorker)
     single<ExportFileWriter> { ExportFileWriterImpl(get(), get()) }
     single<UserPreferencesStore> { SharedPreferencesUserPreferencesStore(get()) }
     single<ImportFileReader> { ImportFileReaderImpl(get(), get()) }

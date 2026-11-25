@@ -225,6 +225,8 @@
     <string name="error_tournament_save_failed">Turnuva oluşturulamadı. Lütfen tekrar
         deneyin.</string>
     <string name="error_player_save_failed">Oyuncu kaydedilemedi. Lütfen tekrar deneyin.</string>
+    <string name="error_image_copy_failed">Fotoğraf eklenemedi. Lütfen başka bir
+        tane deneyin.</string>
     <string name="error_team_save_failed">Takım kaydedilemedi. Lütfen tekrar deneyin.</string>
     <string name="error_delete_all_data_failed">Veriler silinemedi. Hiçbir şey silinmedi, lütfen
         tekrar deneyin.</string>

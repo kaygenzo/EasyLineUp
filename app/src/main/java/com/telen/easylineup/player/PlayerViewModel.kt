@@ -5,10 +5,12 @@
 package com.telen.easylineup.player
 
 import android.net.Uri
+import androidx.core.net.toUri
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.telen.easylineup.domain.model.FieldPosition
+import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerSide
 import com.telen.easylineup.domain.model.Sex
 import com.telen.easylineup.domain.model.TeamStrategy
@@ -22,11 +24,13 @@ import com.telen.easylineup.domain.usecases.GetPositionsSummaryForPlayer
 import com.telen.easylineup.domain.usecases.GetTeam
 import com.telen.easylineup.domain.usecases.ObservePlayer
 import com.telen.easylineup.domain.usecases.SavePlayer
+import com.telen.easylineup.domain.usecases.StorePickedImage
 import com.telen.easylineup.domain.usecases.ToggleFavoritePosition
 import com.telen.easylineup.domain.usecases.exceptions.InvalidEmailException
 import com.telen.easylineup.domain.usecases.exceptions.InvalidPhoneException
 import com.telen.easylineup.domain.usecases.exceptions.NameEmptyException
 import java.io.Serializable
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -103,6 +107,9 @@ sealed interface PlayerEvent {
 
     /** Saving failed for a reason no field can point at: nothing was written. */
     data object SaveFailed : PlayerEvent
+
+    /** The picked photo couldn't be copied: the previous one, if any, is still there. */
+    data object ImageCopyFailed : PlayerEvent
     data object Deleted : PlayerEvent
     data object DeleteFailed : PlayerEvent
 }
@@ -121,7 +128,8 @@ class PlayerViewModel(
     private val getPlayerPositionsSummaryUseCase: GetPositionsSummaryForPlayer,
     private val encodePlayerSideFlagUseCase: EncodePlayerSideFlag,
     private val decodePlayerSideFlagUseCase: DecodePlayerSideFlag,
-    private val toggleFavoritePositionUseCase: ToggleFavoritePosition
+    private val toggleFavoritePositionUseCase: ToggleFavoritePosition,
+    private val storePickedImage: StorePickedImage
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(PlayerUiState())
     val uiState: StateFlow<PlayerUiState> = _uiState.asStateFlow()
@@ -131,6 +139,11 @@ class PlayerViewModel(
 
     /** What the form held when the process was killed, applied once instead of the database. */
     private var restoredDraft: PlayerFormDraft? = savedStateHandle[KEY_DRAFT]
+
+    /** The form as last read from the database: differing from it, it holds unsaved edits. */
+    private var loadedDraft: PlayerFormDraft? = null
+    private var imageCopyJob: Job? = null
+    private var saveStarted = false
 
     init {
         restoredDraft?.let { draft -> _uiState.update { it.withDraft(draft) } }
@@ -162,35 +175,17 @@ class PlayerViewModel(
         observePlayer(id)
             .catch { Timber.e(it) }
             .onEach { player ->
-                restoredDraft?.let { draft ->
-                    restoredDraft = null
-                    _uiState.update { it.withDraft(draft).copy(isLoading = false) }
+                val current = _uiState.value
+                // Any write to the players makes the database emit again, the daily photo copy's
+                // included: it must not replace what the user is typing.
+                if (loadedDraft != null && current.toDraft() != loadedDraft) {
                     return@onEach
                 }
-                val battingSelection = decodePlayerSideFlagUseCase(player.batting)
-                val pitchingSelection = decodePlayerSideFlagUseCase(player.pitching)
-                _uiState.update {
-                    it.copy(
-                        isLoading = false,
-                        name = player.name,
-                        shirtNumberText = player.shirtNumber.takeIf { n -> n > 0 }?.toString()
-                            ?: "",
-                        licenseNumberText = player.licenseNumber,
-                        imageUri = player.image?.let(Uri::parse),
-                        sex = Sex.getById(player.sex),
-                        battingLeft = battingSelection.left,
-                        battingRight = battingSelection.right,
-                        pitchingLeft = pitchingSelection.left,
-                        pitchingRight = pitchingSelection.right,
-                        selectedPositions = FieldPosition.availablePositions
-                            .filter { position -> position.matches(player.positions) }
-                            .toSet(),
-                        email = player.email ?: "",
-                        phone = player.phone ?: "",
-                        battingSide = PlayerSide.getSideByValue(player.batting),
-                        pitchingSide = PlayerSide.getSideByValue(player.pitching)
-                    )
-                }
+                val loaded = current.withPlayer(player)
+                val shown = restoredDraft?.let { loaded.withDraft(it) } ?: loaded
+                restoredDraft = null
+                loadedDraft = loaded.toDraft()
+                _uiState.update { shown.copy(isLoading = false) }
             }
             .launchIn(viewModelScope)
 
@@ -214,8 +209,22 @@ class PlayerViewModel(
         _uiState.update { it.copy(licenseNumberText = text) }
     }
 
-    fun onImageSelected(uri: Uri?) {
-        _uiState.update { it.copy(imageUri = uri) }
+    /** Copies the photo in, in this ViewModel's scope: a rotation can't cancel it halfway. */
+    fun onImagePicked(uri: String) {
+        imageCopyJob?.cancel()
+        imageCopyJob = viewModelScope.launch {
+            storePickedImage(uri)
+                .onSuccess { copy -> _uiState.update { it.copy(imageUri = copy.toUri()) } }
+                .onFailure {
+                    Timber.w(it)
+                    _events.send(PlayerEvent.ImageCopyFailed)
+                }
+        }
+    }
+
+    fun onImageRemoved() {
+        imageCopyJob?.cancel()
+        _uiState.update { it.copy(imageUri = null) }
     }
 
     fun onSexSelected(sex: Sex) {
@@ -285,9 +294,18 @@ class PlayerViewModel(
         _uiState.update { it.copy(strategy = strategy) }
     }
 
+    /**
+     * Waits for a picked photo still being copied, or it would be left out. Ignored once a save
+     * is running or done: a second tap meanwhile would add a new player twice.
+     */
     fun onSaveClick() {
-        val current = _uiState.value
+        if (saveStarted) {
+            return
+        }
+        saveStarted = true
         viewModelScope.launch {
+            imageCopyJob?.join()
+            val current = _uiState.value
             savePlayerUseCase(
                 playerId,
                 current.name,
@@ -303,6 +321,7 @@ class PlayerViewModel(
             )
                 .onSuccess { _events.send(PlayerEvent.Saved) }
                 .onFailure { throwable ->
+                    saveStarted = false
                     _uiState.update {
                         it.copy(
                             nameError = throwable is NameEmptyException,
@@ -348,6 +367,29 @@ class PlayerViewModel(
         email = email,
         phone = phone
     )
+
+    private fun PlayerUiState.withPlayer(player: Player): PlayerUiState {
+        val battingSelection = decodePlayerSideFlagUseCase(player.batting)
+        val pitchingSelection = decodePlayerSideFlagUseCase(player.pitching)
+        return copy(
+            name = player.name,
+            shirtNumberText = player.shirtNumber.takeIf { it > 0 }?.toString() ?: "",
+            licenseNumberText = player.licenseNumber,
+            imageUri = player.image?.let(Uri::parse),
+            sex = Sex.getById(player.sex),
+            battingLeft = battingSelection.left,
+            battingRight = battingSelection.right,
+            pitchingLeft = pitchingSelection.left,
+            pitchingRight = pitchingSelection.right,
+            selectedPositions = FieldPosition.availablePositions
+                .filter { it.matches(player.positions) }
+                .toSet(),
+            email = player.email ?: "",
+            phone = player.phone ?: "",
+            battingSide = PlayerSide.getSideByValue(player.batting),
+            pitchingSide = PlayerSide.getSideByValue(player.pitching)
+        )
+    }
 
     private fun PlayerUiState.withDraft(draft: PlayerFormDraft) = copy(
         name = draft.name,

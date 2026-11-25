@@ -263,7 +263,7 @@ internal class ExportDataTests {
     }
 
     @Test
-    fun shouldNotExportNonWebUri() = runTest {
+    fun shouldExportEveryPhotoAndNoBlankOne() = runTest {
         team1 = team1.copy(image = "file:///test.png")
         team2 = team2.copy(image = "")
         player1 = player1.copy(image = "http://test.com")
@@ -276,7 +276,7 @@ internal class ExportDataTests {
         Assert.assertTrue(result.isSuccess)
 
         val exported = result.getOrNull()!!
-        Assert.assertEquals(null, exported.teams[0].image)
+        Assert.assertEquals("file:///test.png", exported.teams[0].image)
         Assert.assertEquals(null, exported.teams[1].image)
         Assert.assertEquals(player1.image, exported.teams[0].players[0].image)
         Assert.assertEquals(player2.image, exported.teams[1].players[0].image)

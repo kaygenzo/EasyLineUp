@@ -229,6 +229,7 @@
         ulit.</string>
     <string name="error_tournament_save_failed">Hindi nagawa ang torneo. Subukan ulit.</string>
     <string name="error_player_save_failed">Hindi na-save ang manlalaro. Subukan ulit.</string>
+    <string name="error_image_copy_failed">Hindi naidagdag ang larawan. Sumubok ng iba.</string>
     <string name="error_team_save_failed">Hindi na-save ang koponan. Subukan ulit.</string>
     <string name="error_delete_all_data_failed">Hindi nabura ang data. Walang nabura, subukan
         ulit.</string>

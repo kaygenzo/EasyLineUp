@@ -24,6 +24,7 @@ import com.telen.easylineup.testing.inject
 import com.telen.easylineup.utils.ImageStore
 import java.io.File
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -225,5 +226,38 @@ class ExportImportRoundTripTest {
         importData(read(file), updateIfExists = false).getOrThrow()
 
         assertEquals(1, teams.getTeams().count { it.main })
+    }
+
+    @Test
+    fun photosComeBackWithTheirPlayersAndTeams() = runBlocking {
+        val teamPhoto = byteArrayOf(1, 2, 3)
+        val playerPhoto = byteArrayOf(4, 5, 6)
+        val team = teams.getTeams().single()
+        teams.updateTeam(team.copy(image = imageStore.save(teamPhoto, "png")))
+        val player = players.getPlayerById(seedRule.fixture.playerIds.first())
+        players.updatePlayer(player.copy(image = imageStore.save(playerPhoto, "jpg")))
+        val file = exportToFile()
+
+        // Another device: neither the data nor the photos are there.
+        deleteAllData().getOrThrow()
+        File(context.filesDir, "images").deleteRecursively()
+        importData(read(file), updateIfExists = false).getOrThrow()
+
+        val importedTeam = teams.getTeams().single()
+        val importedPlayer = players.getPlayerByHash(player.hash!!)!!
+        assertArrayEquals(teamPhoto, imageStore.read(importedTeam.image!!))
+        assertArrayEquals(playerPhoto, imageStore.read(importedPlayer.image!!))
+        assertEquals(1, players.getPlayers().count { it.image != null })
+    }
+
+    @Test
+    fun overwritingWithAFileThatHasNoPhotoRemovesTheLocalOne() = runBlocking {
+        val file = exportToFile()
+        val player = players.getPlayerById(seedRule.fixture.playerIds.first())
+        players.updatePlayer(player.copy(image = imageStore.save(byteArrayOf(7, 8), "jpg")))
+
+        importData(read(file), updateIfExists = true).getOrThrow()
+
+        assertEquals(null, players.getPlayerById(player.id).image)
     }
 }

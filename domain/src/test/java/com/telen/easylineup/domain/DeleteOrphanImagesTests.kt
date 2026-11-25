@@ -73,6 +73,17 @@ internal class DeleteOrphanImagesTests {
     }
 
     @Test
+    fun keepsAPhotoStillPointedAtByItsPathInAnotherFolder() = runTest {
+        store.images += StoredImage("file:///new/files/images/abc.jpg", old)
+        Mockito.`when`(playerRepo.getPlayers())
+            .thenReturn(listOf(player("file:///old/files/images/abc.jpg")))
+        Mockito.`when`(teamRepo.getTeams()).thenReturn(emptyList())
+
+        assertEquals(0, deleteOrphanImages())
+        assertEquals(1, store.images.size)
+    }
+
+    @Test
     fun deletesNothingWhenNothingIsStored() = runTest {
         Mockito.`when`(playerRepo.getPlayers()).thenReturn(listOf(player("content://gallery/1")))
         Mockito.`when`(teamRepo.getTeams()).thenReturn(emptyList())
@@ -98,6 +109,8 @@ internal class DeleteOrphanImagesTests {
     private class FakeStoredImages : StoredImages {
         val images = mutableListOf<StoredImage>()
         val failing = mutableSetOf<String>()
+
+        override fun copyIn(uri: String): String? = null
 
         override fun list(): List<StoredImage> = images.toList()
 

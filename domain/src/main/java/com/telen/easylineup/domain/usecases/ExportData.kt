@@ -51,24 +51,15 @@ class ExportData(
             teamDao.getTeams().forEach { team ->
                 val tournamentsExport: MutableList<TournamentExport> = mutableListOf()
                 val playersExport: MutableList<PlayerExport> = mutableListOf()
-                val rawTeamExport = team.toTeamExport(playersExport, tournamentsExport)
-                val teamExport = if (!isNetworkUrl(rawTeamExport.image)) {
-                    rawTeamExport.copy(image = null)
-                } else {
-                    rawTeamExport
-                }
-
+                val teamExport = team.toTeamExport(playersExport, tournamentsExport)
+                    .let { it.copy(image = it.image?.takeIf(String::isNotBlank)) }
                 teams.add(teamExport)
 
                 val playersUuidMap: MutableMap<Long, String?> = mutableMapOf()
 
                 playerDao.getPlayersByTeamId(team.id).forEach { player ->
-                    val rawPlayerExport = player.toPlayerExport()
-                    val playerExport = if (!isNetworkUrl(rawPlayerExport.image)) {
-                        rawPlayerExport.copy(image = null)
-                    } else {
-                        rawPlayerExport
-                    }
+                    val playerExport = player.toPlayerExport()
+                        .let { it.copy(image = it.image?.takeIf(String::isNotBlank)) }
 
                     playersExport.add(playerExport)
                     playersUuidMap[player.id] = player.hash
@@ -116,10 +107,6 @@ class ExportData(
 
             root
         }
-    }
-
-    private fun isNetworkUrl(url: String?): Boolean {
-        return url != null && (url.startsWith("http://") || url.startsWith("https://"))
     }
 
     private fun rosterToUuid(

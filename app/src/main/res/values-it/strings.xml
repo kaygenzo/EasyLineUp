@@ -236,6 +236,8 @@
         Riprova.</string>
     <string name="error_tournament_save_failed">Impossibile creare il torneo. Riprova.</string>
     <string name="error_player_save_failed">Impossibile salvare il giocatore. Riprova.</string>
+    <string name="error_image_copy_failed">Impossibile aggiungere la foto. Prova
+        con un\'altra.</string>
     <string name="error_team_save_failed">Impossibile salvare la squadra. Riprova.</string>
     <string name="error_delete_all_data_failed">Impossibile eliminare i dati. Non è stato eliminato
         nulla, riprova.</string>

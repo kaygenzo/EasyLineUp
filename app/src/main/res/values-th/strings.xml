@@ -211,6 +211,7 @@
         โปรดลองอีกครั้ง</string>
     <string name="error_tournament_save_failed">สร้างทัวร์นาเมนต์ไม่สำเร็จ โปรดลองอีกครั้ง</string>
     <string name="error_player_save_failed">บันทึกผู้เล่นไม่สำเร็จ โปรดลองอีกครั้ง</string>
+    <string name="error_image_copy_failed">เพิ่มรูปภาพไม่สำเร็จ โปรดลองรูปอื่น</string>
     <string name="error_team_save_failed">บันทึกทีมไม่สำเร็จ โปรดลองอีกครั้ง</string>
     <string name="error_delete_all_data_failed">ลบข้อมูลไม่สำเร็จ ไม่มีข้อมูลใดถูกลบ
         โปรดลองอีกครั้ง</string>

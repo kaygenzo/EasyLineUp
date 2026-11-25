@@ -19,7 +19,7 @@ import java.util.zip.ZipOutputStream
  * The export file: a zip holding the `.elu` data file and the photos it refers to, under
  * `images/`. The data file names each photo by its path in the zip, so an import can store the
  * photos on the new device and point the players and teams at them. A plain `.elu` file, from
- * before the zip, still imports: its photos were links to the old device's gallery, kept as is.
+ * before the zip, still imports: it never held a photo, at most a web link.
  */
 
 /** Where the photos sit in the archive, and how the data file names them. */
@@ -34,7 +34,8 @@ private const val MAX_ENTRY_BYTES = 20L * 1024 * 1024
 /**
  * Writes [export] to [output] as an archive: the data file, named [dataFileName], and every
  * photo [readImage] can read. A photo it can't read (its gallery original deleted) is left out,
- * and the data file then has no photo for that player or team rather than a dead link.
+ * and the data file then has no photo for that player or team rather than a dead link. A link
+ * to the web needs no photo file: it means the same on any device.
  */
 internal fun writeExportArchive(
     export: ExportBase,
@@ -45,8 +46,8 @@ internal fun writeExportArchive(
     ZipOutputStream(output).use { zip ->
         val packed = mutableMapOf<String, String?>()
         fun pack(image: String?): String? {
-            if (image == null) {
-                return null
+            if (image == null || isWebLink(image)) {
+                return image
             }
             return packed.getOrPut(image) {
                 readImage(image)?.let { bytes ->
@@ -91,6 +92,7 @@ internal fun readExportArchive(
     buffered.reset()
     if (read < ZIP_SIGNATURE.size || !head.contentEquals(ZIP_SIGNATURE)) {
         return buffered.bufferedReader().use { parseExportFile(it) }
+            .withImages(emptyMap())
     }
 
     var data: String? = null
@@ -109,15 +111,24 @@ internal fun readExportArchive(
             }
         }
     }
-    val export = parseExportFile((data ?: "").reader())
-    // A photo missing from the archive has nothing to point at: no photo then.
+    return parseExportFile((data ?: "").reader()).withImages(images)
+}
+
+/**
+ * The export with its photos pointed at their stored copies, [images] by path in the archive. A
+ * photo missing from it has nothing to point at: no photo then. Nor does any link but the web's
+ * mean anything here, and one to a file of this device would not be the import's to choose: the
+ * next export would carry that file away.
+ */
+private fun ExportBase.withImages(images: Map<String, String>): ExportBase {
     fun resolve(image: String?): String? = when {
         image == null -> null
         image.startsWith(IMAGES_FOLDER) -> images[image]
-        else -> image
+        isWebLink(image) -> image
+        else -> null
     }
-    return export.copy(
-        teams = export.teams.map { team ->
+    return copy(
+        teams = teams.map { team ->
             team.copy(
                 image = resolve(team.image),
                 players = team.players.map { it.copy(image = resolve(it.image)) }
@@ -147,6 +158,9 @@ private fun ZipInputStream.readBounded(): ByteArray? {
 }
 
 private const val BUFFER_BYTES = 8 * 1024
+
+private fun isWebLink(image: String): Boolean =
+    image.startsWith("https://") || image.startsWith("http://")
 
 /** A photo's extension from its file name or URI: jpg unless it says png or webp. */
 private fun extensionOf(name: String): String {

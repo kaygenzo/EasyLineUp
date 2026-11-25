@@ -28,12 +28,8 @@ import com.telen.easylineup.domain.model.Team
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.utils.AnalyticsTracker
 import com.telen.easylineup.utils.ImagePickerUtils
-import com.telen.easylineup.utils.ImageStore
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import org.koin.android.ext.android.get
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -51,15 +47,8 @@ class TeamCreationActivity : BaseActivity() {
     private var nameError by mutableStateOf<String?>(null)
     private var showDiscardSheet by mutableStateOf(false)
 
-    private val imageStore: ImageStore by lazy { get() }
     private val pickImage = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) {
-        it?.let { uri ->
-            // The app keeps its own copy: a link to the gallery's file breaks with it.
-            lifecycleScope.launch {
-                val copy = withContext(Dispatchers.IO) { imageStore.copyIn(uri.toString()) }
-                viewModel.setTeamImage(copy)
-            }
-        }
+        it?.let { uri -> viewModel.onImagePicked(uri.toString()) }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -94,6 +83,11 @@ class TeamCreationActivity : BaseActivity() {
                         nameError = getString(R.string.team_creation_error_name_empty)
                         analytics.emptyTeamName()
                     }
+                    SetupEvent.ImageCopyFailed -> Toast.makeText(
+                        this@TeamCreationActivity,
+                        R.string.error_image_copy_failed,
+                        Toast.LENGTH_LONG
+                    ).show()
                     SetupEvent.TeamSaveFailed -> Toast.makeText(
                         this@TeamCreationActivity,
                         R.string.error_team_save_failed,
@@ -125,7 +119,7 @@ class TeamCreationActivity : BaseActivity() {
                     },
                     onAvatarRemoveClick = {
                         analytics.onClick("click_team_edit_image_remove")
-                        viewModel.setTeamImage(null)
+                        viewModel.onImageRemoved()
                     },
                     onNameChanged = {
                         nameError = null

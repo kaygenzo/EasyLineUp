@@ -196,6 +196,7 @@
     <string name="error_lineup_share_failed">共有用のオーダーを準備できませんでした。もう一度お試しください。</string>
     <string name="error_tournament_save_failed">大会を作成できませんでした。もう一度お試しください。</string>
     <string name="error_player_save_failed">選手を保存できませんでした。もう一度お試しください。</string>
+    <string name="error_image_copy_failed">写真を追加できませんでした。別の写真をお試しください。</string>
     <string name="error_team_save_failed">チームを保存できませんでした。もう一度お試しください。</string>
     <string name="error_delete_all_data_failed">データを削除できませんでした。何も削除されていません。もう一度お試しください。</string>
     <string name="load_failed_title">データを読み込めませんでした</string>
