@@ -15,7 +15,7 @@ const val KEY_DATA_TEAM_NAME = 3
  * @property teamImage
  * @property teamName
  */
-class TeamSizeData(
+data class TeamSizeData(
     val size: Int,
     val teamType: Int,
     val teamImage: String?,

@@ -169,6 +169,8 @@ internal class ExportDataTests {
         Mockito.`when`(playerNumberOverlayDao.getPlayersNumberOverlay(2L))
             .thenReturn(listOf())
 
+        Mockito.lenient().`when`(lineupDao.hasLineupsForTournament(any())).thenReturn(true)
+
         // CheckHashData runs first - every fixture already has a non-blank hash, so it finds
         // nothing to update; these repository calls just need a value to not NPE.
         Mockito.`when`(playerDao.getPlayers()).thenReturn(listOf(player1, player2))
@@ -228,7 +230,7 @@ internal class ExportDataTests {
     }
 
     @Test
-    fun shouldNotExportTournament() = runTest {
+    fun shouldNotExportATournamentForATeamNotPlayingInIt() = runTest {
         Mockito.`when`(lineupDao.getLineupsForTournament(1L, 1L)).thenReturn(listOf(lineup1))
         Mockito.`when`(lineupDao.getLineupsForTournament(2L, 2L)).thenReturn(listOf())
 
@@ -364,5 +366,17 @@ internal class ExportDataTests {
         ))
 
         Assert.assertEquals(root, result.getOrNull())
+    }
+
+    @Test
+    fun shouldExportATournamentWithNoLineupOnceUnderTheCurrentTeam() = runTest {
+        Mockito.`when`(lineupDao.getLineupsForTournament(2L, 2L)).thenReturn(listOf())
+        Mockito.`when`(lineupDao.hasLineupsForTournament(2L)).thenReturn(false)
+
+        val teams = export().getOrThrow().teams
+
+        Assert.assertEquals(listOf("C", "D"), teams[0].tournaments.map { it.id })
+        Assert.assertTrue(teams[0].tournaments[1].lineups.isEmpty())
+        Assert.assertTrue(teams[1].tournaments.isEmpty())
     }
 }

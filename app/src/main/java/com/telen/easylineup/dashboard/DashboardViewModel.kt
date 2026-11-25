@@ -16,9 +16,8 @@ import com.telen.easylineup.domain.model.tiles.LastLineupData
 import com.telen.easylineup.domain.model.tiles.MostUsedPlayerData
 import com.telen.easylineup.domain.model.tiles.TeamSizeData
 import com.telen.easylineup.domain.model.tiles.TileType
-import com.telen.easylineup.domain.usecases.GetDashboardTiles
 import com.telen.easylineup.domain.usecases.GetShirtNumberHistory
-import com.telen.easylineup.domain.usecases.ObserveTeams
+import com.telen.easylineup.domain.usecases.ObserveDashboardTiles
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -30,7 +29,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -68,8 +66,7 @@ sealed interface DashboardEvent {
 }
 
 class DashboardViewModel(
-    private val observeTeams: ObserveTeams,
-    private val getDashboardTilesUseCase: GetDashboardTiles,
+    private val observeDashboardTiles: ObserveDashboardTiles,
     private val getShirtNumberHistoryUseCase: GetShirtNumberHistory
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(DashboardUiState())
@@ -84,8 +81,7 @@ class DashboardViewModel(
     init {
         loadAttempt
             .flatMapLatest {
-                observeTeams()
-                    .flatMapLatest { getDashboardTilesFlow() }
+                observeDashboardTiles()
                     .catch {
                         Timber.e(it)
                         _uiState.update { state ->
@@ -97,20 +93,16 @@ class DashboardViewModel(
             .launchIn(viewModelScope)
     }
 
-    private fun getDashboardTilesFlow(): Flow<List<DashboardTile>> = flow {
-        emit(getDashboardTilesUseCase().getOrThrow())
-    }
-
     fun onRetryLoad() {
         _uiState.update { it.copy(isLoading = true, loadFailed = false) }
         loadAttempt.update { it + 1 }
     }
 
     private fun applyTiles(tiles: List<DashboardTile>) {
-        // Each emission is a fresh team's tile set (possibly missing a type entirely when
-        // that team has no games/lineups yet) - a brand new DashboardUiState recomputes every
-        // field from scratch (search state included) instead of only updating the types
-        // present, or a team switch would leave the previous team's state stuck on screen.
+        // Each emission is a whole new tile set (possibly missing a type entirely when the team
+        // has no games/lineups yet) - a brand new DashboardUiState recomputes every field from
+        // scratch (search state included: what it found may be gone) instead of only updating
+        // the types present, or a team switch would leave the previous team's state on screen.
         val teamSizeData = tiles.firstOrNull { it.type == TileType.TEAM_SIZE.type }
             ?.data as? TeamSizeData
         val mostUsedData = tiles.firstOrNull { it.type == TileType.MOST_USED_PLAYER.type }

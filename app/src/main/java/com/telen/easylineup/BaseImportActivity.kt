@@ -10,7 +10,6 @@ import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
@@ -20,9 +19,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.telen.easylineup.compose.ErrorDialog
 import com.telen.easylineup.compose.ImportConfirmSheet
 import com.telen.easylineup.compose.ImportSuccessSheet
-import com.telen.easylineup.domain.model.export.ExportBase
 import com.telen.easylineup.domain.model.export.toDataCounts
-import com.telen.easylineup.domain.usecases.ImportResult
 import com.telen.easylineup.login.GetTeamFailed
 import com.telen.easylineup.login.GetTeamSuccess
 import com.telen.easylineup.login.ImportFailure
@@ -39,18 +36,15 @@ abstract class BaseImportActivity : BaseActivity() {
     private val analytics: AnalyticsTracker by lazy { get() }
     protected val viewModel by viewModel<LoginViewModel>()
 
-    private var pendingFileName by mutableStateOf("")
-    private var importPreview by mutableStateOf<ExportBase?>(null)
-    private var importResult by mutableStateOf<ImportResult?>(null)
-    private var importFailed by mutableStateOf(false)
-
     private val openFile = registerForActivityResult(
         ActivityResultContracts.OpenDocument()
     ) { uri -> uri?.let(viewModel::peekImportFile) }
 
     private val createTeam = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
-    ) { result -> if (result.resultCode == Activity.RESULT_OK) onTeamCreated() }
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) launchHome() else onTeamCreationCancelled()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -59,18 +53,10 @@ abstract class BaseImportActivity : BaseActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.events.collect {
                     when (it) {
-                        is ImportPreviewReady -> {
-                            pendingFileName = it.fileName
-                            importPreview = it.exportBase
-                        }
+                        is ImportSuccessfulEvent -> analytics.importData()
 
-                        is ImportSuccessfulEvent -> {
-                            analytics.importData()
-                            importPreview = null
-                            importResult = it.result
-                        }
-
-                        ImportFailure -> importFailed = true
+                        // Shown by ImportSheets, from the ViewModel's own state.
+                        is ImportPreviewReady, ImportFailure -> Unit
 
                         is GetTeamSuccess -> {
                             // the file contains at least one main team
@@ -88,25 +74,26 @@ abstract class BaseImportActivity : BaseActivity() {
     }
 
     /**
-     * Renders the import confirm/success sheets from this Activity's own shared state - a
+     * Renders the import confirm/success sheets from the shared [LoginViewModel.importState] - a
      * sibling to call inside each subclass's own `setContent {}`, so both the cold-start
      * file-open flow and the Welcome screen's "Import an existing team" show the exact same
      * confirmation regardless of how they got here.
      *
-     * No preview of its own: it only wires this Activity's state into [ImportConfirmSheet],
+     * No preview of its own: it only wires that state into [ImportConfirmSheet],
      * [ImportSuccessSheet] and [ErrorDialog], which have theirs.
      */
     @Composable
     protected fun ImportSheets(onCancelled: () -> Unit = {}, onFailureDismissed: () -> Unit = {}) {
+        val state by viewModel.importState.collectAsStateWithLifecycle()
         val overwriteExisting by viewModel.importOverwriteExisting.collectAsStateWithLifecycle()
-        importPreview?.let { exportBase ->
+        state.preview?.let { exportBase ->
             ImportConfirmSheet(
-                fileName = pendingFileName,
+                fileName = state.fileName,
                 counts = exportBase.toDataCounts(),
                 overwriteExisting = overwriteExisting,
                 onOverwriteChanged = viewModel::onImportOverwriteChanged,
                 onDismiss = {
-                    importPreview = null
+                    viewModel.onImportPreviewDismiss()
                     onCancelled()
                 },
                 onConfirm = {
@@ -116,23 +103,20 @@ abstract class BaseImportActivity : BaseActivity() {
             )
         }
 
-        importResult?.let { result ->
+        state.result?.let { result ->
             ImportSuccessSheet(
-                fileName = pendingFileName,
+                fileName = state.fileName,
                 result = result,
-                onDismiss = {
-                    importResult = null
-                    viewModel.getMainTeam()
-                }
+                onDismiss = viewModel::onImportResultDismiss
             )
         }
 
-        if (importFailed) {
+        if (state.failed) {
             ErrorDialog(
                 title = stringResource(R.string.settings_import_error_title),
                 message = stringResource(R.string.settings_import_error_message),
                 onDismiss = {
-                    importFailed = false
+                    viewModel.onImportFailureDismiss()
                     onFailureDismissed()
                 }
             )
@@ -148,12 +132,14 @@ abstract class BaseImportActivity : BaseActivity() {
         createTeam.launch(Intent(this, TeamCreationActivity::class.java))
     }
 
-    /** Called once [TeamCreationActivity] saved the new team; nothing to do by default. */
-    protected open fun onTeamCreated() {}
+    /** Called once [TeamCreationActivity] was left without a team; stays here by default. */
+    protected open fun onTeamCreationCancelled() {}
 
+    /** Back to the Home already open, if there is one, rather than a second one over it. */
     protected fun launchHome() {
         val intent = Intent(this, HomeActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                Intent.FLAG_ACTIVITY_SINGLE_TOP
         }
         startActivity(intent)
         finish()

@@ -37,6 +37,18 @@ object ActivityTestUtils {
         fail("${activityClass.simpleName} not resumed, found ${resumedActivity()}")
     }
 
+    /** How many [activityClass] are open, on screen or under others. */
+    fun count(activityClass: Class<out Activity>): Int {
+        var count = 0
+        InstrumentationRegistry.getInstrumentation().runOnMainSync {
+            val monitor = ActivityLifecycleMonitorRegistry.getInstance()
+            count = listOf(Stage.RESUMED, Stage.PAUSED, Stage.STOPPED, Stage.STARTED, Stage.CREATED)
+                .flatMap { monitor.getActivitiesInStage(it) }
+                .count { activityClass.isInstance(it) && !it.isFinishing }
+        }
+        return count
+    }
+
     fun launch(
         context: Context,
         activityClass: Class<out Activity>,

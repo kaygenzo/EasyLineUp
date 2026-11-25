@@ -57,4 +57,24 @@ internal class IsEmailValidTests {
     fun shouldRejectEmailWithSpaces() {
         assertFalse(isEmailValid("player @easylineup.com"))
     }
+
+    @Test
+    fun shouldAcceptATaggedEmail() {
+        assertTrue(isEmailValid("player+team@gmail.com"))
+    }
+
+    @Test
+    fun shouldAcceptALongTld() {
+        assertTrue(isEmailValid("player@club.baseball"))
+    }
+
+    @Test
+    fun shouldAcceptAnApostrophe() {
+        assertTrue(isEmailValid("o'neil@easylineup.com"))
+    }
+
+    @Test
+    fun shouldRejectAOneLetterTld() {
+        assertFalse(isEmailValid("player@easylineup.c"))
+    }
 }

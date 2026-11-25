@@ -12,6 +12,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
 import com.telen.easylineup.BaseImportActivity
+import com.telen.easylineup.domain.usecases.exceptions.NoCurrentTeamException
 import com.telen.easylineup.login.LoginActivity
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -40,13 +41,19 @@ class SplashScreenActivity : BaseImportActivity() {
 
         val data = intent.data
         data?.let {
-            launchImportActivity(it)
+            // Recreated, by a rotation during the import: it is open already, or just over.
+            if (savedInstanceState == null) {
+                launchImportActivity(it)
+            }
         } ?: run {
             lifecycleScope.launch {
                 splashViewModel.getTeam()
                     .onSuccess { launchHome() }
                     .onFailure {
-                        Timber.e(it)
+                        // No team is how every first launch starts, not an error.
+                        if (it !is NoCurrentTeamException) {
+                            Timber.e(it)
+                        }
                         launchLoginScreen()
                     }
             }

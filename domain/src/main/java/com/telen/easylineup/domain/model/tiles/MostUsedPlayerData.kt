@@ -15,7 +15,7 @@ const val KEY_DATA_MATCH_PLAYED = 3
  * @property shirtNumber
  * @property matchPlayed
  */
-class MostUsedPlayerData(
+data class MostUsedPlayerData(
     val image: String?,
     val name: String,
     val shirtNumber: Int,

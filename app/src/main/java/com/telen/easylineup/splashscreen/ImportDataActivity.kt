@@ -33,10 +33,13 @@ class ImportDataActivity : BaseImportActivity() {
 
         val uri = intent.data
         if (uri != null) {
-            viewModel.peekImportFile(uri)
+            viewModel.openImportFile(uri)
         } else {
             Timber.d("No data found, it's not expected")
             finish()
         }
     }
+
+    // Nothing of its own to come back to.
+    override fun onTeamCreationCancelled() = finish()
 }

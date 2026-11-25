@@ -14,13 +14,16 @@ import com.telen.easylineup.domain.ports.ImportFileReader
 import com.telen.easylineup.domain.usecases.GetTeam
 import com.telen.easylineup.domain.usecases.ImportData
 import com.telen.easylineup.domain.usecases.ImportResult
+import com.telen.easylineup.domain.usecases.exceptions.NoCurrentTeamException
 import com.telen.easylineup.utils.UserPreferencesStore
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
@@ -42,6 +45,26 @@ object ImportFailure : LoginEvent()
 data class GetTeamSuccess(val team: Team) : LoginEvent()
 object GetTeamFailed : LoginEvent()
 
+/**
+ * The import flow's sheets and dialog, for the Activities that show them: kept here rather than
+ * in the Activity, a rotation neither loses them nor starts the import over.
+ *
+ * @property fileName the picked file's display name
+ * @property preview the parsed file waiting for the user's confirmation
+ * @property result what an import done wrote, until the user dismisses it
+ * @property failed the file can't be read, or importing it failed
+ */
+data class ImportUiState(
+    val fileName: String = "",
+    val preview: ExportBase? = null,
+    val result: ImportResult? = null,
+    val failed: Boolean = false
+)
+
+/**
+ * Reading and importing a file, for the Activities that show [importState], and for the settings,
+ * which hold the import in their own state and follow [events].
+ */
 class LoginViewModel(
     private val getTeamUseCase: GetTeam,
     private val importDataUseCase: ImportData,
@@ -51,6 +74,11 @@ class LoginViewModel(
 ) : ViewModel() {
     private val _events = Channel<LoginEvent>(Channel.BUFFERED)
     val events: Flow<LoginEvent> = _events.receiveAsFlow()
+
+    private val _importState = MutableStateFlow(ImportUiState())
+    val importState: StateFlow<ImportUiState> = _importState.asStateFlow()
+    private var fileOpened = false
+    private var importJob: Job? = null
 
     private val _importOverwriteExisting = MutableStateFlow(false)
 
@@ -70,6 +98,14 @@ class LoginViewModel(
         _importOverwriteExisting.value = checked
     }
 
+    /** [peekImportFile] for a file the app was opened on: once, whatever recreates the Activity. */
+    fun openImportFile(uri: Uri) {
+        if (!fileOpened) {
+            fileOpened = true
+            peekImportFile(uri)
+        }
+    }
+
     /**
      * Parses the picked file into an [ExportBase] preview - no database writes yet, so the
      * confirm sheet can show real counts before [confirmImport] actually applies them.
@@ -79,26 +115,52 @@ class LoginViewModel(
             runCatching {
                 withContext(dispatcherProvider.io()) { importFileReader.read(uri.toString()) }
             }
-                .onSuccess {
+                .onSuccess { exportBase ->
                     val displayName = importFileReader.queryDisplayName(uri.toString())
-                    _events.send(ImportPreviewReady(displayName, it))
+                    _importState.value = ImportUiState(displayName, preview = exportBase)
+                    _events.send(ImportPreviewReady(displayName, exportBase))
                 }
                 .onFailure {
                     Timber.e(it)
+                    _importState.update { state -> state.copy(failed = true) }
                     _events.send(ImportFailure)
                 }
         }
     }
 
+    /** Ignored while one is running: a second import would report nothing new. */
     fun confirmImport(exportBase: ExportBase, updateIfExists: Boolean) {
-        viewModelScope.launch {
+        if (importJob?.isActive == true) {
+            return
+        }
+        importJob = viewModelScope.launch {
             importDataUseCase(exportBase, updateIfExists)
-                .onSuccess { _events.send(ImportSuccessfulEvent(it)) }
+                .onSuccess { result ->
+                    _importState.update { it.copy(preview = null, result = result) }
+                    _events.send(ImportSuccessfulEvent(result))
+                }
                 .onFailure {
                     Timber.e(it)
+                    _importState.update { state -> state.copy(failed = true) }
                     _events.send(ImportFailure)
                 }
         }
+    }
+
+    fun onImportPreviewDismiss() {
+        _importState.update { it.copy(preview = null) }
+    }
+
+    /** Then says, through [events], whether there is a team to show or one to create. */
+    fun onImportResultDismiss() {
+        if (_importState.value.result != null) {
+            _importState.update { it.copy(result = null) }
+            getMainTeam()
+        }
+    }
+
+    fun onImportFailureDismiss() {
+        _importState.update { it.copy(failed = false) }
     }
 
     fun getMainTeam() {
@@ -106,7 +168,9 @@ class LoginViewModel(
             getTeamUseCase()
                 .onSuccess { _events.send(GetTeamSuccess(it)) }
                 .onFailure {
-                    Timber.e(it)
+                    if (it !is NoCurrentTeamException) {
+                        Timber.e(it)
+                    }
                     _events.send(GetTeamFailed)
                 }
         }

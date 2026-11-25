@@ -4,6 +4,7 @@
 
 package com.telen.easylineup.domain.usecases
 
+import com.telen.easylineup.domain.model.currentTeam
 import com.telen.easylineup.domain.model.export.ExportBase
 import com.telen.easylineup.domain.model.export.LineupExport
 import com.telen.easylineup.domain.model.export.PlayerExport
@@ -48,7 +49,13 @@ class ExportData(
             val teams: MutableList<TeamExport> = mutableListOf()
             val root = ExportBase(teams)
 
-            teamDao.getTeams().forEach { team ->
+            val allTeams = teamDao.getTeams()
+            val allTournaments = tournamentDao.getTournaments()
+            // A tournament no team has a lineup in belongs to none of them: the current team's
+            // part of the file holds it.
+            val emptyTournamentsHolder = allTeams.currentTeam() ?: allTeams.firstOrNull()
+
+            allTeams.forEach { team ->
                 val tournamentsExport: MutableList<TournamentExport> = mutableListOf()
                 val playersExport: MutableList<PlayerExport> = mutableListOf()
                 val teamExport = team.toTeamExport(playersExport, tournamentsExport)
@@ -65,13 +72,15 @@ class ExportData(
                     playersUuidMap[player.id] = player.hash
                 }
 
-                tournamentDao.getTournaments().forEach { tournament ->
+                allTournaments.forEach { tournament ->
                     val lineupsExport: MutableList<LineupExport> = mutableListOf()
                     val tournamentExport = tournament.toTournamentExport(lineupsExport)
 
                     val lineups =
                         lineupDao.getLineupsForTournament(tournament.id, team.id)
-                    if (lineups.isNotEmpty()) {
+                    val heldHere = team.id == emptyTournamentsHolder?.id &&
+                        !lineupDao.hasLineupsForTournament(tournament.id)
+                    if (lineups.isNotEmpty() || heldHere) {
                         tournamentsExport.add(tournamentExport)
                     }
 

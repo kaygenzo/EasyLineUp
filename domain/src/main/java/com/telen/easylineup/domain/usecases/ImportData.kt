@@ -10,6 +10,7 @@ import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerNumberOverlay
 import com.telen.easylineup.domain.model.Team
 import com.telen.easylineup.domain.model.Tournament
+import com.telen.easylineup.domain.model.clashesWith
 import com.telen.easylineup.domain.model.currentTeam
 import com.telen.easylineup.domain.model.export.ExportBase
 import com.telen.easylineup.domain.model.export.LineupExport
@@ -19,6 +20,7 @@ import com.telen.easylineup.domain.model.export.PlayerPositionExport
 import com.telen.easylineup.domain.model.export.TeamExport
 import com.telen.easylineup.domain.model.export.TournamentExport
 import com.telen.easylineup.domain.model.normalizeLicenseNumber
+import com.telen.easylineup.domain.model.sharesBattingSlotWith
 import com.telen.easylineup.domain.model.withName
 import com.telen.easylineup.domain.ports.DispatcherProvider
 import com.telen.easylineup.domain.ports.TransactionRunner
@@ -117,25 +119,21 @@ class ImportData(
                                 updateIfExists
                             )
 
-                            lineupExport.playerPositions.forEach {
-                                processPlayerFieldPosition(
-                                    it,
-                                    playerIdMap,
-                                    lineup.id,
-                                    result.playerPositions,
-                                    updateIfExists
-                                )
-                            }
+                            processPlayerFieldPositions(
+                                lineupExport.playerPositions,
+                                playerIdMap,
+                                lineup.id,
+                                result.playerPositions,
+                                updateIfExists
+                            )
 
-                            (lineupExport.playerNumberOverlays ?: listOf()).forEach {
-                                processPlayerNumberOverlays(
-                                    it,
-                                    playerIdMap,
-                                    lineup.id,
-                                    result.playerNumberOverlays,
-                                    updateIfExists
-                                )
-                            }
+                            processPlayerNumberOverlays(
+                                lineupExport.playerNumberOverlays,
+                                playerIdMap,
+                                lineup.id,
+                                result.playerNumberOverlays,
+                                updateIfExists
+                            )
                         }
                     }
                 }
@@ -312,50 +310,99 @@ class ImportData(
         return builder.toString()
     }
 
-    private suspend fun processPlayerFieldPosition(
-        export: PlayerPositionExport,
+    /**
+     * Writes a lineup's positions, and keeps the lineup playable: a position of the file and one
+     * of this device can't both stay when they put a player in two places, or two players in
+     * one. Overwriting, the file's stays and this device's goes; otherwise it is the other way
+     * round. A file that clashes with itself keeps its first.
+     */
+    private suspend fun processPlayerFieldPositions(
+        exports: List<PlayerPositionExport>,
         players: Map<String, Long>,
         lineupId: Long,
         counts: ImportCounts,
         updateIfExists: Boolean
     ) {
-        val p = PlayerFieldPosition(
-            0L, players[export.playerId] ?: 0L, lineupId,
-            export.position, export.x, export.y, export.order, export.flags, export.id
-        )
+        val imported = exports
+            .map { export ->
+                PlayerFieldPosition(
+                    0L, players[export.playerId] ?: 0L, lineupId,
+                    export.position, export.x, export.y, export.order, export.flags, export.id
+                )
+            }
+            .fold(emptyList<PlayerFieldPosition>()) { kept, position ->
+                if (kept.any { it.clashesWith(position) }) kept else kept + position
+            }
+        val importedHashes = imported.map { it.hash }.toSet()
+        val onlyHere = playerFieldPositionsDao.getAllPlayerFieldPositionsForLineup(lineupId)
+            .filter { it.hash !in importedHashes }
 
-        val positionDb = playerFieldPositionsDao.getPlayerFieldPositionByHash(export.id)
-        if (positionDb == null) {
-            counts.recordInsert()
-            playerFieldPositionsDao.insertPlayerFieldPosition(p)
-        } else if (updateIfExists) {
-            counts.recordUpdate()
-            playerFieldPositionsDao.updatePlayerFieldPosition(p.copy(id = positionDb.id))
+        if (updateIfExists) {
+            val replaced = onlyHere.filter { local ->
+                imported.any { it.clashesWith(local) || it.sharesBattingSlotWith(local) }
+            }
+            if (replaced.isNotEmpty()) {
+                playerFieldPositionsDao.deletePositions(replaced)
+            }
+        }
+        imported.forEach { position ->
+            val positionDb =
+                playerFieldPositionsDao.getPlayerFieldPositionByHash(position.hash.orEmpty())
+            if (positionDb != null) {
+                if (updateIfExists) {
+                    counts.recordUpdate()
+                    playerFieldPositionsDao.updatePlayerFieldPosition(
+                        position.copy(id = positionDb.id)
+                    )
+                }
+            } else if (updateIfExists || onlyHere.none {
+                    it.clashesWith(position) || it.sharesBattingSlotWith(position)
+                }
+            ) {
+                counts.recordInsert()
+                playerFieldPositionsDao.insertPlayerFieldPosition(position)
+            }
         }
     }
 
+    /** The same check for the per-lineup shirt numbers: a player has one per lineup. */
     private suspend fun processPlayerNumberOverlays(
-        export: PlayerNumberOverlayExport,
+        exports: List<PlayerNumberOverlayExport>,
         players: Map<String, Long>,
         lineupId: Long,
         counts: ImportCounts,
         updateIfExists: Boolean
     ) {
-        val p = PlayerNumberOverlay(
-            0L,
-            lineupId,
-            players[export.playerId] ?: 0L,
-            export.number,
-            export.id
-        )
+        val imported = exports
+            .map { export ->
+                PlayerNumberOverlay(
+                    0L, lineupId, players[export.playerId] ?: 0L, export.number, export.id
+                )
+            }
+            .distinctBy { it.playerId }
+        val importedHashes = imported.map { it.hash }.toSet()
+        val importedPlayers = imported.map { it.playerId }.toSet()
+        val onlyHere = playerNumberOverlayDao.getPlayersNumberOverlay(lineupId)
+            .filter { it.hash !in importedHashes && it.playerId in importedPlayers }
+        val playersOnlyHere = onlyHere.map { it.playerId }.toSet()
 
-        val overlayDb = playerNumberOverlayDao.getPlayerNumberOverlayByHash(export.id)
-        if (overlayDb == null) {
-            counts.recordInsert()
-            playerNumberOverlayDao.insertPlayerNumberOverlay(p)
-        } else if (updateIfExists) {
-            counts.recordUpdate()
-            playerNumberOverlayDao.updatePlayerNumberOverlay(p.copy(id = overlayDb.id))
+        if (updateIfExists && onlyHere.isNotEmpty()) {
+            playerNumberOverlayDao.deletePlayerNumberOverlays(onlyHere)
+        }
+        imported.forEach { overlay ->
+            val overlayDb =
+                playerNumberOverlayDao.getPlayerNumberOverlayByHash(overlay.hash.orEmpty())
+            if (overlayDb != null) {
+                if (updateIfExists) {
+                    counts.recordUpdate()
+                    playerNumberOverlayDao.updatePlayerNumberOverlay(
+                        overlay.copy(id = overlayDb.id)
+                    )
+                }
+            } else if (updateIfExists || overlay.playerId !in playersOnlyHere) {
+                counts.recordInsert()
+                playerNumberOverlayDao.insertPlayerNumberOverlay(overlay)
+            }
         }
     }
 }

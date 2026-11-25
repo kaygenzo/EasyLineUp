@@ -33,8 +33,4 @@ class LoginActivity : BaseImportActivity() {
             }
         }
     }
-
-    override fun onTeamCreated() {
-        launchHome()
-    }
 }

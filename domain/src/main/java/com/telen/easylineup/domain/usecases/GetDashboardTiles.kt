@@ -93,6 +93,6 @@ class GetDashboardTiles(
     }
 
     private fun getLastPlayerNumberResearch(): TileData {
-        return LastPlayerNumberResearchData()
+        return LastPlayerNumberResearchData
     }
 }

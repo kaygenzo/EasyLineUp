@@ -7,6 +7,7 @@ package com.telen.easylineup
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -76,7 +77,11 @@ class HomeActivity : BaseActivity() {
                             when (event) {
                                 UpdateCurrentTeamSuccess -> navController.startOverOnDashboard()
 
-                                else -> {}
+                                UpdateCurrentTeamFailure, SwapButtonFailure -> Toast.makeText(
+                                    this@HomeActivity,
+                                    R.string.error_team_swap_failed,
+                                    Toast.LENGTH_LONG
+                                ).show()
                             }
                         }
                 }
@@ -133,14 +138,12 @@ class HomeActivity : BaseActivity() {
                         teams = teams,
                         onDismiss = viewModel::onSwapTeamDismiss,
                         onTeamClick = { team ->
-                            analytics.onClick("click_team_swap_selection"
-                            )
+                            analytics.onClick("click_team_swap_selection")
                             viewModel.updateCurrentTeam(team)
                             viewModel.onSwapTeamDismiss()
                         },
                         onCreateTeamClick = {
-                            analytics.onClick("click_team_swap_create"
-                            )
+                            analytics.onClick("click_team_swap_create")
                             onCreateTeamClick()
                             viewModel.onSwapTeamDismiss()
                         }

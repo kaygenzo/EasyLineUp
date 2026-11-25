@@ -22,6 +22,7 @@ import com.telen.easylineup.domain.usecases.exceptions.TournamentNameEmptyExcept
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -91,6 +92,8 @@ class LineupEditionViewModel(
 
     private val _events = Channel<LineupEditionEvent>(Channel.BUFFERED)
     val events: Flow<LineupEditionEvent> = _events.receiveAsFlow()
+
+    private var saveJob: Job? = null
 
     init {
         observeTournaments().catch { Timber.e(it) }
@@ -170,10 +173,14 @@ class LineupEditionViewModel(
 
     fun onDiscardConfirm() = closeForm()
 
+    /** Ignored while a save is running: a second one would add the shirt numbers twice. */
     fun onSave() {
+        if (saveJob?.isActive == true) {
+            return
+        }
         val form = _uiState.value.form ?: return
         val updated = form.loaded.copy(name = form.name, tournamentId = form.tournament?.id ?: 0)
-        viewModelScope.launch {
+        saveJob = viewModelScope.launch {
             saveLineupChanges(updated, form.roster.players)
                 .onSuccess { closeForm() }
                 .onFailure { throwable ->

@@ -10,7 +10,7 @@ import java.util.regex.Pattern
 class IsEmailValid {
     operator fun invoke(email: String?): Boolean {
         return email.takeIf { !it.isNullOrEmpty() }?.let {
-            val expression = "^[\\w\\.-]+@([\\w\\-]+\\.)+[A-Z]{2,4}$"
+            val expression = "^[\\w.%+'-]+@([\\w-]+\\.)+[A-Z]{2,63}$"
             val pattern = Pattern.compile(expression, Pattern.CASE_INSENSITIVE)
             val matcher: Matcher = pattern.matcher(it)
             matcher.matches()

@@ -12,6 +12,7 @@ import com.telen.easylineup.domain.ports.ImportFileReader
 import com.telen.easylineup.domain.usecases.GetTeam
 import com.telen.easylineup.domain.usecases.ImportData
 import com.telen.easylineup.domain.usecases.ImportResult
+import com.telen.easylineup.domain.usecases.exceptions.NoCurrentTeamException
 import com.telen.easylineup.testDispatcherProvider
 import com.telen.easylineup.utils.UserPreferences
 import com.telen.easylineup.utils.UserPreferencesStore
@@ -195,5 +196,73 @@ internal class LoginViewModelTest {
 
         assertTrue(events == listOf(GetTeamFailed))
         job.cancel()
+    }
+
+    private fun stubFile(exportBase: ExportBase) {
+        Mockito.`when`(importFileReader.read(uri.toString())).thenReturn(exportBase)
+        Mockito.`when`(importFileReader.queryDisplayName(uri.toString())).thenReturn("export.zip")
+    }
+
+    @Test
+    fun shouldHoldThePreviewUntilItIsDismissed() = runTest {
+        val exportBase = ExportBase(teams = emptyList())
+        stubFile(exportBase)
+
+        viewModel.peekImportFile(uri)
+        advanceUntilIdle()
+        assertEquals(
+            ImportUiState(fileName = "export.zip", preview = exportBase),
+            viewModel.importState.value
+        )
+
+        viewModel.onImportPreviewDismiss()
+        assertEquals(null, viewModel.importState.value.preview)
+    }
+
+    @Test
+    fun shouldReadTheOpenedFileOnceWhenTheActivityIsRecreated() = runTest {
+        stubFile(ExportBase(teams = emptyList()))
+
+        viewModel.openImportFile(uri)
+        viewModel.openImportFile(uri)
+        advanceUntilIdle()
+
+        Mockito.verify(importFileReader, Mockito.times(1)).read(uri.toString())
+    }
+
+    @Test
+    fun shouldReplaceThePreviewByTheResultThenLookForTheTeamOnce() = runTest {
+        val exportBase = ExportBase(teams = emptyList())
+        val result = ImportResult()
+        stubFile(exportBase)
+        runBlocking {
+            Mockito.`when`(importDataUseCase(exportBase, true)).thenReturn(Result.success(result))
+            Mockito.`when`(getTeamUseCase()).thenReturn(Result.failure(NoCurrentTeamException()))
+        }
+        viewModel.peekImportFile(uri)
+
+        viewModel.confirmImport(exportBase, true)
+        advanceUntilIdle()
+        assertEquals(null, viewModel.importState.value.preview)
+        assertEquals(result, viewModel.importState.value.result)
+
+        viewModel.onImportResultDismiss()
+        viewModel.onImportResultDismiss()
+        advanceUntilIdle()
+        assertEquals(null, viewModel.importState.value.result)
+        runBlocking { Mockito.verify(getTeamUseCase, Mockito.times(1))() }
+    }
+
+    @Test
+    fun shouldShowAFailureUntilItIsDismissed() = runTest {
+        Mockito.`when`(importFileReader.read(uri.toString()))
+            .thenThrow(IllegalArgumentException("Cannot open uri"))
+
+        viewModel.peekImportFile(uri)
+        advanceUntilIdle()
+        assertTrue(viewModel.importState.value.failed)
+
+        viewModel.onImportFailureDismiss()
+        assertFalse(viewModel.importState.value.failed)
     }
 }

@@ -78,6 +78,11 @@ internal class ImportDataTests {
         // No team on the device unless a test says otherwise: the import then picks a current one.
         Mockito.lenient().`when`(teamDao.getTeams()).thenReturn(emptyList())
         Mockito.lenient().`when`(tournamentDao.getTournaments()).thenReturn(emptyList())
+        Mockito.lenient()
+            .`when`(playerFieldPositionsDao.getAllPlayerFieldPositionsForLineup(any()))
+            .thenReturn(emptyList())
+        Mockito.lenient().`when`(playerNumberOverlayDao.getPlayersNumberOverlay(any()))
+            .thenReturn(emptyList())
 
         val playerExport = PlayerExport(
             id = playerHash,
@@ -564,5 +569,125 @@ internal class ImportDataTests {
         val captor = argumentCaptor<Player>()
         Mockito.verify(playerDao).updatePlayer(captor.capture())
         assertEquals(null, captor.firstValue.image)
+    }
+
+    /** A position only this device has in the imported lineup, 4. */
+    private suspend fun mockLocalPosition(
+        playerId: Long,
+        position: Int,
+        order: Int
+    ): PlayerFieldPosition {
+        val local = PlayerFieldPosition(
+            id = 50L,
+            playerId = playerId,
+            lineupId = 4L,
+            position = position,
+            order = order,
+            hash = "only-here"
+        )
+        Mockito.`when`(playerFieldPositionsDao.getAllPlayerFieldPositionsForLineup(4L))
+            .thenReturn(listOf(local))
+        return local
+    }
+
+    // The file's only position: player 2, on position 1, batting first.
+
+    @Test
+    fun shouldReplaceALocalPlayerOnTheSamePositionWhenOverwriting() = runTest {
+        mockAllFound()
+        mockAllUpdatesSucceed()
+        val local = mockLocalPosition(playerId = 9L, position = 1, order = 5)
+
+        assertTrue(importData(exportBase, updateIfExists = true).isSuccess)
+
+        Mockito.verify(playerFieldPositionsDao).deletePositions(listOf(local))
+    }
+
+    @Test
+    fun shouldReplaceTheSamePlayerElsewhereWhenOverwriting() = runTest {
+        mockAllFound()
+        mockAllUpdatesSucceed()
+        val local = mockLocalPosition(playerId = 2L, position = 7, order = 5)
+
+        assertTrue(importData(exportBase, updateIfExists = true).isSuccess)
+
+        Mockito.verify(playerFieldPositionsDao).deletePositions(listOf(local))
+    }
+
+    @Test
+    fun shouldReplaceALocalPlayerBattingAtTheSamePlaceWhenOverwriting() = runTest {
+        mockAllFound()
+        mockAllUpdatesSucceed()
+        val local = mockLocalPosition(playerId = 9L, position = 7, order = 1)
+
+        assertTrue(importData(exportBase, updateIfExists = true).isSuccess)
+
+        Mockito.verify(playerFieldPositionsDao).deletePositions(listOf(local))
+    }
+
+    @Test
+    fun shouldKeepALocalPositionThatClashesWithNothingWhenOverwriting() = runTest {
+        mockAllFound()
+        mockAllUpdatesSucceed()
+        mockLocalPosition(playerId = 9L, position = 7, order = 5)
+
+        assertTrue(importData(exportBase, updateIfExists = true).isSuccess)
+
+        Mockito.verify(playerFieldPositionsDao, Mockito.never()).deletePositions(any())
+    }
+
+    @Test
+    fun shouldKeepTheLocalPlayerOnTheSamePositionWhenNotOverwriting() = runTest {
+        mockAllFound()
+        Mockito.`when`(playerFieldPositionsDao.getPlayerFieldPositionByHash(positionHash))
+            .thenReturn(null)
+        mockLocalPosition(playerId = 9L, position = 1, order = 5)
+
+        assertTrue(importData(exportBase, updateIfExists = false).isSuccess)
+
+        Mockito.verify(playerFieldPositionsDao, Mockito.never()).insertPlayerFieldPosition(any())
+        Mockito.verify(playerFieldPositionsDao, Mockito.never()).deletePositions(any())
+    }
+
+    @Test
+    fun shouldKeepTheFirstOfTwoPositionsTheFileItselfClashesOn() = runTest {
+        mockAllNotFound()
+        mockAllInsertsSucceed()
+        val team = exportBase.teams.single()
+        val tournament = team.tournaments.single()
+        val lineup = tournament.lineups.single()
+        val twice = lineup.playerPositions.single().copy(id = "again", position = 7)
+        val clashing = ExportBase(
+            listOf(
+                team.copy(
+                    tournaments = listOf(
+                        tournament.copy(
+                            lineups = listOf(
+                                lineup.copy(playerPositions = lineup.playerPositions + twice)
+                            )
+                        )
+                    )
+                )
+            )
+        )
+
+        assertTrue(importData(clashing, updateIfExists = false).isSuccess)
+
+        val captor = argumentCaptor<PlayerFieldPosition>()
+        Mockito.verify(playerFieldPositionsDao).insertPlayerFieldPosition(captor.capture())
+        assertEquals(positionHash, captor.firstValue.hash)
+    }
+
+    @Test
+    fun shouldReplaceAPlayersOtherNumberInTheLineupWhenOverwriting() = runTest {
+        mockAllFound()
+        mockAllUpdatesSucceed()
+        val local = PlayerNumberOverlay(60L, 4L, 2L, 12, "only-here")
+        Mockito.`when`(playerNumberOverlayDao.getPlayersNumberOverlay(4L))
+            .thenReturn(listOf(local))
+
+        assertTrue(importData(exportBase, updateIfExists = true).isSuccess)
+
+        Mockito.verify(playerNumberOverlayDao).deletePlayerNumberOverlays(listOf(local))
     }
 }

@@ -21,7 +21,7 @@ const val KEY_LINEUP_TOURNAMENT_NAME = 6
  * @property eventTimeInMillis when this lineup is for, 0 if never set
  * @property tournamentName null when the lineup has no tournament attached
  */
-class LastLineupData(
+data class LastLineupData(
     val lineupId: Long,
     val name: String,
     val strategy: TeamStrategy,

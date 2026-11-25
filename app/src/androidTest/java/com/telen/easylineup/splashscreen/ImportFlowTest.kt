@@ -10,6 +10,8 @@ import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -24,6 +26,7 @@ import com.telen.easylineup.export.json.exportJson
 import com.telen.easylineup.export.json.toJson
 import com.telen.easylineup.team.createTeam.TeamCreationActivity
 import com.telen.easylineup.testing.ActivityTestUtils
+import com.telen.easylineup.testing.OrientationTestUtils
 import com.telen.easylineup.testing.SeedDatabaseRule
 import com.telen.easylineup.testing.TestFixtures
 import com.telen.easylineup.testing.inject
@@ -80,11 +83,10 @@ class ImportFlowTest {
     private fun file(content: String) =
         File(context.cacheDir, "import_flow.elu").apply { writeText(content) }
 
-    private fun open(file: File) {
+    private fun open(file: File): ActivityScenario<ImportDataActivity> =
         ActivityScenario.launch<ImportDataActivity>(
             Intent(context, ImportDataActivity::class.java).setData(Uri.fromFile(file))
         )
-    }
 
     private fun confirmImport() {
         composeTestRule.waitForText(string(R.string.import_confirm_title))
@@ -159,5 +161,63 @@ class ImportFlowTest {
 
         composeTestRule.waitForText(string(R.string.settings_import_error_title))
         assertTrue(runBlocking { teams.getTeams() }.isEmpty())
+    }
+
+    @Test
+    fun recreatingTheActivityKeepsTheConfirmationThenTheResult() {
+        val file = exportToFile()
+        val scenario = open(file)
+        composeTestRule.waitForText(string(R.string.import_confirm_title))
+
+        scenario.recreate()
+        composeTestRule.waitForText(string(R.string.import_confirm_title))
+        composeTestRule.onNodeWithText(string(R.string.import_confirm_action))
+            .performScrollTo()
+            .performClick()
+        composeTestRule.waitForText(string(R.string.import_success_title))
+
+        scenario.recreate()
+        composeTestRule.waitForText(string(R.string.import_success_title))
+        composeTestRule.onNodeWithText(string(R.string.generic_done)).performClick()
+        ActivityTestUtils.waitForResumed(HomeActivity::class.java)
+    }
+
+    @Test
+    fun cancellingAfterARotationDoesNotOpenTheImportAgain() {
+        val file = exportToFile()
+        val splash = ActivityScenario.launch<SplashScreenActivity>(
+            Intent(context, SplashScreenActivity::class.java).setData(Uri.fromFile(file))
+        )
+        composeTestRule.waitForText(string(R.string.import_confirm_title))
+
+        OrientationTestUtils.rotateToLandscape()
+        composeTestRule.waitForText(string(R.string.import_confirm_title))
+        composeTestRule.onNodeWithText(string(R.string.cancel_button))
+            .performScrollTo()
+            .performClick()
+
+        try {
+            composeTestRule.waitUntil(10_000) { splash.state == Lifecycle.State.DESTROYED }
+        } finally {
+            OrientationTestUtils.rotateToPortrait()
+        }
+    }
+
+    @Test
+    fun importingOverAnOpenHomeGoesBackToItInsteadOfOpeningASecondOne() {
+        val file = exportToFile()
+        ActivityTestUtils.launch(context, HomeActivity::class.java)
+        ActivityTestUtils.waitForResumed(HomeActivity::class.java)
+
+        // Not ActivityScenario, which would clear the task and Home with it.
+        context.startActivity(
+            Intent(context, SplashScreenActivity::class.java)
+                .setData(Uri.fromFile(file))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        )
+        confirmImport()
+
+        ActivityTestUtils.waitForResumed(HomeActivity::class.java)
+        assertEquals(1, ActivityTestUtils.count(HomeActivity::class.java))
     }
 }

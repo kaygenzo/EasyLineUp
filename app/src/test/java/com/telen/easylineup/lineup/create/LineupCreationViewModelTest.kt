@@ -679,4 +679,31 @@ internal class LineupCreationViewModelTest {
     private companion object {
         const val NOW = 1_760_000_000_000L
     }
+
+    @Test
+    fun shouldCreateTheLineupOnceOnADoubleTap() = runTest {
+        runBlocking {
+            Mockito.`when`(createLineup(any(), any())).thenReturn(Result.success(Lineup(id = 3L)))
+        }
+
+        viewModel.onSaveClick()
+        viewModel.onSaveClick()
+        advanceUntilIdle()
+
+        runBlocking { Mockito.verify(createLineup, Mockito.times(1))(any(), any()) }
+    }
+
+    @Test
+    fun shouldSaveAgainAfterAFailure() = runTest {
+        runBlocking {
+            Mockito.`when`(createLineup(any(), any()))
+                .thenReturn(Result.failure(LineupNameEmptyException()))
+        }
+
+        viewModel.onSaveClick()
+        viewModel.onSaveClick()
+        advanceUntilIdle()
+
+        runBlocking { Mockito.verify(createLineup, Mockito.times(2))(any(), any()) }
+    }
 }

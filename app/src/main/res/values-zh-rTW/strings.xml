@@ -198,6 +198,7 @@
     <string name="error_tournament_save_failed">無法建立賽事，請再試一次。</string>
     <string name="error_player_save_failed">無法儲存球員，請再試一次。</string>
     <string name="error_image_copy_failed">無法加入這張照片，請換一張再試。</string>
+    <string name="error_team_swap_failed">無法切換球隊，請再試一次。</string>
     <string name="error_team_save_failed">無法儲存球隊，請再試一次。</string>
     <string name="error_delete_all_data_failed">無法刪除資料。沒有刪除任何內容，請再試一次。</string>
     <string name="load_failed_title">無法載入資料</string>

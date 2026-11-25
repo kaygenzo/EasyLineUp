@@ -23,10 +23,11 @@ import com.telen.easylineup.domain.usecases.CreateDashboardTiles
 import com.telen.easylineup.domain.usecases.GetDashboardTiles
 import com.telen.easylineup.domain.usecases.GetShirtNumberHistory
 import com.telen.easylineup.domain.usecases.GetTeam
-import com.telen.easylineup.domain.usecases.ObserveTeams
+import com.telen.easylineup.domain.usecases.ObserveDashboardTiles
 import com.telen.easylineup.testDispatcherProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -85,6 +86,11 @@ internal class DashboardViewModelTest {
         // stubbed - before construction.
         Dispatchers.setMain(UnconfinedTestDispatcher())
         Mockito.lenient().`when`(teamRepository.observeTeams()).thenReturn(teamsProcessor)
+        Mockito.lenient().`when`(playerRepository.observePlayers(Mockito.anyLong()))
+            .thenReturn(flowOf(emptyList()))
+        Mockito.lenient()
+            .`when`(lineupRepository.observeAllTournamentsWithLineups(Mockito.anyLong()))
+            .thenReturn(flowOf(emptyList()))
 
         runBlocking {
             // lenient: each test only exercises one of these sub-ports
@@ -96,16 +102,20 @@ internal class DashboardViewModelTest {
         val getTeam = GetTeam(teamRepository, dispatcherProvider)
 
         viewModel = DashboardViewModel(
-            observeTeams = ObserveTeams(teamRepository),
-            getDashboardTilesUseCase = GetDashboardTiles(
+            observeDashboardTiles = ObserveDashboardTiles(
+                teamRepository,
                 playerRepository,
                 lineupRepository,
-                playerFieldPositionRepository,
-                tilesRepository,
-                tournamentRepository,
-                getTeam,
-                CreateDashboardTiles(tilesRepository, dispatcherProvider),
-                dispatcherProvider
+                GetDashboardTiles(
+                    playerRepository,
+                    lineupRepository,
+                    playerFieldPositionRepository,
+                    tilesRepository,
+                    tournamentRepository,
+                    getTeam,
+                    CreateDashboardTiles(tilesRepository, dispatcherProvider),
+                    dispatcherProvider
+                )
             ),
             getShirtNumberHistoryUseCase = GetShirtNumberHistory(
                 playerRepository,

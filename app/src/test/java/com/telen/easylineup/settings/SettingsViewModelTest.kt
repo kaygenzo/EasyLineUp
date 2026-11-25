@@ -260,16 +260,37 @@ internal class SettingsViewModelTest {
         job.cancel()
     }
 
+    /** As after Android killed the app behind the folder picker: the preview is gone. */
     @Test
-    fun shouldDoNothingWhenExportDataIsCalledWithoutAPreview() = runTest(testDispatcher) {
+    fun shouldReadTheDataAgainWhenThePreviewIsGone() = runTest(testDispatcher) {
+        val exportBase = ExportBase(emptyList())
+        runBlocking { Mockito.`when`(exportDataUseCase()).thenReturn(Result.success(exportBase)) }
+        Mockito.`when`(generateExportFileName()).thenReturn("export.zip")
+        Mockito.`when`(exportFileWriter.write(any(), any(), any()))
+            .thenReturn(WrittenExportFile(fileName = "export.zip", folderName = "Documents"))
         val events = mutableListOf<SettingsEvent>()
         val job = launch { viewModel.events.collect { events.add(it) } }
 
-        val dirUri = Mockito.mock(Uri::class.java)
-        viewModel.exportData(dirUri)
+        viewModel.exportData(Mockito.mock(Uri::class.java))
         advanceUntilIdle()
 
-        assertTrue(events.isEmpty())
+        assertEquals(listOf(ExportSucceeded), events)
+        assertEquals("export.zip", viewModel.uiState.value.exportSuccess?.fileName)
+        job.cancel()
+    }
+
+    @Test
+    fun shouldReportAFailureToReadTheDataAgain() = runTest(testDispatcher) {
+        runBlocking {
+            Mockito.`when`(exportDataUseCase()).thenReturn(Result.failure(Exception("db error")))
+        }
+        val events = mutableListOf<SettingsEvent>()
+        val job = launch { viewModel.events.collect { events.add(it) } }
+
+        viewModel.exportData(Mockito.mock(Uri::class.java))
+        advanceUntilIdle()
+
+        assertEquals(listOf(ExportFailed), events)
         job.cancel()
     }
 

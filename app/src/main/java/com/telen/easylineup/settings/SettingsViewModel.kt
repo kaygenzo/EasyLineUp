@@ -19,6 +19,7 @@ import com.telen.easylineup.domain.usecases.DeleteAllData
 import com.telen.easylineup.domain.usecases.ExportData
 import com.telen.easylineup.domain.usecases.GenerateExportFileName
 import com.telen.easylineup.domain.usecases.ImportResult
+import com.telen.easylineup.domain.usecases.runCatchingCancellable
 import com.telen.easylineup.utils.UserPreferencesStore
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -154,16 +155,20 @@ class SettingsViewModel(
 
     /**
      * Writes the already-fetched export preview to the chosen folder - doesn't re-walk the
-     * database, so what gets written matches exactly what the confirm sheet promised.
+     * database, so what gets written matches exactly what the confirm sheet promised. The preview
+     * is gone if Android killed the app behind the folder picker: the data is read again then.
      */
     fun exportData(dirUri: Uri) {
-        val exportBase = _uiState.value.exportPreview ?: return
+        val preview = _uiState.value.exportPreview
         _uiState.update { it.copy(exportPreview = null) }
         viewModelScope.launch {
-            runCatching {
-                withContext(dispatcherProvider.io()) { writeExportFile(exportBase, dirUri) }
+            runCatchingCancellable {
+                val exportBase = preview ?: exportDataUseCase().getOrThrow()
+                exportBase to withContext(dispatcherProvider.io()) {
+                    writeExportFile(exportBase, dirUri)
+                }
             }
-                .onSuccess { written ->
+                .onSuccess { (exportBase, written) ->
                     _uiState.update {
                         it.copy(
                             exportSuccess = ExportDataEventSuccess(

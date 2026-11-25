@@ -4,6 +4,7 @@
 
 package com.telen.easylineup.domain.model
 
+import com.telen.easylineup.domain.Constants
 import com.telen.easylineup.domain.model.export.PlayerPositionExport
 import java.util.UUID
 
@@ -46,3 +47,17 @@ fun PlayerFieldPosition.toPlayerFieldPositionsExport(playerUuid: String?): Playe
         order
     )
 }
+
+/**
+ * Whether these two can't both be in one lineup: the same player twice, or two players on the
+ * same position. The bench is no such position: it holds as many as needed.
+ */
+fun PlayerFieldPosition.clashesWith(other: PlayerFieldPosition): Boolean {
+    val bench = setOf(FieldPosition.OLD_SUBSTITUTE.id, FieldPosition.SUBSTITUTE.id)
+    val samePosition = position == other.position && position >= 0 && position !in bench
+    return playerId == other.playerId || samePosition
+}
+
+/** Whether these two bat at the same place; those who don't bat share no place. */
+fun PlayerFieldPosition.sharesBattingSlotWith(other: PlayerFieldPosition): Boolean =
+    order == other.order && order in 1 until Constants.SUBSTITUTE_ORDER_VALUE

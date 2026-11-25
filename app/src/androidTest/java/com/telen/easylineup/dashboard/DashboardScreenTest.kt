@@ -15,12 +15,15 @@ import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.telen.easylineup.HomeActivity
 import com.telen.easylineup.R
+import com.telen.easylineup.domain.ports.repository.PlayerRepository
 import com.telen.easylineup.testing.OrientationTestUtils
 import com.telen.easylineup.testing.SeedDatabaseRule
 import com.telen.easylineup.testing.TestFixtures
+import com.telen.easylineup.testing.inject
 import com.telen.easylineup.testing.pressBack
 import com.telen.easylineup.testing.string
 import com.telen.easylineup.testing.waitForText
+import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -38,6 +41,8 @@ class DashboardScreenTest {
 
     @get:Rule(order = 1)
     val composeTestRule = createAndroidComposeRule<HomeActivity>()
+
+    private val players: PlayerRepository by inject()
 
     @Before
     fun waitForInitialLoad() {
@@ -139,5 +144,16 @@ class DashboardScreenTest {
 
         OrientationTestUtils.rotateToPortrait()
         composeTestRule.waitForIdle()
+    }
+
+    @Test
+    fun aPlayerDeletedElsewhereLeavesTheDashboard() {
+        composeTestRule.waitForText("12")
+
+        runBlocking {
+            players.deletePlayer(players.getPlayerById(seedRule.fixture.playerIds.last()))
+        }
+
+        composeTestRule.waitForText("11")
     }
 }

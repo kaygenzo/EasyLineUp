@@ -30,6 +30,7 @@ import java.io.Serializable
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -124,6 +125,9 @@ class LineupCreationViewModel(
 
     /** Read once: saving below overwrites it before the team and roster finish loading. */
     private val restoredDraft: LineupCreationDraft? = savedStateHandle[KEY_DRAFT]
+
+    private var addTournamentJob: Job? = null
+    private var saveStarted = false
 
     init {
         restoredDraft?.let { draft ->
@@ -285,7 +289,11 @@ class LineupCreationViewModel(
         _uiState.update { it.copy(newTournamentAddress = address) }
     }
 
+    /** Ignored while one is being added: the second would be refused, its name just taken. */
     fun onAddNewTournament() {
+        if (addTournamentJob?.isActive == true) {
+            return
+        }
         val current = _uiState.value
         // createdAt is a placeholder - SaveTournament stamps the real insertion time itself.
         val tournament = Tournament(
@@ -295,7 +303,7 @@ class LineupCreationViewModel(
             endTime = current.newTournamentEndTime,
             address = current.newTournamentAddress.takeIf { it.isNotBlank() }
         )
-        viewModelScope.launch {
+        addTournamentJob = viewModelScope.launch {
             saveTournament(tournament)
                 .onSuccess { savedTournament ->
                     _uiState.update {
@@ -346,7 +354,12 @@ class LineupCreationViewModel(
         _uiState.update { it.copy(showDiscardSheet = false) }
     }
 
+    /** Ignored once a save is running or done: a second tap would create the lineup twice. */
     fun onSaveClick() {
+        if (saveStarted) {
+            return
+        }
+        saveStarted = true
         val current = _uiState.value
         val lineup = Lineup(
             name = current.name,
@@ -359,6 +372,7 @@ class LineupCreationViewModel(
             createLineup(lineup, current.roster.players)
                 .onSuccess { _events.send(LineupSaved(it.id)) }
                 .onFailure {
+                    saveStarted = false
                     when (it) {
                         is LineupNameEmptyException ->
                             _uiState.update { state -> state.copy(nameError = true) }

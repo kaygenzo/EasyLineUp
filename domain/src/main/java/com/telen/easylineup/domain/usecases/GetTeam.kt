@@ -8,6 +8,7 @@ import com.telen.easylineup.domain.model.Team
 import com.telen.easylineup.domain.model.currentTeam
 import com.telen.easylineup.domain.ports.DispatcherProvider
 import com.telen.easylineup.domain.ports.repository.TeamRepository
+import com.telen.easylineup.domain.usecases.exceptions.NoCurrentTeamException
 import kotlinx.coroutines.withContext
 
 class GetTeam(
@@ -16,7 +17,7 @@ class GetTeam(
 ) {
     suspend operator fun invoke(): Result<Team> = runCatchingCancellable {
         withContext(dispatcherProvider.io()) {
-            dao.getTeams().currentTeam() ?: throw NoSuchElementException("No current team")
+            dao.getTeams().currentTeam() ?: throw NoCurrentTeamException()
         }
     }
 }

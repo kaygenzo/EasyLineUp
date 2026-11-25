@@ -288,6 +288,7 @@
     <string name="error_player_save_failed">Couldn\'t save the player. Please try again.</string>
     <string name="error_image_copy_failed">Couldn\'t add this photo. Please try
         another one.</string>
+    <string name="error_team_swap_failed">Couldn\'t switch team. Please try again.</string>
     <string name="error_team_save_failed">Couldn\'t save the team. Please try again.</string>
     <string name="error_delete_all_data_failed">Couldn\'t delete the data. Nothing was deleted,
         please try again.</string>
