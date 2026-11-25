@@ -238,9 +238,6 @@
     <string name="import_confirm_overwrite_label">Overwrite existing</string>
     <string name="import_confirm_overwrite_sub">Matching teams and players already on this
         device get replaced instead of skipped</string>
-    <string name="import_confirm_footnote">This confirmation now appears whichever way you got
-        here — tapping \"Import data\" in Settings, or opening a .zip file directly — so this
-        choice is never made for you silently.</string>
     <string name="import_confirm_action">Import</string>
     <string name="import_success_title">Import complete</string>
 

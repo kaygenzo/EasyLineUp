@@ -192,9 +192,6 @@
     <string name="import_confirm_overwrite_label">Suprascrie datele existente</string>
     <string name="import_confirm_overwrite_sub">Echipele și jucătorii aflați deja pe acest
         dispozitiv sunt înlocuiți în loc să fie ignorați</string>
-    <string name="import_confirm_footnote">Această confirmare apare indiferent cum ai ajuns aici —
-        atingând \"Importă date\" în Setări sau deschizând direct un fișier .zip —, așa că această
-        alegere nu se face niciodată pe tăcute în locul tău.</string>
     <string name="import_confirm_action">Importă</string>
     <string name="import_success_title">Import finalizat</string>
     <string name="welcome_headline">Conduci\nbanca de rezerve\ndin buzunar.</string>

@@ -189,9 +189,6 @@
     <string name="import_confirm_overwrite_label">Bestaande overschrijven</string>
     <string name="import_confirm_overwrite_sub">Teams en spelers die al op dit apparaat staan,
         worden vervangen in plaats van overgeslagen</string>
-    <string name="import_confirm_footnote">Deze bevestiging verschijnt hoe je hier ook bent gekomen
-        — via \"Gegevens importeren\" in Instellingen of door een .zip-bestand direct te openen —
-        zodat deze keuze nooit stilletjes voor je wordt gemaakt.</string>
     <string name="import_confirm_action">Importeren</string>
     <string name="import_success_title">Import voltooid</string>
     <string name="welcome_headline">Leid de\ndugout vanuit\nje broekzak.</string>

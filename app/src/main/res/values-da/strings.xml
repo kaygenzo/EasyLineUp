@@ -189,9 +189,6 @@
     <string name="import_confirm_overwrite_label">Overskriv eksisterende</string>
     <string name="import_confirm_overwrite_sub">Hold og spillere, der allerede findes på enheden,
         erstattes i stedet for at blive sprunget over</string>
-    <string name="import_confirm_footnote">Denne bekræftelse vises, uanset hvordan du kom hertil —
-        via \"Importér data\" i Indstillinger eller ved at åbne en .zip-fil direkte — så valget
-        aldrig træffes stille og roligt for dig.</string>
     <string name="import_confirm_action">Importér</string>
     <string name="import_success_title">Import fuldført</string>
     <string name="welcome_headline">Styr\nbænken fra\nlommen.</string>

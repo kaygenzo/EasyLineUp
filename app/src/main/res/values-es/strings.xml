@@ -195,9 +195,6 @@
     <string name="import_confirm_overwrite_label">Sobrescribir lo existente</string>
     <string name="import_confirm_overwrite_sub">Los equipos y jugadores que ya estén en este
         dispositivo se reemplazan en lugar de omitirse</string>
-    <string name="import_confirm_footnote">Esta confirmación aparece llegues por donde llegues:
-        pulsando \"Importar datos\" en Ajustes o abriendo directamente un archivo .zip, así que
-        nunca se decide por ti sin avisar.</string>
     <string name="import_confirm_action">Importar</string>
     <string name="import_success_title">Importación completada</string>
     <string name="welcome_headline">Dirige el\ndugout desde\ntu bolsillo.</string>

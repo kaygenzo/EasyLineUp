@@ -167,7 +167,6 @@
     <string name="import_confirm_title">このファイルを読み込みますか?</string>
     <string name="import_confirm_overwrite_label">既存のデータを上書き</string>
     <string name="import_confirm_overwrite_sub">この端末にすでにある同じチームや選手を、スキップせずに置き換えます</string>
-    <string name="import_confirm_footnote">設定の「データを読み込む」から来ても、.zipファイルを直接開いても、この確認は必ず表示されます。勝手に決められることはありません。</string>
     <string name="import_confirm_action">読み込む</string>
     <string name="import_success_title">読み込み完了</string>
     <string name="welcome_headline">ダッグアウトを\nポケットの中に。</string>

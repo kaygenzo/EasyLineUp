@@ -198,9 +198,6 @@
     <string name="import_confirm_overwrite_label">Sovrascrivi esistenti</string>
     <string name="import_confirm_overwrite_sub">Le squadre e i giocatori già presenti su questo
         dispositivo vengono sostituiti invece che ignorati</string>
-    <string name="import_confirm_footnote">Questa conferma compare in ogni caso — toccando \"Importa
-        dati\" nelle Impostazioni o aprendo direttamente un file .zip — così questa scelta non viene
-        mai fatta al posto tuo senza avvisarti.</string>
     <string name="import_confirm_action">Importa</string>
     <string name="import_success_title">Importazione completata</string>
     <string name="welcome_headline">Gestisci il\ndugout dalla\ntua tasca.</string>

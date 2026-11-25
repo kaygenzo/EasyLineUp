@@ -200,9 +200,6 @@
     <string name="import_confirm_overwrite_label">Perrašyti esamus</string>
     <string name="import_confirm_overwrite_sub">Šiame įrenginyje jau esančios komandos ir žaidėjai
         pakeičiami, o ne praleidžiami</string>
-    <string name="import_confirm_footnote">Šis patvirtinimas rodomas, kad ir kaip čia patekote —
-        paspaudę „Importuoti duomenis“ nustatymuose ar tiesiogiai atidarę .zip failą — todėl šis
-        pasirinkimas niekada nepadaromas už jus tyliai.</string>
     <string name="import_confirm_action">Importuoti</string>
     <string name="import_success_title">Importavimas baigtas</string>
     <string name="welcome_headline">Valdykite\nsuolą tiesiai\niš kišenės.</string>

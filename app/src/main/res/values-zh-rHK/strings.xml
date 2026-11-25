@@ -167,8 +167,6 @@
     <string name="import_confirm_title">匯入這個檔案?</string>
     <string name="import_confirm_overwrite_label">覆寫現有資料</string>
     <string name="import_confirm_overwrite_sub">此裝置上已有的相同球隊和球員會被取代,而不是略過</string>
-    <string name="import_confirm_footnote">無論你是從設定中的「匯入資料」進入,還是直接開啟 .zip
-        檔案,都會顯示此確認,因此不會在你不知情時替你做決定。</string>
     <string name="import_confirm_action">匯入</string>
     <string name="import_success_title">匯入完成</string>
     <string name="welcome_headline">把球員席\n裝進口袋。</string>

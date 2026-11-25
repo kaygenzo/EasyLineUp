@@ -370,12 +370,7 @@ fun ImportConfirmSheet(
                 checked = overwriteExisting,
                 onCheckedChange = onOverwriteChanged
             )
-            Text(
-                text = stringResource(R.string.import_confirm_footnote),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.footnote,
-                modifier = Modifier.padding(top = 10.dp, bottom = 18.dp)
-            )
+            Spacer(modifier = Modifier.height(18.dp))
             SheetButtonRow(
                 cancelLabel = stringResource(R.string.cancel_button),
                 confirmLabel = stringResource(R.string.import_confirm_action),

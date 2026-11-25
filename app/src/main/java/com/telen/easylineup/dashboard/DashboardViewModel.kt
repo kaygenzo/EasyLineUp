@@ -12,6 +12,7 @@ import androidx.lifecycle.viewModelScope
 import com.telen.easylineup.domain.model.DashboardTile
 import com.telen.easylineup.domain.model.ShirtNumberEntry
 import com.telen.easylineup.domain.model.TeamType
+import com.telen.easylineup.domain.model.shirtNumberDigits
 import com.telen.easylineup.domain.model.tiles.LastLineupData
 import com.telen.easylineup.domain.model.tiles.MostUsedPlayerData
 import com.telen.easylineup.domain.model.tiles.TeamSizeData
@@ -134,7 +135,7 @@ class DashboardViewModel(
     }
 
     fun onShirtNumberQueryChanged(query: String) {
-        _uiState.update { it.copy(shirtNumberQuery = query.filter(Char::isDigit)) }
+        _uiState.update { it.copy(shirtNumberQuery = shirtNumberDigits(query)) }
     }
 
     /** Returns whether a search was actually started, for the Route to gate analytics. */

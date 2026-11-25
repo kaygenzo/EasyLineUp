@@ -16,6 +16,7 @@ import com.telen.easylineup.domain.model.Sex
 import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.matches
+import com.telen.easylineup.domain.model.shirtNumberDigits
 import com.telen.easylineup.domain.model.toPositionsMask
 import com.telen.easylineup.domain.usecases.DecodePlayerSideFlag
 import com.telen.easylineup.domain.usecases.DeletePlayer
@@ -201,7 +202,7 @@ class PlayerViewModel(
     }
 
     fun onShirtNumberChanged(text: String) {
-        _uiState.update { it.copy(shirtNumberText = text.filter(Char::isDigit)) }
+        _uiState.update { it.copy(shirtNumberText = shirtNumberDigits(text)) }
     }
 
     fun onLicenseNumberChanged(text: String) {

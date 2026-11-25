@@ -170,8 +170,6 @@
     <string name="import_confirm_title">이 파일을 가져올까요?</string>
     <string name="import_confirm_overwrite_label">기존 데이터 덮어쓰기</string>
     <string name="import_confirm_overwrite_sub">이 기기에 이미 있는 같은 팀과 선수를 건너뛰지 않고 교체합니다</string>
-    <string name="import_confirm_footnote">설정의 \"데이터 가져오기\"를 누르든 .zip 파일을 바로 열든 이 확인 창은 항상 표시됩니다.
-        사용자 모르게 결정되는 일은 없습니다.</string>
     <string name="import_confirm_action">가져오기</string>
     <string name="import_success_title">가져오기 완료</string>
     <string name="welcome_headline">더그아웃을\n주머니 속에.</string>

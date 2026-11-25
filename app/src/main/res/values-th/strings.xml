@@ -176,9 +176,6 @@
     <string name="import_confirm_title">นำเข้าไฟล์นี้ไหม</string>
     <string name="import_confirm_overwrite_label">เขียนทับข้อมูลเดิม</string>
     <string name="import_confirm_overwrite_sub">ทีมและผู้เล่นที่มีอยู่แล้วในอุปกรณ์นี้จะถูกแทนที่แทนการข้าม</string>
-    <string name="import_confirm_footnote">การยืนยันนี้จะแสดงไม่ว่าคุณมาถึงที่นี่ทางใด — แตะ
-        \"นำเข้าข้อมูล\" ในการตั้งค่า หรือเปิดไฟล์ .zip โดยตรง —
-        จึงไม่มีการเลือกแทนคุณโดยไม่บอก</string>
     <string name="import_confirm_action">นำเข้า</string>
     <string name="import_success_title">นำเข้าเสร็จแล้ว</string>
     <string name="welcome_headline">คุมม้านั่ง\nได้จากใน\nกระเป๋า</string>

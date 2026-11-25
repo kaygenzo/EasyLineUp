@@ -190,9 +190,6 @@
     <string name="import_confirm_overwrite_label">Vorhandenes überschreiben</string>
     <string name="import_confirm_overwrite_sub">Teams und Spieler, die schon auf diesem Gerät sind,
         werden ersetzt statt übersprungen</string>
-    <string name="import_confirm_footnote">Diese Bestätigung erscheint, egal wie du hierher gelangt
-        bist — über \"Daten importieren\" in den Einstellungen oder durch direktes Öffnen einer
-        .zip-Datei —, damit diese Wahl nie stillschweigend für dich getroffen wird.</string>
     <string name="import_confirm_action">Importieren</string>
     <string name="import_success_title">Import abgeschlossen</string>
     <string name="welcome_headline">Führe den\nDugout aus\nder Tasche.</string>

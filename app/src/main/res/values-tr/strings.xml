@@ -187,9 +187,6 @@
     <string name="import_confirm_overwrite_label">Mevcut olanların üzerine yaz</string>
     <string name="import_confirm_overwrite_sub">Bu cihazda zaten bulunan takımlar ve oyuncular
         atlanmak yerine değiştirilir</string>
-    <string name="import_confirm_footnote">Buraya nasıl gelirseniz gelin — Ayarlar\'da \"Veri içe
-        aktar\"a dokunarak veya bir .zip dosyasını doğrudan açarak — bu onay görünür; böylece bu
-        seçim asla habersizce sizin yerinize yapılmaz.</string>
     <string name="import_confirm_action">İçe aktar</string>
     <string name="import_success_title">İçe aktarma tamamlandı</string>
     <string name="welcome_headline">Yedek\nkulübesini\ncebinizden yönetin.</string>

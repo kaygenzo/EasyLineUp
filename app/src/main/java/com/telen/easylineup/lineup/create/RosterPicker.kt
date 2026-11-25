@@ -66,6 +66,7 @@ import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.TeamRosterSummary
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.matchesSearch
+import com.telen.easylineup.domain.model.shirtNumberDigits
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -299,11 +300,11 @@ private fun RosterPickerRow(
                 BasicTextField(
                     value = text,
                     onValueChange = { newValue ->
-                        val digitsOnly = newValue.filter { it.isDigit() }.take(2)
+                        val digitsOnly = shirtNumberDigits(newValue)
                         text = digitsOnly
                         digitsOnly.toIntOrNull()?.let(onNumberChange)
                     },
-                    modifier = Modifier.width(28.dp),
+                    modifier = Modifier.width(36.dp),
                     singleLine = true,
                     textStyle = MaterialTheme.typography.jerseyNumber.copy(
                         color = numberTint,

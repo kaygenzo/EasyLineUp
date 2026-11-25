@@ -127,6 +127,13 @@ class LineupListViewModel(
                             it.copy(mapsByTournamentId = updated.toImmutableMap())
                         }
                     }
+                    // Offline, perhaps: looked up again the next time the list changes.
+                    .onFailure {
+                        val tournament = item.tournament
+                        if (mapAddressesByTournamentId[tournament.id] == tournament.address) {
+                            mapAddressesByTournamentId.remove(tournament.id)
+                        }
+                    }
             }
         }
     }

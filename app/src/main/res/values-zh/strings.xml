@@ -167,8 +167,6 @@
     <string name="import_confirm_title">导入此文件?</string>
     <string name="import_confirm_overwrite_label">覆盖现有数据</string>
     <string name="import_confirm_overwrite_sub">此设备上已有的相同球队和球员将被替换,而不是跳过</string>
-    <string name="import_confirm_footnote">无论你是从设置中的\"导入数据\"进入,还是直接打开 .zip
-        文件,都会显示此确认,因此不会在你不知情时替你做出选择。</string>
     <string name="import_confirm_action">导入</string>
     <string name="import_success_title">导入完成</string>
     <string name="welcome_headline">把球员席\n装进口袋。</string>

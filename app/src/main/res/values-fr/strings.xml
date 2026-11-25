@@ -216,10 +216,6 @@
     <string name="import_confirm_overwrite_label">Écraser les données existantes</string>
     <string name="import_confirm_overwrite_sub">Les équipes et joueurs déjà présents sur cet
         appareil seront remplacés au lieu d\'être ignorés</string>
-    <string name="import_confirm_footnote">Cette confirmation apparaît maintenant quelle que soit
-        la façon dont tu es arrivé ici — en appuyant sur \"Importer les données\" dans les
-        réglages, ou en ouvrant directement un fichier .zip — ce choix n\'est donc jamais fait
-        silencieusement à ta place.</string>
     <string name="import_confirm_action">Importer</string>
     <string name="import_success_title">Import terminé</string>
 

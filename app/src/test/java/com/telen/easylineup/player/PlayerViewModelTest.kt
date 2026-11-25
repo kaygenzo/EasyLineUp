@@ -696,4 +696,13 @@ internal class PlayerViewModelTest {
         assertEquals("42", restored.uiState.value.shirtNumberText)
         assertEquals(setOf(FieldPosition.PITCHER), restored.uiState.value.selectedPositions)
     }
+
+    /** A number too long to be read used to be saved as 0. */
+    @Test
+    fun shouldKeepAShirtNumberShortEnoughToBeRead() {
+        viewModel.onShirtNumberChanged("99999999999")
+
+        assertEquals("999", viewModel.uiState.value.shirtNumberText)
+        assertEquals(999, viewModel.uiState.value.shirtNumber)
+    }
 }

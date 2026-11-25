@@ -196,9 +196,6 @@
     <string name="import_confirm_overwrite_label">Přepsat existující</string>
     <string name="import_confirm_overwrite_sub">Týmy a hráči, kteří už v zařízení jsou, se nahradí
         místo přeskočení</string>
-    <string name="import_confirm_footnote">Toto potvrzení se zobrazí vždy — ať klepnete na
-        \"Importovat data\" v Nastavení, nebo otevřete soubor .zip přímo —, takže se nikdy
-        nerozhodne potichu za vás.</string>
     <string name="import_confirm_action">Importovat</string>
     <string name="import_success_title">Import dokončen</string>
     <string name="welcome_headline">Řiďte\nlavičku přímo\nz kapsy.</string>

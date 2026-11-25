@@ -18,6 +18,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.telen.easylineup.domain.model.export.ExportBase
 import com.telen.easylineup.domain.model.export.TeamExport
 import java.io.File
+import java.io.IOException
 import java.util.zip.ZipInputStream
 import org.json.JSONObject
 import org.junit.Assert.assertArrayEquals
@@ -94,6 +95,34 @@ class ExportFileWriterImplTest {
     }
 
     @Test
+    fun aFailedExportLeavesNoFileBehind() {
+        val failing = object : ImageStore {
+            override fun read(uri: String): ByteArray? = throw IOException("Disk error")
+            override fun save(bytes: ByteArray, extension: String) = ""
+        }
+        val export = ExportBase(
+            listOf(
+                TeamExport(
+                    id = "team-1",
+                    name = "Hawks",
+                    image = "file:///hawks.jpg",
+                    type = 0,
+                    main = true,
+                    players = emptyList(),
+                    tournaments = emptyList()
+                )
+            )
+        )
+
+        val error = runCatching {
+            ExportFileWriterImpl(context, failing).write(export, treeUri.toString(), "a.zip")
+        }.exceptionOrNull()
+
+        assertTrue(error is IOException)
+        assertTrue(FolderProvider.dir.listFiles().orEmpty().isEmpty())
+    }
+
+    @Test
     fun aFolderThatCannotBeOpenedThrows() {
         val missing = DocumentsContract.buildTreeDocumentUri("com.example.missing", ROOT_ID)
 
@@ -137,6 +166,10 @@ class ExportFileWriterImplTest {
         ): String {
             File(dir, displayName).createNewFile()
             return displayName
+        }
+
+        override fun deleteDocument(documentId: String) {
+            File(dir, documentId).delete()
         }
 
         override fun openDocument(

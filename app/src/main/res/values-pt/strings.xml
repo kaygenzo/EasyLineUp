@@ -194,9 +194,6 @@
     <string name="import_confirm_overwrite_label">Substituir existentes</string>
     <string name="import_confirm_overwrite_sub">Times e jogadores que já estão neste dispositivo são
         substituídos em vez de ignorados</string>
-    <string name="import_confirm_footnote">Esta confirmação aparece seja qual for o caminho —
-        tocando em \"Importar dados\" nas Configurações ou abrindo um arquivo .zip diretamente —,
-        para que essa escolha nunca seja feita por você sem aviso.</string>
     <string name="import_confirm_action">Importar</string>
     <string name="import_success_title">Importação concluída</string>
     <string name="welcome_headline">Comande o\ndugout pelo\nseu bolso.</string>

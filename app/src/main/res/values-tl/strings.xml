@@ -192,9 +192,6 @@
     <string name="import_confirm_overwrite_label">Palitan ang mayroon na</string>
     <string name="import_confirm_overwrite_sub">Papalitan sa halip na lalaktawan ang mga koponan at
         manlalarong nasa device na ito</string>
-    <string name="import_confirm_footnote">Lumalabas ang kumpirmasyong ito paano ka man nakarating
-        dito — sa pag-tap ng \"Mag-import ng data\" sa Mga setting o sa direktang pagbukas ng .zip
-        file — kaya hindi kailanman ito pinipili para sa iyo nang palihim.</string>
     <string name="import_confirm_action">I-import</string>
     <string name="import_success_title">Tapos na ang import</string>
     <string name="welcome_headline">Hawakan ang\ndugout mula sa\niyong bulsa.</string>
