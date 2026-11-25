@@ -152,7 +152,7 @@ internal abstract class CreateLineupTests {
         roster.add(RosterPlayerStatus(Player(4, 1, "tutu", 1, "1"), false, null))
         startUseCase(roster)
         verify(lineupDao).insertLineup(check {
-            Assert.assertEquals("1;2;3", it.roster)
+            Assert.assertEquals(setOf(1L, 2L, 3L), it.roster)
         })
     }
 

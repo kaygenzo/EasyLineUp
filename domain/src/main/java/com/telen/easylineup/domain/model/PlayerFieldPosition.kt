@@ -61,3 +61,20 @@ fun PlayerFieldPosition.clashesWith(other: PlayerFieldPosition): Boolean {
 /** Whether these two bat at the same place; those who don't bat share no place. */
 fun PlayerFieldPosition.sharesBattingSlotWith(other: PlayerFieldPosition): Boolean =
     order == other.order && order in 1 until Constants.SUBSTITUTE_ORDER_VALUE
+
+/**
+ * On the bench, not batting, if its position is none this version knows: a file edited by hand,
+ * or exported by a later version, must not leave a player nowhere on the field.
+ */
+fun PlayerFieldPosition.onTheBenchIfUnknown(): PlayerFieldPosition =
+    if (position < 0 || FieldPosition.getFieldPositionById(position) != null) {
+        this
+    } else {
+        copy(
+            position = FieldPosition.SUBSTITUTE.id,
+            x = 0f,
+            y = 0f,
+            order = Constants.SUBSTITUTE_ORDER_VALUE,
+            flags = PlayerFieldPosition.FLAG_NONE
+        )
+    }

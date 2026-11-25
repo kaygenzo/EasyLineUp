@@ -28,8 +28,7 @@ internal class RoomTournamentWithLineupTest {
             position = 6,
             teamId = 7L,
             lineupEventTime = 4000L,
-            lineupCreatedTime = 5000L,
-            roster = "1;2;3"
+            lineupCreatedTime = 5000L
         )
 
         val domain = room.toDomain()
@@ -52,6 +51,5 @@ internal class RoomTournamentWithLineupTest {
         assertEquals(room.teamId, domain.teamId)
         assertEquals(room.lineupEventTime, domain.lineupEventTime)
         assertEquals(room.lineupCreatedTime, domain.lineupCreatedTime)
-        assertEquals(room.roster, domain.roster)
     }
 }

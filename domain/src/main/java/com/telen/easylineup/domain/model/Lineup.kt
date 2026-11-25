@@ -24,7 +24,8 @@ const val MODE_ENABLED = 1
  * @property eventTimeInMillis
  * @property createdTimeInMillis
  * @property editedTimeInMillis
- * @property roster
+ * @property roster the ids of the players picked for this lineup, or null for the whole team,
+ *   players added to it later included
  * @property hash
  */
 data class Lineup(
@@ -38,7 +39,7 @@ data class Lineup(
     val eventTimeInMillis: Long = 0L,
     val createdTimeInMillis: Long = 0L,
     val editedTimeInMillis: Long = 0L,
-    val roster: String? = null,
+    val roster: Set<Long>? = null,
     val hash: String? = UUID.randomUUID().toString()
 ) : Serializable {
     override fun equals(other: Any?): Boolean {

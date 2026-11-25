@@ -4,8 +4,7 @@
 
 package com.telen.easylineup.domain
 
-import org.mockito.kotlin.any
-import org.mockito.kotlin.argumentCaptor
+import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerFieldPosition
@@ -37,7 +36,9 @@ import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito
 import org.mockito.junit.MockitoJUnitRunner
+import org.mockito.kotlin.any
 import org.mockito.kotlin.argThat
+import org.mockito.kotlin.argumentCaptor
 
 @RunWith(MockitoJUnitRunner::class)
 internal class ImportDataTests {
@@ -300,7 +301,7 @@ internal class ImportDataTests {
 
         val captor = argumentCaptor<Lineup>()
         Mockito.verify(lineupDao).insertLineup(captor.capture())
-        assertEquals("2", captor.firstValue.roster)
+        assertEquals(setOf(2L), captor.firstValue.roster)
     }
 
     @Test
@@ -689,5 +690,33 @@ internal class ImportDataTests {
         assertTrue(importData(exportBase, updateIfExists = true).isSuccess)
 
         Mockito.verify(playerNumberOverlayDao).deletePlayerNumberOverlays(listOf(local))
+    }
+
+    @Test
+    fun shouldPutAPlayerOnAnUnknownPositionOnTheBench() = runTest {
+        mockAllNotFound()
+        mockAllInsertsSucceed()
+        val team = exportBase.teams.single()
+        val tournament = team.tournaments.single()
+        val lineup = tournament.lineups.single()
+        val unknown = lineup.playerPositions.single().copy(position = 99)
+        val file = ExportBase(
+            listOf(
+                team.copy(
+                    tournaments = listOf(
+                        tournament.copy(
+                            lineups = listOf(lineup.copy(playerPositions = listOf(unknown)))
+                        )
+                    )
+                )
+            )
+        )
+
+        assertTrue(importData(file, updateIfExists = false).isSuccess)
+
+        val captor = argumentCaptor<PlayerFieldPosition>()
+        Mockito.verify(playerFieldPositionsDao).insertPlayerFieldPosition(captor.capture())
+        assertEquals(FieldPosition.SUBSTITUTE.id, captor.firstValue.position)
+        assertEquals(Constants.SUBSTITUTE_ORDER_VALUE, captor.firstValue.order)
     }
 }

@@ -8,8 +8,10 @@ import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
+import androidx.room.Transaction
 import androidx.room.Update
 import com.telen.easylineup.repository.model.RoomLineup
+import com.telen.easylineup.repository.model.RoomLineupWithRoster
 import com.telen.easylineup.repository.model.RoomPlayerInLineup
 import com.telen.easylineup.repository.model.RoomTournamentWithLineup
 import kotlinx.coroutines.flow.Flow
@@ -25,6 +27,32 @@ internal interface LineupDao {
     @Update
     suspend fun updateLineup(lineup: RoomLineup)
 
+    @Transaction
+    suspend fun insertLineup(lineup: RoomLineup, roster: Set<Long>): Long {
+        val id = insertLineup(lineup)
+        addToRoster(id, roster)
+        return id
+    }
+
+    @Transaction
+    suspend fun updateLineup(lineup: RoomLineup, roster: Set<Long>) {
+        updateLineup(lineup)
+        removeFromRoster(lineup.id, roster)
+        addToRoster(lineup.id, roster)
+    }
+
+    /** A player deleted since they were picked is left out, rather than failing the save. */
+    @Query(
+        """
+        INSERT OR IGNORE INTO lineupRoster (lineupID, playerID)
+        SELECT :lineupId, id FROM players WHERE id IN (:playerIds)
+    """
+    )
+    suspend fun addToRoster(lineupId: Long, playerIds: Set<Long>)
+
+    @Query("DELETE FROM lineupRoster WHERE lineupID = :lineupId AND playerID NOT IN (:keptIds)")
+    suspend fun removeFromRoster(lineupId: Long, keptIds: Set<Long>)
+
     @Update
     suspend fun updateLineupsWithRowCount(lineups: List<RoomLineup>): Int
 
@@ -34,31 +62,40 @@ internal interface LineupDao {
     @Delete
     suspend fun deleteLineups(lineups: List<RoomLineup>)
 
+    @Transaction
     @Query("SELECT * FROM lineups")
-    suspend fun getLineups(): List<RoomLineup>
+    suspend fun getLineups(): List<RoomLineupWithRoster>
 
+    @Transaction
     @Query("SELECT * FROM lineups WHERE id = :lineupId")
-    fun observeLineupById(lineupId: Long): Flow<List<RoomLineup>>
+    fun observeLineupById(lineupId: Long): Flow<List<RoomLineupWithRoster>>
 
+    @Transaction
     @Query("SELECT * FROM lineups WHERE hash = :hash")
-    suspend fun getLineupByHash(hash: String): RoomLineup?
+    suspend fun getLineupByHash(hash: String): RoomLineupWithRoster?
 
+    @Transaction
     @Query("SELECT * FROM lineups WHERE id = :lineupId")
-    suspend fun getLineupById(lineupId: Long): RoomLineup
+    suspend fun getLineupById(lineupId: Long): RoomLineupWithRoster
 
+    @Transaction
     @Query(
         """
         SELECT * FROM lineups
         WHERE lineups.tournamentID = :tournamentId AND lineups.teamID = :teamId
     """
     )
-    suspend fun getLineupsForTournament(tournamentId: Long, teamId: Long): List<RoomLineup>
+    suspend fun getLineupsForTournament(
+        tournamentId: Long,
+        teamId: Long
+    ): List<RoomLineupWithRoster>
 
     @Query("SELECT EXISTS(SELECT 1 FROM lineups WHERE tournamentID = :tournamentId)")
     suspend fun hasLineupsForTournament(tournamentId: Long): Boolean
 
+    @Transaction
     @Query("SELECT * FROM lineups WHERE teamID = :teamId ORDER BY editedAt DESC LIMIT 1")
-    suspend fun getLastLineup(teamId: Long): RoomLineup?
+    suspend fun getLastLineup(teamId: Long): RoomLineupWithRoster?
 
     @Query(
         """
@@ -74,7 +111,6 @@ internal interface LineupDao {
         lineups.teamID as teamID,
         lineups.eventTime as lineupEventTime,
         lineups.createdAt as lineupCreatedTime,
-        lineups.roaster as roster,
         lineups.mode as lineupMode,
         lineups.strategy as lineupStrategy,
         lineups.extraHitters as lineupExtraHittersSize,

@@ -33,7 +33,7 @@ class GetRoster(
                         overlays[it.playerId] = it
                     }
                     val lineup = lineupDao.getLineupById(lineupId)
-                    val rosterIds = stringToRoster(lineup.roster)
+                    val rosterIds = lineup.roster
                     val players = dao.getPlayersByTeamId(teamId)
                     // if rosterIds is null, it means that all players are selected
                     val status = rosterIds?.let {
@@ -59,17 +59,4 @@ class GetRoster(
                 }
             }
         }
-
-    private fun stringToRoster(rosterString: String?): List<Long>? {
-        return rosterString?.let {
-            return it.split(";").map {
-                try {
-                    it.toLong()
-                } catch (e: NumberFormatException) {
-                    // e.printStackTrace()
-                    0L
-                }
-            }.filter { it > 0L } // in case of exception occurred
-        }
-    }
 }

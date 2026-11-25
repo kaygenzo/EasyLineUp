@@ -22,7 +22,8 @@ import com.telen.easylineup.domain.model.Lineup
  * @property eventTimeInMillis
  * @property createdTimeInMillis
  * @property editedTimeInMillis
- * @property roster
+ * @property hasRoster whether only the players of its [RoomLineupRoster] rows are picked, rather
+ *   than the whole team
  * @property hash
  */
 @Entity(
@@ -57,7 +58,7 @@ internal data class RoomLineup(
     val createdTimeInMillis: Long = 0L,
     @ColumnInfo(name = "editedAt")
     val editedTimeInMillis: Long = 0L,
-    @ColumnInfo(name = "roaster") val roster: String? = null,
+    @ColumnInfo(name = "hasRoster") val hasRoster: Boolean = false,
     @ColumnInfo(name = "hash") val hash: String? = null
 )
 
@@ -71,14 +72,15 @@ internal fun Lineup.toRoom(): RoomLineup {
         eventTimeInMillis = eventTimeInMillis,
         createdTimeInMillis = createdTimeInMillis,
         editedTimeInMillis = editedTimeInMillis,
-        roster = roster,
+        hasRoster = roster != null,
         hash = hash,
         strategy = strategy,
         extraHitters = extraHitters
     )
 }
 
-internal fun RoomLineup.toDomain(): Lineup {
+/** [roster] lives in a table of its own: see [RoomLineupWithRoster]. */
+internal fun RoomLineup.toDomain(roster: Set<Long>?): Lineup {
     return Lineup(
         id = id,
         name = name,

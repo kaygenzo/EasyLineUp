@@ -99,7 +99,7 @@ class SimpleDaoQueriesTest {
     fun lineupsForTournamentAreLimitedToTheTeam() = runBlocking {
         val rows = db.lineupDao().getLineupsForTournament(tournamentId, teamId)
 
-        assertEquals(listOf("Lineup"), rows.map { it.name })
+        assertEquals(listOf("Lineup"), rows.map { it.lineup.name })
     }
 
     @Test
@@ -173,7 +173,7 @@ class SimpleDaoQueriesTest {
 
     @Test
     fun updatesReportHowManyRowsChanged() = runBlocking {
-        val lineup = db.lineupDao().getLineupById(lineupId)
+        val lineup = db.lineupDao().getLineupById(lineupId).lineup
         val unknown = RoomLineup(id = 999L, name = "Unknown", teamId = teamId)
 
         val count = db.lineupDao().updateLineupsWithRowCount(
@@ -181,6 +181,6 @@ class SimpleDaoQueriesTest {
         )
 
         assertEquals(1, count)
-        assertEquals("Renamed", db.lineupDao().getLineupById(lineupId).name)
+        assertEquals("Renamed", db.lineupDao().getLineupById(lineupId).lineup.name)
     }
 }

@@ -20,6 +20,7 @@ import com.telen.easylineup.domain.model.export.PlayerPositionExport
 import com.telen.easylineup.domain.model.export.TeamExport
 import com.telen.easylineup.domain.model.export.TournamentExport
 import com.telen.easylineup.domain.model.normalizeLicenseNumber
+import com.telen.easylineup.domain.model.onTheBenchIfUnknown
 import com.telen.easylineup.domain.model.sharesBattingSlotWith
 import com.telen.easylineup.domain.model.withName
 import com.telen.easylineup.domain.ports.DispatcherProvider
@@ -279,7 +280,7 @@ class ImportData(
             lineup.eventTime,
             lineup.createdAt,
             lineup.editedAt,
-            rosterToString(lineup.roster, players),
+            lineup.roster?.mapNotNull { players[it] }?.toSet(),
             lineup.id
         )
 
@@ -295,19 +296,6 @@ class ImportData(
         } else {
             lineupDb
         }
-    }
-
-    private fun rosterToString(roster: List<String>?, players: Map<String, Long>): String? {
-        val builder = StringBuilder()
-        roster?.forEach { hash ->
-            players[hash]?.let { playerId ->
-                if (builder.isNotEmpty()) {
-                    builder.append(";")
-                }
-                builder.append(playerId)
-            }
-        } ?: return null
-        return builder.toString()
     }
 
     /**
@@ -328,7 +316,7 @@ class ImportData(
                 PlayerFieldPosition(
                     0L, players[export.playerId] ?: 0L, lineupId,
                     export.position, export.x, export.y, export.order, export.flags, export.id
-                )
+                ).onTheBenchIfUnknown()
             }
             .fold(emptyList<PlayerFieldPosition>()) { kept, position ->
                 if (kept.any { it.clashesWith(position) }) kept else kept + position

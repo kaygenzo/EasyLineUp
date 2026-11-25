@@ -7,6 +7,7 @@ package com.telen.easylineup.repository.dao
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import com.telen.easylineup.repository.model.RoomLineup
+import com.telen.easylineup.repository.model.RoomLineupRoster
 import com.telen.easylineup.repository.model.RoomPlayer
 import com.telen.easylineup.repository.model.RoomPlayerFieldPosition
 import com.telen.easylineup.repository.model.RoomPlayerNumberOverlay
@@ -15,12 +16,14 @@ import com.telen.easylineup.repository.model.RoomTile
 import com.telen.easylineup.repository.model.RoomTournament
 
 const val DATABASE_NAME = "easylineup_database"
-const val DATABASE_VERSION = 23
+const val DATABASE_VERSION = 24
 
 @Database(
     entities = [RoomPlayer::class, RoomTeam::class, RoomLineup::class,
         RoomPlayerFieldPosition::class, RoomTournament::class, RoomTile::class,
-        RoomPlayerNumberOverlay::class], version = DATABASE_VERSION, exportSchema = true
+        RoomPlayerNumberOverlay::class, RoomLineupRoster::class],
+    version = DATABASE_VERSION,
+    exportSchema = true
 )
 internal abstract class AppDatabase : RoomDatabase() {
     abstract fun playerDao(): PlayerDao

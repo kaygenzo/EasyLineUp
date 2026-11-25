@@ -7,6 +7,7 @@ package com.telen.easylineup.repository.adapters.impl
 import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.repository.dao.LineupDao
 import com.telen.easylineup.repository.model.RoomLineup
+import com.telen.easylineup.repository.model.RoomLineupWithRoster
 import com.telen.easylineup.repository.model.RoomPlayerInLineup
 import com.telen.easylineup.repository.model.RoomTournamentWithLineup
 import kotlinx.coroutines.flow.first
@@ -23,6 +24,7 @@ import org.mockito.Mockito
 import org.mockito.junit.MockitoJUnitRunner
 import org.mockito.kotlin.any
 import org.mockito.kotlin.argThat
+import org.mockito.kotlin.eq
 import org.mockito.kotlin.verify
 
 /**
@@ -44,21 +46,29 @@ internal class LineupRepositoryImplTest {
     @Test
     fun shouldInsertLineupMappedToRoom() = runTest {
         val lineup = Lineup(id = 0, name = "L", teamId = 1L, tournamentId = 1L)
-        Mockito.`when`(lineupDao.insertLineup(any())).thenReturn(10L)
+        Mockito.`when`(lineupDao.insertLineup(any(), any())).thenReturn(10L)
 
         val result = repository.insertLineup(lineup)
 
         assertEquals(10L, result)
-        verify(lineupDao).insertLineup(argThat { name == "L" && teamId == 1L })
+        verify(lineupDao)
+            .insertLineup(argThat { name == "L" && teamId == 1L }, eq(emptySet()))
     }
 
     @Test
     fun shouldUpdateLineupMappedToRoom() = runTest {
-        val lineup = Lineup(id = 1L, name = "Renamed", teamId = 1L, tournamentId = 1L)
+        val lineup = Lineup(
+            id = 1L,
+            name = "Renamed",
+            teamId = 1L,
+            tournamentId = 1L,
+            roster = setOf(3L, 4L)
+        )
 
         repository.updateLineup(lineup)
 
-        verify(lineupDao).updateLineup(argThat { name == "Renamed" })
+        verify(lineupDao)
+            .updateLineup(argThat { name == "Renamed" && hasRoster }, eq(setOf(3L, 4L)))
     }
 
     @Test
@@ -94,7 +104,7 @@ internal class LineupRepositoryImplTest {
 
     @Test
     fun shouldGetLineupsMappedToDomain() = runTest {
-        val rooms = listOf(RoomLineup(id = 1L, name = "A"), RoomLineup(id = 2L, name = "B"))
+        val rooms = listOf("A", "B").map { RoomLineupWithRoster(RoomLineup(name = it)) }
         Mockito.`when`(lineupDao.getLineups()).thenReturn(rooms)
 
         val result = repository.getLineups()
@@ -104,7 +114,7 @@ internal class LineupRepositoryImplTest {
 
     @Test
     fun shouldObserveLineupByIdMappedToDomain() = runTest {
-        val room = RoomLineup(id = 1L, name = "A")
+        val room = RoomLineupWithRoster(RoomLineup(id = 1L, name = "A"))
         Mockito.`when`(lineupDao.observeLineupById(1L)).thenReturn(flowOf(listOf(room)))
 
         val result = repository.observeLineupById(1L).toList()
@@ -123,7 +133,7 @@ internal class LineupRepositoryImplTest {
 
     @Test
     fun shouldGetLineupByHashMappedToDomain() = runTest {
-        val room = RoomLineup(id = 1L, name = "A", hash = "h1")
+        val room = RoomLineupWithRoster(RoomLineup(id = 1L, name = "A", hash = "h1"))
         Mockito.`when`(lineupDao.getLineupByHash("h1")).thenReturn(room)
 
         val result = repository.getLineupByHash("h1")
@@ -142,7 +152,7 @@ internal class LineupRepositoryImplTest {
 
     @Test
     fun shouldGetLineupByIdMappedToDomain() = runTest {
-        val room = RoomLineup(id = 1L, name = "A")
+        val room = RoomLineupWithRoster(RoomLineup(id = 1L, name = "A"))
         Mockito.`when`(lineupDao.getLineupById(1L)).thenReturn(room)
 
         val result = repository.getLineupById(1L)
@@ -152,7 +162,7 @@ internal class LineupRepositoryImplTest {
 
     @Test
     fun shouldGetLineupsForTournamentMappedToDomain() = runTest {
-        val rooms = listOf(RoomLineup(id = 1L, name = "A"))
+        val rooms = listOf(RoomLineupWithRoster(RoomLineup(id = 1L, name = "A")))
         Mockito.`when`(lineupDao.getLineupsForTournament(5L, 1L)).thenReturn(rooms)
 
         val result = repository.getLineupsForTournament(5L, 1L)
@@ -162,7 +172,7 @@ internal class LineupRepositoryImplTest {
 
     @Test
     fun shouldGetLastLineupMappedToDomain() = runTest {
-        val room = RoomLineup(id = 1L, name = "Last")
+        val room = RoomLineupWithRoster(RoomLineup(id = 1L, name = "Last"))
         Mockito.`when`(lineupDao.getLastLineup(1L)).thenReturn(room)
 
         val result = repository.getLastLineup(1L)

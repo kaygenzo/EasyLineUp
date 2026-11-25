@@ -22,13 +22,14 @@ internal class LineupRepositoryImpl(private val lineupDao: LineupDao) : LineupRe
     }
 
     override suspend fun insertLineup(lineup: Lineup): Long {
-        return lineupDao.insertLineup(lineup.toNewRoom())
+        return lineupDao.insertLineup(lineup.toNewRoom(), lineup.roster.orEmpty())
     }
 
     override suspend fun updateLineup(lineup: Lineup) {
-        lineupDao.updateLineup(lineup.toRoom())
+        lineupDao.updateLineup(lineup.toRoom(), lineup.roster.orEmpty())
     }
 
+    /** The lineups' own fields only: their rosters stay as they are. */
     override suspend fun updateLineupsWithRowCount(lineups: List<Lineup>): Int {
         return lineupDao.updateLineupsWithRowCount(lineups.map { it.toRoom() })
     }

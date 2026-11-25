@@ -54,8 +54,8 @@ Clean Architecture split):
   adapter maps between the two (`toRoom()`/the reverse, next to each model).
 - `repository/adapters/impl/*RepositoryImpl` — one implementation per
   `domain/ports/repository` interface, each wrapping its DAO(s). Registered in
-  `RepositoryModule.kt` alongside the `Room.databaseBuilder` setup. The 22 schema
-  migrations (1 → 23) live in `Migrations.kt`, a unit test checks the chain has no
+  `RepositoryModule.kt` alongside the `Room.databaseBuilder` setup. The 23 schema
+  migrations (1 → 24) live in `Migrations.kt`, a unit test checks the chain has no
   gap, and `repository/androidTest` runs the ones from the exported schemas (v16
   onward) against real device SQLite, not mocks.
 - Two product flavors (`prod`, `demo`), orthogonal to `app`'s own flavors below:

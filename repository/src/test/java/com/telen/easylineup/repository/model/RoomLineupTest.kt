@@ -22,11 +22,11 @@ internal class RoomLineupTest {
             eventTimeInMillis = 1000L,
             createdTimeInMillis = 2000L,
             editedTimeInMillis = 3000L,
-            roster = "1;2;3",
+            hasRoster = true,
             hash = "hash-1"
         )
 
-        val domain = room.toDomain()
+        val domain = RoomLineupWithRoster(room, listOf(1L, 2L)).toDomain()
 
         assertEquals(room.id, domain.id)
         assertEquals(room.name, domain.name)
@@ -38,7 +38,7 @@ internal class RoomLineupTest {
         assertEquals(room.eventTimeInMillis, domain.eventTimeInMillis)
         assertEquals(room.createdTimeInMillis, domain.createdTimeInMillis)
         assertEquals(room.editedTimeInMillis, domain.editedTimeInMillis)
-        assertEquals(room.roster, domain.roster)
+        assertEquals(setOf(1L, 2L), domain.roster)
         assertEquals(room.hash, domain.hash)
     }
 
@@ -55,7 +55,7 @@ internal class RoomLineupTest {
             eventTimeInMillis = 1000L,
             createdTimeInMillis = 2000L,
             editedTimeInMillis = 3000L,
-            roster = "1;2;3",
+            roster = setOf(1L, 2L),
             hash = "hash-1"
         )
 
@@ -71,7 +71,18 @@ internal class RoomLineupTest {
         assertEquals(domain.eventTimeInMillis, room.eventTimeInMillis)
         assertEquals(domain.createdTimeInMillis, room.createdTimeInMillis)
         assertEquals(domain.editedTimeInMillis, room.editedTimeInMillis)
-        assertEquals(domain.roster, room.roster)
+        assertEquals(true, room.hasRoster)
         assertEquals(domain.hash, room.hash)
+    }
+
+    @Test
+    fun shouldTellTheWholeTeamFromNobodyPicked() {
+        val wholeTeam = RoomLineupWithRoster(RoomLineup(id = 1L, hasRoster = false))
+        val nobody = RoomLineupWithRoster(RoomLineup(id = 1L, hasRoster = true))
+
+        assertEquals(null, wholeTeam.toDomain().roster)
+        assertEquals(emptySet<Long>(), nobody.toDomain().roster)
+        assertEquals(false, Lineup(roster = null).toRoom().hasRoster)
+        assertEquals(true, Lineup(roster = emptySet()).toRoom().hasRoster)
     }
 }

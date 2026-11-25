@@ -16,3 +16,7 @@ data class RosterPlayerStatus(
     val status: Boolean = true,
     val playerNumberOverlay: PlayerNumberOverlay?
 ) : Serializable
+
+/** The ids of the players picked in this roster. */
+fun List<RosterPlayerStatus>.pickedIds(): Set<Long> =
+    filter { it.status }.map { it.player.id }.toSet()

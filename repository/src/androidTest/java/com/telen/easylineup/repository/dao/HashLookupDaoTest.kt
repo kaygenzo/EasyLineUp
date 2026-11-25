@@ -87,7 +87,7 @@ class HashLookupDaoTest {
 
     @Test
     fun lineupIsFoundByHash() = runBlocking {
-        assertEquals("Lineup", db.lineupDao().getLineupByHash(HASH)?.name)
+        assertEquals("Lineup", db.lineupDao().getLineupByHash(HASH)?.lineup?.name)
         assertNull(db.lineupDao().getLineupByHash(UNKNOWN_HASH))
     }
 

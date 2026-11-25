@@ -89,7 +89,7 @@ internal class GetRosterTests {
 
     @Test
     fun shouldReturnNoPlayersIfLineupRosterIsEmpty() = runTest {
-        lineup = lineup.copy(roster = "")
+        lineup = lineup.copy(roster = emptySet())
         val result = getRoster(1L)
         assertTrue(result.isSuccess)
         Assert.assertEquals(0, result.getOrNull()?.players?.filter { it.status }?.size)
@@ -98,7 +98,7 @@ internal class GetRosterTests {
 
     @Test
     fun shouldReturnAllPlayersIfLineupRosterIsFull() = runTest {
-        lineup = lineup.copy(roster = "1;2;3")
+        lineup = lineup.copy(roster = setOf(1L, 2L, 3L))
         val result = getRoster(1L)
         assertTrue(result.isSuccess)
         Assert.assertEquals(3, result.getOrNull()?.players?.filter { it.status }?.size)
@@ -107,7 +107,7 @@ internal class GetRosterTests {
 
     @Test
     fun shouldReturn2PlayersInRosterSelection() = runTest {
-        lineup = lineup.copy(roster = "1;3")
+        lineup = lineup.copy(roster = setOf(1L, 3L))
         val result = getRoster(1L)
         assertTrue(result.isSuccess)
         val players = result.getOrNull()?.players.orEmpty()
@@ -118,7 +118,7 @@ internal class GetRosterTests {
 
     @Test
     fun shouldReturnOverlaysNumber() = runTest {
-        lineup = lineup.copy(roster = "1;2;3")
+        lineup = lineup.copy(roster = setOf(1L, 2L, 3L))
         val result = getRoster(1L)
         assertTrue(result.isSuccess)
         val players = result.getOrNull()?.players.orEmpty()

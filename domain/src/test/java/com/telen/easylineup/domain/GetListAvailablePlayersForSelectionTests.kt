@@ -56,7 +56,7 @@ internal class GetListAvailablePlayersForSelectionTests : BaseUseCaseTests() {
         val team = Team(id = 1L, name = "toto", main = true)
         Mockito.`when`(teamDao.getTeams()).thenReturn(listOf(team))
 
-        lineup = Lineup(id = 10L, teamId = team.id, roster = "1;2;3;4;5")
+        lineup = Lineup(id = 10L, teamId = team.id, roster = setOf(1L, 2L, 3L, 4L, 5L))
 
         players = mutableListOf(
             generate(1L, FieldPosition.PITCHER, PlayerFieldPosition.FLAG_NONE, 0, 1),
@@ -138,14 +138,14 @@ internal class GetListAvailablePlayersForSelectionTests : BaseUseCaseTests() {
 
     @Test
     fun shouldReturnEmptyListWhenRosterIsEmpty() = runTest {
-        lineup = lineup.copy(roster = "")
+        lineup = lineup.copy(roster = emptySet())
         val result = startUseCase(position = FieldPosition.SECOND_BASE)
         Assert.assertEquals(emptyList<PlayerWithPosition>(), result.getOrNull())
     }
 
     @Test
     fun shouldReturnSomePlayersWhenRosterIsNotFull() = runTest {
-        lineup = lineup.copy(roster = "1;2;3")
+        lineup = lineup.copy(roster = setOf(1L, 2L, 3L))
         val result = startUseCase(position = FieldPosition.SECOND_BASE)
         Assert.assertEquals(1, result.getOrNull()?.size)
         Assert.assertEquals(2L, result.getOrNull()?.first()?.playerId)

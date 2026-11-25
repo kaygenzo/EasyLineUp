@@ -104,7 +104,7 @@ internal class UpdateLineupRosterTests {
         assertTrue(result.isSuccess)
         val captor = argumentCaptor<Lineup>()
         verify(lineupRepository).updateLineup(captor.capture())
-        assertEquals("1;3", captor.firstValue.roster)
+        assertEquals(setOf(1L, 3L), captor.firstValue.roster)
         assertEquals(TEST_NOW, captor.firstValue.editedTimeInMillis)
     }
 
@@ -115,7 +115,7 @@ internal class UpdateLineupRosterTests {
         assertTrue(result.isSuccess)
         val captor = argumentCaptor<Lineup>()
         verify(lineupRepository).updateLineup(captor.capture())
-        assertEquals("", captor.firstValue.roster)
+        assertEquals(emptySet<Long>(), captor.firstValue.roster)
     }
 
     @Test
@@ -146,7 +146,7 @@ internal class UpdateLineupRosterTests {
         assertEquals(2L, deleted.firstValue.playerId)
         val savedLineup = argumentCaptor<Lineup>()
         verify(lineupRepository).updateLineup(savedLineup.capture())
-        assertEquals("1", savedLineup.firstValue.roster)
+        assertEquals(setOf(1L), savedLineup.firstValue.roster)
     }
 
     @Test

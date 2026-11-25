@@ -27,7 +27,6 @@ import com.telen.easylineup.domain.model.TournamentWithLineup
  * @property teamId
  * @property lineupEventTime
  * @property lineupCreatedTime
- * @property roster
  */
 internal data class RoomTournamentWithLineup(
     @ColumnInfo(name = "tournamentID") val tournamentId: Long = 0,
@@ -47,8 +46,7 @@ internal data class RoomTournamentWithLineup(
     @ColumnInfo(name = "position") val position: Int = 0,
     @ColumnInfo(name = "teamID") val teamId: Long = 0,
     @ColumnInfo(name = "lineupEventTime") val lineupEventTime: Long = 0,
-    @ColumnInfo(name = "lineupCreatedTime") val lineupCreatedTime: Long = 0,
-    @ColumnInfo(name = "roster") val roster: String? = null
+    @ColumnInfo(name = "lineupCreatedTime") val lineupCreatedTime: Long = 0
 )
 
 internal fun RoomTournamentWithLineup.toDomain(): TournamentWithLineup {
@@ -69,7 +67,6 @@ internal fun RoomTournamentWithLineup.toDomain(): TournamentWithLineup {
         position = position,
         teamId = teamId,
         lineupEventTime = lineupEventTime,
-        lineupCreatedTime = lineupCreatedTime,
-        roster = roster
+        lineupCreatedTime = lineupCreatedTime
     )
 }

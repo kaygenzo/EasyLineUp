@@ -91,7 +91,7 @@ internal class ApplyRosterToLineupTests {
             listOf(status(1L, true), status(2L, false), status(3L, true))
         )
 
-        assertEquals("1;3", result.getOrThrow().lineup.roster)
+        assertEquals(setOf(1L, 3L), result.getOrThrow().lineup.roster)
     }
 
     @Test

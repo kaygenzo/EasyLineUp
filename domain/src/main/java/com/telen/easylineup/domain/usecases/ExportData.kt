@@ -88,7 +88,7 @@ class ExportData(
                         val positionsExport: MutableList<PlayerPositionExport> = mutableListOf()
                         val playerNumberOverlays: MutableList<PlayerNumberOverlayExport> =
                             mutableListOf()
-                        val roster = rosterToUuid(playersUuidMap, lineup.roster)
+                        val roster = lineup.roster?.mapNotNull { playersUuidMap[it] }
                         val lineupExport = lineup.toLineupExport(
                             positionsExport,
                             playerNumberOverlays,
@@ -115,21 +115,6 @@ class ExportData(
             }
 
             root
-        }
-    }
-
-    private fun rosterToUuid(
-        players: Map<Long, String?>,
-        roaster: String?
-    ): List<String>? {
-        return roaster?.run {
-            this.split(";")
-                .filter { it.isNotBlank() && it.all { c -> c.isDigit() } }
-                .map {
-                    it.toLong()
-                }
-                .map { players[it] ?: "" }
-                .filter { it.isNotEmpty() }
         }
     }
 }

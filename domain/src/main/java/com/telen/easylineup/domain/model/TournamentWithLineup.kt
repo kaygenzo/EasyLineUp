@@ -23,7 +23,6 @@ package com.telen.easylineup.domain.model
  * @property teamId
  * @property lineupEventTime
  * @property lineupCreatedTime
- * @property roster
  */
 data class TournamentWithLineup(
     val tournamentId: Long = 0,
@@ -43,8 +42,7 @@ data class TournamentWithLineup(
     val position: Int = 0,
     val teamId: Long = 0,
     val lineupEventTime: Long = 0,
-    val lineupCreatedTime: Long = 0,
-    val roster: String? = null
+    val lineupCreatedTime: Long = 0
 )
 
 fun TournamentWithLineup.toTournament(): Tournament {
@@ -58,6 +56,7 @@ fun TournamentWithLineup.toTournament(): Tournament {
     )
 }
 
+/** The lineup as the list shows it: neither its roster nor its hash, so never one to save. */
 fun TournamentWithLineup.toLineup(): Lineup {
     return Lineup(
         id = lineupId,
@@ -67,7 +66,6 @@ fun TournamentWithLineup.toLineup(): Lineup {
         teamId = teamId,
         mode = lineupMode,
         createdTimeInMillis = lineupCreatedTime,
-        roster = roster,
         strategy = lineupStrategy,
         extraHitters = lineupExtraHittersSize
     )

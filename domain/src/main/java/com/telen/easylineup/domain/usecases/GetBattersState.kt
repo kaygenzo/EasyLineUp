@@ -85,7 +85,8 @@ class GetBattersState(
                     }
 
                     if (player.position >= 0) {
-                        playerPositionDesc = positionDescriptions[player.position]
+                        playerPositionDesc = positionDescriptions
+                            .getOrNull(player.position).orEmpty()
                     }
 
                     if (!isEditable) {

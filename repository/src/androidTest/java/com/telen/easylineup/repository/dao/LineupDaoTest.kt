@@ -184,7 +184,7 @@ class LineupDaoTest {
         lineupDao.insertLineup(editedLineup("Latest", teamId, tournamentId, editedAt = 3_000L))
         lineupDao.insertLineup(editedLineup("Middle", teamId, tournamentId, editedAt = 2_000L))
 
-        assertEquals("Latest", lineupDao.getLastLineup(teamId)?.name)
+        assertEquals("Latest", lineupDao.getLastLineup(teamId)?.lineup?.name)
     }
 
     @Test
@@ -195,7 +195,7 @@ class LineupDaoTest {
         lineupDao.insertLineup(editedLineup("Mine", teamId, tournamentId, editedAt = 1_000L))
         lineupDao.insertLineup(editedLineup("Theirs", otherTeamId, tournamentId, editedAt = 2_000L))
 
-        assertEquals("Mine", lineupDao.getLastLineup(teamId)?.name)
+        assertEquals("Mine", lineupDao.getLastLineup(teamId)?.lineup?.name)
     }
 
     @Test
@@ -216,4 +216,58 @@ class LineupDaoTest {
         tournamentId = tournamentId,
         editedTimeInMillis = editedAt
     )
+
+    private suspend fun insertPlayer(teamId: Long): Long =
+        db.playerDao().insertPlayer(RoomPlayer(teamId = teamId, name = "Player"))
+
+    private fun rosterOf(lineupId: Long): Set<Long> = runBlocking {
+        lineupDao.getLineupById(lineupId).pickedIds.toSet()
+    }
+
+    @Test
+    fun aLineupsRosterIsSavedThenReplaced() = runBlocking {
+        val teamId = insertTeam("Riverside Hawks")
+        val tournamentId = insertTournament("Fall Classic", createdAt = 1_000L)
+        val (a, b, c) = List(3) { insertPlayer(teamId) }
+        val lineup = RoomLineup(teamId = teamId, tournamentId = tournamentId, hasRoster = true)
+
+        val id = lineupDao.insertLineup(lineup, setOf(a, b))
+        assertEquals(setOf(a, b), rosterOf(id))
+
+        lineupDao.updateLineup(lineup.copy(id = id), setOf(b, c))
+        assertEquals(setOf(b, c), rosterOf(id))
+
+        lineupDao.updateLineup(lineup.copy(id = id), emptySet())
+        assertEquals(emptySet<Long>(), rosterOf(id))
+    }
+
+    @Test
+    fun aPlayerDeletedLeavesTheRostersAndAreNotPickedAgain() = runBlocking {
+        val teamId = insertTeam("Riverside Hawks")
+        val tournamentId = insertTournament("Fall Classic", createdAt = 1_000L)
+        val (kept, deleted) = List(2) { insertPlayer(teamId) }
+        val lineup = RoomLineup(teamId = teamId, tournamentId = tournamentId, hasRoster = true)
+        val id = lineupDao.insertLineup(lineup, setOf(kept, deleted))
+
+        db.playerDao().deletePlayer(db.playerDao().getPlayerById(deleted))
+        assertEquals(setOf(kept), rosterOf(id))
+
+        // An edit opened before the deletion still names the player.
+        lineupDao.updateLineup(lineup.copy(id = id), setOf(kept, deleted))
+        assertEquals(setOf(kept), rosterOf(id))
+    }
+
+    @Test
+    fun observingALineupFollowsItsRoster() = runBlocking {
+        val teamId = insertTeam("Riverside Hawks")
+        val tournamentId = insertTournament("Fall Classic", createdAt = 1_000L)
+        val player = insertPlayer(teamId)
+        val lineup = RoomLineup(teamId = teamId, tournamentId = tournamentId, hasRoster = true)
+        val id = lineupDao.insertLineup(lineup, setOf(player))
+
+        db.playerDao().deletePlayer(db.playerDao().getPlayerById(player))
+
+        val observed = lineupDao.observeLineupById(id).first().single()
+        assertEquals(emptyList<Long>(), observed.pickedIds)
+    }
 }

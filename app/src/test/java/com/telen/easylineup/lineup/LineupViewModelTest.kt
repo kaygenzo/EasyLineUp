@@ -1418,7 +1418,7 @@ internal class LineupViewModelTest {
             argumentCaptor<List<com.telen.easylineup.domain.model.RosterPlayerStatus>>()
         Mockito.verify(saveLineupDraftUseCase)
             .invoke(savedLineup.capture(), any(), savedNumbers.capture())
-        assertEquals("1", savedLineup.firstValue.roster)
+        assertEquals(setOf(1L), savedLineup.firstValue.roster)
         assertEquals(listOf(1L, 2L), savedNumbers.firstValue.map { it.player.id })
     }
 

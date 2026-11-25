@@ -123,8 +123,7 @@ internal class ObserveAllTournamentsWithLineupsTests {
             tournamentAddress = "Stadium",
             lineupMode = 1,
             lineupStrategy = TeamStrategy.SLOWPITCH.id,
-            lineupExtraHittersSize = 2,
-            roster = "1;2"
+            lineupExtraHittersSize = 2
         )
 
         val (tournament, lineups) = resultFor(row).single()
@@ -142,7 +141,6 @@ internal class ObserveAllTournamentsWithLineupsTests {
         assertEquals(TeamStrategy.SLOWPITCH.id, lineup.strategy)
         assertEquals(2, lineup.extraHitters)
         assertEquals(1_000L, lineup.eventTimeInMillis)
-        assertEquals("1;2", lineup.roster)
     }
 
     @Test

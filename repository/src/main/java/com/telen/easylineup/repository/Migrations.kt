@@ -40,7 +40,8 @@ internal object Migrations {
             migration19To20(),
             migration20To21(),
             migration21To22(),
-            migration22To23()
+            migration22To23(),
+            migration23To24()
         )
 
     private fun migration1To2(): Migration {
@@ -460,6 +461,107 @@ internal object Migrations {
                             "ON `$table` (`hash`)"
                     )
                 }
+            }
+        }
+    }
+
+    /**
+     * A lineup's roster, until now its players' ids joined by ";" in one text, moves to a table
+     * of its own, where a player deleted leaves it. An id that is no longer a player's is
+     * dropped. SQLite can't drop a column on the Android versions supported, so the lineups
+     * table is rebuilt as the players' was (see [migration19To20]).
+     */
+    fun migration23To24(): Migration {
+        return object : Migration(23, 24) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                val rosters = readRosters(database)
+                rebuildLineupsWithoutRosterText(database)
+                database.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `lineupRoster` (
+                        `lineupID` INTEGER NOT NULL,
+                        `playerID` INTEGER NOT NULL,
+                        PRIMARY KEY(`lineupID`, `playerID`),
+                        FOREIGN KEY(`lineupID`) REFERENCES `lineups`(`id`)
+                            ON UPDATE NO ACTION ON DELETE CASCADE ,
+                        FOREIGN KEY(`playerID`) REFERENCES `players`(`id`)
+                            ON UPDATE NO ACTION ON DELETE CASCADE
+                    )
+                    """
+                )
+                database.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_lineupRoster_playerID` " +
+                        "ON `lineupRoster` (`playerID`)"
+                )
+                rosters.forEach { (lineupId, playerIds) ->
+                    playerIds.forEach { playerId ->
+                        database.execSQL(
+                            "INSERT OR IGNORE INTO lineupRoster (lineupID, playerID) " +
+                                "SELECT ?, id FROM players WHERE id = ?",
+                            arrayOf<Any>(lineupId, playerId)
+                        )
+                    }
+                }
+            }
+
+            private fun readRosters(database: SupportSQLiteDatabase): Map<Long, List<Long>> =
+                database.query("SELECT id, roaster FROM lineups WHERE roaster IS NOT NULL")
+                    .use { cursor ->
+                        buildMap {
+                            while (cursor.moveToNext()) {
+                                val ids = cursor.getString(1).split(";")
+                                put(cursor.getLong(0), ids.mapNotNull { it.toLongOrNull() })
+                            }
+                        }
+                    }
+
+            private fun rebuildLineupsWithoutRosterText(database: SupportSQLiteDatabase) {
+                database.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `lineups_new` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `name` TEXT NOT NULL,
+                        `teamID` INTEGER NOT NULL,
+                        `tournamentID` INTEGER NOT NULL,
+                        `mode` INTEGER NOT NULL,
+                        `strategy` INTEGER NOT NULL,
+                        `extraHitters` INTEGER NOT NULL,
+                        `eventTime` INTEGER NOT NULL,
+                        `createdAt` INTEGER NOT NULL,
+                        `editedAt` INTEGER NOT NULL,
+                        `hasRoster` INTEGER NOT NULL,
+                        `hash` TEXT,
+                        FOREIGN KEY(`teamID`) REFERENCES `teams`(`id`)
+                            ON UPDATE NO ACTION ON DELETE CASCADE ,
+                        FOREIGN KEY(`tournamentID`) REFERENCES `tournaments`(`id`)
+                            ON UPDATE NO ACTION ON DELETE CASCADE
+                    )
+                    """
+                )
+                database.execSQL(
+                    """
+                    INSERT INTO `lineups_new` (id, name, teamID, tournamentID, mode, strategy,
+                        extraHitters, eventTime, createdAt, editedAt, hasRoster, hash)
+                    SELECT id, name, teamID, tournamentID, mode, strategy, extraHitters,
+                        eventTime, createdAt, editedAt, roaster IS NOT NULL, hash
+                    FROM `lineups`
+                    """
+                )
+                database.execSQL("DROP TABLE `lineups`")
+                database.execSQL("ALTER TABLE `lineups_new` RENAME TO `lineups`")
+                database.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_lineups_name_teamID_tournamentID` " +
+                        "ON `lineups` (`name`, `teamID`, `tournamentID`)"
+                )
+                listOf("teamID", "tournamentID").forEach { column ->
+                    database.execSQL(
+                        "CREATE INDEX IF NOT EXISTS `index_lineups_$column` " +
+                            "ON `lineups` (`$column`)"
+                    )
+                }
+                database.execSQL(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS `index_lineups_hash` ON `lineups` (`hash`)"
+                )
             }
         }
     }

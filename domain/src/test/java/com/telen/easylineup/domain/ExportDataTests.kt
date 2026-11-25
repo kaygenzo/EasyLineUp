@@ -95,7 +95,7 @@ internal class ExportDataTests {
             3L,
             1L,
             1L,
-            "1",
+            setOf(1L),
             "E"
         )
         tournament1 = Tournament(1L, "A", 1L, 2L, 3L, null, "C")
@@ -126,7 +126,7 @@ internal class ExportDataTests {
             3L,
             1L,
             1L,
-            "2",
+            setOf(2L),
             "F"
         )
         tournament2 = Tournament(2L, "B", 2L, 3L, 4L, null, "D")
@@ -288,7 +288,7 @@ internal class ExportDataTests {
     fun shouldExportAllDataWithMorePlayersOfSameTeamSameLineup() = runTest {
         val player3 = Player(3L, 1L, "A", 3, "3", null, 1, 0, 0, "p3@test.com", "003", 0, "hash3")
         val player4 = Player(4L, 1L, "B", 4, "4", null, 1, 0, 0, "p4@test.com", "004", 0, "hash4")
-        lineup1 = lineup1.copy(roster = "1;3;4")
+        lineup1 = lineup1.copy(roster = setOf(1L, 3L, 4L))
 
         val playerPosition3 = PlayerFieldPosition(
             3L,

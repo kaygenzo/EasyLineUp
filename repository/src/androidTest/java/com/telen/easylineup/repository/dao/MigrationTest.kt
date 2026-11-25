@@ -308,6 +308,72 @@ class MigrationTest {
     }
 
     @Test
+    fun migrate23To24_movesTheRostersToATableOfTheirOwn() {
+        helper.createDatabase(TEST_DB_NAME, 23).apply {
+            execSQL("INSERT INTO teams (id, name, type, main, createdAt) VALUES (1, 'T', 0, 1, 0)")
+            execSQL(
+                "INSERT INTO tournaments (id, name, createdAt, startTime, endTime) " +
+                    "VALUES (1, 'Cup', 0, 0, 0)"
+            )
+            listOf(1, 2, 3).forEach { id ->
+                execSQL(
+                    "INSERT INTO players (id, teamID, name, shirtNumber, licenseNumber, " +
+                        "positions, pitching, batting, sex) " +
+                        "VALUES ($id, 1, 'P$id', $id, '', 0, 0, 0, 0)"
+                )
+            }
+            // The whole team, two players, one of them twice and one deleted, nobody, nonsense.
+            listOf("NULL", "'1;3'", "'2;2;404'", "''", "'a;;1'").forEachIndexed { index, roster ->
+                execSQL(
+                    "INSERT INTO lineups (id, name, teamID, tournamentID, mode, strategy, " +
+                        "extraHitters, eventTime, createdAt, editedAt, roaster, hash) VALUES " +
+                        "(${index + 1}, 'L', 1, 1, 1, 2, 3, 4, 5, 6, $roster, 'h$index')"
+                )
+            }
+            execSQL(
+                "INSERT INTO playerFieldPosition (playerID, lineupID, position, x, y, `order`, " +
+                    "flags) VALUES (1, 2, 3, 0, 0, 1, 0)"
+            )
+            close()
+        }
+
+        val db = helper.runMigrationsAndValidate(
+            TEST_DB_NAME,
+            24,
+            true,
+            Migrations.migration23To24()
+        )
+
+        fun longs(sql: String) = db.query(sql).use { cursor ->
+            generateSequence { if (cursor.moveToNext()) cursor.getLong(0) else null }.toList()
+        }
+        fun rosterOf(id: Int) =
+            longs("SELECT playerID FROM lineupRoster WHERE lineupID = $id ORDER BY playerID")
+        assertEquals(
+            listOf(0L, 1L, 1L, 1L, 1L),
+            longs("SELECT hasRoster FROM lineups ORDER BY id")
+        )
+        assertEquals(emptyList<Long>(), rosterOf(1))
+        assertEquals(listOf(1L, 3L), rosterOf(2))
+        assertEquals(listOf(2L), rosterOf(3))
+        assertEquals(emptyList<Long>(), rosterOf(4))
+        assertEquals(listOf(1L), rosterOf(5))
+        // The rest of the lineups, and what points at them, is as it was.
+        listOf("mode" to 1L, "strategy" to 2L, "extraHitters" to 3L, "eventTime" to 4L)
+            .forEach { (column, value) ->
+                assertEquals(List(5) { value }, longs("SELECT $column FROM lineups"))
+            }
+        assertEquals(listOf(2L), longs("SELECT lineupID FROM playerFieldPosition"))
+        db.query("PRAGMA foreign_key_check").use { assertEquals(0, it.count) }
+
+        db.execSQL("PRAGMA foreign_keys = ON")
+        db.execSQL("DELETE FROM players WHERE id = 1")
+        assertEquals(listOf(3L), rosterOf(2))
+        db.execSQL("DELETE FROM lineups WHERE id = 2")
+        assertEquals(emptyList<Long>(), rosterOf(2))
+    }
+
+    @Test
     fun migrate16ToLatest_keepsEveryRowAndStaysReadableThroughTheDaos() {
         helper.createDatabase(TEST_DB_NAME, 16).apply {
             insertVersion16Rows()
@@ -316,7 +382,7 @@ class MigrationTest {
 
         helper.runMigrationsAndValidate(
             TEST_DB_NAME,
-            23,
+            24,
             true,
             Migrations.migration16To17(),
             Migrations.migration17To18(),
@@ -324,7 +390,8 @@ class MigrationTest {
             Migrations.migration19To20(),
             Migrations.migration20To21(),
             Migrations.migration21To22(),
-            Migrations.migration22To23()
+            Migrations.migration22To23(),
+            Migrations.migration23To24()
         ).close()
 
         val context = InstrumentationRegistry.getInstrumentation().targetContext
@@ -343,10 +410,12 @@ class MigrationTest {
                 assertEquals(0L, tournament.endTime)
                 assertNull(tournament.address)
 
-                val lineup = database.lineupDao().getLineupById(1L)
+                val saved = database.lineupDao().getLineupById(1L)
+                val lineup = saved.lineup
                 assertEquals("B5 Lineup", lineup.name)
                 assertEquals(TeamStrategy.B5_DEFAULT.id, lineup.strategy)
-                assertEquals("roster", lineup.roster)
+                assertTrue(lineup.hasRoster)
+                assertEquals(listOf(1L), saved.pickedIds)
 
                 val player = database.playerDao().getPlayerById(1L)
                 assertEquals("Player", player.name)
@@ -390,7 +459,7 @@ class MigrationTest {
             "INSERT INTO lineups (id, name, teamID, tournamentID, mode, strategy, extraHitters, " +
                 "eventTime, createdAt, editedAt, roaster, hash) VALUES " +
                 "(1, 'B5 Lineup', 1, 1, 0, ${TeamStrategy.STANDARD.id}, 0, 0, 1000, 1000, " +
-                "'roster', 'lineup-hash')"
+                "'1;404', 'lineup-hash')"
         )
         execSQL(
             "INSERT INTO playerFieldPosition (id, playerID, lineupID, position, x, y, `order`, " +
