@@ -260,4 +260,29 @@ class ExportImportRoundTripTest {
 
         assertEquals(null, players.getPlayerById(player.id).image)
     }
+
+    /** Null for the whole team, and the players picked otherwise, perhaps nobody. */
+    @Test
+    fun aLineupsRosterComesBackAsItWas() = runBlocking {
+        val lineup = lineups.getLineupById(seedRule.fixture.lineupId)
+        val picked = seedRule.fixture.playerIds.take(2).toSet()
+        val pickedHashes = players.getPlayers().filter { it.id in picked }.map { it.hash }.toSet()
+
+        listOf(null, emptySet(), picked).forEach { roster ->
+            val current = lineups.getLineupByHash(lineup.hash!!)!!
+            val ids = roster?.let {
+                players.getPlayers().filter { p -> p.hash in pickedHashes && it.isNotEmpty() }
+                    .map { p -> p.id }.toSet()
+            }
+            lineups.updateLineup(current.copy(roster = ids))
+            val file = exportToFile()
+            deleteAllData().getOrThrow()
+
+            importData(read(file), updateIfExists = false).getOrThrow()
+
+            val imported = lineups.getLineupByHash(lineup.hash!!)!!.roster
+            val importedHashes = imported?.map { players.getPlayerById(it).hash }?.toSet()
+            assertEquals(if (roster.isNullOrEmpty()) roster else pickedHashes, importedHashes)
+        }
+    }
 }
