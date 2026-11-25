@@ -17,6 +17,9 @@ data class RosterPlayerStatus(
     val playerNumberOverlay: PlayerNumberOverlay?
 ) : Serializable
 
-/** The ids of the players picked in this roster. */
-fun List<RosterPlayerStatus>.pickedIds(): Set<Long> =
-    filter { it.status }.map { it.player.id }.toSet()
+/**
+ * What a lineup keeps of this roster (see [Lineup.roster]): the ids of the players picked, or null
+ * when everyone is, which is the whole team, whoever joins it later included.
+ */
+fun List<RosterPlayerStatus>.toLineupRoster(): Set<Long>? =
+    if (all { it.status }) null else filter { it.status }.map { it.player.id }.toSet()

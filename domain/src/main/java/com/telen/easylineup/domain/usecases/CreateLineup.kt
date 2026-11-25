@@ -6,7 +6,7 @@ package com.telen.easylineup.domain.usecases
 
 import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.RosterPlayerStatus
-import com.telen.easylineup.domain.model.pickedIds
+import com.telen.easylineup.domain.model.toLineupRoster
 import com.telen.easylineup.domain.ports.Clock
 import com.telen.easylineup.domain.ports.DispatcherProvider
 import com.telen.easylineup.domain.ports.repository.LineupRepository
@@ -30,13 +30,10 @@ class CreateLineup(
                     throw TournamentNameEmptyException()
                 }
 
-                // Everyone picked is the whole team, whoever joins it later included.
-                val picked = if (roster.all { it.status }) null else roster.pickedIds()
-
                 val team = getTeam().getOrThrow()
                 val now = clock.nowMillis()
                 val toInsert = lineup.copy(
-                    roster = picked,
+                    roster = roster.toLineupRoster(),
                     teamId = team.id,
                     createdTimeInMillis = now,
                     editedTimeInMillis = now

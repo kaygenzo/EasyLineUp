@@ -9,7 +9,7 @@ import com.telen.easylineup.domain.model.LineupDraft
 import com.telen.easylineup.domain.model.PlayerWithPosition
 import com.telen.easylineup.domain.model.RosterPlayerStatus
 import com.telen.easylineup.domain.model.isAssigned
-import com.telen.easylineup.domain.model.pickedIds
+import com.telen.easylineup.domain.model.toLineupRoster
 import com.telen.easylineup.domain.model.toPlayer
 
 /**
@@ -53,6 +53,6 @@ class ApplyRosterToLineup(private val deletePlayerFieldPosition: DeletePlayerFie
             shirtNumbers[player.playerId]?.let { player.copy(shirtNumber = it) } ?: player
         }
 
-        LineupDraft(lineup.copy(roster = roster.pickedIds()), draft)
+        LineupDraft(lineup.copy(roster = roster.toLineupRoster()), draft)
     }
 }

@@ -94,6 +94,29 @@ internal class ApplyRosterToLineupTests {
         assertEquals(setOf(1L, 3L), result.getOrThrow().lineup.roster)
     }
 
+    /** Editing a lineup of the whole team must not shut out whoever joins the team later. */
+    @Test
+    fun shouldKeepALineupOfTheWholeTeamOne() = runTest {
+        val result = applyRosterToLineup(
+            lineup.copy(roster = null),
+            emptyList(),
+            listOf(status(1L, true), status(2L, true))
+        )
+
+        assertEquals(null, result.getOrThrow().lineup.roster)
+    }
+
+    @Test
+    fun shouldTakeTheWholeTeamOnceEveryoneIsPickedAgain() = runTest {
+        val result = applyRosterToLineup(
+            lineup.copy(roster = setOf(1L)),
+            emptyList(),
+            listOf(status(1L, true), status(2L, true))
+        )
+
+        assertEquals(null, result.getOrThrow().lineup.roster)
+    }
+
     @Test
     fun shouldShowTheShirtNumberGivenForThisLineup() = runTest {
         val pitcher = positioned(1L, FieldPosition.PITCHER, 1)
