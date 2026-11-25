@@ -17,8 +17,8 @@ import com.telen.easylineup.domain.model.toPlayer
  * it, exactly like removing them twice by hand), each remaining player shows the shirt number
  * the roster gives them for this lineup, and the returned lineup carries the new roster.
  *
- * [players] is mutated in place, the way the lineup editor's draft is. Saving is left to the
- * caller - either straight away ([UpdateLineupRoster]) or along with the rest of an edit.
+ * Saving is left to the caller - either straight away ([UpdateLineupRoster]) or along with the
+ * rest of an edit.
  */
 class ApplyRosterToLineup(private val deletePlayerFieldPosition: DeletePlayerFieldPosition) {
     /**

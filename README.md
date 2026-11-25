@@ -35,7 +35,7 @@ Clean Architecture split):
   `TournamentRepository`, `PlayerNumberOverlayRepository`, `TilesRepository`),
   plus small infra ports (`Clock`, `DispatcherProvider`, `TransactionRunner`,
   `GeocodingProvider`, `PhoneNumberValidator`, `StringResourcesProvider`,
-  `ExportFileWriter`, `ImportFileReader`) for the handful of things a use case
+  `ExportFileWriter`, `ImportFileReader`, `StoredImages`) for the handful of things a use case
   needs that aren't plain persistence.
 - `domain/usecases/*` — ~80 single-purpose classes, one job each, called as
   `operator fun invoke(...)` (e.g. `GetBattersState`, `SaveBattingOrderAndPositions`,
@@ -71,7 +71,7 @@ Clean Architecture split):
   `player`, `lineup` — with `lineup.attack`/`lineup.defense`/`lineup.create`/
   `lineup.edition` sub-packages, `tournaments`, `settings`, `login`, `export`,
   `splashscreen`), plus shared infrastructure: `compose/` (see below),
-  `navigation/` (routes and the `NavHost`), `utils/` (`FirebaseAnalyticsUtils`,
+  `navigation/` (routes and the `NavHost`), `utils/` (`AnalyticsTracker`,
   `UserPreferencesStore`, the infra port `*Impl` classes), `application/` (DI
   wiring + the `Application` class).
 - `application/App.kt` — starts Koin with `ModuleProvider.modules` (`appModules` +
@@ -89,8 +89,8 @@ Clean Architecture split):
   Lineup creation, Settings, Tournament list and statistics. `DugoutBottomNav`
   switches between the top-level ones. A few screens are standalone `Activity`s
   outside that graph instead: `SplashScreenActivity` (the real launcher — routes to
-  `HomeActivity` or `LoginActivity`, and separately handles `.elu` file-open `VIEW`
-  intents), `LoginActivity` (misnamed — there's no login, see `REDESIGN.md` §3),
+  `HomeActivity` or `LoginActivity`, and separately handles `.zip`/`.elu` file-open
+  `VIEW` intents), `LoginActivity` (misnamed — there's no login, see `REDESIGN.md` §3),
   `TeamCreationActivity`, `ImportDataActivity`.
 - **UI**: everything is Compose. A destination is an `XRoute.kt` composable
   (obtains its ViewModel via `koinViewModel<X>()`, collects `uiState`, owns
@@ -188,10 +188,12 @@ per-module.
   `Lifecycle`/`ViewModel` 2.11.0, splash screen API 1.2.0.
 - **Async** — Kotlin Coroutines 1.11.0, end to end.
 - **DI** — Koin 4.2.2 (`koin-android`, `koin-androidx-compose` for
-  `koinViewModel()`).
+  `koinViewModel()`, `koin-androidx-workmanager` for the worker).
 - **Persistence** — Room 2.8.5 (KSP codegen, `repository` module only).
-- **Serialization** — Gson 2.15.0 for the `.elu` export files,
-  kotlinx-serialization for the typed navigation routes.
+- **Serialization** — kotlinx-serialization, for the export's `.elu` data file and the
+  typed navigation routes. An export is a zip: that file and the photos it refers to.
+- **Background work** — WorkManager 2.11.2: a daily job looks after the stored photos
+  (`ImageMaintenanceWorker`).
 - **Backend/observability** — Firebase BOM 34.19.0: Crashlytics, Analytics and
   AppCheck (Play Integrity, debug provider in debug builds).
 - **Images** — Coil 3.6.3, a forked color-picker dialog (skydoves, 2.0.6).

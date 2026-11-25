@@ -13,8 +13,8 @@ import com.telen.easylineup.domain.model.export.ExportBase
  * must not change without a compatibility plan, independently of [ExportBase] which is free to
  * evolve with the domain's own needs.
  *
- * This is the only type the serializer should ever see directly: [SettingsViewModel] serializes
- * into it before writing, [LoginViewModel] deserializes it before handing data to `ImportData`.
+ * This is the only type the serializer should ever see directly: [writeExportFile] maps the
+ * domain's [ExportBase] to it before writing, [parseExportFile] back from it after reading.
  */
 @Serializable
 internal data class JsonExportBase(

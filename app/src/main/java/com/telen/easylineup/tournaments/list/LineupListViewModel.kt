@@ -52,8 +52,7 @@ data class LineupListUiState(
     val teamType: TeamType = TeamType.UNKNOWN
 )
 
-/** One-shot outcome of a tournament deletion that failed, for the Route's toast. */
-/** A tournament's lineups couldn't be deleted; the cause only goes to the logs. */
+/** A tournament's lineups couldn't be deleted, for the Route's toast; the logs have the cause. */
 data object TournamentDeleteFailed
 
 class LineupListViewModel(
