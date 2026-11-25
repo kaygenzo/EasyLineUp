@@ -14,13 +14,15 @@ import kotlinx.serialization.json.Json
  *
  * Set up to write and read exactly what Gson, which it replaced, did: a null field is left out
  * of the file, every other field is written even at its default value, an unknown field is
- * skipped, and a missing or null field reads as its default (0, or null).
+ * skipped, a missing or null field reads as its default (0, or null), and a text written
+ * without its quotes (a license number, in a file edited by hand) is read all the same.
  */
 internal val exportJson = Json {
     ignoreUnknownKeys = true
     explicitNulls = false
     encodeDefaults = true
     coerceInputValues = true
+    isLenient = true
 }
 
 /** Writes [export] in the `.elu` wire format: the one way the app ever produces that file. */

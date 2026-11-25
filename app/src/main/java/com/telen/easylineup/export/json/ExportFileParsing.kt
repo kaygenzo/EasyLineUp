@@ -8,6 +8,12 @@ import com.telen.easylineup.domain.model.export.ExportBase
 import com.telen.easylineup.domain.model.export.TeamExport
 import java.io.Reader
 import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.doubleOrNull
+import kotlinx.serialization.json.longOrNull
 
 /**
  * The `.elu` file is not valid JSON, is empty, misses a field the import cannot do without, or
@@ -30,18 +36,34 @@ internal class InvalidExportFileException(message: String, cause: Throwable? = n
  * import after the user confirmed it. A roster entry with no such player is just left out.
  */
 internal fun parseExportFile(reader: Reader): ExportBase {
-    val text = reader.readText()
+    // Some editors start a text file with a byte order mark, which is not JSON.
+    val text = reader.readText().removePrefix(BYTE_ORDER_MARK)
     if (text.isBlank()) {
         throw InvalidExportFileException("Empty .elu file")
     }
     val json = try {
-        exportJson.decodeFromString(JsonExportBase.serializer(), text)
+        val root = exportJson.parseToJsonElement(text).withWholeNumbers()
+        exportJson.decodeFromJsonElement(JsonExportBase.serializer(), root)
     } catch (e: SerializationException) {
         throw InvalidExportFileException("Not a valid .elu file", e)
     } catch (e: IllegalArgumentException) {
         throw InvalidExportFileException("Not a valid .elu file", e)
     }
     return json.toDomain().also { export -> export.teams.forEach(::checkPlayerReferences) }
+}
+
+private const val BYTE_ORDER_MARK = "\uFEFF"
+
+/** This with every whole number written as one: some editors save a 7 as 7.0. */
+private fun JsonElement.withWholeNumbers(): JsonElement = when (this) {
+    is JsonObject -> JsonObject(mapValues { (_, value) -> value.withWholeNumbers() })
+    is JsonArray -> JsonArray(map { it.withWholeNumbers() })
+    is JsonPrimitive -> wholeNumber()?.let { JsonPrimitive(it) } ?: this
+}
+
+private fun JsonPrimitive.wholeNumber(): Long? {
+    val number = if (isString || longOrNull != null) null else doubleOrNull
+    return number?.toLong()?.takeIf { it.toDouble() == number }
 }
 
 private fun checkPlayerReferences(team: TeamExport) {
