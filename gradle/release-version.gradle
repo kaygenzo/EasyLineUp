@@ -1,0 +1,68 @@
+// The version a release build carries, read from its git tag: CircleCI's CIRCLE_TAG, or
+// -PreleaseTag=... to try one locally (./gradlew printReleaseVersion -PreleaseTag=3.0.0-rc2).
+// Without a tag (any other build) the root build.gradle's appVersionName and appVersionCode stay.
+//
+// - MAJOR.MINOR.PATCH-rcN, a release candidate for internal testing: version code
+//   MAJOR_MINOR_PATCH_N, two digits each after the major (3.1.1-rc12 is 3_01_01_12).
+// - MAJOR.MINOR.PATCH, the release itself: the code of its last release candidate, plus one
+//   (3.0.0 after 3.0.0-rc1 is 3_00_00_02), or _01 with none before it. Its release candidates
+//   are found among the repository's tags, which the build must therefore have fetched.
+//
+// The Play Store refuses a version code it was ever sent, whatever the track: every upload needs
+// a new one, which this gives as long as each tag is built once.
+import java.util.regex.Pattern
+
+def releaseTag = providers.gradleProperty('releaseTag')
+    .orElse(providers.environmentVariable('CIRCLE_TAG'))
+    .getOrNull()
+
+if (releaseTag) {
+    def matcher = releaseTag =~ /^(\d+)\.(\d+)\.(\d+)(?:-rc(\d+))?$/
+    if (!matcher.matches()) {
+        throw new GradleException(
+            "Release tag '$releaseTag' is neither MAJOR.MINOR.PATCH nor MAJOR.MINOR.PATCH-rcN"
+        )
+    }
+    def major = matcher.group(1) as int
+    def minor = matcher.group(2) as int
+    def patch = matcher.group(3) as int
+    def candidate = matcher.group(4)
+    // 2100000000 is the highest version code the Play Store takes.
+    if (major > 2099 || minor > 99 || patch > 99) {
+        throw new GradleException("Release tag '$releaseTag': a version number is too large")
+    }
+
+    int build
+    if (candidate != null) {
+        build = candidate as int
+        // 99 is left for the release that follows the last candidate.
+        if (build < 1 || build > 98) {
+            throw new GradleException("Release tag '$releaseTag': rc numbers go from 1 to 98")
+        }
+    } else {
+        def base = "$major.$minor.$patch"
+        def candidateTag = Pattern.compile("^${Pattern.quote(base)}-rc(\\d+)\$")
+        def tags = providers.exec {
+            commandLine 'git', 'tag', '--list', "$base-rc*"
+        }.standardOutput.asText.get()
+        def lastCandidate = tags.readLines()
+            .collect { candidateTag.matcher(it.trim()) }
+            .findAll { it.matches() }
+            .collect { it.group(1) as int }
+            .max() ?: 0
+        build = lastCandidate + 1
+    }
+
+    rootProject.ext.appVersionName = releaseTag
+    rootProject.ext.appVersionCode = ((major * 100 + minor) * 100 + patch) * 100 + build
+}
+
+tasks.register('printReleaseVersion') {
+    group = 'Help'
+    description = 'Prints the version name and code a release build would carry.'
+    def versionName = rootProject.ext.appVersionName
+    def versionCode = rootProject.ext.appVersionCode
+    doLast {
+        println "$versionName ($versionCode)"
+    }
+}

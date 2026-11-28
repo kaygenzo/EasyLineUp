@@ -161,10 +161,23 @@ screenshots from.
 
 - CircleCI (`.circleci/config.yml`), on the maintained `cimg/android` image pinned
   by digest: `jacocoFullReport` (every module's unit tests plus coverage), the prod
-  release build with Android lint, `androidTest` APK assembly, Fastlane-driven
-  alpha deploys, Firebase App Distribution. Each job decodes only the secrets it
-  uses and keeps its own Gradle cache. Instrumented tests are built but not run in
-  CI yet.
+  release build with Android lint, `androidTest` APK assembly, and the Play Store
+  uploads of release tags (see below). Each job decodes only the secrets it uses and
+  keeps its own Gradle cache. Instrumented tests run in their own nightly workflows.
+- Releases go through the Play Store's own testing tracks, from a git tag:
+  - `3.0.0-rc1`, `3.0.0-rc2`...: a release candidate, uploaded to **internal testing**
+    (fastlane `deploy_to_internal`).
+  - `3.0.0`: the release, uploaded to **closed testing** (fastlane `deploy_to_alpha`),
+    from where it is promoted to production in the Play Console.
+
+  The version name is the tag; the version code follows it, two digits per number
+  after the major and two for the build: `3.1.1-rc12` is `3_01_01_12`, and a release
+  takes its last candidate's code plus one (`3.0.0` after `3.0.0-rc2` is
+  `3_00_00_03`, or `3_00_00_01` with no candidate). The Play Store refuses a version
+  code it was ever sent, on any track, so each tag is built once and a new candidate
+  gets a new tag. `./gradlew printReleaseVersion -PreleaseTag=3.0.0-rc2` shows what a
+  tag gives (`gradle/release-version.gradle`); a build without a tag keeps the root
+  `build.gradle`'s `appVersionName`/`appVersionCode`.
 - Android lint fails the build on any error or warning (`warningsAsErrors`), in
   `app` and `repository`; only the dependency version checks are disabled.
 - Jacoco (`jacoco.gradle`, root `jacocoFullReport` task) reports unit test coverage
@@ -202,7 +215,7 @@ per-module.
   Robolectric + Roborazzi for preview screenshots, Compose UI tests + Espresso +
   UiAutomator for instrumented tests, Room's own testing artifact for migrations.
 - **Quality/CI** — Android lint, Jacoco (coverage, uploaded to Codacy), Fastlane (CI
-  deploys) + Firebase App Distribution 5.2.1.
+  uploads to the Play Store's testing tracks).
 
 ## Revamp status — "The Dugout Card"
 

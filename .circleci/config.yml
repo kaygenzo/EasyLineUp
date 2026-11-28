@@ -185,37 +185,22 @@ jobs:
           destination: release/mapping.txt
       - save-gradle-cache
 
-  firebase:
+  # A release tag's bundle, uploaded to the Play Store by a fastlane lane: deploy_to_internal for
+  # a release candidate (3.0.0-rc1), deploy_to_alpha for the release (3.0.0). The version name
+  # and code come from the tag (gradle/release-version.gradle).
+  deploy-play-store:
     executor: easylineup-executor
-    description: "Send built artifact to firebase"
+    description: "Upload a release tag's bundle to the Play Store"
+    parameters:
+      lane:
+        type: string
     steps:
       - checkout
-      - decode-secret:
-          variable: GOOGLE_SERVICES_FILE
-          path: app/google-services.json
-      - decode-secret:
-          variable: KEYSTORE_FILE
-          path: telen.release.jks
-      - decode-secret:
-          variable: APP_DISTRIBUTION_SERVICE_FILE
-          path: easylineup-services.json
-      - decode-secret:
-          variable: APP_DISTRIBUTION_TESTERS_FILE
-          path: testers.txt
-      - restore-gradle-cache
+      # The release's version code follows its last release candidate, found among the tags:
+      # a tag build's checkout doesn't fetch the others.
       - run:
-          command: |
-              git rev-parse --abbrev-ref HEAD > releasenotes.txt
-              git log -1 --pretty="%B %ad" >> releasenotes.txt
-              ./gradlew assembleRelease appDistributionUploadProdRelease \
-                appDistributionUploadDemoRelease appDistributionUploadDevRelease
-      - save-gradle-cache
-
-  deploy-alpha:
-    executor: easylineup-executor
-    description: "Build alpha version artifacts"
-    steps:
-      - checkout
+          name: Fetch the release tags
+          command: git fetch --force --tags origin
       - decode-secret:
           variable: GOOGLE_SERVICES_FILE
           path: app/google-services.json
@@ -240,8 +225,8 @@ jobs:
           key: gems-v1-cimg-android-2026.10.1-{{ checksum "Gemfile.lock" }}
           paths:
             - vendor/bundle
-      - run: ./gradlew bundleProdRelease
-      - run: bundle exec fastlane deploy_to_alpha
+      - run: ./gradlew printReleaseVersion bundleProdRelease
+      - run: bundle exec fastlane << parameters.lane >>
       - store_artifacts:
           path: app/build/outputs/mapping/prodRelease/mapping.txt
           destination: release/mapping.txt
@@ -409,28 +394,39 @@ workflows:
         - << pipeline.parameters.run-android-tests >>
         - << pipeline.parameters.run-android-tests-legacy >>
     jobs:
+      # Every push, and every release tag: 3.0.0-rc1 (internal testing) or 3.0.0 (closed
+      # testing). A tag the workflow ignores runs nothing.
       - unit-tests:
           filters:
             tags:
-              only: /([0-9]+\.?){1,4}/
+              only: /^\d+\.\d+\.\d+(-rc\d+)?$/
       - build-prod:
           requires:
             - unit-tests
           filters:
             tags:
-              only: /([0-9]+\.?){1,4}/
+              only: /^\d+\.\d+\.\d+(-rc\d+)?$/
       - android-tests-build:
           requires:
             - build-prod
-      - firebase:
-          requires:
-            - build-prod
-      - deploy-alpha:
+      - deploy-play-store:
+          name: deploy-internal
+          lane: deploy_to_internal
           requires:
             - build-prod
           filters:
             tags:
-              only: /([0-9]+\.?){1,4}/
+              only: /^\d+\.\d+\.\d+-rc\d+$/
+            branches:
+              ignore: /.*/
+      - deploy-play-store:
+          name: deploy-alpha
+          lane: deploy_to_alpha
+          requires:
+            - build-prod
+          filters:
+            tags:
+              only: /^\d+\.\d+\.\d+$/
             branches:
               ignore: /.*/
 

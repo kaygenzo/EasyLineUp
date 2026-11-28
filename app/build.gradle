@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.googleServices)
-    alias(libs.plugins.appdistribution)
     alias(libs.plugins.crashlytics)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.kotlin.serialization)
@@ -55,11 +54,6 @@ android {
             testInstrumentationRunnerArguments.put('screenGallery', 'true')
         }
         vectorDrawables.useSupportLibrary true
-        firebaseAppDistribution {
-            serviceCredentialsFile="easylineup-services.json"
-            releaseNotesFile="releasenotes.txt"
-            testersFile="testers.txt"
-        }
     }
 
 

@@ -32,7 +32,6 @@ local.properties
 *.DS_Store
 *.properties
 *-services.json
-testers.txt
 vendor/
 fastlane/metadata/
 .bundle

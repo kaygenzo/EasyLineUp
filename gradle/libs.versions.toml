@@ -36,7 +36,6 @@ firebaseBOMVersion = "34.19.0"
 materialVersion = "1.14.0"
 #Plugins
 googleServicesPluginVersion = "4.6.0"
-appDistributionPluginVersion = "5.2.1"
 crashlyticsPluginVersion = "3.0.8"
 
 robolectricVersion = "4.17"
@@ -108,6 +107,5 @@ kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlinVersion" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlinVersion" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlinVersion" }
 googleServices = { id = "com.google.gms.google-services", version.ref = "googleServicesPluginVersion" }
-appdistribution = { id = "com.google.firebase.appdistribution", version.ref = "appDistributionPluginVersion" }
 crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "crashlyticsPluginVersion" }
 room = { id = "androidx.room", version.ref = "roomVersion" }
