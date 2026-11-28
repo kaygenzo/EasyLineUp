@@ -3,8 +3,8 @@
 buildscript {
     ext {
         // A build without a release tag: see gradle/release-version.gradle for those with one.
-        appVersionName = "2.1.0"
-        appVersionCode = 2_01_00_02
+        appVersionName = "3.0.0-rc1"
+        appVersionCode = 3_00_00_01
         minVersion = 23
         targetVersion = 36
         compileVersion = 37
