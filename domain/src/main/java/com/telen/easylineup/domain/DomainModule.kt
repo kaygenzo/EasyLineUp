@@ -110,7 +110,7 @@ object DomainModule {
         single { ObserveCurrentTeam(get()) }
         single { AssignPlayerFieldPosition(get(), get()) }
         single { DeletePlayerFieldPosition(get()) }
-        single { GetListAvailablePlayersForSelection(get(), get()) }
+        single { GetListAvailablePlayersForSelection(get()) }
         single { SaveBattingOrderAndPositions(get(), get(), get(), get(), get()) }
         single { DeleteLineup(get(), get()) }
         single { SetLineupMode(get(), get(), get()) }

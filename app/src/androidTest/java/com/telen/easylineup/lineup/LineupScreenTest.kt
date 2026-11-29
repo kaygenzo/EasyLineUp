@@ -4,24 +4,31 @@
 
 package com.telen.easylineup.lineup
 
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.telen.easylineup.HomeActivity
 import com.telen.easylineup.R
 import com.telen.easylineup.domain.model.FieldPosition
+import com.telen.easylineup.domain.ports.repository.LineupRepository
 import com.telen.easylineup.lineup.attack.AttackTestTags
 import com.telen.easylineup.lineup.defense.DefenseTestTags
 import com.telen.easylineup.testing.OrientationTestUtils
 import com.telen.easylineup.testing.SeedDatabaseRule
 import com.telen.easylineup.testing.TestFixtures
 import com.telen.easylineup.testing.UI_TIMEOUT_MILLIS
+import com.telen.easylineup.testing.inject
 import com.telen.easylineup.testing.pluralString
 import com.telen.easylineup.testing.pressBack
 import com.telen.easylineup.testing.scrollToAndClick
@@ -30,6 +37,7 @@ import com.telen.easylineup.testing.string
 import com.telen.easylineup.testing.waitForAbsence
 import com.telen.easylineup.testing.waitForTag
 import com.telen.easylineup.testing.waitForText
+import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -54,6 +62,8 @@ class LineupScreenTest {
 
     @get:Rule(order = 1)
     val composeTestRule = createAndroidComposeRule<HomeActivity>()
+
+    private val lineups: LineupRepository by inject()
 
     @Before
     fun openLineup() {
@@ -226,6 +236,46 @@ class LineupScreenTest {
             .onNodeWithText(string(R.string.new_lineup_tab_field_offense).uppercase())
             .scrollToAndClick()
         composeTestRule.waitForText(string(R.string.new_lineup_tab_field_offense))
+        composeTestRule.onNodeWithText("Substitute 1").assertIsDisplayed()
+    }
+
+    @Test
+    fun playersAddedToTheRosterWhileEditingCanBePutOnTheField() {
+        // Saved with the two substitutes left out of the roster: every player it has is placed.
+        val fixture = seedRule.fixture
+        runBlocking {
+            val lineup = lineups.getLineupById(fixture.lineupId)
+            lineups.updateLineup(lineup.copy(roster = fixture.playerIds.dropLast(2).toSet()))
+        }
+        composeTestRule.onNodeWithText(string(R.string.action_edit)).scrollToAndClick()
+        composeTestRule.waitForText(string(R.string.action_save_lineup))
+
+        composeTestRule
+            .onNodeWithContentDescription(string(R.string.action_edit_roster))
+            .scrollToAndClick()
+        fun done(selected: Int) = string(R.string.lineup_creation_roster_done) + " · " +
+            string(R.string.lineup_creation_roster_selected_format, selected, 12)
+        // Once the sheet is up: its list is laid out again while it opens.
+        composeTestRule.waitForText(done(10))
+        composeTestRule.waitForIdle()
+        // The roster's list only lays out the rows on screen: the substitutes come last. Found
+        // by its size, which scrolling doesn't change, unlike the rows it shows.
+        val rosterList = SemanticsMatcher("a list of the 12 players") {
+            it.config.getOrNull(SemanticsProperties.CollectionInfo)?.rowCount == 12
+        }
+        composeTestRule.onNode(hasScrollToNodeAction() and rosterList)
+            .performScrollToNode(hasText("Substitute 1"))
+        composeTestRule.onNodeWithText("Substitute 1").scrollToAndClick()
+        val done = done(11)
+        composeTestRule.waitForText(done)
+        composeTestRule.onNodeWithText(done).scrollToAndClick()
+        composeTestRule.waitForAbsence(done)
+
+        // The players offered used to come from the roster saved, not the one being edited:
+        // none, with a message saying so.
+        composeTestRule.waitForTag(FieldPosition.PITCHER.markerTag)
+        composeTestRule.onNodeWithTag(FieldPosition.PITCHER.markerTag).scrollToAndClick()
+        composeTestRule.waitForText(string(R.string.defense_select_player_sheet_title))
         composeTestRule.onNodeWithText("Substitute 1").assertIsDisplayed()
     }
 

@@ -1370,6 +1370,31 @@ internal class LineupViewModelTest {
     }
 
     @Test
+    fun shouldLookForCandidatesInTheRosterAsEditedBeforeItIsSaved() = runTest {
+        editable = true
+        loadLineup(
+            loadedLineup.copy(roster = setOf(1L)),
+            listOf(player(1L, FieldPosition.PITCHER.id, 1), player(2L), player(3L))
+        )
+        Mockito.`when`(getRosterUseCase(loadedLineup.id))
+            .thenReturn(Result.success(rosterOf(1L to true, 2L to false, 3L to false)))
+        viewModel.onEditRosterClick()
+        viewModel.onRosterEditPlayerToggled(1, true)
+        viewModel.onRosterEditPlayerToggled(2, true)
+        viewModel.onRosterEditDone()
+        advanceUntilIdle()
+        Mockito.`when`(getListAvailablePlayersForSelectionUseCase(any(), any(), any()))
+            .thenReturn(Result.success(listOf(player(2L), player(3L))))
+
+        viewModel.onPositionClicked(FieldPosition.CATCHER)
+
+        val lineup = argumentCaptor<Lineup>()
+        Mockito.verify(getListAvailablePlayersForSelectionUseCase)
+            .invoke(any(), eq(FieldPosition.CATCHER), lineup.capture())
+        assertEquals(null, lineup.firstValue.roster)
+    }
+
+    @Test
     fun shouldKeepTheDraftAfterARosterChangeInsteadOfReReadingTheDatabase() = runTest {
         openRosterSheetWhileEditing()
         viewModel.onRosterEditPlayerToggled(1, false)

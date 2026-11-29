@@ -13,8 +13,13 @@ import com.telen.easylineup.domain.model.isSubstitute
 import com.telen.easylineup.domain.ports.DispatcherProvider
 import kotlinx.coroutines.withContext
 
+/**
+ * The players that can be put on a position of [lineup]: those of its roster not on the field
+ * yet, or on the bench unless the position is the bench itself. The roster is the one [lineup]
+ * carries, not the one saved: an edit session changes it in memory until the lineup is saved,
+ * and the players it adds must be offered right away.
+ */
 class GetListAvailablePlayersForSelection(
-    private val getRoster: GetRoster,
     private val dispatcherProvider: DispatcherProvider
 ) {
     suspend operator fun invoke(
@@ -23,11 +28,6 @@ class GetListAvailablePlayersForSelection(
         lineup: Lineup
     ): Result<List<PlayerWithPosition>> = runCatchingCancellable {
         withContext(dispatcherProvider.io()) {
-            val rosterPlayers = getRoster(lineup.id).getOrThrow().players
-            val playersSelectedForLineup = rosterPlayers
-                .filter { it.status }
-                .map { it.player.id }
-
             var listAvailablePlayers = players
                 // get only player no placed on a position except the substitutes, but only
                 // if it is not to add in the container of substitutes
@@ -35,8 +35,8 @@ class GetListAvailablePlayersForSelection(
                     val setAsSubstitute = position == FieldPosition.SUBSTITUTE
                     !it.isAssigned() || (it.isSubstitute() && !setAsSubstitute)
                 }
-                // no player excluded from the lineup roster
-                .filter { playersSelectedForLineup.contains(it.playerId) }
+                // no player excluded from the lineup roster (null: the whole team)
+                .filter { lineup.roster?.contains(it.playerId) ?: true }
 
             position?.run {
                 if (isDefensePlayer()) {
