@@ -72,29 +72,32 @@ def pureModelDataClasses = [
 
 def excludedClasses = generatedCode + dependencyInjection + composeUi + pureModelDataClasses
 
-def androidClasses = { String module ->
-    def classes = "$module/build/intermediates/built_in_kotlinc/prodDebug/compileProdDebugKotlin"
+// A module's variant: app's prodDebug, or repository's debug (it has no flavors).
+def androidClasses = { String module, String variant ->
+    def task = "compile${variant.capitalize()}Kotlin"
+    def classes = "$module/build/intermediates/built_in_kotlinc/$variant/$task"
     fileTree(dir: "$classes/classes", excludes: excludedClasses)
 }
 
-def androidExecutionData = { String module ->
-    "$module/build/outputs/unit_test_code_coverage/prodDebugUnitTest/testProdDebugUnitTest.exec"
+def androidExecutionData = { String module, String variant ->
+    def test = "${variant}UnitTest"
+    "$module/build/outputs/unit_test_code_coverage/$test/test${test.capitalize()}.exec"
 }
 
 tasks.register('jacocoFullReport', JacocoReport) {
     group = 'Reporting'
     description = 'Unit test coverage of app, domain and repository in a single report.'
 
-    dependsOn ':app:testProdDebugUnitTest', ':repository:testProdDebugUnitTest', ':domain:test'
+    dependsOn ':app:testProdDebugUnitTest', ':repository:testDebugUnitTest', ':domain:test'
 
     executionData.from(
-        androidExecutionData('app'),
-        androidExecutionData('repository'),
+        androidExecutionData('app', 'prodDebug'),
+        androidExecutionData('repository', 'debug'),
         'domain/build/jacoco/test.exec'
     )
     classDirectories.from(
-        androidClasses('app'),
-        androidClasses('repository'),
+        androidClasses('app', 'prodDebug'),
+        androidClasses('repository', 'debug'),
         fileTree(dir: 'domain/build/classes/kotlin/main', excludes: excludedClasses)
     )
     sourceDirectories.from(

@@ -28,13 +28,9 @@ import org.koin.dsl.module
 object RepositoryModule {
     val repositoryModules = module {
         single {
-            val builder = Room.databaseBuilder(get(), AppDatabase::class.java, DATABASE_NAME)
+            Room.databaseBuilder(get(), AppDatabase::class.java, DATABASE_NAME)
                 .addMigrations(*Migrations.all)
-            if (BuildConfig.usePrefilledDatabase) {
-                builder.createFromAsset("demo_database")
-                    .fallbackToDestructiveMigration(dropAllTables = true)
-            }
-            builder.build()
+                .build()
         }
 
         single {

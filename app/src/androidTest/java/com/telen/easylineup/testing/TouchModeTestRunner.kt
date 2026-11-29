@@ -7,12 +7,13 @@ package com.telen.easylineup.testing
 import android.os.Bundle
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.runner.AndroidJUnitRunner
+import com.telen.easylineup.utils.AssetDemoDataSource
 import org.junit.runner.Description
 import org.junit.runner.notification.RunListener
 
 /**
  * The app's test runner: AndroidJUnitRunner, with the system put back in touch mode before every
- * test (see [TouchModeListener]).
+ * test (see [TouchModeListener]), and the demo's data set never imported (see [onCreate]).
  *
  * Compose test clicks are dispatched straight to the view, not through the system's input, so
  * they never put the device in touch mode, and any key event (a back press) takes it out of it
@@ -30,6 +31,9 @@ class TouchModeTestRunner : AndroidJUnitRunner() {
             TouchModeListener::class.java.name,
         )
         arguments.putString(LISTENER_ARGUMENT, listeners.joinToString(","))
+        // The tests run on the demo flavor, whose first launch would import its data set over
+        // the data each test starts from.
+        AssetDemoDataSource.skip(targetContext)
         super.onCreate(arguments)
     }
 

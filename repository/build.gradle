@@ -15,20 +15,6 @@ android {
         consumerProguardFiles 'consumer-rules.pro'
     }
 
-    flavorDimensions 'version'
-
-    productFlavors {
-        prod {
-            dimension 'version'
-            buildConfigField("boolean", "usePrefilledDatabase", "false")
-        }
-
-        demo {
-            dimension 'version'
-            buildConfigField("boolean", "usePrefilledDatabase", "true")
-        }
-    }
-
     buildTypes {
         debug {
             enableUnitTestCoverage true
@@ -52,9 +38,6 @@ android {
         // Version checks change whenever a library ships, so they would fail a build nobody
         // touched. Bumps are deliberate (see the minSdk notes in CLAUDE.md).
         disable 'NewerVersionAvailable', 'GradleDependency', 'AndroidGradlePluginVersion'
-    }
-    buildFeatures {
-        buildConfig true
     }
     room {
         schemaDirectory("$projectDir/schemas")

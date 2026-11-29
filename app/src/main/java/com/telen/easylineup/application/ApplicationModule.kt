@@ -8,6 +8,7 @@ import android.location.Geocoder
 import com.telen.easylineup.HomeViewModel
 import com.telen.easylineup.dashboard.DashboardViewModel
 import com.telen.easylineup.domain.ports.Clock
+import com.telen.easylineup.domain.ports.DemoDataSource
 import com.telen.easylineup.domain.ports.StoredImages
 import com.telen.easylineup.domain.ports.DispatcherProvider
 import com.telen.easylineup.domain.ports.ExportFileWriter
@@ -39,6 +40,7 @@ import com.telen.easylineup.utils.ImportFileReaderImpl
 import com.telen.easylineup.utils.LineupPdfWriter
 import com.telen.easylineup.utils.LineupPdfWriterImpl
 import com.telen.easylineup.utils.PhoneNumberValidatorImpl
+import com.telen.easylineup.utils.AssetDemoDataSource
 import com.telen.easylineup.utils.SharedPreferencesUserPreferencesStore
 import com.telen.easylineup.utils.StringResourcesProviderImpl
 import com.telen.easylineup.utils.UserPreferencesStore
@@ -61,6 +63,7 @@ val appModules = module {
     single<ExportFileWriter> { ExportFileWriterImpl(get(), get()) }
     single<UserPreferencesStore> { SharedPreferencesUserPreferencesStore(get()) }
     single<ImportFileReader> { ImportFileReaderImpl(get(), get()) }
+    single<DemoDataSource> { AssetDemoDataSource(get()) }
     single<LineupPdfWriter> { LineupPdfWriterImpl(get(), get(), get()) }
     single<AnalyticsTracker> { FirebaseAnalyticsTracker(get()) }
     factoryOf(::LineupRosterUseCases)

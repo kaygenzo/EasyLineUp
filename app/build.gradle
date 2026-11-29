@@ -81,16 +81,13 @@ android {
         dev {
             dimension 'version'
             applicationIdSuffix = ".dev"
-            matchingFallbacks = ['prod']
         }
         prod {
             dimension 'version'
-            matchingFallbacks = ['prod']
         }
         demo {
             dimension 'version'
             applicationIdSuffix = ".demo"
-            matchingFallbacks = ['demo']
         }
     }
 

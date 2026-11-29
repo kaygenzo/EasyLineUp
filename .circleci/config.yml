@@ -97,8 +97,8 @@ jobs:
           variable: GOOGLE_SERVICES_FILE
           path: app/google-services.json
       - restore-gradle-cache
-      # Depends on every module's unit tests. domain is a plain JVM module with no
-      # testProdDebugUnitTest task, so that name alone would skip it.
+      # Depends on every module's unit tests. domain and repository have no testProdDebugUnitTest
+      # task (no flavors), so that name alone would skip them.
       - run: ./gradlew jacocoFullReport
       - store_artifacts:
           path: build/reports/jacoco/jacocoFullReport
@@ -169,8 +169,9 @@ jobs:
           variable: KEYSTORE_FILE
           path: telen.release.jks
       - restore-gradle-cache
-      # lintProdRelease runs in app and repository; warnings fail it (see their lint blocks).
-      - run: ./gradlew assembleProdRelease lintProdRelease --stacktrace
+      # Lint in app and repository; warnings fail it (see their lint blocks). repository has no
+      # flavors: its task has no "Prod" in it.
+      - run: ./gradlew assembleProdRelease lintProdRelease :repository:lintRelease --stacktrace
       - store_artifacts:
           path: app/build/reports
           destination: lint/app
@@ -322,7 +323,7 @@ jobs:
           no_output_timeout: 60m
           command: |
             timeout --kill-after=1m 15m \
-              ./gradlew :repository:<< parameters.device >>ProdDebugAndroidTest \
+              ./gradlew :repository:<< parameters.device >>DebugAndroidTest \
               -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect \
               -Pandroid.testInstrumentationRunnerArguments.timeout_msec=180000
       - run:

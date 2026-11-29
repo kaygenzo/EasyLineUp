@@ -58,12 +58,6 @@ Clean Architecture split):
   migrations (1 → 24) live in `Migrations.kt`, a unit test checks the chain has no
   gap, and `repository/androidTest` runs the ones from the exported schemas (v16
   onward) against real device SQLite, not mocks.
-- Two product flavors (`prod`, `demo`), orthogonal to `app`'s own flavors below:
-  `demo`'s `BuildConfig.usePrefilledDatabase` makes `RepositoryModule` call
-  `Room.createFromAsset("demo_database")` — a committed SQLite asset
-  (`repository/src/demo/assets/demo_database`) seeding realistic rosters/lineups
-  instead of booting empty, with `fallbackToDestructiveMigration(dropAllTables = true)`
-  so an old seed schema never blocks a migration.
 
 ### `app` — presentation, DI composition root, infra adapters
 
@@ -113,8 +107,16 @@ Clean Architecture split):
   = ['prod']`, i.e. an empty local database, for day-to-day development — see
   the `feedback_use_demo_flavor_for_test_data` memory on why destructive-dialog
   testing shouldn't use this one), `prod` (the real shipped app), `demo`
-  (matches `repository`'s own `demo` flavor, prefilled database, used for
-  screenshots, testing and on-device verification).
+  (used for screenshots, testing and on-device verification). The demo ships a
+  data set, `app/src/demo/assets/demo.elu`: a regular export file that its first
+  launch imports like any other (`SeedDemoData`), its dates moved to that day.
+  Three teams, one per type, with the same twenty players, and two tournaments
+  each, covering every strategy with 0, 3 and unlimited extra hitters, DH and
+  DP/Flex, partial rosters, number overrides and players with every kind of
+  profile. `scripts/demo-data/generate.py` writes it from the tables at its top;
+  it can also be edited by hand, or replaced by an export made in the app. The
+  instrumented tests, which run on this flavor, skip it (`TouchModeTestRunner`),
+  all but `DemoDataTest` (`androidTestDemo`), which checks it.
 - Firebase: Crashlytics, Analytics and AppCheck are the ones actually wired
   (`App.kt`). Auth/Firestore/Storage and Remote Config had no real call sites
   and were dropped from `app/build.gradle`: Remote Config's only job was

@@ -1,0 +1,4301 @@
+{
+  "teams": [
+    {
+      "id": "32611e03-43ad-5c0e-9fe7-d1805b5f056a",
+      "name": "DC Univers",
+      "image": "https://cdn.tomsguide.fr/content/uploads/sites/2/2016/10/batman3.jpg",
+      "type": 2,
+      "main": true,
+      "createdAt": 1732665600000,
+      "players": [
+        {
+          "id": "fb45f42c-2f30-54eb-b228-eb8e62574348",
+          "name": "Albert",
+          "image": "https://images.pexels.com/photos/428333/pexels-photo-428333.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 90,
+          "licenseNumber": "2",
+          "positions": 1,
+          "pitching": 2,
+          "batting": 2,
+          "email": "albert@example.com",
+          "phone": "+33 6 12 34 56 01",
+          "sex": 1
+        },
+        {
+          "id": "fae1e483-1f42-5d90-872a-381c2373f222",
+          "name": "Bernard",
+          "image": "https://images.pexels.com/photos/1681010/pexels-photo-1681010.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 10,
+          "licenseNumber": "3",
+          "positions": 2,
+          "pitching": 2,
+          "batting": 2,
+          "email": "bernard@example.com",
+          "sex": 1
+        },
+        {
+          "id": "3c1a03c9-9112-551f-a0d5-1048fe6eca6a",
+          "name": "Chrystel",
+          "image": "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 24,
+          "licenseNumber": "4",
+          "positions": 5,
+          "pitching": 1,
+          "batting": 1,
+          "phone": "+33 6 12 34 56 03",
+          "sex": 2
+        },
+        {
+          "id": "ef78bc6d-78a8-5008-82c6-458d6e50256c",
+          "name": "Damien",
+          "image": "https://images.pexels.com/photos/25758/pexels-photo-25758.jpg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 1,
+          "licenseNumber": "5",
+          "positions": 40,
+          "pitching": 2,
+          "batting": 3,
+          "sex": 1
+        },
+        {
+          "id": "b998484b-1c2d-5260-8f35-89488d4e6ce8",
+          "name": "Estelle",
+          "image": "https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 2,
+          "licenseNumber": "6",
+          "positions": 56,
+          "pitching": 2,
+          "batting": 2,
+          "email": "estelle@example.com",
+          "phone": "+33 6 12 34 56 05",
+          "sex": 2
+        },
+        {
+          "id": "de823403-755b-5190-9d63-21ffc6063745",
+          "name": "Fanny",
+          "image": "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 3,
+          "licenseNumber": "",
+          "positions": 16,
+          "pitching": 2,
+          "batting": 1,
+          "email": "fanny@example.com",
+          "sex": 2
+        },
+        {
+          "id": "653a0d00-cd9d-5870-943e-baacb57ce379",
+          "name": "Gregoire",
+          "image": "https://images.pexels.com/photos/1599980/pexels-photo-1599980.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 4,
+          "licenseNumber": "8",
+          "positions": 448,
+          "pitching": 1,
+          "batting": 1,
+          "phone": "+33 6 12 34 56 07",
+          "sex": 1
+        },
+        {
+          "id": "0ff6aee6-4027-573a-83d5-a4fa2c321d75",
+          "name": "Hans",
+          "shirtNumber": 5,
+          "licenseNumber": "9",
+          "positions": 8320,
+          "pitching": 2,
+          "batting": 2,
+          "sex": 1
+        },
+        {
+          "id": "9d542f42-0d58-52a3-92fb-7206b3a527a4",
+          "name": "Ivan",
+          "image": "https://images.pexels.com/photos/247885/pexels-photo-247885.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 6,
+          "licenseNumber": "10",
+          "positions": 256,
+          "pitching": 3,
+          "batting": 3,
+          "email": "ivan@example.com",
+          "phone": "+33 6 12 34 56 09",
+          "sex": 1
+        },
+        {
+          "id": "92f47188-2d0a-5ab9-afda-c75c623ab4b1",
+          "name": "John",
+          "image": "https://images.pexels.com/photos/1250426/pexels-photo-1250426.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 7,
+          "licenseNumber": "",
+          "positions": 14847,
+          "pitching": 2,
+          "batting": 2,
+          "email": "john@example.com",
+          "sex": 1
+        },
+        {
+          "id": "b19d074c-ff1d-5bc5-b552-69300a110807",
+          "name": "Karine",
+          "image": "https://images.pexels.com/photos/638700/pexels-photo-638700.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 20,
+          "licenseNumber": "12",
+          "positions": 3,
+          "pitching": 1,
+          "batting": 2,
+          "phone": "+33 6 12 34 56 11",
+          "sex": 2
+        },
+        {
+          "id": "a4e9a132-45e4-512e-aee7-5fa955b797b0",
+          "name": "Laurent",
+          "shirtNumber": 21,
+          "licenseNumber": "13",
+          "positions": 0,
+          "pitching": 0,
+          "batting": 0,
+          "sex": 1
+        },
+        {
+          "id": "18136669-ce71-512d-a85d-3c71d5270ad1",
+          "name": "Marine",
+          "image": "https://images.pexels.com/photos/1102341/pexels-photo-1102341.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 22,
+          "licenseNumber": "14",
+          "positions": 8256,
+          "pitching": 0,
+          "batting": 1,
+          "email": "marine@example.com",
+          "phone": "+33 6 12 34 56 13",
+          "sex": 2
+        },
+        {
+          "id": "fc7f7c4e-6874-553d-b18a-5a6238b602e0",
+          "name": "Nora",
+          "image": "https://images.pexels.com/photos/1898998/pexels-photo-1898998.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 23,
+          "licenseNumber": "",
+          "positions": 4,
+          "pitching": 2,
+          "batting": 0,
+          "email": "nora@example.com",
+          "sex": 2
+        },
+        {
+          "id": "72ae20af-46c7-56ea-a3af-2744bd529b03",
+          "name": "OBrian",
+          "image": "https://images.pexels.com/photos/1139743/pexels-photo-1139743.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 24,
+          "licenseNumber": "16",
+          "positions": 257,
+          "pitching": 2,
+          "batting": 2,
+          "phone": "+33 6 12 34 56 15",
+          "sex": 1
+        },
+        {
+          "id": "28f70a78-76fc-5359-980b-e18e08d0ec7b",
+          "name": "Pascal",
+          "shirtNumber": 25,
+          "licenseNumber": "17",
+          "positions": 6,
+          "pitching": 2,
+          "batting": 2,
+          "sex": 1
+        },
+        {
+          "id": "c72be834-d6c1-5d74-ba3a-535d409e2faa",
+          "name": "Quentin",
+          "image": "https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 26,
+          "licenseNumber": "18",
+          "positions": 8224,
+          "pitching": 1,
+          "batting": 3,
+          "email": "quentin@example.com",
+          "phone": "+33 6 12 34 56 17",
+          "sex": 0
+        },
+        {
+          "id": "038f2439-67e4-5f5b-9cab-e66f25686a14",
+          "name": "Romain",
+          "image": "https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 27,
+          "licenseNumber": "",
+          "positions": 0,
+          "pitching": 0,
+          "batting": 0,
+          "email": "romain@example.com",
+          "sex": 1
+        },
+        {
+          "id": "4e5b9c46-a55f-5521-ae43-9857732a00ef",
+          "name": "Sandra",
+          "image": "https://images.pexels.com/photos/1898957/pexels-photo-1898957.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 28,
+          "licenseNumber": "20",
+          "positions": 448,
+          "pitching": 2,
+          "batting": 1,
+          "phone": "+33 6 12 34 56 19",
+          "sex": 2
+        },
+        {
+          "id": "1f1f7329-fadc-52d5-8ef1-cf10b1e46cf6",
+          "name": "Thomas",
+          "shirtNumber": 29,
+          "licenseNumber": "21",
+          "positions": 8216,
+          "pitching": 0,
+          "batting": 2,
+          "sex": 0
+        }
+      ],
+      "tournaments": [
+        {
+          "id": "aac7f062-79ec-5155-87f4-9918fe557b33",
+          "name": "Paris Series",
+          "createdAt": 1763424000000,
+          "startTime": 1765152000000,
+          "endTime": 1765396800000,
+          "address": "Stade Pershing, Paris",
+          "lineups": [
+            {
+              "id": "986d632b-b04e-5513-a78c-d385928729f8",
+              "name": "Game 1 - Standard",
+              "eventTime": 1765188000000,
+              "createdAt": 1764928800000,
+              "editedAt": 1764936000000,
+              "mode": 0,
+              "strategy": 0,
+              "extraHitters": 0,
+              "playerPositions": [
+                {
+                  "id": "0db19ee2-a5aa-510f-a25a-4f44bbcdb27e",
+                  "playerID": "3c1a03c9-9112-551f-a0d5-1048fe6eca6a",
+                  "position": 1,
+                  "x": 50.0,
+                  "y": 59.0,
+                  "flags": 0,
+                  "order": 6
+                },
+                {
+                  "id": "516d6cb3-c0d6-5d63-bbbd-8c22b0673bcd",
+                  "playerID": "fae1e483-1f42-5d90-872a-381c2373f222",
+                  "position": 2,
+                  "x": 50.0,
+                  "y": 87.0,
+                  "flags": 0,
+                  "order": 9
+                },
+                {
+                  "id": "020117f5-449d-5bac-a3ca-139bd2c05f2c",
+                  "playerID": "fc7f7c4e-6874-553d-b18a-5a6238b602e0",
+                  "position": 3,
+                  "x": 74.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 3
+                },
+                {
+                  "id": "541a06cc-2980-53f3-8ae6-472269495a31",
+                  "playerID": "b998484b-1c2d-5260-8f35-89488d4e6ce8",
+                  "position": 4,
+                  "x": 63.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 5
+                },
+                {
+                  "id": "cababc5b-1324-532e-b2dd-3d7a36ce0372",
+                  "playerID": "de823403-755b-5190-9d63-21ffc6063745",
+                  "position": 5,
+                  "x": 27.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 8
+                },
+                {
+                  "id": "84394979-791d-53bf-92b7-ec5544e521c8",
+                  "playerID": "92f47188-2d0a-5ab9-afda-c75c623ab4b1",
+                  "position": 6,
+                  "x": 37.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 4
+                },
+                {
+                  "id": "81238ae2-3132-50a8-a4c9-471c3fd4c4f1",
+                  "playerID": "4e5b9c46-a55f-5521-ae43-9857732a00ef",
+                  "position": 7,
+                  "x": 15.0,
+                  "y": 15.0,
+                  "flags": 0,
+                  "order": 7
+                },
+                {
+                  "id": "012dae58-6b6c-54e3-9a3c-c8afb00fe233",
+                  "playerID": "0ff6aee6-4027-573a-83d5-a4fa2c321d75",
+                  "position": 8,
+                  "x": 50.0,
+                  "y": 10.0,
+                  "flags": 0,
+                  "order": 1
+                },
+                {
+                  "id": "5e4464e6-3910-5b7c-b07e-a27472ac4679",
+                  "playerID": "653a0d00-cd9d-5870-943e-baacb57ce379",
+                  "position": 9,
+                  "x": 85.0,
+                  "y": 15.0,
+                  "flags": 0,
+                  "order": 2
+                },
+                {
+                  "id": "83021cfe-0ae7-5a90-a536-25ec9aab2c85",
+                  "playerID": "fb45f42c-2f30-54eb-b228-eb8e62574348",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "64c9d988-ed49-567d-9477-09de5bbb7106",
+                  "playerID": "a4e9a132-45e4-512e-aee7-5fa955b797b0",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "974f0916-319e-5857-bce1-9b59dcde54b3",
+                  "playerID": "9d542f42-0d58-52a3-92fb-7206b3a527a4",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "28c50134-e55a-5966-b230-5fe9073f8ca5",
+                  "playerID": "18136669-ce71-512d-a85d-3c71d5270ad1",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "2742f77e-7f0a-55cd-8fff-8e43dc0b04fb",
+                  "playerID": "28f70a78-76fc-5359-980b-e18e08d0ec7b",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "5498861a-b338-5a5a-8c58-68c8e0f2d687",
+                  "playerID": "72ae20af-46c7-56ea-a3af-2744bd529b03",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "d23e64ed-cdda-5613-a17d-389257d0d3b1",
+                  "playerID": "1f1f7329-fadc-52d5-8ef1-cf10b1e46cf6",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "dc037308-94d8-5ef7-9862-3c869ab2d7cf",
+                  "playerID": "038f2439-67e4-5f5b-9cab-e66f25686a14",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "9d37051d-a162-55ba-bfdb-9b657b440c65",
+                  "playerID": "c72be834-d6c1-5d74-ba3a-535d409e2faa",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "8f276692-e846-5d51-97ef-7498bffb91fd",
+                  "playerID": "b19d074c-ff1d-5bc5-b552-69300a110807",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "774bfa63-c97e-585e-8ce6-03561e9fae63",
+                  "playerID": "ef78bc6d-78a8-5008-82c6-458d6e50256c",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                }
+              ],
+              "playerNumberOverlays": []
+            },
+            {
+              "id": "3c41efb1-cdb2-5891-b0d2-db6ee7d6fb4b",
+              "name": "Game 2 - DP/Flex",
+              "eventTime": 1765202400000,
+              "createdAt": 1764943200000,
+              "editedAt": 1764950400000,
+              "mode": 1,
+              "strategy": 0,
+              "extraHitters": 3,
+              "playerPositions": [
+                {
+                  "id": "5f80d8cd-d6c5-57e6-b151-13fea05ccf8a",
+                  "playerID": "fb45f42c-2f30-54eb-b228-eb8e62574348",
+                  "position": 1,
+                  "x": 50.0,
+                  "y": 59.0,
+                  "flags": 0,
+                  "order": 8
+                },
+                {
+                  "id": "fdfd6da3-f7c0-5b50-b622-923e05dcbc43",
+                  "playerID": "28f70a78-76fc-5359-980b-e18e08d0ec7b",
+                  "position": 2,
+                  "x": 50.0,
+                  "y": 87.0,
+                  "flags": 0,
+                  "order": 3
+                },
+                {
+                  "id": "d98ce19a-ff0b-5090-ae90-20b89228b60a",
+                  "playerID": "3c1a03c9-9112-551f-a0d5-1048fe6eca6a",
+                  "position": 3,
+                  "x": 74.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 5
+                },
+                {
+                  "id": "0f76f428-dc47-5aae-92e2-cb80266d9f24",
+                  "playerID": "ef78bc6d-78a8-5008-82c6-458d6e50256c",
+                  "position": 4,
+                  "x": 63.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 2
+                },
+                {
+                  "id": "ace78732-1e5c-5f6c-8f91-77638cf289f5",
+                  "playerID": "1f1f7329-fadc-52d5-8ef1-cf10b1e46cf6",
+                  "position": 5,
+                  "x": 27.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 9
+                },
+                {
+                  "id": "98bc76ff-4505-5145-89e3-d93abf5fcfda",
+                  "playerID": "b998484b-1c2d-5260-8f35-89488d4e6ce8",
+                  "position": 6,
+                  "x": 37.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 6
+                },
+                {
+                  "id": "5d775169-3660-552d-a3ab-0961b4543746",
+                  "playerID": "92f47188-2d0a-5ab9-afda-c75c623ab4b1",
+                  "position": 7,
+                  "x": 15.0,
+                  "y": 15.0,
+                  "flags": 0,
+                  "order": 7
+                },
+                {
+                  "id": "3f73cee9-cc75-5fd0-aab2-59c3529edabd",
+                  "playerID": "0ff6aee6-4027-573a-83d5-a4fa2c321d75",
+                  "position": 8,
+                  "x": 50.0,
+                  "y": 10.0,
+                  "flags": 0,
+                  "order": 1
+                },
+                {
+                  "id": "ffe9aee8-9014-58d1-9e08-2b4bedc92355",
+                  "playerID": "4e5b9c46-a55f-5521-ae43-9857732a00ef",
+                  "position": 9,
+                  "x": 85.0,
+                  "y": 15.0,
+                  "flags": 1,
+                  "order": 13
+                },
+                {
+                  "id": "fcc8b695-3e26-5c2a-91d5-75714707df72",
+                  "playerID": "fc7f7c4e-6874-553d-b18a-5a6238b602e0",
+                  "position": 10,
+                  "x": 0.0,
+                  "y": 100.0,
+                  "flags": 0,
+                  "order": 4
+                },
+                {
+                  "id": "7f375215-b643-59e8-85e2-abad9c0ee0c7",
+                  "playerID": "fae1e483-1f42-5d90-872a-381c2373f222",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 10
+                },
+                {
+                  "id": "41039df3-9fb1-5859-ba36-73b479594fca",
+                  "playerID": "c72be834-d6c1-5d74-ba3a-535d409e2faa",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 11
+                },
+                {
+                  "id": "fe3a17cd-1fb9-565a-883c-0015aa7165f0",
+                  "playerID": "038f2439-67e4-5f5b-9cab-e66f25686a14",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 12
+                },
+                {
+                  "id": "c8816de3-4a04-54eb-a7b9-b4d96c9d7359",
+                  "playerID": "de823403-755b-5190-9d63-21ffc6063745",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "23533f36-ad32-5a81-9282-86560b178222",
+                  "playerID": "72ae20af-46c7-56ea-a3af-2744bd529b03",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "ea25ee12-4efe-522e-a471-383d25d0acc8",
+                  "playerID": "a4e9a132-45e4-512e-aee7-5fa955b797b0",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "588b7b94-c576-5a1f-8d9d-86ed9f46b3c9",
+                  "playerID": "9d542f42-0d58-52a3-92fb-7206b3a527a4",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "c1174def-31b7-53da-8da3-d0319b2aedb9",
+                  "playerID": "18136669-ce71-512d-a85d-3c71d5270ad1",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "eb257ccb-9ea7-5b6c-9eca-9d6036180c60",
+                  "playerID": "653a0d00-cd9d-5870-943e-baacb57ce379",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "3ac9a4e1-eb2c-50ac-a535-362ea4d5c772",
+                  "playerID": "b19d074c-ff1d-5bc5-b552-69300a110807",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                }
+              ],
+              "playerNumberOverlays": []
+            },
+            {
+              "id": "d1a8fff5-2b4f-58a4-8e40-b01c6734d707",
+              "name": "Game 3 - 5-man",
+              "eventTime": 1765270800000,
+              "createdAt": 1765011600000,
+              "editedAt": 1765018800000,
+              "mode": 0,
+              "strategy": 3,
+              "extraHitters": 0,
+              "roster": [
+                "fb45f42c-2f30-54eb-b228-eb8e62574348",
+                "fae1e483-1f42-5d90-872a-381c2373f222",
+                "3c1a03c9-9112-551f-a0d5-1048fe6eca6a",
+                "ef78bc6d-78a8-5008-82c6-458d6e50256c",
+                "b998484b-1c2d-5260-8f35-89488d4e6ce8",
+                "de823403-755b-5190-9d63-21ffc6063745",
+                "653a0d00-cd9d-5870-943e-baacb57ce379",
+                "0ff6aee6-4027-573a-83d5-a4fa2c321d75",
+                "9d542f42-0d58-52a3-92fb-7206b3a527a4",
+                "92f47188-2d0a-5ab9-afda-c75c623ab4b1",
+                "b19d074c-ff1d-5bc5-b552-69300a110807",
+                "a4e9a132-45e4-512e-aee7-5fa955b797b0",
+                "18136669-ce71-512d-a85d-3c71d5270ad1",
+                "fc7f7c4e-6874-553d-b18a-5a6238b602e0",
+                "72ae20af-46c7-56ea-a3af-2744bd529b03",
+                "28f70a78-76fc-5359-980b-e18e08d0ec7b"
+              ],
+              "playerPositions": [
+                {
+                  "id": "030794e4-f80e-528f-bb33-55b40bab52de",
+                  "playerID": "b19d074c-ff1d-5bc5-b552-69300a110807",
+                  "position": 2,
+                  "x": 50.0,
+                  "y": 87.0,
+                  "flags": 0,
+                  "order": 8
+                },
+                {
+                  "id": "a6d4fc5c-f5d1-534a-96a3-95d1603cfe45",
+                  "playerID": "fb45f42c-2f30-54eb-b228-eb8e62574348",
+                  "position": 1,
+                  "x": 50.0,
+                  "y": 59.0,
+                  "flags": 0,
+                  "order": 6
+                },
+                {
+                  "id": "e64ccf23-806f-543b-942f-f20bf4a09e24",
+                  "playerID": "fc7f7c4e-6874-553d-b18a-5a6238b602e0",
+                  "position": 3,
+                  "x": 74.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 3
+                },
+                {
+                  "id": "7b0e220d-30e0-5177-add0-185860b41cbf",
+                  "playerID": "b998484b-1c2d-5260-8f35-89488d4e6ce8",
+                  "position": 4,
+                  "x": 63.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 2
+                },
+                {
+                  "id": "6d4c1a49-dab2-5726-a47e-df5df1f528da",
+                  "playerID": "de823403-755b-5190-9d63-21ffc6063745",
+                  "position": 5,
+                  "x": 27.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 7
+                },
+                {
+                  "id": "ca21414f-d9bd-5be9-b49a-555031c25029",
+                  "playerID": "ef78bc6d-78a8-5008-82c6-458d6e50256c",
+                  "position": 6,
+                  "x": 37.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 5
+                },
+                {
+                  "id": "17741a0f-b4c4-57e2-8321-f563485477de",
+                  "playerID": "18136669-ce71-512d-a85d-3c71d5270ad1",
+                  "position": 7,
+                  "x": 30.0,
+                  "y": 15.0,
+                  "flags": 0,
+                  "order": 1
+                },
+                {
+                  "id": "67a96dad-f236-5b98-a83a-aae88ec8a036",
+                  "playerID": "0ff6aee6-4027-573a-83d5-a4fa2c321d75",
+                  "position": 15,
+                  "x": 50.0,
+                  "y": 35.0,
+                  "flags": 0,
+                  "order": 4
+                },
+                {
+                  "id": "37efed6c-0be7-5674-8833-a4472d52d288",
+                  "playerID": "72ae20af-46c7-56ea-a3af-2744bd529b03",
+                  "position": 9,
+                  "x": 70.0,
+                  "y": 15.0,
+                  "flags": 0,
+                  "order": 9
+                },
+                {
+                  "id": "d1c9f915-2bff-57ce-a25b-b7164bd0f9c2",
+                  "playerID": "28f70a78-76fc-5359-980b-e18e08d0ec7b",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "ad9a6d06-36ca-5104-a791-6cc40334f3bb",
+                  "playerID": "a4e9a132-45e4-512e-aee7-5fa955b797b0",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "161c335a-d96d-5324-bcdf-37d5fce7a5c9",
+                  "playerID": "fae1e483-1f42-5d90-872a-381c2373f222",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "0f150b03-b8cf-51a9-8703-1c50babc6aa2",
+                  "playerID": "9d542f42-0d58-52a3-92fb-7206b3a527a4",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "57f0b234-bbf7-55f0-9be8-aa2860f1f1e8",
+                  "playerID": "92f47188-2d0a-5ab9-afda-c75c623ab4b1",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "59bd73c8-db30-591a-bbee-67841dcab055",
+                  "playerID": "653a0d00-cd9d-5870-943e-baacb57ce379",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "343ca80b-fc5e-59bd-9665-81fae95e606c",
+                  "playerID": "3c1a03c9-9112-551f-a0d5-1048fe6eca6a",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                }
+              ],
+              "playerNumberOverlays": []
+            },
+            {
+              "id": "7aa0e8ac-3d73-5211-913f-8e076edeef8d",
+              "name": "Game 4 - Slowpitch",
+              "eventTime": 1765285200000,
+              "createdAt": 1765026000000,
+              "editedAt": 1765033200000,
+              "mode": 0,
+              "strategy": 1,
+              "extraHitters": 3,
+              "playerPositions": [
+                {
+                  "id": "86494ead-86d5-5a01-8afe-a5e6fde59614",
+                  "playerID": "fb45f42c-2f30-54eb-b228-eb8e62574348",
+                  "position": 1,
+                  "x": 50.0,
+                  "y": 59.0,
+                  "flags": 0,
+                  "order": 7
+                },
+                {
+                  "id": "e3e17370-2010-5ae4-b8c0-3e31f4d65f7b",
+                  "playerID": "92f47188-2d0a-5ab9-afda-c75c623ab4b1",
+                  "position": 2,
+                  "x": 50.0,
+                  "y": 87.0,
+                  "flags": 0,
+                  "order": 5
+                },
+                {
+                  "id": "d41c6d74-5d82-5053-8cd9-1c900a11f9cc",
+                  "playerID": "3c1a03c9-9112-551f-a0d5-1048fe6eca6a",
+                  "position": 3,
+                  "x": 74.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 3
+                },
+                {
+                  "id": "1e5e8f7e-5634-59ed-9fd0-c4989e741875",
+                  "playerID": "ef78bc6d-78a8-5008-82c6-458d6e50256c",
+                  "position": 4,
+                  "x": 63.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 10
+                },
+                {
+                  "id": "99d77eb6-913b-5528-8826-4fc550b6031a",
+                  "playerID": "de823403-755b-5190-9d63-21ffc6063745",
+                  "position": 5,
+                  "x": 27.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 9
+                },
+                {
+                  "id": "c946a67d-13bc-56d5-a3c4-849611f86b9d",
+                  "playerID": "c72be834-d6c1-5d74-ba3a-535d409e2faa",
+                  "position": 6,
+                  "x": 37.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 1
+                },
+                {
+                  "id": "5822c830-ed70-5b74-a3c0-8ef14ad9b6e4",
+                  "playerID": "653a0d00-cd9d-5870-943e-baacb57ce379",
+                  "position": 11,
+                  "x": 14.0,
+                  "y": 20.0,
+                  "flags": 0,
+                  "order": 6
+                },
+                {
+                  "id": "456d080c-af71-5efd-a79f-5fe1e89f79cf",
+                  "playerID": "18136669-ce71-512d-a85d-3c71d5270ad1",
+                  "position": 12,
+                  "x": 38.0,
+                  "y": 10.0,
+                  "flags": 0,
+                  "order": 2
+                },
+                {
+                  "id": "ebe1e2b6-4112-5802-864e-ab752562acad",
+                  "playerID": "4e5b9c46-a55f-5521-ae43-9857732a00ef",
+                  "position": 13,
+                  "x": 62.0,
+                  "y": 10.0,
+                  "flags": 0,
+                  "order": 8
+                },
+                {
+                  "id": "973b145d-3c7f-5558-bebe-99f0dfd65fad",
+                  "playerID": "9d542f42-0d58-52a3-92fb-7206b3a527a4",
+                  "position": 14,
+                  "x": 86.0,
+                  "y": 20.0,
+                  "flags": 0,
+                  "order": 4
+                },
+                {
+                  "id": "3b53f733-3bb9-50bf-8660-eb33f3f39124",
+                  "playerID": "a4e9a132-45e4-512e-aee7-5fa955b797b0",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 11
+                },
+                {
+                  "id": "b5bf5798-5614-5200-af2b-3b2cc8dd2a3e",
+                  "playerID": "0ff6aee6-4027-573a-83d5-a4fa2c321d75",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 12
+                },
+                {
+                  "id": "c7af8f17-2d7f-5a1c-890a-5a07bf8602f1",
+                  "playerID": "b19d074c-ff1d-5bc5-b552-69300a110807",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 13
+                },
+                {
+                  "id": "2aa3c36e-d6fa-5525-83b1-57501aca4002",
+                  "playerID": "fae1e483-1f42-5d90-872a-381c2373f222",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "1d75e3b2-fe5e-59d6-9da6-502a10f569cc",
+                  "playerID": "72ae20af-46c7-56ea-a3af-2744bd529b03",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "bd2a5d30-23b2-57bf-b7b9-7dc2f905f9a6",
+                  "playerID": "038f2439-67e4-5f5b-9cab-e66f25686a14",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "d070eb28-7b73-5958-818e-736559b164ff",
+                  "playerID": "b998484b-1c2d-5260-8f35-89488d4e6ce8",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "d0d42543-92de-592b-b4d5-eca6397fb9f7",
+                  "playerID": "28f70a78-76fc-5359-980b-e18e08d0ec7b",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "05e2952c-c50f-57f3-b139-5bb8c8a652d6",
+                  "playerID": "fc7f7c4e-6874-553d-b18a-5a6238b602e0",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "520a4ae1-4f65-5585-a4c5-07f00ed6f42f",
+                  "playerID": "1f1f7329-fadc-52d5-8ef1-cf10b1e46cf6",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                }
+              ],
+              "playerNumberOverlays": [
+                {
+                  "id": "5f515059-40a0-5a35-824c-1ebd3be0ff25",
+                  "playerID": "3c1a03c9-9112-551f-a0d5-1048fe6eca6a",
+                  "number": 42
+                }
+              ]
+            },
+            {
+              "id": "838870df-5951-5990-9dfb-9f7afd5c8e30",
+              "name": "Final - Slowpitch DP/Flex",
+              "eventTime": 1765378800000,
+              "createdAt": 1765119600000,
+              "editedAt": 1765126800000,
+              "mode": 1,
+              "strategy": 1,
+              "extraHitters": 255,
+              "playerPositions": [
+                {
+                  "id": "ca520007-3b9c-50a7-bad2-6f61d581e4a6",
+                  "playerID": "b19d074c-ff1d-5bc5-b552-69300a110807",
+                  "position": 1,
+                  "x": 50.0,
+                  "y": 59.0,
+                  "flags": 0,
+                  "order": 3
+                },
+                {
+                  "id": "2a99a69a-9b57-529e-b093-4041afe814f5",
+                  "playerID": "fae1e483-1f42-5d90-872a-381c2373f222",
+                  "position": 2,
+                  "x": 50.0,
+                  "y": 87.0,
+                  "flags": 0,
+                  "order": 8
+                },
+                {
+                  "id": "8e20c18e-b362-5fb5-a484-fbb8632efab1",
+                  "playerID": "fc7f7c4e-6874-553d-b18a-5a6238b602e0",
+                  "position": 3,
+                  "x": 74.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 6
+                },
+                {
+                  "id": "d383856d-01e7-5232-90c9-35949c73b59c",
+                  "playerID": "1f1f7329-fadc-52d5-8ef1-cf10b1e46cf6",
+                  "position": 4,
+                  "x": 63.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 5
+                },
+                {
+                  "id": "6a33fa0d-5ad5-5266-96b6-ea0abac3d5ec",
+                  "playerID": "92f47188-2d0a-5ab9-afda-c75c623ab4b1",
+                  "position": 5,
+                  "x": 27.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 2
+                },
+                {
+                  "id": "01767bc9-9e48-5fa4-a247-51912700f7c3",
+                  "playerID": "ef78bc6d-78a8-5008-82c6-458d6e50256c",
+                  "position": 6,
+                  "x": 37.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 7
+                },
+                {
+                  "id": "f2db7247-5ada-54b3-bddc-dff63b35d129",
+                  "playerID": "4e5b9c46-a55f-5521-ae43-9857732a00ef",
+                  "position": 11,
+                  "x": 14.0,
+                  "y": 20.0,
+                  "flags": 0,
+                  "order": 10
+                },
+                {
+                  "id": "8a0fade9-b884-52ab-809b-cd5aad025be8",
+                  "playerID": "3c1a03c9-9112-551f-a0d5-1048fe6eca6a",
+                  "position": 12,
+                  "x": 38.0,
+                  "y": 10.0,
+                  "flags": 0,
+                  "order": 9
+                },
+                {
+                  "id": "fdedfa18-65f4-5f9e-be8c-f4e0f2bc5145",
+                  "playerID": "de823403-755b-5190-9d63-21ffc6063745",
+                  "position": 13,
+                  "x": 62.0,
+                  "y": 10.0,
+                  "flags": 0,
+                  "order": 1
+                },
+                {
+                  "id": "dc1573e1-7fd1-51d1-a943-79ad0ee2b7a0",
+                  "playerID": "72ae20af-46c7-56ea-a3af-2744bd529b03",
+                  "position": 14,
+                  "x": 86.0,
+                  "y": 20.0,
+                  "flags": 1,
+                  "order": 266
+                },
+                {
+                  "id": "3ca21f60-c684-565c-bd29-97c294572d2e",
+                  "playerID": "b998484b-1c2d-5260-8f35-89488d4e6ce8",
+                  "position": 10,
+                  "x": 0.0,
+                  "y": 100.0,
+                  "flags": 0,
+                  "order": 4
+                },
+                {
+                  "id": "84f2faa2-e172-508b-8295-14e902653141",
+                  "playerID": "fb45f42c-2f30-54eb-b228-eb8e62574348",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 11
+                },
+                {
+                  "id": "8065626f-a7b5-509f-b4ec-f2c4f41dcf95",
+                  "playerID": "c72be834-d6c1-5d74-ba3a-535d409e2faa",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 12
+                },
+                {
+                  "id": "427b31ab-6e25-56c3-8a58-f06734647ae7",
+                  "playerID": "0ff6aee6-4027-573a-83d5-a4fa2c321d75",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 13
+                },
+                {
+                  "id": "74ba4f65-d828-56b7-b754-f381c19f270f",
+                  "playerID": "18136669-ce71-512d-a85d-3c71d5270ad1",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 14
+                },
+                {
+                  "id": "4ebd8bb2-c8f9-5259-aaf0-4c1ba8d19421",
+                  "playerID": "038f2439-67e4-5f5b-9cab-e66f25686a14",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 15
+                },
+                {
+                  "id": "14ec6988-cf78-5e93-bea1-b67034d7b7fa",
+                  "playerID": "28f70a78-76fc-5359-980b-e18e08d0ec7b",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "9347dd1b-2e72-5c6e-aa77-d74ed7431881",
+                  "playerID": "9d542f42-0d58-52a3-92fb-7206b3a527a4",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "810839a6-b85b-5919-9d71-bf54b1b15469",
+                  "playerID": "653a0d00-cd9d-5870-943e-baacb57ce379",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "0ada904e-9ce7-5f90-838d-6213fd7db940",
+                  "playerID": "a4e9a132-45e4-512e-aee7-5fa955b797b0",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                }
+              ],
+              "playerNumberOverlays": []
+            }
+          ]
+        },
+        {
+          "id": "35e7dfe0-a228-5a9e-8ed6-ea2ba274d693",
+          "name": "London Series",
+          "createdAt": 1766016000000,
+          "startTime": 1767744000000,
+          "endTime": 1767988800000,
+          "address": "Farnham Park, Slough",
+          "lineups": [
+            {
+              "id": "f3c86bed-afe4-56f2-aca7-d9abdc4e37fc",
+              "name": "Day 1 - Unlimited",
+              "eventTime": 1767780000000,
+              "createdAt": 1767520800000,
+              "editedAt": 1767528000000,
+              "mode": 0,
+              "strategy": 0,
+              "extraHitters": 255,
+              "roster": [
+                "fb45f42c-2f30-54eb-b228-eb8e62574348",
+                "fae1e483-1f42-5d90-872a-381c2373f222",
+                "3c1a03c9-9112-551f-a0d5-1048fe6eca6a",
+                "ef78bc6d-78a8-5008-82c6-458d6e50256c",
+                "b998484b-1c2d-5260-8f35-89488d4e6ce8",
+                "de823403-755b-5190-9d63-21ffc6063745",
+                "653a0d00-cd9d-5870-943e-baacb57ce379",
+                "0ff6aee6-4027-573a-83d5-a4fa2c321d75",
+                "9d542f42-0d58-52a3-92fb-7206b3a527a4",
+                "92f47188-2d0a-5ab9-afda-c75c623ab4b1",
+                "b19d074c-ff1d-5bc5-b552-69300a110807",
+                "a4e9a132-45e4-512e-aee7-5fa955b797b0",
+                "18136669-ce71-512d-a85d-3c71d5270ad1",
+                "fc7f7c4e-6874-553d-b18a-5a6238b602e0",
+                "72ae20af-46c7-56ea-a3af-2744bd529b03",
+                "28f70a78-76fc-5359-980b-e18e08d0ec7b",
+                "c72be834-d6c1-5d74-ba3a-535d409e2faa",
+                "038f2439-67e4-5f5b-9cab-e66f25686a14"
+              ],
+              "playerPositions": [
+                {
+                  "id": "f4add1d7-95e3-53a0-ba1b-e2c26aa3dede",
+                  "playerID": "3c1a03c9-9112-551f-a0d5-1048fe6eca6a",
+                  "position": 1,
+                  "x": 50.0,
+                  "y": 59.0,
+                  "flags": 0,
+                  "order": 3
+                },
+                {
+                  "id": "5edd4086-d369-5be1-81d1-88ea9a97a4c5",
+                  "playerID": "b19d074c-ff1d-5bc5-b552-69300a110807",
+                  "position": 2,
+                  "x": 50.0,
+                  "y": 87.0,
+                  "flags": 0,
+                  "order": 4
+                },
+                {
+                  "id": "78cac9d1-78dd-596d-a49d-22d5916ffd35",
+                  "playerID": "92f47188-2d0a-5ab9-afda-c75c623ab4b1",
+                  "position": 3,
+                  "x": 74.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 5
+                },
+                {
+                  "id": "b99e40bf-7de9-5faf-9817-14ff97555ecd",
+                  "playerID": "ef78bc6d-78a8-5008-82c6-458d6e50256c",
+                  "position": 4,
+                  "x": 63.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 2
+                },
+                {
+                  "id": "1822ac0d-20b1-5081-ae8a-63b7899ffe4a",
+                  "playerID": "de823403-755b-5190-9d63-21ffc6063745",
+                  "position": 5,
+                  "x": 27.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 8
+                },
+                {
+                  "id": "9ffb52bc-79c0-50bb-a5f6-51db42b93263",
+                  "playerID": "c72be834-d6c1-5d74-ba3a-535d409e2faa",
+                  "position": 6,
+                  "x": 37.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 7
+                },
+                {
+                  "id": "f41596c2-3548-555b-96cd-5a47a465038b",
+                  "playerID": "653a0d00-cd9d-5870-943e-baacb57ce379",
+                  "position": 7,
+                  "x": 15.0,
+                  "y": 15.0,
+                  "flags": 0,
+                  "order": 6
+                },
+                {
+                  "id": "99ce6508-7cc9-5c51-aad1-f97dd3ae54bf",
+                  "playerID": "0ff6aee6-4027-573a-83d5-a4fa2c321d75",
+                  "position": 8,
+                  "x": 50.0,
+                  "y": 10.0,
+                  "flags": 0,
+                  "order": 1
+                },
+                {
+                  "id": "053ea07d-e449-59e6-930c-34c518a82ad5",
+                  "playerID": "9d542f42-0d58-52a3-92fb-7206b3a527a4",
+                  "position": 9,
+                  "x": 85.0,
+                  "y": 15.0,
+                  "flags": 0,
+                  "order": 9
+                },
+                {
+                  "id": "6f83d265-6cb6-59f4-8f2f-5938f14da639",
+                  "playerID": "a4e9a132-45e4-512e-aee7-5fa955b797b0",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 10
+                },
+                {
+                  "id": "6a75ebcf-3b6f-51c4-a0fc-938db34df509",
+                  "playerID": "18136669-ce71-512d-a85d-3c71d5270ad1",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 11
+                },
+                {
+                  "id": "0d35fa27-fbd9-5986-a99a-153f29b55621",
+                  "playerID": "038f2439-67e4-5f5b-9cab-e66f25686a14",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 12
+                },
+                {
+                  "id": "3a406de5-c333-5de5-b5e3-75140bbd5fe2",
+                  "playerID": "fae1e483-1f42-5d90-872a-381c2373f222",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 13
+                },
+                {
+                  "id": "3fd49bd8-e3cc-5b5e-a20b-32856ac17f3a",
+                  "playerID": "fb45f42c-2f30-54eb-b228-eb8e62574348",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 14
+                },
+                {
+                  "id": "3b5d3058-58fa-579a-a203-6d851006bbfe",
+                  "playerID": "28f70a78-76fc-5359-980b-e18e08d0ec7b",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "8e9a54fe-ff9f-5a4e-92e0-834aa9600f44",
+                  "playerID": "72ae20af-46c7-56ea-a3af-2744bd529b03",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "8043a08f-b6f4-5299-be53-2f3752a1a52f",
+                  "playerID": "b998484b-1c2d-5260-8f35-89488d4e6ce8",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "8cf6a4b3-8841-58b0-aa4a-889aef0eb2bd",
+                  "playerID": "fc7f7c4e-6874-553d-b18a-5a6238b602e0",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                }
+              ],
+              "playerNumberOverlays": []
+            },
+            {
+              "id": "4af4e233-6e16-5695-905b-2f17681a479e",
+              "name": "Day 1 - 5-man DP/Flex",
+              "eventTime": 1767798000000,
+              "createdAt": 1767538800000,
+              "editedAt": 1767546000000,
+              "mode": 1,
+              "strategy": 3,
+              "extraHitters": 3,
+              "playerPositions": [
+                {
+                  "id": "01f6bfd6-a334-547a-a68b-6baaa9939f63",
+                  "playerID": "b19d074c-ff1d-5bc5-b552-69300a110807",
+                  "position": 2,
+                  "x": 50.0,
+                  "y": 87.0,
+                  "flags": 0,
+                  "order": 4
+                },
+                {
+                  "id": "9e1a3e78-4aa8-5757-942b-5116dddd8e84",
+                  "playerID": "fb45f42c-2f30-54eb-b228-eb8e62574348",
+                  "position": 1,
+                  "x": 50.0,
+                  "y": 59.0,
+                  "flags": 0,
+                  "order": 6
+                },
+                {
+                  "id": "85dfe689-8178-5435-8c87-e218b1683146",
+                  "playerID": "fc7f7c4e-6874-553d-b18a-5a6238b602e0",
+                  "position": 3,
+                  "x": 74.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 8
+                },
+                {
+                  "id": "d8e41fba-c09c-5dee-b3cd-a1845e1f0655",
+                  "playerID": "ef78bc6d-78a8-5008-82c6-458d6e50256c",
+                  "position": 4,
+                  "x": 63.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 5
+                },
+                {
+                  "id": "1d2e4355-8006-5fa3-97c1-a97733b8d67d",
+                  "playerID": "de823403-755b-5190-9d63-21ffc6063745",
+                  "position": 5,
+                  "x": 27.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 7
+                },
+                {
+                  "id": "323d5253-bd1e-541e-babc-054d302ad5f4",
+                  "playerID": "c72be834-d6c1-5d74-ba3a-535d409e2faa",
+                  "position": 6,
+                  "x": 37.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 2
+                },
+                {
+                  "id": "c712516d-3e50-5156-a759-aecce655ec0f",
+                  "playerID": "18136669-ce71-512d-a85d-3c71d5270ad1",
+                  "position": 7,
+                  "x": 30.0,
+                  "y": 15.0,
+                  "flags": 0,
+                  "order": 9
+                },
+                {
+                  "id": "626eb5a9-ed4d-5cd4-8828-4ff15f99fcf7",
+                  "playerID": "92f47188-2d0a-5ab9-afda-c75c623ab4b1",
+                  "position": 15,
+                  "x": 50.0,
+                  "y": 35.0,
+                  "flags": 0,
+                  "order": 1
+                },
+                {
+                  "id": "77e68086-350c-52a4-b8be-aab345997656",
+                  "playerID": "72ae20af-46c7-56ea-a3af-2744bd529b03",
+                  "position": 9,
+                  "x": 70.0,
+                  "y": 15.0,
+                  "flags": 1,
+                  "order": 13
+                },
+                {
+                  "id": "ac77e5b5-c699-5e53-9646-8d1b75d1bb6c",
+                  "playerID": "a4e9a132-45e4-512e-aee7-5fa955b797b0",
+                  "position": 10,
+                  "x": 0.0,
+                  "y": 100.0,
+                  "flags": 0,
+                  "order": 3
+                },
+                {
+                  "id": "628e8b2f-8334-5768-9771-39f29b674b90",
+                  "playerID": "653a0d00-cd9d-5870-943e-baacb57ce379",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 10
+                },
+                {
+                  "id": "691b50e1-2d9f-53c0-a68e-f370669e7b4c",
+                  "playerID": "fae1e483-1f42-5d90-872a-381c2373f222",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 11
+                },
+                {
+                  "id": "db9738bf-b934-5f6f-a018-9e9bbbe80bd7",
+                  "playerID": "9d542f42-0d58-52a3-92fb-7206b3a527a4",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 12
+                },
+                {
+                  "id": "28b6a777-0366-509e-b9e1-37ca78f769e5",
+                  "playerID": "3c1a03c9-9112-551f-a0d5-1048fe6eca6a",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "04942f89-fceb-593b-9327-14242925b752",
+                  "playerID": "038f2439-67e4-5f5b-9cab-e66f25686a14",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "a22a967a-68dd-5279-916a-1c54ac7c1741",
+                  "playerID": "0ff6aee6-4027-573a-83d5-a4fa2c321d75",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "d40ce9c6-9ca2-53c4-a126-891ad1b055b7",
+                  "playerID": "b998484b-1c2d-5260-8f35-89488d4e6ce8",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "80075403-5a8f-5e1f-ac2f-d82222a3428b",
+                  "playerID": "28f70a78-76fc-5359-980b-e18e08d0ec7b",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "50478698-4c45-53d1-8eb0-d1b3040f9a6a",
+                  "playerID": "1f1f7329-fadc-52d5-8ef1-cf10b1e46cf6",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "6fe3d492-e9f8-5852-879b-0ba5a046c380",
+                  "playerID": "4e5b9c46-a55f-5521-ae43-9857732a00ef",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                }
+              ],
+              "playerNumberOverlays": []
+            },
+            {
+              "id": "a59f0f00-cf54-51b0-af12-2e63b7e45faf",
+              "name": "Day 2 - 5-man unlimited",
+              "eventTime": 1767870000000,
+              "createdAt": 1767610800000,
+              "editedAt": 1767618000000,
+              "mode": 0,
+              "strategy": 3,
+              "extraHitters": 255,
+              "playerPositions": [
+                {
+                  "id": "287c192c-038f-597b-994c-42d5fbf7906f",
+                  "playerID": "92f47188-2d0a-5ab9-afda-c75c623ab4b1",
+                  "position": 2,
+                  "x": 50.0,
+                  "y": 87.0,
+                  "flags": 0,
+                  "order": 1
+                },
+                {
+                  "id": "e2b99015-251a-5fb1-829f-b9d73db430d1",
+                  "playerID": "72ae20af-46c7-56ea-a3af-2744bd529b03",
+                  "position": 1,
+                  "x": 50.0,
+                  "y": 59.0,
+                  "flags": 0,
+                  "order": 2
+                },
+                {
+                  "id": "ee965f64-796c-5f7f-9826-318d562896af",
+                  "playerID": "fc7f7c4e-6874-553d-b18a-5a6238b602e0",
+                  "position": 3,
+                  "x": 74.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 3
+                },
+                {
+                  "id": "d8a47db7-fa7d-574c-978d-284ce0325b41",
+                  "playerID": "1f1f7329-fadc-52d5-8ef1-cf10b1e46cf6",
+                  "position": 4,
+                  "x": 63.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 4
+                },
+                {
+                  "id": "18a5b432-112d-5c28-89fa-a10181968c1b",
+                  "playerID": "653a0d00-cd9d-5870-943e-baacb57ce379",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 5
+                },
+                {
+                  "id": "c7bcd18a-b50e-501d-812a-91bdf93b00a6",
+                  "playerID": "4e5b9c46-a55f-5521-ae43-9857732a00ef",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 6
+                },
+                {
+                  "id": "1b45ab7e-7a71-5c68-982e-1047ce3817ab",
+                  "playerID": "ef78bc6d-78a8-5008-82c6-458d6e50256c",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 7
+                },
+                {
+                  "id": "c5c1d78a-e987-540c-b0b3-4e0cbd761658",
+                  "playerID": "c72be834-d6c1-5d74-ba3a-535d409e2faa",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 8
+                },
+                {
+                  "id": "8b802df0-d692-5fc8-a5b0-8c81b4042907",
+                  "playerID": "18136669-ce71-512d-a85d-3c71d5270ad1",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 9
+                },
+                {
+                  "id": "79af8272-9843-51e4-810a-7c39d438d665",
+                  "playerID": "b998484b-1c2d-5260-8f35-89488d4e6ce8",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "1491a8f4-bec9-5ddb-bb22-b0eed0c45e1f",
+                  "playerID": "b19d074c-ff1d-5bc5-b552-69300a110807",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "8657a73d-660f-5e45-9d3a-62c9a7839e2e",
+                  "playerID": "de823403-755b-5190-9d63-21ffc6063745",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "95cc4e78-3c41-55ed-9f58-3844097800c6",
+                  "playerID": "0ff6aee6-4027-573a-83d5-a4fa2c321d75",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "5276477f-bdb0-5113-8fd3-0a3b0caf082e",
+                  "playerID": "9d542f42-0d58-52a3-92fb-7206b3a527a4",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "b7ff2387-7d76-5014-842b-f4c2c1ad8e5e",
+                  "playerID": "28f70a78-76fc-5359-980b-e18e08d0ec7b",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "c21d8260-e6c1-528f-b2d0-c13e1d73376f",
+                  "playerID": "fb45f42c-2f30-54eb-b228-eb8e62574348",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "d99dc787-bdce-52bb-bc5b-63b4218fc133",
+                  "playerID": "038f2439-67e4-5f5b-9cab-e66f25686a14",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "b3ed5a72-a6c1-5515-b400-92ac6db22a74",
+                  "playerID": "a4e9a132-45e4-512e-aee7-5fa955b797b0",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "b5f96402-4db4-54c9-9683-430f2981726e",
+                  "playerID": "fae1e483-1f42-5d90-872a-381c2373f222",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "7633a996-41a7-5aba-8194-e93530c92efb",
+                  "playerID": "3c1a03c9-9112-551f-a0d5-1048fe6eca6a",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                }
+              ],
+              "playerNumberOverlays": []
+            },
+            {
+              "id": "4ab5add3-40c4-5466-a3f0-d35c9f71e8a8",
+              "name": "Day 2 - Slowpitch",
+              "eventTime": 1767888000000,
+              "createdAt": 1767628800000,
+              "editedAt": 1767636000000,
+              "mode": 0,
+              "strategy": 1,
+              "extraHitters": 0,
+              "roster": [
+                "fb45f42c-2f30-54eb-b228-eb8e62574348",
+                "fae1e483-1f42-5d90-872a-381c2373f222",
+                "3c1a03c9-9112-551f-a0d5-1048fe6eca6a",
+                "ef78bc6d-78a8-5008-82c6-458d6e50256c",
+                "b998484b-1c2d-5260-8f35-89488d4e6ce8",
+                "de823403-755b-5190-9d63-21ffc6063745",
+                "653a0d00-cd9d-5870-943e-baacb57ce379",
+                "0ff6aee6-4027-573a-83d5-a4fa2c321d75",
+                "9d542f42-0d58-52a3-92fb-7206b3a527a4",
+                "92f47188-2d0a-5ab9-afda-c75c623ab4b1",
+                "b19d074c-ff1d-5bc5-b552-69300a110807",
+                "a4e9a132-45e4-512e-aee7-5fa955b797b0",
+                "18136669-ce71-512d-a85d-3c71d5270ad1",
+                "fc7f7c4e-6874-553d-b18a-5a6238b602e0"
+              ],
+              "playerPositions": [],
+              "playerNumberOverlays": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7e76a09c-8f03-5f96-a079-e06aa2dfc61e",
+      "name": "Gotham Knights",
+      "type": 1,
+      "main": false,
+      "createdAt": 1741305600000,
+      "players": [
+        {
+          "id": "76370d5f-c0c3-5129-acb7-e768dcd5f529",
+          "name": "Albert",
+          "image": "https://images.pexels.com/photos/428333/pexels-photo-428333.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 90,
+          "licenseNumber": "2",
+          "positions": 1,
+          "pitching": 2,
+          "batting": 2,
+          "email": "albert@example.com",
+          "phone": "+33 6 12 34 56 01",
+          "sex": 1
+        },
+        {
+          "id": "bd4a5852-1c3c-5475-8dfd-15df818f4e55",
+          "name": "Bernard",
+          "image": "https://images.pexels.com/photos/1681010/pexels-photo-1681010.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 10,
+          "licenseNumber": "3",
+          "positions": 2,
+          "pitching": 2,
+          "batting": 2,
+          "email": "bernard@example.com",
+          "sex": 1
+        },
+        {
+          "id": "fc659bea-1467-51de-9129-b78c2a352f26",
+          "name": "Chrystel",
+          "image": "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 24,
+          "licenseNumber": "4",
+          "positions": 5,
+          "pitching": 1,
+          "batting": 1,
+          "phone": "+33 6 12 34 56 03",
+          "sex": 2
+        },
+        {
+          "id": "88d84a8c-6b70-53df-bb19-207408edb11f",
+          "name": "Damien",
+          "image": "https://images.pexels.com/photos/25758/pexels-photo-25758.jpg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 1,
+          "licenseNumber": "5",
+          "positions": 40,
+          "pitching": 2,
+          "batting": 3,
+          "sex": 1
+        },
+        {
+          "id": "c2569612-8c19-506c-bdf2-32b06df72940",
+          "name": "Estelle",
+          "image": "https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 2,
+          "licenseNumber": "6",
+          "positions": 56,
+          "pitching": 2,
+          "batting": 2,
+          "email": "estelle@example.com",
+          "phone": "+33 6 12 34 56 05",
+          "sex": 2
+        },
+        {
+          "id": "f7ed68e3-0ee8-5d4a-9c86-6bfce42c6d5f",
+          "name": "Fanny",
+          "image": "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 3,
+          "licenseNumber": "",
+          "positions": 16,
+          "pitching": 2,
+          "batting": 1,
+          "email": "fanny@example.com",
+          "sex": 2
+        },
+        {
+          "id": "4696a329-d78d-5820-9f5b-71317f83e2f6",
+          "name": "Gregoire",
+          "image": "https://images.pexels.com/photos/1599980/pexels-photo-1599980.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 4,
+          "licenseNumber": "8",
+          "positions": 448,
+          "pitching": 1,
+          "batting": 1,
+          "phone": "+33 6 12 34 56 07",
+          "sex": 1
+        },
+        {
+          "id": "239776b9-15ff-5bc8-8c6a-a3a139358f73",
+          "name": "Hans",
+          "shirtNumber": 5,
+          "licenseNumber": "9",
+          "positions": 8320,
+          "pitching": 2,
+          "batting": 2,
+          "sex": 1
+        },
+        {
+          "id": "ec3976c2-2082-508c-b655-600b1d194303",
+          "name": "Ivan",
+          "image": "https://images.pexels.com/photos/247885/pexels-photo-247885.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 6,
+          "licenseNumber": "10",
+          "positions": 256,
+          "pitching": 3,
+          "batting": 3,
+          "email": "ivan@example.com",
+          "phone": "+33 6 12 34 56 09",
+          "sex": 1
+        },
+        {
+          "id": "fd389b4e-f137-53f3-9a2e-d8e3f639baf9",
+          "name": "John",
+          "image": "https://images.pexels.com/photos/1250426/pexels-photo-1250426.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 7,
+          "licenseNumber": "",
+          "positions": 14847,
+          "pitching": 2,
+          "batting": 2,
+          "email": "john@example.com",
+          "sex": 1
+        },
+        {
+          "id": "451df0c0-53dd-5dd8-8a22-8fc6d426097b",
+          "name": "Karine",
+          "image": "https://images.pexels.com/photos/638700/pexels-photo-638700.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 20,
+          "licenseNumber": "12",
+          "positions": 3,
+          "pitching": 1,
+          "batting": 2,
+          "phone": "+33 6 12 34 56 11",
+          "sex": 2
+        },
+        {
+          "id": "f039d38e-e8e7-58c7-954c-340b4f4c5d2f",
+          "name": "Laurent",
+          "shirtNumber": 21,
+          "licenseNumber": "13",
+          "positions": 0,
+          "pitching": 0,
+          "batting": 0,
+          "sex": 1
+        },
+        {
+          "id": "b552f92b-ea94-5f2f-9a51-f027c1ab6319",
+          "name": "Marine",
+          "image": "https://images.pexels.com/photos/1102341/pexels-photo-1102341.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 22,
+          "licenseNumber": "14",
+          "positions": 8256,
+          "pitching": 0,
+          "batting": 1,
+          "email": "marine@example.com",
+          "phone": "+33 6 12 34 56 13",
+          "sex": 2
+        },
+        {
+          "id": "bc6d6fcf-e864-5508-91e5-7b82cadda228",
+          "name": "Nora",
+          "image": "https://images.pexels.com/photos/1898998/pexels-photo-1898998.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 23,
+          "licenseNumber": "",
+          "positions": 4,
+          "pitching": 2,
+          "batting": 0,
+          "email": "nora@example.com",
+          "sex": 2
+        },
+        {
+          "id": "ce3fe052-bd45-5034-8c22-57e741be2fed",
+          "name": "OBrian",
+          "image": "https://images.pexels.com/photos/1139743/pexels-photo-1139743.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 24,
+          "licenseNumber": "16",
+          "positions": 257,
+          "pitching": 2,
+          "batting": 2,
+          "phone": "+33 6 12 34 56 15",
+          "sex": 1
+        },
+        {
+          "id": "8f090cd4-37a7-5af6-bb27-f793c2739878",
+          "name": "Pascal",
+          "shirtNumber": 25,
+          "licenseNumber": "17",
+          "positions": 6,
+          "pitching": 2,
+          "batting": 2,
+          "sex": 1
+        },
+        {
+          "id": "c19ec508-1761-5780-97c3-bd623d226b68",
+          "name": "Quentin",
+          "image": "https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 26,
+          "licenseNumber": "18",
+          "positions": 8224,
+          "pitching": 1,
+          "batting": 3,
+          "email": "quentin@example.com",
+          "phone": "+33 6 12 34 56 17",
+          "sex": 0
+        },
+        {
+          "id": "63fb8625-1fe9-57e3-a4dc-e1357cc3facc",
+          "name": "Romain",
+          "image": "https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 27,
+          "licenseNumber": "",
+          "positions": 0,
+          "pitching": 0,
+          "batting": 0,
+          "email": "romain@example.com",
+          "sex": 1
+        },
+        {
+          "id": "8aad3347-a563-569d-91cf-3c63a052e4e1",
+          "name": "Sandra",
+          "image": "https://images.pexels.com/photos/1898957/pexels-photo-1898957.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 28,
+          "licenseNumber": "20",
+          "positions": 448,
+          "pitching": 2,
+          "batting": 1,
+          "phone": "+33 6 12 34 56 19",
+          "sex": 2
+        },
+        {
+          "id": "561ee6a5-155e-533d-9c16-cb335157271b",
+          "name": "Thomas",
+          "shirtNumber": 29,
+          "licenseNumber": "21",
+          "positions": 8216,
+          "pitching": 0,
+          "batting": 2,
+          "sex": 0
+        }
+      ],
+      "tournaments": [
+        {
+          "id": "c4762a4e-b303-5080-bcd0-3d5043aae187",
+          "name": "AllStars Series",
+          "createdAt": 1764633600000,
+          "startTime": 1766361600000,
+          "endTime": 1766520000000,
+          "address": "Stade Daniel Hebert, Rouen",
+          "lineups": [
+            {
+              "id": "c8effad7-3081-5767-a35f-d8c7c9874124",
+              "name": "Opening game",
+              "eventTime": 1766401200000,
+              "createdAt": 1766142000000,
+              "editedAt": 1766149200000,
+              "mode": 0,
+              "strategy": 0,
+              "extraHitters": 0,
+              "playerPositions": [
+                {
+                  "id": "06ac3edc-681f-5794-8882-de1a8c7bce16",
+                  "playerID": "fd389b4e-f137-53f3-9a2e-d8e3f639baf9",
+                  "position": 1,
+                  "x": 50.0,
+                  "y": 59.0,
+                  "flags": 0,
+                  "order": 2
+                },
+                {
+                  "id": "eee26ebe-7209-5d70-a19e-4b87e5301f74",
+                  "playerID": "8f090cd4-37a7-5af6-bb27-f793c2739878",
+                  "position": 2,
+                  "x": 50.0,
+                  "y": 87.0,
+                  "flags": 0,
+                  "order": 5
+                },
+                {
+                  "id": "364616a3-ccea-5290-97c1-5f994992e93a",
+                  "playerID": "bc6d6fcf-e864-5508-91e5-7b82cadda228",
+                  "position": 3,
+                  "x": 74.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 9
+                },
+                {
+                  "id": "2de82af5-4122-534c-9ce5-30688ad7a9c0",
+                  "playerID": "c2569612-8c19-506c-bdf2-32b06df72940",
+                  "position": 4,
+                  "x": 63.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 8
+                },
+                {
+                  "id": "0c2c4858-7c68-5fee-a45a-9dc2020c9fef",
+                  "playerID": "561ee6a5-155e-533d-9c16-cb335157271b",
+                  "position": 5,
+                  "x": 27.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 6
+                },
+                {
+                  "id": "62aeb9cf-2863-5eb7-9142-fe25b8d4fa18",
+                  "playerID": "c19ec508-1761-5780-97c3-bd623d226b68",
+                  "position": 6,
+                  "x": 37.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 4
+                },
+                {
+                  "id": "41ceb63a-ff7b-58e4-9176-fbf6c05e2c44",
+                  "playerID": "4696a329-d78d-5820-9f5b-71317f83e2f6",
+                  "position": 7,
+                  "x": 15.0,
+                  "y": 15.0,
+                  "flags": 0,
+                  "order": 7
+                },
+                {
+                  "id": "22b2698b-07fd-5874-97c4-df818d977677",
+                  "playerID": "8aad3347-a563-569d-91cf-3c63a052e4e1",
+                  "position": 8,
+                  "x": 50.0,
+                  "y": 10.0,
+                  "flags": 0,
+                  "order": 1
+                },
+                {
+                  "id": "b95b609d-a0fc-5042-87dd-7eddd8244678",
+                  "playerID": "ec3976c2-2082-508c-b655-600b1d194303",
+                  "position": 9,
+                  "x": 85.0,
+                  "y": 15.0,
+                  "flags": 0,
+                  "order": 3
+                },
+                {
+                  "id": "25506372-c456-5134-9c1b-3866c573e5c9",
+                  "playerID": "f7ed68e3-0ee8-5d4a-9c86-6bfce42c6d5f",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "a7b965b9-b8dc-5f0c-a057-245028ea9145",
+                  "playerID": "f039d38e-e8e7-58c7-954c-340b4f4c5d2f",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "5757296b-ac70-527e-a17d-fcecd58cb2cf",
+                  "playerID": "76370d5f-c0c3-5129-acb7-e768dcd5f529",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "d3e4cfe1-e0bc-5d3a-a23b-c82961b584c9",
+                  "playerID": "63fb8625-1fe9-57e3-a4dc-e1357cc3facc",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "f9939954-38fa-522a-8822-0fbd8e0ba693",
+                  "playerID": "451df0c0-53dd-5dd8-8a22-8fc6d426097b",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "630190de-1fae-5656-a103-66c5dbf75759",
+                  "playerID": "88d84a8c-6b70-53df-bb19-207408edb11f",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "45b6499c-c689-5a5a-b778-205624ab3042",
+                  "playerID": "bd4a5852-1c3c-5475-8dfd-15df818f4e55",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "20ba0af9-bc70-5ab5-a3ed-d8763232aa52",
+                  "playerID": "b552f92b-ea94-5f2f-9a51-f027c1ab6319",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "ad9d042f-dab7-522d-9ed1-4d80c208cb34",
+                  "playerID": "fc659bea-1467-51de-9129-b78c2a352f26",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "1e3b1d8e-c30e-5d95-9e16-975dc8423b18",
+                  "playerID": "239776b9-15ff-5bc8-8c6a-a3a139358f73",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "307a5c39-6f25-5d98-9fab-0c905cd9a666",
+                  "playerID": "ce3fe052-bd45-5034-8c22-57e741be2fed",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                }
+              ],
+              "playerNumberOverlays": []
+            },
+            {
+              "id": "3a7aeb42-7205-596c-a342-c46398eb805d",
+              "name": "Game 2 - DH",
+              "eventTime": 1766415600000,
+              "createdAt": 1766156400000,
+              "editedAt": 1766163600000,
+              "mode": 1,
+              "strategy": 0,
+              "extraHitters": 3,
+              "playerPositions": [
+                {
+                  "id": "698f7b34-285a-50e8-b0b9-d9ef2fe99221",
+                  "playerID": "fd389b4e-f137-53f3-9a2e-d8e3f639baf9",
+                  "position": 1,
+                  "x": 50.0,
+                  "y": 59.0,
+                  "flags": 1,
+                  "order": 13
+                },
+                {
+                  "id": "2a0579ac-dc12-519f-92f3-cbc67d9069b7",
+                  "playerID": "bd4a5852-1c3c-5475-8dfd-15df818f4e55",
+                  "position": 2,
+                  "x": 50.0,
+                  "y": 87.0,
+                  "flags": 0,
+                  "order": 6
+                },
+                {
+                  "id": "9ab1c202-6fa8-5672-ac9e-ce4894205e0f",
+                  "playerID": "8f090cd4-37a7-5af6-bb27-f793c2739878",
+                  "position": 3,
+                  "x": 74.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 1
+                },
+                {
+                  "id": "96f21572-26d5-5565-b92c-4b02137529b2",
+                  "playerID": "88d84a8c-6b70-53df-bb19-207408edb11f",
+                  "position": 4,
+                  "x": 63.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 4
+                },
+                {
+                  "id": "44193e38-587f-52e7-9eeb-e25b370350cf",
+                  "playerID": "561ee6a5-155e-533d-9c16-cb335157271b",
+                  "position": 5,
+                  "x": 27.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 7
+                },
+                {
+                  "id": "29c950c9-1764-5015-ba17-7713f6c71e65",
+                  "playerID": "c19ec508-1761-5780-97c3-bd623d226b68",
+                  "position": 6,
+                  "x": 37.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 5
+                },
+                {
+                  "id": "de7e9acd-361c-5cb1-98cd-15689fbc5dcd",
+                  "playerID": "8aad3347-a563-569d-91cf-3c63a052e4e1",
+                  "position": 7,
+                  "x": 15.0,
+                  "y": 15.0,
+                  "flags": 0,
+                  "order": 3
+                },
+                {
+                  "id": "6fda4e77-003b-5e84-88b6-754bc5a7a332",
+                  "playerID": "239776b9-15ff-5bc8-8c6a-a3a139358f73",
+                  "position": 8,
+                  "x": 50.0,
+                  "y": 10.0,
+                  "flags": 0,
+                  "order": 2
+                },
+                {
+                  "id": "fbede2a0-594d-55ed-bcc9-888fcfd19603",
+                  "playerID": "ce3fe052-bd45-5034-8c22-57e741be2fed",
+                  "position": 9,
+                  "x": 85.0,
+                  "y": 15.0,
+                  "flags": 0,
+                  "order": 8
+                },
+                {
+                  "id": "d9d499a8-1296-54b7-8a6e-92d9f6b0f3bf",
+                  "playerID": "76370d5f-c0c3-5129-acb7-e768dcd5f529",
+                  "position": 10,
+                  "x": 0.0,
+                  "y": 100.0,
+                  "flags": 0,
+                  "order": 9
+                },
+                {
+                  "id": "319d270d-c458-52fd-a957-e52d0b8cfd41",
+                  "playerID": "f039d38e-e8e7-58c7-954c-340b4f4c5d2f",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 10
+                },
+                {
+                  "id": "eb3fc91d-e431-502d-94cc-3a53d631cc20",
+                  "playerID": "451df0c0-53dd-5dd8-8a22-8fc6d426097b",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 11
+                },
+                {
+                  "id": "d3f8babf-f7d8-5a9e-a8af-882861fba83e",
+                  "playerID": "f7ed68e3-0ee8-5d4a-9c86-6bfce42c6d5f",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 12
+                },
+                {
+                  "id": "1ebc5d7b-a0d9-5548-8102-b388b124031d",
+                  "playerID": "c2569612-8c19-506c-bdf2-32b06df72940",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "7903ae25-f388-5e8f-ad69-4a699ef3834f",
+                  "playerID": "4696a329-d78d-5820-9f5b-71317f83e2f6",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "6e14f55a-8cf2-57de-8e9d-132364e71add",
+                  "playerID": "fc659bea-1467-51de-9129-b78c2a352f26",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "d4d079c3-414e-56cc-9c7a-479716726247",
+                  "playerID": "63fb8625-1fe9-57e3-a4dc-e1357cc3facc",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "6431085a-0c0e-521e-8157-50900a214e1f",
+                  "playerID": "bc6d6fcf-e864-5508-91e5-7b82cadda228",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "23801e04-dad2-507b-b80e-c6fab2a1612a",
+                  "playerID": "ec3976c2-2082-508c-b655-600b1d194303",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "2f40e88b-0ebf-5754-a000-aa58b9452959",
+                  "playerID": "b552f92b-ea94-5f2f-9a51-f027c1ab6319",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                }
+              ],
+              "playerNumberOverlays": [
+                {
+                  "id": "05e04c58-0bfd-5365-a368-2f3619fd655e",
+                  "playerID": "ce3fe052-bd45-5034-8c22-57e741be2fed",
+                  "number": 42
+                }
+              ]
+            },
+            {
+              "id": "3a0441e3-e82c-5f3c-86a1-aa9c3ada78d6",
+              "name": "Game 3 - 5-man",
+              "eventTime": 1766484000000,
+              "createdAt": 1766224800000,
+              "editedAt": 1766232000000,
+              "mode": 0,
+              "strategy": 3,
+              "extraHitters": 255,
+              "roster": [
+                "76370d5f-c0c3-5129-acb7-e768dcd5f529",
+                "bd4a5852-1c3c-5475-8dfd-15df818f4e55",
+                "fc659bea-1467-51de-9129-b78c2a352f26",
+                "88d84a8c-6b70-53df-bb19-207408edb11f",
+                "c2569612-8c19-506c-bdf2-32b06df72940",
+                "f7ed68e3-0ee8-5d4a-9c86-6bfce42c6d5f",
+                "4696a329-d78d-5820-9f5b-71317f83e2f6",
+                "239776b9-15ff-5bc8-8c6a-a3a139358f73",
+                "ec3976c2-2082-508c-b655-600b1d194303",
+                "fd389b4e-f137-53f3-9a2e-d8e3f639baf9",
+                "451df0c0-53dd-5dd8-8a22-8fc6d426097b",
+                "f039d38e-e8e7-58c7-954c-340b4f4c5d2f",
+                "b552f92b-ea94-5f2f-9a51-f027c1ab6319",
+                "bc6d6fcf-e864-5508-91e5-7b82cadda228",
+                "ce3fe052-bd45-5034-8c22-57e741be2fed"
+              ],
+              "playerPositions": [
+                {
+                  "id": "8c2b649d-53b4-5f6a-a42d-023356ddb9fa",
+                  "playerID": "fd389b4e-f137-53f3-9a2e-d8e3f639baf9",
+                  "position": 2,
+                  "x": 50.0,
+                  "y": 87.0,
+                  "flags": 0,
+                  "order": 1
+                },
+                {
+                  "id": "b662c4e2-4cf9-5a5c-9e1f-9a5445d6c3c9",
+                  "playerID": "ce3fe052-bd45-5034-8c22-57e741be2fed",
+                  "position": 1,
+                  "x": 50.0,
+                  "y": 59.0,
+                  "flags": 0,
+                  "order": 9
+                },
+                {
+                  "id": "2848a76b-17b3-5a4e-af84-b1ea4b24267b",
+                  "playerID": "bc6d6fcf-e864-5508-91e5-7b82cadda228",
+                  "position": 3,
+                  "x": 74.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 4
+                },
+                {
+                  "id": "1d832626-79e2-56e9-80db-9a0ada222856",
+                  "playerID": "c2569612-8c19-506c-bdf2-32b06df72940",
+                  "position": 4,
+                  "x": 63.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 3
+                },
+                {
+                  "id": "258ba351-47b3-53e6-a86b-5b333ba43ba7",
+                  "playerID": "f7ed68e3-0ee8-5d4a-9c86-6bfce42c6d5f",
+                  "position": 5,
+                  "x": 27.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 8
+                },
+                {
+                  "id": "fda78aa6-3479-5e91-a972-a845e64c33a9",
+                  "playerID": "88d84a8c-6b70-53df-bb19-207408edb11f",
+                  "position": 6,
+                  "x": 37.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 2
+                },
+                {
+                  "id": "d0fb1120-3740-50b6-83f9-631849c325b1",
+                  "playerID": "b552f92b-ea94-5f2f-9a51-f027c1ab6319",
+                  "position": 7,
+                  "x": 30.0,
+                  "y": 15.0,
+                  "flags": 0,
+                  "order": 6
+                },
+                {
+                  "id": "2927adeb-dd5f-5af9-9c21-f047c77f92dc",
+                  "playerID": "239776b9-15ff-5bc8-8c6a-a3a139358f73",
+                  "position": 15,
+                  "x": 50.0,
+                  "y": 35.0,
+                  "flags": 0,
+                  "order": 7
+                },
+                {
+                  "id": "e31adaba-0df2-505b-9612-eb027cc8cb67",
+                  "playerID": "ec3976c2-2082-508c-b655-600b1d194303",
+                  "position": 9,
+                  "x": 70.0,
+                  "y": 15.0,
+                  "flags": 0,
+                  "order": 5
+                },
+                {
+                  "id": "6375c543-9f9c-5af3-ad68-af3af491ed3e",
+                  "playerID": "f039d38e-e8e7-58c7-954c-340b4f4c5d2f",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 10
+                },
+                {
+                  "id": "b5a84f7f-4ec2-5205-937e-7343d5b70290",
+                  "playerID": "fc659bea-1467-51de-9129-b78c2a352f26",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 11
+                },
+                {
+                  "id": "7993d122-57cf-54d3-9195-bd7484fc963a",
+                  "playerID": "4696a329-d78d-5820-9f5b-71317f83e2f6",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 12
+                },
+                {
+                  "id": "bf8481ad-fe59-553c-b82a-4e8e146e927b",
+                  "playerID": "451df0c0-53dd-5dd8-8a22-8fc6d426097b",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 13
+                },
+                {
+                  "id": "050cd6b3-2546-5de0-b8c9-8abc67ed1c63",
+                  "playerID": "bd4a5852-1c3c-5475-8dfd-15df818f4e55",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 14
+                },
+                {
+                  "id": "00643098-9d69-5cce-841b-97404b47dcc7",
+                  "playerID": "76370d5f-c0c3-5129-acb7-e768dcd5f529",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                }
+              ],
+              "playerNumberOverlays": []
+            }
+          ]
+        },
+        {
+          "id": "1718f86e-1cd6-58eb-8dfa-f5020aa9e492",
+          "name": "Winter Classic",
+          "createdAt": 1765497600000,
+          "startTime": 0,
+          "endTime": 0,
+          "lineups": [
+            {
+              "id": "a5d6a309-1586-5b86-80d7-06bc9d6784f6",
+              "name": "Scrimmage - 5-man DH",
+              "eventTime": 0,
+              "createdAt": 1766966400000,
+              "editedAt": 1766973600000,
+              "mode": 1,
+              "strategy": 3,
+              "extraHitters": 0,
+              "playerPositions": [
+                {
+                  "id": "25eece95-ddaf-5446-9ebe-75caf39efb83",
+                  "playerID": "8f090cd4-37a7-5af6-bb27-f793c2739878",
+                  "position": 2,
+                  "x": 50.0,
+                  "y": 87.0,
+                  "flags": 0,
+                  "order": 6
+                },
+                {
+                  "id": "5ff39200-6068-5ae3-916c-b6cc5347685f",
+                  "playerID": "ce3fe052-bd45-5034-8c22-57e741be2fed",
+                  "position": 1,
+                  "x": 50.0,
+                  "y": 59.0,
+                  "flags": 1,
+                  "order": 10
+                },
+                {
+                  "id": "26d29c4e-2a56-5ff4-87ba-596a78d99fe4",
+                  "playerID": "fd389b4e-f137-53f3-9a2e-d8e3f639baf9",
+                  "position": 3,
+                  "x": 74.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 3
+                },
+                {
+                  "id": "d0346091-04a1-59df-ae3e-20fd36cb9258",
+                  "playerID": "561ee6a5-155e-533d-9c16-cb335157271b",
+                  "position": 4,
+                  "x": 63.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 9
+                },
+                {
+                  "id": "2751fc0b-87b3-52df-8db7-994d7dc991f0",
+                  "playerID": "f7ed68e3-0ee8-5d4a-9c86-6bfce42c6d5f",
+                  "position": 5,
+                  "x": 27.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 4
+                },
+                {
+                  "id": "00252269-aee4-5172-8307-2b6e20552ab0",
+                  "playerID": "c19ec508-1761-5780-97c3-bd623d226b68",
+                  "position": 6,
+                  "x": 37.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 8
+                },
+                {
+                  "id": "47be7fa0-642b-5b5d-8451-5ea0b7222353",
+                  "playerID": "8aad3347-a563-569d-91cf-3c63a052e4e1",
+                  "position": 7,
+                  "x": 30.0,
+                  "y": 15.0,
+                  "flags": 0,
+                  "order": 5
+                },
+                {
+                  "id": "d5abf8b8-e6d6-5436-9bd4-5bf7bc5b4217",
+                  "playerID": "239776b9-15ff-5bc8-8c6a-a3a139358f73",
+                  "position": 15,
+                  "x": 50.0,
+                  "y": 35.0,
+                  "flags": 0,
+                  "order": 2
+                },
+                {
+                  "id": "56c9721c-20dc-59e1-9264-20da593cc857",
+                  "playerID": "4696a329-d78d-5820-9f5b-71317f83e2f6",
+                  "position": 9,
+                  "x": 70.0,
+                  "y": 15.0,
+                  "flags": 0,
+                  "order": 1
+                },
+                {
+                  "id": "ffc9b358-a4e3-58c1-b439-229aca715ba7",
+                  "playerID": "f039d38e-e8e7-58c7-954c-340b4f4c5d2f",
+                  "position": 10,
+                  "x": 0.0,
+                  "y": 100.0,
+                  "flags": 0,
+                  "order": 7
+                },
+                {
+                  "id": "908afe59-80b6-5250-8f3a-824b6914d2ad",
+                  "playerID": "b552f92b-ea94-5f2f-9a51-f027c1ab6319",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "29cb377b-820f-5098-a1c8-c3bdf92ff27c",
+                  "playerID": "bc6d6fcf-e864-5508-91e5-7b82cadda228",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "99667f81-a4c4-5f82-ba0d-c07d50c6fa43",
+                  "playerID": "76370d5f-c0c3-5129-acb7-e768dcd5f529",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "296d169b-c147-5adb-97fc-6ecae286256c",
+                  "playerID": "451df0c0-53dd-5dd8-8a22-8fc6d426097b",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "ba3c01f3-8713-5aa1-8676-c189246ec3b2",
+                  "playerID": "bd4a5852-1c3c-5475-8dfd-15df818f4e55",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "70a8c4b8-3bc5-5648-8513-160e1e1788f2",
+                  "playerID": "fc659bea-1467-51de-9129-b78c2a352f26",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "5319a0d3-e55c-55f4-95bc-35c065ea47b2",
+                  "playerID": "ec3976c2-2082-508c-b655-600b1d194303",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "95d76b88-d521-583c-9828-a3a65d54cfe5",
+                  "playerID": "88d84a8c-6b70-53df-bb19-207408edb11f",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "c7241d44-498b-5771-888e-fd1d8d98c09e",
+                  "playerID": "c2569612-8c19-506c-bdf2-32b06df72940",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "ed29c9b3-7e20-521a-a068-404a67e11ed5",
+                  "playerID": "63fb8625-1fe9-57e3-a4dc-e1357cc3facc",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                }
+              ],
+              "playerNumberOverlays": []
+            },
+            {
+              "id": "66151e67-cd5a-5176-8a99-9706aedd8d80",
+              "name": "Scrimmage - 5-man",
+              "eventTime": 0,
+              "createdAt": 1766966400000,
+              "editedAt": 1766973600000,
+              "mode": 0,
+              "strategy": 3,
+              "extraHitters": 3,
+              "playerPositions": [
+                {
+                  "id": "d71f8027-a9c0-51cd-bc05-df2bfdcf05e6",
+                  "playerID": "8f090cd4-37a7-5af6-bb27-f793c2739878",
+                  "position": 2,
+                  "x": 50.0,
+                  "y": 87.0,
+                  "flags": 0,
+                  "order": 1
+                },
+                {
+                  "id": "b807c649-6948-57bc-a579-dbcfa1a3a1e3",
+                  "playerID": "fc659bea-1467-51de-9129-b78c2a352f26",
+                  "position": 1,
+                  "x": 50.0,
+                  "y": 59.0,
+                  "flags": 0,
+                  "order": 4
+                },
+                {
+                  "id": "e3edfe22-c1e9-5304-ba86-cff923d858cb",
+                  "playerID": "fd389b4e-f137-53f3-9a2e-d8e3f639baf9",
+                  "position": 3,
+                  "x": 74.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 3
+                },
+                {
+                  "id": "c2d48d7a-e21a-5de7-83bb-fcc8d9b9f2a6",
+                  "playerID": "c2569612-8c19-506c-bdf2-32b06df72940",
+                  "position": 4,
+                  "x": 63.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 2
+                },
+                {
+                  "id": "085fc1dc-0d63-5e74-88b0-696bb9894da3",
+                  "playerID": "c19ec508-1761-5780-97c3-bd623d226b68",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 5
+                },
+                {
+                  "id": "3f1f83a7-36c0-5913-b5bf-6e67042ae02e",
+                  "playerID": "b552f92b-ea94-5f2f-9a51-f027c1ab6319",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 6
+                },
+                {
+                  "id": "2408abe6-4a7e-5d75-b355-ee024025e704",
+                  "playerID": "ce3fe052-bd45-5034-8c22-57e741be2fed",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 7
+                },
+                {
+                  "id": "c11c44cd-c7cb-5ddf-bd53-bba6475aa22e",
+                  "playerID": "63fb8625-1fe9-57e3-a4dc-e1357cc3facc",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "967e0071-7744-5bc7-8830-feac6c066f68",
+                  "playerID": "4696a329-d78d-5820-9f5b-71317f83e2f6",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "3c7ec242-4a5c-58d0-929d-73173c920beb",
+                  "playerID": "f039d38e-e8e7-58c7-954c-340b4f4c5d2f",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "8e866738-ee95-5f74-977a-fcc289fcee8b",
+                  "playerID": "f7ed68e3-0ee8-5d4a-9c86-6bfce42c6d5f",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "51a5220f-25af-5e48-9b4f-c192ecab7c89",
+                  "playerID": "ec3976c2-2082-508c-b655-600b1d194303",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "15047707-463c-5d37-b7ca-9f2895c8c453",
+                  "playerID": "451df0c0-53dd-5dd8-8a22-8fc6d426097b",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "b0ddf78f-8323-5f7d-98b0-8f60bf0a23e5",
+                  "playerID": "bc6d6fcf-e864-5508-91e5-7b82cadda228",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "664bc166-ce54-5d5f-bda8-44d8b071eeb6",
+                  "playerID": "8aad3347-a563-569d-91cf-3c63a052e4e1",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "1dfccf81-5291-5863-a009-2e27b310c8eb",
+                  "playerID": "561ee6a5-155e-533d-9c16-cb335157271b",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "0a0e8ea2-3dcc-5578-a361-9659601cc929",
+                  "playerID": "239776b9-15ff-5bc8-8c6a-a3a139358f73",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "2ce601d8-7f5b-588f-a978-b98b185521b3",
+                  "playerID": "88d84a8c-6b70-53df-bb19-207408edb11f",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "64294ed4-28d1-508f-8c14-7e2361fd7bc3",
+                  "playerID": "bd4a5852-1c3c-5475-8dfd-15df818f4e55",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "a1529b02-fe2a-548e-8e58-b7e12c037359",
+                  "playerID": "76370d5f-c0c3-5129-acb7-e768dcd5f529",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                }
+              ],
+              "playerNumberOverlays": []
+            },
+            {
+              "id": "17b2ae6a-7539-57a1-ae7c-e3ecd3c4d6cc",
+              "name": "Scrimmage - Unlimited DH",
+              "eventTime": 0,
+              "createdAt": 1766966400000,
+              "editedAt": 1766973600000,
+              "mode": 1,
+              "strategy": 0,
+              "extraHitters": 255,
+              "roster": [
+                "76370d5f-c0c3-5129-acb7-e768dcd5f529",
+                "bd4a5852-1c3c-5475-8dfd-15df818f4e55",
+                "fc659bea-1467-51de-9129-b78c2a352f26",
+                "88d84a8c-6b70-53df-bb19-207408edb11f",
+                "c2569612-8c19-506c-bdf2-32b06df72940",
+                "f7ed68e3-0ee8-5d4a-9c86-6bfce42c6d5f",
+                "4696a329-d78d-5820-9f5b-71317f83e2f6",
+                "239776b9-15ff-5bc8-8c6a-a3a139358f73",
+                "ec3976c2-2082-508c-b655-600b1d194303",
+                "fd389b4e-f137-53f3-9a2e-d8e3f639baf9",
+                "451df0c0-53dd-5dd8-8a22-8fc6d426097b",
+                "f039d38e-e8e7-58c7-954c-340b4f4c5d2f",
+                "b552f92b-ea94-5f2f-9a51-f027c1ab6319",
+                "bc6d6fcf-e864-5508-91e5-7b82cadda228",
+                "ce3fe052-bd45-5034-8c22-57e741be2fed",
+                "8f090cd4-37a7-5af6-bb27-f793c2739878",
+                "c19ec508-1761-5780-97c3-bd623d226b68"
+              ],
+              "playerPositions": [
+                {
+                  "id": "7c30f159-7e3b-5da8-b2e9-61decb0b3891",
+                  "playerID": "fc659bea-1467-51de-9129-b78c2a352f26",
+                  "position": 1,
+                  "x": 50.0,
+                  "y": 59.0,
+                  "flags": 1,
+                  "order": 265
+                },
+                {
+                  "id": "e4c666da-1605-5025-95c4-65226d1c62cf",
+                  "playerID": "bd4a5852-1c3c-5475-8dfd-15df818f4e55",
+                  "position": 2,
+                  "x": 50.0,
+                  "y": 87.0,
+                  "flags": 0,
+                  "order": 4
+                },
+                {
+                  "id": "29b8f249-85b8-5689-bc34-333832f2d77e",
+                  "playerID": "fd389b4e-f137-53f3-9a2e-d8e3f639baf9",
+                  "position": 3,
+                  "x": 74.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 8
+                },
+                {
+                  "id": "456b0bb4-1d3b-5ac6-8756-8bd85bb0d34a",
+                  "playerID": "c2569612-8c19-506c-bdf2-32b06df72940",
+                  "position": 4,
+                  "x": 63.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 7
+                },
+                {
+                  "id": "39822396-ee37-5009-8725-5e4b22d46931",
+                  "playerID": "f7ed68e3-0ee8-5d4a-9c86-6bfce42c6d5f",
+                  "position": 5,
+                  "x": 27.0,
+                  "y": 57.0,
+                  "flags": 0,
+                  "order": 6
+                },
+                {
+                  "id": "2b11389c-56e3-5cac-91c9-54f3474099a1",
+                  "playerID": "c19ec508-1761-5780-97c3-bd623d226b68",
+                  "position": 6,
+                  "x": 37.0,
+                  "y": 44.0,
+                  "flags": 0,
+                  "order": 9
+                },
+                {
+                  "id": "0a5705ab-d6fa-5ccd-910b-21e9fabe1476",
+                  "playerID": "b552f92b-ea94-5f2f-9a51-f027c1ab6319",
+                  "position": 7,
+                  "x": 15.0,
+                  "y": 15.0,
+                  "flags": 0,
+                  "order": 1
+                },
+                {
+                  "id": "fabdfb98-2607-54ef-ad01-ff175c34273e",
+                  "playerID": "239776b9-15ff-5bc8-8c6a-a3a139358f73",
+                  "position": 8,
+                  "x": 50.0,
+                  "y": 10.0,
+                  "flags": 0,
+                  "order": 5
+                },
+                {
+                  "id": "c25d33ae-2cec-52ee-bc75-10ef2021d2dd",
+                  "playerID": "4696a329-d78d-5820-9f5b-71317f83e2f6",
+                  "position": 9,
+                  "x": 85.0,
+                  "y": 15.0,
+                  "flags": 0,
+                  "order": 2
+                },
+                {
+                  "id": "731095a8-67f5-58c1-881a-40746c453565",
+                  "playerID": "8f090cd4-37a7-5af6-bb27-f793c2739878",
+                  "position": 10,
+                  "x": 0.0,
+                  "y": 100.0,
+                  "flags": 0,
+                  "order": 3
+                },
+                {
+                  "id": "5cee3add-e727-59d8-b085-548ebc56ebd7",
+                  "playerID": "76370d5f-c0c3-5129-acb7-e768dcd5f529",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 10
+                },
+                {
+                  "id": "9225e55d-0e44-5168-8d05-febe82f71869",
+                  "playerID": "f039d38e-e8e7-58c7-954c-340b4f4c5d2f",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 11
+                },
+                {
+                  "id": "91eba9ff-3e71-5d45-a546-d409875828f9",
+                  "playerID": "ce3fe052-bd45-5034-8c22-57e741be2fed",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 12
+                },
+                {
+                  "id": "374f1440-899b-5e5b-8465-9c1108360c70",
+                  "playerID": "ec3976c2-2082-508c-b655-600b1d194303",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 13
+                },
+                {
+                  "id": "a3b37a34-f0d0-56c3-85f6-42a9530fc157",
+                  "playerID": "451df0c0-53dd-5dd8-8a22-8fc6d426097b",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 14
+                },
+                {
+                  "id": "63f01a21-f087-5744-9477-8c1410632b61",
+                  "playerID": "88d84a8c-6b70-53df-bb19-207408edb11f",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "35651005-1e93-59a8-a67a-bd91b229039e",
+                  "playerID": "bc6d6fcf-e864-5508-91e5-7b82cadda228",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                }
+              ],
+              "playerNumberOverlays": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "61cddab8-926c-5661-9bea-472f58f3f0a0",
+      "name": "Metropolis Five",
+      "type": 3,
+      "main": false,
+      "createdAt": 1749945600000,
+      "players": [
+        {
+          "id": "ae3a4489-769f-526c-b36a-129850f29bc8",
+          "name": "Albert",
+          "image": "https://images.pexels.com/photos/428333/pexels-photo-428333.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 90,
+          "licenseNumber": "2",
+          "positions": 1,
+          "pitching": 2,
+          "batting": 2,
+          "email": "albert@example.com",
+          "phone": "+33 6 12 34 56 01",
+          "sex": 1
+        },
+        {
+          "id": "6dbd640b-9b1b-5915-b573-11e60053a86d",
+          "name": "Bernard",
+          "image": "https://images.pexels.com/photos/1681010/pexels-photo-1681010.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 10,
+          "licenseNumber": "3",
+          "positions": 2,
+          "pitching": 2,
+          "batting": 2,
+          "email": "bernard@example.com",
+          "sex": 1
+        },
+        {
+          "id": "ee130610-d2a5-57c9-af4b-501320911dbb",
+          "name": "Chrystel",
+          "image": "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 24,
+          "licenseNumber": "4",
+          "positions": 5,
+          "pitching": 1,
+          "batting": 1,
+          "phone": "+33 6 12 34 56 03",
+          "sex": 2
+        },
+        {
+          "id": "c3b2de6a-0b99-5649-8df4-c6d203a4a5bf",
+          "name": "Damien",
+          "image": "https://images.pexels.com/photos/25758/pexels-photo-25758.jpg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 1,
+          "licenseNumber": "5",
+          "positions": 40,
+          "pitching": 2,
+          "batting": 3,
+          "sex": 1
+        },
+        {
+          "id": "5bb59716-6c14-5838-abd8-6d614b709d17",
+          "name": "Estelle",
+          "image": "https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 2,
+          "licenseNumber": "6",
+          "positions": 56,
+          "pitching": 2,
+          "batting": 2,
+          "email": "estelle@example.com",
+          "phone": "+33 6 12 34 56 05",
+          "sex": 2
+        },
+        {
+          "id": "b9b0aa44-3a5f-5610-baaa-6735bf86f2fc",
+          "name": "Fanny",
+          "image": "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 3,
+          "licenseNumber": "",
+          "positions": 16,
+          "pitching": 2,
+          "batting": 1,
+          "email": "fanny@example.com",
+          "sex": 2
+        },
+        {
+          "id": "e724712b-ac77-5fc4-b201-267c1b76aa47",
+          "name": "Gregoire",
+          "image": "https://images.pexels.com/photos/1599980/pexels-photo-1599980.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 4,
+          "licenseNumber": "8",
+          "positions": 448,
+          "pitching": 1,
+          "batting": 1,
+          "phone": "+33 6 12 34 56 07",
+          "sex": 1
+        },
+        {
+          "id": "187e3466-8be0-5187-826b-ce74650e27a6",
+          "name": "Hans",
+          "shirtNumber": 5,
+          "licenseNumber": "9",
+          "positions": 8320,
+          "pitching": 2,
+          "batting": 2,
+          "sex": 1
+        },
+        {
+          "id": "dcca4402-2c43-551a-9e25-cf7057dc1dbd",
+          "name": "Ivan",
+          "image": "https://images.pexels.com/photos/247885/pexels-photo-247885.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 6,
+          "licenseNumber": "10",
+          "positions": 256,
+          "pitching": 3,
+          "batting": 3,
+          "email": "ivan@example.com",
+          "phone": "+33 6 12 34 56 09",
+          "sex": 1
+        },
+        {
+          "id": "964edfa2-8f83-59cb-9939-8b268d37202a",
+          "name": "John",
+          "image": "https://images.pexels.com/photos/1250426/pexels-photo-1250426.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 7,
+          "licenseNumber": "",
+          "positions": 14847,
+          "pitching": 2,
+          "batting": 2,
+          "email": "john@example.com",
+          "sex": 1
+        },
+        {
+          "id": "8208dc9e-2241-5450-ab8c-2e23a7f1f970",
+          "name": "Karine",
+          "image": "https://images.pexels.com/photos/638700/pexels-photo-638700.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 20,
+          "licenseNumber": "12",
+          "positions": 3,
+          "pitching": 1,
+          "batting": 2,
+          "phone": "+33 6 12 34 56 11",
+          "sex": 2
+        },
+        {
+          "id": "a60eecdc-d3d2-54ba-afcf-37db157c0b6c",
+          "name": "Laurent",
+          "shirtNumber": 21,
+          "licenseNumber": "13",
+          "positions": 0,
+          "pitching": 0,
+          "batting": 0,
+          "sex": 1
+        },
+        {
+          "id": "011bbcbb-17f3-58a7-ba99-d2ffb53e0b1a",
+          "name": "Marine",
+          "image": "https://images.pexels.com/photos/1102341/pexels-photo-1102341.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 22,
+          "licenseNumber": "14",
+          "positions": 8256,
+          "pitching": 0,
+          "batting": 1,
+          "email": "marine@example.com",
+          "phone": "+33 6 12 34 56 13",
+          "sex": 2
+        },
+        {
+          "id": "5db7d8d4-b94e-5260-82a1-b224d721da85",
+          "name": "Nora",
+          "image": "https://images.pexels.com/photos/1898998/pexels-photo-1898998.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 23,
+          "licenseNumber": "",
+          "positions": 4,
+          "pitching": 2,
+          "batting": 0,
+          "email": "nora@example.com",
+          "sex": 2
+        },
+        {
+          "id": "3b726554-165b-5ad6-9d8d-176d056b3fee",
+          "name": "OBrian",
+          "image": "https://images.pexels.com/photos/1139743/pexels-photo-1139743.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 24,
+          "licenseNumber": "16",
+          "positions": 257,
+          "pitching": 2,
+          "batting": 2,
+          "phone": "+33 6 12 34 56 15",
+          "sex": 1
+        },
+        {
+          "id": "d17bb068-6311-53e1-886c-260c938ebe5a",
+          "name": "Pascal",
+          "shirtNumber": 25,
+          "licenseNumber": "17",
+          "positions": 6,
+          "pitching": 2,
+          "batting": 2,
+          "sex": 1
+        },
+        {
+          "id": "c3fbd538-a428-5f5b-a57d-961e9e1c59c3",
+          "name": "Quentin",
+          "image": "https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 26,
+          "licenseNumber": "18",
+          "positions": 8224,
+          "pitching": 1,
+          "batting": 3,
+          "email": "quentin@example.com",
+          "phone": "+33 6 12 34 56 17",
+          "sex": 0
+        },
+        {
+          "id": "90fa7c13-4df1-525d-880f-95c11131dfab",
+          "name": "Romain",
+          "image": "https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 27,
+          "licenseNumber": "",
+          "positions": 0,
+          "pitching": 0,
+          "batting": 0,
+          "email": "romain@example.com",
+          "sex": 1
+        },
+        {
+          "id": "30f023d4-12d0-5f34-a3cf-70bd5e24eb46",
+          "name": "Sandra",
+          "image": "https://images.pexels.com/photos/1898957/pexels-photo-1898957.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500",
+          "shirtNumber": 28,
+          "licenseNumber": "20",
+          "positions": 448,
+          "pitching": 2,
+          "batting": 1,
+          "phone": "+33 6 12 34 56 19",
+          "sex": 2
+        },
+        {
+          "id": "fe689bd0-06d6-5033-8119-39066f33d9d2",
+          "name": "Thomas",
+          "shirtNumber": 29,
+          "licenseNumber": "21",
+          "positions": 8216,
+          "pitching": 0,
+          "batting": 2,
+          "sex": 0
+        }
+      ],
+      "tournaments": [
+        {
+          "id": "1cbcca89-1d4e-5237-b7f9-8cf54bdeaf9e",
+          "name": "Awesome Tournament",
+          "createdAt": 1765238400000,
+          "startTime": 1766966400000,
+          "endTime": 1767124800000,
+          "address": "Gymnase Japy, Paris",
+          "lineups": [
+            {
+              "id": "83e9dcd9-b3b2-5e18-bd95-0e3e87bfcd4e",
+              "name": "Pool A",
+              "eventTime": 1767002400000,
+              "createdAt": 1766743200000,
+              "editedAt": 1766750400000,
+              "mode": 0,
+              "strategy": 2,
+              "extraHitters": 0,
+              "roster": [
+                "ae3a4489-769f-526c-b36a-129850f29bc8",
+                "6dbd640b-9b1b-5915-b573-11e60053a86d",
+                "ee130610-d2a5-57c9-af4b-501320911dbb",
+                "c3b2de6a-0b99-5649-8df4-c6d203a4a5bf",
+                "5bb59716-6c14-5838-abd8-6d614b709d17",
+                "b9b0aa44-3a5f-5610-baaa-6735bf86f2fc",
+                "e724712b-ac77-5fc4-b201-267c1b76aa47",
+                "187e3466-8be0-5187-826b-ce74650e27a6"
+              ],
+              "playerPositions": [
+                {
+                  "id": "3dfef176-8697-5fd7-b333-9c3bca0a799d",
+                  "playerID": "ee130610-d2a5-57c9-af4b-501320911dbb",
+                  "position": 3,
+                  "x": 73.8,
+                  "y": 11.9,
+                  "flags": 0,
+                  "order": 5
+                },
+                {
+                  "id": "35383633-a8bb-5a13-ad93-ea712ac706fa",
+                  "playerID": "5bb59716-6c14-5838-abd8-6d614b709d17",
+                  "position": 4,
+                  "x": 42.86,
+                  "y": 11.9,
+                  "flags": 0,
+                  "order": 2
+                },
+                {
+                  "id": "a56c806b-c99b-559b-9f22-1e3dfbbdfc35",
+                  "playerID": "b9b0aa44-3a5f-5610-baaa-6735bf86f2fc",
+                  "position": 5,
+                  "x": 11.9,
+                  "y": 73.8,
+                  "flags": 0,
+                  "order": 1
+                },
+                {
+                  "id": "bea89ab8-c380-59be-826a-c3faf5f9a43e",
+                  "playerID": "c3b2de6a-0b99-5649-8df4-c6d203a4a5bf",
+                  "position": 6,
+                  "x": 11.9,
+                  "y": 42.86,
+                  "flags": 0,
+                  "order": 3
+                },
+                {
+                  "id": "488279fe-44e1-5e51-9b9f-f1ca24289b84",
+                  "playerID": "187e3466-8be0-5187-826b-ce74650e27a6",
+                  "position": 15,
+                  "x": 11.9,
+                  "y": 11.9,
+                  "flags": 0,
+                  "order": 4
+                },
+                {
+                  "id": "fb9930f7-0866-5d86-a12c-da8a5d7d58be",
+                  "playerID": "e724712b-ac77-5fc4-b201-267c1b76aa47",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "1043963a-d629-5913-b904-6376ea4ba7b3",
+                  "playerID": "6dbd640b-9b1b-5915-b573-11e60053a86d",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "1e536507-01c4-5100-a8da-0cf88007e936",
+                  "playerID": "ae3a4489-769f-526c-b36a-129850f29bc8",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                }
+              ],
+              "playerNumberOverlays": []
+            },
+            {
+              "id": "62a3c720-2b31-567b-9452-c8bd17f658c5",
+              "name": "Pool B",
+              "eventTime": 1767016800000,
+              "createdAt": 1766757600000,
+              "editedAt": 1766764800000,
+              "mode": 0,
+              "strategy": 2,
+              "extraHitters": 3,
+              "playerPositions": [
+                {
+                  "id": "f267c091-5b16-5238-8985-592fef31c10f",
+                  "playerID": "d17bb068-6311-53e1-886c-260c938ebe5a",
+                  "position": 3,
+                  "x": 73.8,
+                  "y": 11.9,
+                  "flags": 0,
+                  "order": 4
+                },
+                {
+                  "id": "b74de9d0-41d2-57ce-8189-25d3d011f0ba",
+                  "playerID": "c3b2de6a-0b99-5649-8df4-c6d203a4a5bf",
+                  "position": 4,
+                  "x": 42.86,
+                  "y": 11.9,
+                  "flags": 0,
+                  "order": 5
+                },
+                {
+                  "id": "76691935-5e02-5965-9861-95224dc08e36",
+                  "playerID": "b9b0aa44-3a5f-5610-baaa-6735bf86f2fc",
+                  "position": 5,
+                  "x": 11.9,
+                  "y": 73.8,
+                  "flags": 0,
+                  "order": 1
+                },
+                {
+                  "id": "2846d479-aa78-53d5-ae18-bdd7f44c4856",
+                  "playerID": "c3fbd538-a428-5f5b-a57d-961e9e1c59c3",
+                  "position": 6,
+                  "x": 11.9,
+                  "y": 42.86,
+                  "flags": 0,
+                  "order": 3
+                },
+                {
+                  "id": "a1b7c457-2d1c-5565-8a0a-bef169cb42e7",
+                  "playerID": "187e3466-8be0-5187-826b-ce74650e27a6",
+                  "position": 15,
+                  "x": 11.9,
+                  "y": 11.9,
+                  "flags": 0,
+                  "order": 2
+                },
+                {
+                  "id": "a68e7d60-6bc2-5ea5-b847-ad7bc8766d79",
+                  "playerID": "3b726554-165b-5ad6-9d8d-176d056b3fee",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 6
+                },
+                {
+                  "id": "5a4b8faa-a8d4-5597-ad1b-8cbf2a1ea1d7",
+                  "playerID": "30f023d4-12d0-5f34-a3cf-70bd5e24eb46",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 7
+                },
+                {
+                  "id": "508cf95a-27f3-5029-9f8d-adff09ce07bf",
+                  "playerID": "dcca4402-2c43-551a-9e25-cf7057dc1dbd",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 8
+                },
+                {
+                  "id": "18857871-9b3e-57b6-b7a9-ba24df1c2e25",
+                  "playerID": "90fa7c13-4df1-525d-880f-95c11131dfab",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "88b18e40-43db-526b-b936-b2807bc9ea40",
+                  "playerID": "6dbd640b-9b1b-5915-b573-11e60053a86d",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "b1afbea8-0f84-5ddf-9763-037eebeee0ed",
+                  "playerID": "ee130610-d2a5-57c9-af4b-501320911dbb",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "fba508aa-cca6-5dd6-a1dd-5b56ef52da05",
+                  "playerID": "8208dc9e-2241-5450-ab8c-2e23a7f1f970",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "db52da3a-1dfd-5559-84cc-b4d5bae90085",
+                  "playerID": "a60eecdc-d3d2-54ba-afcf-37db157c0b6c",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "97460b87-5ac7-55c6-88ab-590984e129f0",
+                  "playerID": "011bbcbb-17f3-58a7-ba99-d2ffb53e0b1a",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "b67a8d12-a623-50f3-97eb-1b9bb97ef3e2",
+                  "playerID": "e724712b-ac77-5fc4-b201-267c1b76aa47",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "f594cf12-1bbc-5a01-acb4-bf954e1d9bfe",
+                  "playerID": "5bb59716-6c14-5838-abd8-6d614b709d17",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "f3eb7207-f873-5b92-b1e8-cf0f8f145c2e",
+                  "playerID": "5db7d8d4-b94e-5260-82a1-b224d721da85",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "a2abed60-171b-51ca-b3b9-4fa5cfef81c8",
+                  "playerID": "ae3a4489-769f-526c-b36a-129850f29bc8",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "552cad13-4979-5c41-83c4-1c3d10fa595c",
+                  "playerID": "964edfa2-8f83-59cb-9939-8b268d37202a",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "9a8c5f54-028d-5818-b308-9a975e594af9",
+                  "playerID": "fe689bd0-06d6-5033-8119-39066f33d9d2",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                }
+              ],
+              "playerNumberOverlays": [
+                {
+                  "id": "99bb094a-a0d1-5118-8293-11791d245651",
+                  "playerID": "c3b2de6a-0b99-5649-8df4-c6d203a4a5bf",
+                  "number": 11
+                }
+              ]
+            },
+            {
+              "id": "58a652a0-9b93-50a0-8dff-34fe6e887482",
+              "name": "Semi-final",
+              "eventTime": 1767092400000,
+              "createdAt": 1766833200000,
+              "editedAt": 1766840400000,
+              "mode": 0,
+              "strategy": 2,
+              "extraHitters": 255,
+              "playerPositions": [
+                {
+                  "id": "3f51443a-42d8-5e74-a480-4d2f5e092d8d",
+                  "playerID": "964edfa2-8f83-59cb-9939-8b268d37202a",
+                  "position": 3,
+                  "x": 73.8,
+                  "y": 11.9,
+                  "flags": 0,
+                  "order": 3
+                },
+                {
+                  "id": "d81c8d44-8f42-5c42-82a9-cfad7562d068",
+                  "playerID": "c3b2de6a-0b99-5649-8df4-c6d203a4a5bf",
+                  "position": 4,
+                  "x": 42.86,
+                  "y": 11.9,
+                  "flags": 0,
+                  "order": 5
+                },
+                {
+                  "id": "7c82bff0-c929-5d45-9657-a54f01d59007",
+                  "playerID": "b9b0aa44-3a5f-5610-baaa-6735bf86f2fc",
+                  "position": 5,
+                  "x": 11.9,
+                  "y": 73.8,
+                  "flags": 0,
+                  "order": 2
+                },
+                {
+                  "id": "a6f971de-2b38-5239-9af5-ec207f1c278b",
+                  "playerID": "5bb59716-6c14-5838-abd8-6d614b709d17",
+                  "position": 6,
+                  "x": 11.9,
+                  "y": 42.86,
+                  "flags": 0,
+                  "order": 4
+                },
+                {
+                  "id": "fc00985d-2896-5503-8205-899201e481b0",
+                  "playerID": "011bbcbb-17f3-58a7-ba99-d2ffb53e0b1a",
+                  "position": 15,
+                  "x": 11.9,
+                  "y": 11.9,
+                  "flags": 0,
+                  "order": 1
+                },
+                {
+                  "id": "3ae51832-0d71-5c3c-8a4b-fcdcb8791126",
+                  "playerID": "a60eecdc-d3d2-54ba-afcf-37db157c0b6c",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 6
+                },
+                {
+                  "id": "3c03face-cf6e-5680-8eda-fe9305068dc0",
+                  "playerID": "e724712b-ac77-5fc4-b201-267c1b76aa47",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 7
+                },
+                {
+                  "id": "bea1732c-cb73-5322-a01a-24d6d8673fd2",
+                  "playerID": "187e3466-8be0-5187-826b-ce74650e27a6",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 8
+                },
+                {
+                  "id": "a5049254-a150-5cf9-a88d-5da2cb350156",
+                  "playerID": "fe689bd0-06d6-5033-8119-39066f33d9d2",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 9
+                },
+                {
+                  "id": "a264be19-3960-5e73-b1de-a28b5e4a6d10",
+                  "playerID": "ae3a4489-769f-526c-b36a-129850f29bc8",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 10
+                },
+                {
+                  "id": "b57e3752-cd31-5091-aca6-5776ae175d56",
+                  "playerID": "c3fbd538-a428-5f5b-a57d-961e9e1c59c3",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "f8569853-80cd-5956-8fba-e71e0d8f83b6",
+                  "playerID": "3b726554-165b-5ad6-9d8d-176d056b3fee",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "db63c0c5-5c66-54ae-ae46-da330651fea0",
+                  "playerID": "6dbd640b-9b1b-5915-b573-11e60053a86d",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "94fb732d-b654-5df9-bf28-367379b7eba0",
+                  "playerID": "30f023d4-12d0-5f34-a3cf-70bd5e24eb46",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "49003646-631e-5f73-9372-a80b9badf705",
+                  "playerID": "ee130610-d2a5-57c9-af4b-501320911dbb",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "c7f1b8c1-61a3-5559-a85a-54fc63c7e23f",
+                  "playerID": "8208dc9e-2241-5450-ab8c-2e23a7f1f970",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "d135f670-6583-5fed-a486-626bc869edac",
+                  "playerID": "dcca4402-2c43-551a-9e25-cf7057dc1dbd",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "05f5884c-c3b2-5187-83c5-0c30e3116be1",
+                  "playerID": "5db7d8d4-b94e-5260-82a1-b224d721da85",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "cf9faed8-d895-5882-a439-c2cc98fd98a7",
+                  "playerID": "d17bb068-6311-53e1-886c-260c938ebe5a",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "508382f9-1ac3-5589-88d6-76f0c3953105",
+                  "playerID": "90fa7c13-4df1-525d-880f-95c11131dfab",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                }
+              ],
+              "playerNumberOverlays": []
+            }
+          ]
+        },
+        {
+          "id": "f133f22b-599c-586f-8d96-46e4ec27a5a7",
+          "name": "Urban Cup",
+          "createdAt": 1766620800000,
+          "startTime": 1768348800000,
+          "endTime": 1768420800000,
+          "lineups": [
+            {
+              "id": "24d3aa2b-b10b-550f-af45-083e7a27a3dd",
+              "name": "Round 1",
+              "eventTime": 1768384800000,
+              "createdAt": 1768125600000,
+              "editedAt": 1768132800000,
+              "mode": 0,
+              "strategy": 2,
+              "extraHitters": 3,
+              "roster": [
+                "ae3a4489-769f-526c-b36a-129850f29bc8",
+                "6dbd640b-9b1b-5915-b573-11e60053a86d",
+                "ee130610-d2a5-57c9-af4b-501320911dbb",
+                "c3b2de6a-0b99-5649-8df4-c6d203a4a5bf",
+                "5bb59716-6c14-5838-abd8-6d614b709d17",
+                "b9b0aa44-3a5f-5610-baaa-6735bf86f2fc",
+                "e724712b-ac77-5fc4-b201-267c1b76aa47",
+                "187e3466-8be0-5187-826b-ce74650e27a6",
+                "dcca4402-2c43-551a-9e25-cf7057dc1dbd",
+                "964edfa2-8f83-59cb-9939-8b268d37202a"
+              ],
+              "playerPositions": [
+                {
+                  "id": "e298c97b-bfaa-571e-8ac8-e2567757cc61",
+                  "playerID": "964edfa2-8f83-59cb-9939-8b268d37202a",
+                  "position": 3,
+                  "x": 73.8,
+                  "y": 11.9,
+                  "flags": 0,
+                  "order": 1
+                },
+                {
+                  "id": "b78f4ce2-20b3-5cdb-ac9e-c5d0c97d02c8",
+                  "playerID": "c3b2de6a-0b99-5649-8df4-c6d203a4a5bf",
+                  "position": 4,
+                  "x": 42.86,
+                  "y": 11.9,
+                  "flags": 0,
+                  "order": 2
+                },
+                {
+                  "id": "7aaac753-f2d9-5103-a326-c0c66775399b",
+                  "playerID": "ae3a4489-769f-526c-b36a-129850f29bc8",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 3
+                },
+                {
+                  "id": "649a08ac-4303-595a-a5b4-f5d155940fbf",
+                  "playerID": "5bb59716-6c14-5838-abd8-6d614b709d17",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 4
+                },
+                {
+                  "id": "d08b980b-0230-55ee-9a5d-8d8b2903cf5e",
+                  "playerID": "187e3466-8be0-5187-826b-ce74650e27a6",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 5
+                },
+                {
+                  "id": "79de43a5-6b4f-5f3f-a08c-82f950568b6b",
+                  "playerID": "6dbd640b-9b1b-5915-b573-11e60053a86d",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "c710a460-c625-512c-8954-636565553541",
+                  "playerID": "b9b0aa44-3a5f-5610-baaa-6735bf86f2fc",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "a7438a3b-b4ff-5422-9de1-7c6b315ad260",
+                  "playerID": "e724712b-ac77-5fc4-b201-267c1b76aa47",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "5d3deead-d771-5f55-b529-95bfb1450178",
+                  "playerID": "ee130610-d2a5-57c9-af4b-501320911dbb",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "6fb7a6f5-f861-5f21-9b0c-40fe1819c551",
+                  "playerID": "dcca4402-2c43-551a-9e25-cf7057dc1dbd",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                }
+              ],
+              "playerNumberOverlays": []
+            },
+            {
+              "id": "03d3829e-d219-599d-a020-bbeb1ffd2096",
+              "name": "Round 2",
+              "eventTime": 1768402800000,
+              "createdAt": 1768143600000,
+              "editedAt": 1768150800000,
+              "mode": 0,
+              "strategy": 2,
+              "extraHitters": 255,
+              "playerPositions": [],
+              "playerNumberOverlays": []
+            },
+            {
+              "id": "830356a0-876f-5956-b924-7376d1331b9e",
+              "name": "Final",
+              "eventTime": 1768413600000,
+              "createdAt": 1768154400000,
+              "editedAt": 1768161600000,
+              "mode": 0,
+              "strategy": 2,
+              "extraHitters": 0,
+              "playerPositions": [
+                {
+                  "id": "374f4f93-2102-52e9-8058-f8eb04d163c3",
+                  "playerID": "5db7d8d4-b94e-5260-82a1-b224d721da85",
+                  "position": 3,
+                  "x": 73.8,
+                  "y": 11.9,
+                  "flags": 0,
+                  "order": 5
+                },
+                {
+                  "id": "f497afdb-f59f-54ec-8cba-2f7ef8a12b49",
+                  "playerID": "5bb59716-6c14-5838-abd8-6d614b709d17",
+                  "position": 4,
+                  "x": 42.86,
+                  "y": 11.9,
+                  "flags": 0,
+                  "order": 3
+                },
+                {
+                  "id": "fbcd77e3-0980-5287-9022-a93c578871b2",
+                  "playerID": "fe689bd0-06d6-5033-8119-39066f33d9d2",
+                  "position": 5,
+                  "x": 11.9,
+                  "y": 73.8,
+                  "flags": 0,
+                  "order": 4
+                },
+                {
+                  "id": "5c01fe2d-ef25-5911-b03b-dc00a7b34797",
+                  "playerID": "c3fbd538-a428-5f5b-a57d-961e9e1c59c3",
+                  "position": 6,
+                  "x": 11.9,
+                  "y": 42.86,
+                  "flags": 0,
+                  "order": 2
+                },
+                {
+                  "id": "e7caf445-3dde-5aba-b343-98178c2893c4",
+                  "playerID": "011bbcbb-17f3-58a7-ba99-d2ffb53e0b1a",
+                  "position": 15,
+                  "x": 11.9,
+                  "y": 11.9,
+                  "flags": 0,
+                  "order": 1
+                },
+                {
+                  "id": "d3ebec25-4ebc-5b05-9bca-51150c639ad1",
+                  "playerID": "6dbd640b-9b1b-5915-b573-11e60053a86d",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "1c3b2a94-c7c8-53bb-88a8-ee8b828cd805",
+                  "playerID": "dcca4402-2c43-551a-9e25-cf7057dc1dbd",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "b7551601-dd46-5d51-a57c-a326c142eba1",
+                  "playerID": "90fa7c13-4df1-525d-880f-95c11131dfab",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "3fb4199e-2f16-5718-aa5a-86d81249c4d8",
+                  "playerID": "b9b0aa44-3a5f-5610-baaa-6735bf86f2fc",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "f91d02fd-78bb-5429-be80-30420e692baa",
+                  "playerID": "ae3a4489-769f-526c-b36a-129850f29bc8",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "dfc0b200-359c-5725-8848-196c83625f44",
+                  "playerID": "187e3466-8be0-5187-826b-ce74650e27a6",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "50868630-7532-5730-8bb0-3791fd04d663",
+                  "playerID": "e724712b-ac77-5fc4-b201-267c1b76aa47",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "ea5edcf0-0e42-5a05-b5e0-66de3fba364b",
+                  "playerID": "8208dc9e-2241-5450-ab8c-2e23a7f1f970",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "6523c181-4646-5170-ba28-25b69a3751e2",
+                  "playerID": "ee130610-d2a5-57c9-af4b-501320911dbb",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "1bc190f0-2fde-55ae-b9ae-3045c0302bf1",
+                  "playerID": "c3b2de6a-0b99-5649-8df4-c6d203a4a5bf",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "06239783-3874-5127-97d6-fd0dbfe3dffd",
+                  "playerID": "964edfa2-8f83-59cb-9939-8b268d37202a",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "bef884f5-de55-5f8b-a6ed-c000a33f483b",
+                  "playerID": "d17bb068-6311-53e1-886c-260c938ebe5a",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "8c8577e5-a6a4-5411-9410-14d80fa9f8b4",
+                  "playerID": "30f023d4-12d0-5f34-a3cf-70bd5e24eb46",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "8787e03e-9a72-5e6a-9bae-68e0a8e71c02",
+                  "playerID": "3b726554-165b-5ad6-9d8d-176d056b3fee",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                },
+                {
+                  "id": "1ef0f9f9-788d-58c3-b760-12283ea1d0f2",
+                  "playerID": "a60eecdc-d3d2-54ba-afcf-37db157c0b6c",
+                  "position": 16,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "flags": 0,
+                  "order": 200
+                }
+              ],
+              "playerNumberOverlays": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

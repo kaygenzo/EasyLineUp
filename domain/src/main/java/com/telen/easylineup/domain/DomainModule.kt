@@ -46,6 +46,7 @@ import com.telen.easylineup.domain.usecases.GetTournamentPlayerStatsWithProfiles
 import com.telen.easylineup.domain.usecases.HasUnsavedLineupChanges
 import com.telen.easylineup.domain.usecases.HasUnsavedLineupEdits
 import com.telen.easylineup.domain.usecases.ImportData
+import com.telen.easylineup.domain.usecases.SeedDemoData
 import com.telen.easylineup.domain.usecases.IsEmailValid
 import com.telen.easylineup.domain.usecases.IsExtraHittersUnlimited
 import com.telen.easylineup.domain.usecases.IsPlayingTimeUnderused
@@ -127,6 +128,7 @@ object DomainModule {
         single { CheckHashData(get(), get(), get(), get(), get(), get(), get()) }
         single { ExportData(get(), get(), get(), get(), get(), get(), get(), get()) }
         single { ImportData(get(), get(), get(), get(), get(), get(), get(), get()) }
+        single { SeedDemoData(get(), get(), get(), get(), get()) }
         single { GetOnlyPlayersInField(get()) }
         single { GetDpAndFlexFromPlayersInField(get(), get()) }
         single { SaveDpAndFlex(get()) }
