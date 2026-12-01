@@ -170,4 +170,49 @@ internal class SaveDpAndFlexTests : BaseUseCaseTests() {
         Assert.assertEquals(PlayerFieldPosition.FLAG_NONE, formerFlex.flags)
         Assert.assertEquals(oldCatcherOrder, formerFlex.order)
     }
+    @Test
+    fun aBattingSubstituteMadeTheDpLeavesNoHoleInTheBattingOrder() = runTest {
+        // The pitcher, batting 1st, becomes the flex and the substitute batting 11th the DP:
+        // the DP takes the 1st, and the substitute batting 12th moves up to the 11th.
+        val unlimited = Lineup(strategy = strategy.id, extraHitters = UNLIMITED)
+        val noFlag = PlayerFieldPosition.FLAG_NONE
+        val draft = generateFullLineup(unlimited, strategy, withDpDh = false) + listOf(
+            generate(20L, FieldPosition.SUBSTITUTE, noFlag, 10),
+            generate(21L, FieldPosition.SUBSTITUTE, noFlag, 11),
+            generate(22L, FieldPosition.SUBSTITUTE, noFlag, 12)
+        )
+        val pitcher = draft.first { it.position == FieldPosition.PITCHER.id }
+
+        val updated = useCase(unlimited, draft[draft.size - 2].toPlayer(), pitcher.toPlayer(),
+            draft).getOrThrow()
+
+        Assert.assertEquals(pitcher.order, updated.first { it.isDpDh() }.order)
+        val battingOrder = updated.filter { it.order in 1 until Constants.SUBSTITUTE_ORDER_VALUE }
+            .map { it.order }.sorted()
+        Assert.assertEquals((1..11).toList(), battingOrder)
+        Assert.assertEquals(11, updated.first { it.playerId == 22L }.order)
+    }
+
+    @Test
+    fun aSubstituteOnlyMovesUpToAFreeSlot() = runTest {
+        // The 12th is a fielder's: the substitute batting 13th can't move up past it.
+        val unlimited = Lineup(strategy = strategy.id, extraHitters = UNLIMITED)
+        val noFlag = PlayerFieldPosition.FLAG_NONE
+        val draft = listOf(
+            generate(1L, FieldPosition.PITCHER, noFlag, 1),
+            generate(2L, FieldPosition.CATCHER, noFlag, 12),
+            generate(20L, FieldPosition.SUBSTITUTE, noFlag, 11),
+            generate(21L, FieldPosition.SUBSTITUTE, noFlag, 13)
+        )
+
+        val updated = useCase(unlimited, draft[2].toPlayer(), draft[0].toPlayer(), draft)
+            .getOrThrow()
+
+        Assert.assertEquals(12, updated.first { it.playerId == 2L }.order)
+        Assert.assertEquals(13, updated.first { it.playerId == 21L }.order)
+    }
+
+    private companion object {
+        const val UNLIMITED = 255
+    }
 }

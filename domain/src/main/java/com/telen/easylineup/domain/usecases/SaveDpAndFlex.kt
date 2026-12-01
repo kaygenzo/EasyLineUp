@@ -12,6 +12,8 @@ import com.telen.easylineup.domain.model.PlayerWithPosition
 import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.getDesignatedPlayerOrder
 import com.telen.easylineup.domain.model.getNextAvailableOrder
+import com.telen.easylineup.domain.model.isBatter
+import com.telen.easylineup.domain.model.isBattingSubstitute
 import com.telen.easylineup.domain.model.isDpDh
 import com.telen.easylineup.domain.model.isFlex
 import com.telen.easylineup.domain.model.reset
@@ -62,11 +64,32 @@ class SaveDpAndFlex(private val dispatcherProvider: DispatcherProvider) {
 
             val newDp = draft.indexOfFirst { it.playerId == theDp.id }
             if (newDp >= 0) {
+                val wasBattingSubstitute = draft[newDp].isBattingSubstitute()
+                val previousOrder = draft[newDp].order
                 draft.update(newDp) { it.copy(position = FieldPosition.DP_DH.id) }
-                val order = draft.getNextAvailableOrder(listOf(draft[newDp].order))
+                val order = draft.getNextAvailableOrder(listOf(previousOrder))
                 draft.update(newDp) { it.copy(order = order) }
+                if (wasBattingSubstitute && order != previousOrder) {
+                    draft.closeSubstituteSlot(previousOrder)
+                }
             }
             draft
         }
+    }
+
+    /**
+     * A field player's batting slot left empty waits for whoever takes the position, but a
+     * substitute's is tied to no position: the batting substitutes after it move up one slot
+     * each, so the order keeps no hole - only into a free slot, never past another batter.
+     */
+    private fun MutableList<PlayerWithPosition>.closeSubstituteSlot(freedOrder: Int) {
+        indices.filter { this[it].isBattingSubstitute() && this[it].order > freedOrder }
+            .sortedBy { this[it].order }
+            .forEach { index ->
+                val target = this[index].order - 1
+                if (none { it.isBatter() && !it.isFlex() && it.order == target }) {
+                    update(index) { it.copy(order = target) }
+                }
+            }
     }
 }
