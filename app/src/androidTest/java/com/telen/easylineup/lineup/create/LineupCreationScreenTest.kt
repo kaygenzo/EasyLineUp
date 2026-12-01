@@ -5,9 +5,11 @@
 package com.telen.easylineup.lineup.create
 
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -263,12 +265,17 @@ class LineupCreationScreenTest {
         // The picker is a dialog window of its own: its click actions are invoked directly
         // rather than through injected touches, which can land before that window is ready.
         // A day cell reads its full date ("Thursday, November 12, 2026"): match its localized
-        // day, month and year so the test runs in any language.
-        val otherDayCell = hasText(
-            formatLocalizedDate(otherDay.timeInMillis, "yMMMMd"),
-            substring = true,
-            ignoreCase = true
-        ) and hasClickAction()
+        // day, month and year so the test runs in any language - with no digit right before
+        // it, or the 2nd of a month starting with its day ("mercredi 2 décembre 2026") would
+        // also match the 12th and the 22nd.
+        val otherDayDate = Regex(
+            "(^|\\D)" + Regex.escape(formatLocalizedDate(otherDay.timeInMillis, "yMMMMd")),
+            RegexOption.IGNORE_CASE
+        )
+        val otherDayCell = SemanticsMatcher("reads $otherDayDate") { node ->
+            node.config.getOrNull(SemanticsProperties.Text).orEmpty()
+                .any { otherDayDate.containsMatchIn(it.text) }
+        } and hasClickAction()
         composeTestRule.waitUntil(UI_TIMEOUT_MILLIS) {
             composeTestRule.onAllNodes(otherDayCell).fetchSemanticsNodes().isNotEmpty()
         }
