@@ -17,6 +17,7 @@ import com.telen.easylineup.R
 import com.telen.easylineup.domain.model.BatterState
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
+import com.telen.easylineup.domain.model.battingOnly
 import com.telen.easylineup.domain.model.isSubstitute
 import com.telen.easylineup.domain.ports.StringResourcesProvider
 import com.telen.easylineup.domain.usecases.SortSubstitutesForDisplay
@@ -81,8 +82,10 @@ class LineupPdfWriterImpl(
         drawHeader(canvas, data)
         canvas.drawLine(MARGIN, HEADER_RULE_Y, PAGE_WIDTH - MARGIN, HEADER_RULE_Y, rulePaint())
 
-        val batters = data.battingOrder.withIndex().toList()
-        var battersLeft = drawBattingOrder(canvas, batters, COLUMNS_TITLE_Y)
+        // The bench has its own section, and the flex doesn't bat: numbering them as batters
+        // printed a batting order the team doesn't have.
+        var battersLeft =
+            drawBattingOrder(canvas, data.battingOrder.battingOnly(), COLUMNS_TITLE_Y)
         val diamondBottom = drawDefenseDiamond(canvas, data)
 
         // Placed under the diamond rather than after the batting order: a full roster's batting
@@ -138,10 +141,10 @@ class LineupPdfWriterImpl(
      */
     private fun drawBattingOrder(
         canvas: Canvas,
-        batters: List<IndexedValue<BatterState>>,
+        batters: List<BatterState>,
         titleY: Float,
         continued: Boolean = false
-    ): List<IndexedValue<BatterState>> {
+    ): List<BatterState> {
         if (batters.isEmpty() && continued) {
             return emptyList()
         }
@@ -157,8 +160,8 @@ class LineupPdfWriterImpl(
         val firstRowY = titleY + BATTING_ROWS_GAP
         val (fitting, left) = batters.splitAt(rowsThatFit(firstRowY))
         var rowY = firstRowY
-        fitting.forEach { (index, batter) ->
-            canvas.drawText("${index + 1}", MARGIN, rowY, orderPaint)
+        fitting.forEach { batter ->
+            canvas.drawText("${batter.playerOrder}", MARGIN, rowY, orderPaint)
             canvas.drawText(
                 "${batter.playerName} (#${batter.playerNumber})",
                 MARGIN + BATTING_NAME_INDENT,

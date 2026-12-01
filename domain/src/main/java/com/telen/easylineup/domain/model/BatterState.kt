@@ -34,3 +34,11 @@ data class BatterState(
     val applyBackground: Boolean,
     val isEditable: Boolean
 )
+
+/**
+ * Those who bat, in their batting order: the list without the substitutes on the bench and the
+ * flex, who don't (the DP, or the DH, bats in the flex's place). They keep their own order, so
+ * an empty slot - a position nobody holds yet - stays visible instead of shifting the numbers.
+ */
+fun List<BatterState>.battingOnly(): List<BatterState> =
+    filter { it.canShowOrder }.sortedBy { it.playerOrder }
