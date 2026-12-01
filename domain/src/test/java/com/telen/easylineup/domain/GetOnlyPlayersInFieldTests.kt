@@ -29,7 +29,7 @@ internal class GetOnlyPlayersInFieldTests : BaseUseCaseTests() {
         players.add(generate(2L, FieldPosition.RIGHT_FIELD, 2))
         players.add(generate(3L, FieldPosition.DP_DH, 3))
         players.add(generate(4L, FieldPosition.SHORT_STOP, 4))
-        players.add(generate(5L, FieldPosition.SUBSTITUTE, Constants.SUBSTITUTE_ORDER_VALUE))
+        players.add(generate(5L, FieldPosition.SUBSTITUTE, 0))
     }
 
     private fun generate(playerId: Long, position: FieldPosition, order: Int): PlayerWithPosition {

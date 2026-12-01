@@ -154,7 +154,7 @@ internal class UpdateLineupRosterTests {
         Mockito.`when`(lineupRepository.getLineupById(1L))
             .thenReturn(lineup.copy(extraHitters = 1))
         val battingSub = positioned(1L, FieldPosition.SUBSTITUTE, 10)
-        val benchSub = positioned(2L, FieldPosition.SUBSTITUTE, Constants.SUBSTITUTE_ORDER_VALUE)
+        val benchSub = positioned(2L, FieldPosition.SUBSTITUTE, 0)
         Mockito.`when`(pfpRepository.getAllPlayersWithPositionsForLineup(1L))
             .thenReturn(listOf(battingSub, benchSub))
 

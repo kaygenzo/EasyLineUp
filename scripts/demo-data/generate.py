@@ -40,7 +40,7 @@ STRATEGIES = {
 }
 BASEBALL, SOFTBALL, BASEBALL_5 = 1, 2, 3
 UNLIMITED = 255  # extra_hitters_values' "infinite"
-SUBSTITUTE_ORDER = 200  # Constants.SUBSTITUTE_ORDER_VALUE: on the bench, not batting
+BENCH_ORDER = 0  # on the bench only: no spot in the batting order
 FLAG_FLEX = 0x01
 UNKNOWN, MALE, FEMALE = 0, 1, 2
 LEFT, RIGHT, BOTH = 1, 2, 3
@@ -212,7 +212,7 @@ def lineup_positions(rng, team, team_type, lineup, players):
     # batting slots after the starters; the others on the bench.
     batting_subs = min(len(pool), 5 if extra == UNLIMITED else extra)
     for i, player in enumerate(pool):
-        slot = len(batting) + i + 1 if i < batting_subs else SUBSTITUTE_ORDER
+        slot = len(batting) + i + 1 if i < batting_subs else BENCH_ORDER
         rows.append((player, SUB, 0, 0, 0, slot))
     return [{
         "id": uid(team, name, "position", player[0]),

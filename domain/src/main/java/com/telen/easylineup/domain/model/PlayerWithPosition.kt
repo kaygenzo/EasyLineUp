@@ -4,7 +4,6 @@
 
 package com.telen.easylineup.domain.model
 
-import com.telen.easylineup.domain.Constants
 import java.io.Serializable
 
 /**
@@ -74,11 +73,11 @@ fun PlayerWithPosition.isSubstitute(): Boolean {
 }
 
 /**
- * Whether this substitute currently holds a spot in the batting order (as opposed to
- * bench-only).
+ * Whether this substitute currently holds a spot in the batting order. One on the bench only has
+ * no spot: order 0, as anyone who doesn't bat.
  */
 fun PlayerWithPosition.isBattingSubstitute(): Boolean {
-    return isSubstitute() && order in 1 until Constants.SUBSTITUTE_ORDER_VALUE
+    return isSubstitute() && order > 0
 }
 
 fun PlayerWithPosition.isAssigned(): Boolean {

@@ -72,7 +72,7 @@ internal class UpdatePlayersWithLineupModeTests {
                 0f,
                 0f,
                 PlayerFieldPosition.FLAG_NONE,
-                Constants.SUBSTITUTE_ORDER_VALUE,
+                0,
                 5,
                 5,
                 1,

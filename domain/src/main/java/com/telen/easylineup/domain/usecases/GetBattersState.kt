@@ -36,12 +36,13 @@ class GetBattersState(
             var position = 0
             var subsFoundNumber = 0
             players
-                .filter { it.order > 0 }
+                // those who bat, then the substitutes on the bench, who hold no spot (order 0)
+                .filter { it.order > 0 || it.isSubstitute() }
                 // Defensive: a data-integrity issue upstream (e.g. a duplicate
                 // playerFieldPosition row) must never surface as two BatterState entries
                 // sharing one playerId - LazyColumn's key(playerId) would crash on that.
                 .distinctBy { it.playerId }
-                .sortedBy { it.order }
+                .sortedWith(compareBy({ it.order <= 0 }, { it.order }))
                 .forEach { player ->
                     val playerFlag = player.flags
                     val playerId = player.playerId
@@ -65,8 +66,8 @@ class GetBattersState(
                     when {
                         player.isSubstitute() -> {
                             subsFoundNumber++
-                            // a substitute on the bench (order 200) doesn't bat, however few
-                            // of the extra-hitter slots are taken
+                            // a substitute on the bench doesn't bat, however few of the
+                            // extra-hitter slots are taken
                             if (position < maxBatterSize && player.isBattingSubstitute()) {
                                 canShowIndex = subsFoundNumber <= extraHitterSize
                             }

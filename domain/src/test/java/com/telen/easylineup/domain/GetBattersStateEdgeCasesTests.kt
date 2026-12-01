@@ -101,6 +101,6 @@ internal class GetBattersStateEdgeCasesTests {
     }
 
     private companion object {
-        const val BENCH = Constants.SUBSTITUTE_ORDER_VALUE
+        const val BENCH = 0
     }
 }

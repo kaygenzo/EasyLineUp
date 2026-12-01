@@ -374,6 +374,51 @@ class MigrationTest {
     }
 
     @Test
+    fun migrate24To25_takesTheBenchOutOfTheBattingOrder() {
+        helper.createDatabase(TEST_DB_NAME, 24).apply {
+            execSQL("INSERT INTO teams (id, name, type, main, createdAt) VALUES (1, 'T', 1, 1, 0)")
+            execSQL(
+                "INSERT INTO tournaments (id, name, createdAt, startTime, endTime) " +
+                    "VALUES (1, 'Cup', 0, 0, 0)"
+            )
+            execSQL(
+                "INSERT INTO lineups (id, name, teamID, tournamentID, mode, strategy, " +
+                    "extraHitters, eventTime, createdAt, editedAt, hasRoster) VALUES " +
+                    "(1, 'L', 1, 1, 1, 0, 255, 0, 0, 0, 0)"
+            )
+            // A fielder, a batting substitute, two on the bench (both substitute positions),
+            // and the unlimited lineup's flex pitcher, whose order is above 200 too.
+            listOf(
+                "3, 1, 0" to 1, "16, 10, 0" to 2, "16, 200, 0" to 3, "0, 200, 0" to 4,
+                "1, 265, 1" to 5
+            ).forEach { (positionOrderFlags, id) ->
+                execSQL(
+                    "INSERT INTO players (id, teamID, name, shirtNumber, licenseNumber, " +
+                        "positions, pitching, batting, sex) " +
+                        "VALUES ($id, 1, 'P$id', $id, '', 0, 0, 0, 0)"
+                )
+                execSQL(
+                    "INSERT INTO playerFieldPosition (id, playerID, lineupID, position, " +
+                        "`order`, flags, x, y) VALUES ($id, $id, 1, $positionOrderFlags, 0, 0)"
+                )
+            }
+            close()
+        }
+
+        val db = helper.runMigrationsAndValidate(
+            TEST_DB_NAME,
+            25,
+            true,
+            Migrations.migration24To25()
+        )
+
+        val orders = db.query("SELECT `order` FROM playerFieldPosition ORDER BY id").use { cursor ->
+            generateSequence { if (cursor.moveToNext()) cursor.getLong(0) else null }.toList()
+        }
+        assertEquals(listOf(1L, 10L, 0L, 0L, 265L), orders)
+    }
+
+    @Test
     fun migrate16ToLatest_keepsEveryRowAndStaysReadableThroughTheDaos() {
         helper.createDatabase(TEST_DB_NAME, 16).apply {
             insertVersion16Rows()
@@ -382,7 +427,7 @@ class MigrationTest {
 
         helper.runMigrationsAndValidate(
             TEST_DB_NAME,
-            24,
+            25,
             true,
             Migrations.migration16To17(),
             Migrations.migration17To18(),
@@ -391,7 +436,8 @@ class MigrationTest {
             Migrations.migration20To21(),
             Migrations.migration21To22(),
             Migrations.migration22To23(),
-            Migrations.migration23To24()
+            Migrations.migration23To24(),
+            Migrations.migration24To25()
         ).close()
 
         val context = InstrumentationRegistry.getInstrumentation().targetContext

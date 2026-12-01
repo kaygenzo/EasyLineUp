@@ -23,6 +23,7 @@ import com.telen.easylineup.domain.model.normalizeLicenseNumber
 import com.telen.easylineup.domain.model.onTheBenchIfUnknown
 import com.telen.easylineup.domain.model.sharesBattingSlotWith
 import com.telen.easylineup.domain.model.withName
+import com.telen.easylineup.domain.model.withoutLegacyBenchOrder
 import com.telen.easylineup.domain.ports.DispatcherProvider
 import com.telen.easylineup.domain.ports.TransactionRunner
 import com.telen.easylineup.domain.ports.repository.LineupRepository
@@ -316,7 +317,7 @@ class ImportData(
                 PlayerFieldPosition(
                     0L, players[export.playerId] ?: 0L, lineupId,
                     export.position, export.x, export.y, export.order, export.flags, export.id
-                ).onTheBenchIfUnknown()
+                ).onTheBenchIfUnknown().withoutLegacyBenchOrder()
             }
             .fold(emptyList<PlayerFieldPosition>()) { kept, position ->
                 if (kept.any { it.clashesWith(position) }) kept else kept + position

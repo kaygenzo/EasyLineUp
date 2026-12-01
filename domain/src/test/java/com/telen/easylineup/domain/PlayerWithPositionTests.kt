@@ -64,7 +64,7 @@ internal class PlayerWithPositionTests {
 
     @Test
     fun shouldNotBeBattingAtTheBenchOnlySentinelOrder() {
-        assertFalse(substitute(order = Constants.SUBSTITUTE_ORDER_VALUE).isBattingSubstitute())
+        assertFalse(substitute(order = 0).isBattingSubstitute())
     }
 
     @Test

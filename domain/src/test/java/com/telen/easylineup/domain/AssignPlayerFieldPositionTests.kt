@@ -188,7 +188,7 @@ internal abstract class AssignPlayerFieldPositionTests(
 
         players.first { newPlayer.id == it.playerId }.let {
             if (extraHitterSize < 1) {
-                Assert.assertEquals(200, it.order)
+                Assert.assertEquals(0, it.order)
             } else {
                 Assert.assertEquals(lastOrder, it.order)
             }
@@ -209,7 +209,7 @@ internal abstract class AssignPlayerFieldPositionTests(
         }
 
         startUseCase(FieldPosition.SUBSTITUTE, MODE_DISABLED)
-        Assert.assertEquals(200, players.first { it.playerId == newPlayer.id }.order)
+        Assert.assertEquals(0, players.first { it.playerId == newPlayer.id }.order)
     }
 
     @Test
@@ -217,7 +217,7 @@ internal abstract class AssignPlayerFieldPositionTests(
         startUseCase(FieldPosition.SUBSTITUTE, MODE_DISABLED)
         players.first { newPlayer.id == it.playerId }.let {
             if (extraHitterSize < 1) {
-                Assert.assertEquals(200, it.order)
+                Assert.assertEquals(0, it.order)
             } else {
                 Assert.assertEquals(teamType.getValidPositions(strategy).size + 1, it.order)
             }

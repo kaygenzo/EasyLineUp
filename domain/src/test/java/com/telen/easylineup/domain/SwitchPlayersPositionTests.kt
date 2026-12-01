@@ -52,7 +52,7 @@ internal class SwitchPlayersPositionTests : BaseUseCaseTests() {
         players.add(generate(2L, FieldPosition.CATCHER, PlayerFieldPosition.FLAG_NONE, 2))
         players.add(generate(3L, FieldPosition.CENTER_FIELD, PlayerFieldPosition.FLAG_NONE, 4))
         players.add(generate(4L, FieldPosition.FIRST_BASE, PlayerFieldPosition.FLAG_NONE, 6))
-        val order = Constants.SUBSTITUTE_ORDER_VALUE
+        val order = 0
         players.add(generate(5L, FieldPosition.SUBSTITUTE, PlayerFieldPosition.FLAG_NONE, order))
         players.add(generate(6L, FieldPosition.DP_DH, PlayerFieldPosition.FLAG_NONE, 8))
 

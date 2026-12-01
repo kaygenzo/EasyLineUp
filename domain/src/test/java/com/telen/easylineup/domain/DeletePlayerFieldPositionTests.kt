@@ -143,9 +143,9 @@ internal abstract class DeletePlayerFieldPositionTests(
                 // is free (keeping their spot), bench-only otherwise.
                 val expectedOrder = when {
                     wasSubstitute || wasDpOrFlex -> 0
-                    previousOrder in 1 until Constants.SUBSTITUTE_ORDER_VALUE &&
+                    previousOrder > 0 &&
                         battingSubstitutes < extraHitterSize -> previousOrder
-                    else -> Constants.SUBSTITUTE_ORDER_VALUE
+                    else -> 0
                 }
                 Assert.assertEquals("The player batting order", expectedOrder, it.order)
                 Assert.assertEquals(
@@ -246,7 +246,7 @@ internal abstract class DeletePlayerFieldPositionTests(
                     i.toLong(),
                     FieldPosition.SUBSTITUTE,
                     PlayerFieldPosition.FLAG_NONE,
-                    Constants.SUBSTITUTE_ORDER_VALUE
+                    0
                 )
             )
         }
@@ -272,7 +272,7 @@ internal abstract class DeletePlayerFieldPositionTests(
     fun shouldKeepRemovedFieldPlayerBattingWhenAnExtraHitterSlotIsFree() = runTest {
         // bench-only: the slot is free
         players.edit({ it.playerId == substituteId }) {
-            copy(order = Constants.SUBSTITUTE_ORDER_VALUE)
+            copy(order = 0)
         }
         val removed = players.first { it.isShortStop() }
         val order = removed.order
@@ -295,7 +295,7 @@ internal abstract class DeletePlayerFieldPositionTests(
         Assert.assertTrue(result.isSuccess)
         val shortStop = result.getOrThrow().first { it.playerId == removed.playerId }
         Assert.assertEquals(FieldPosition.SUBSTITUTE.id, shortStop.position)
-        Assert.assertEquals(Constants.SUBSTITUTE_ORDER_VALUE, shortStop.order)
+        Assert.assertEquals(0, shortStop.order)
         Assert.assertFalse(shortStop.isBattingSubstitute())
     }
 }

@@ -70,7 +70,6 @@ import com.telen.easylineup.compose.chipLabel
 import com.telen.easylineup.compose.footnote
 import com.telen.easylineup.compose.rowSubtitle
 import com.telen.easylineup.compose.rowTitle
-import com.telen.easylineup.domain.Constants
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.FieldPositionCoordinate
 import com.telen.easylineup.domain.model.MODE_DISABLED
@@ -882,7 +881,7 @@ private val DefensePreviewPlayers = listOf(
     previewPlayer(2L, "Jordan Lee", FieldPosition.SHORT_STOP, 2),
     previewPlayer(3L, "Sam Rivera", FieldPosition.DP_DH, 3),
     previewPlayer(4L, "Alex Kim", FieldPosition.SUBSTITUTE, 10),
-    previewPlayer(5L, "Noa Martin", FieldPosition.SUBSTITUTE, Constants.SUBSTITUTE_ORDER_VALUE)
+    previewPlayer(5L, "Noa Martin", FieldPosition.SUBSTITUTE, 0)
 )
 
 @DugoutPreviews

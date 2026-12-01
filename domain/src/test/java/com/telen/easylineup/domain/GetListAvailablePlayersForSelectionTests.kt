@@ -30,7 +30,7 @@ internal class GetListAvailablePlayersForSelectionTests : BaseUseCaseTests() {
             5L,
             FieldPosition.SUBSTITUTE,
             PlayerFieldPosition.FLAG_NONE,
-            Constants.SUBSTITUTE_ORDER_VALUE,
+            0,
             16
         )
     )

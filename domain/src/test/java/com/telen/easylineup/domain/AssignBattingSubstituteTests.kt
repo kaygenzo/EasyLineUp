@@ -105,7 +105,7 @@ internal class AssignBattingSubstituteTests : BaseUseCaseTests() {
     }
 
     private fun battingOrder(players: List<PlayerWithPosition>) = players
-        .filter { it.order in 1 until Constants.SUBSTITUTE_ORDER_VALUE && it.flags == 0 }
+        .filter { it.order > 0 && it.flags == 0 }
         .map { it.order }
         .sorted()
 }

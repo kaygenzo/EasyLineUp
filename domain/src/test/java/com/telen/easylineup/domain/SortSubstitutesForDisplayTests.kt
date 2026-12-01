@@ -73,4 +73,17 @@ internal class SortSubstitutesForDisplayTests {
 
         assertEquals(listOf("Amy", "Zoe"), result.map { it.playerName })
     }
+    @Test
+    fun shouldListTheBenchAfterThoseWhoBat() {
+        // on the bench only: order 0, which must not put them first
+        val players = listOf(
+            player(1L, "Amy", order = 0),
+            player(2L, "Zoe", order = 11),
+            player(3L, "Bob", order = 10)
+        )
+
+        val result = sortSubstitutesForDisplay(players)
+
+        assertEquals(listOf("Bob", "Zoe", "Amy"), result.map { it.playerName })
+    }
 }

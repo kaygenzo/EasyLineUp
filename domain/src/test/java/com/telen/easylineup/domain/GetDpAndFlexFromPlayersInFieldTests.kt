@@ -44,7 +44,7 @@ internal class GetDpAndFlexFromPlayersInFieldTests : BaseUseCaseTests() {
             generate(2L, FieldPosition.RIGHT_FIELD, noFlag, 2),
             generate(3L, FieldPosition.DP_DH, noFlag, 3),
             generate(4L, FieldPosition.SHORT_STOP, noFlag, 4),
-            generate(5L, FieldPosition.SUBSTITUTE, noFlag, Constants.SUBSTITUTE_ORDER_VALUE)
+            generate(5L, FieldPosition.SUBSTITUTE, noFlag, 0)
         )
     }
 

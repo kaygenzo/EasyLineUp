@@ -43,7 +43,7 @@ internal class SaveDpAndFlexTests : BaseUseCaseTests() {
             generate(2L, FieldPosition.RIGHT_FIELD, noFlag, 2),
             generate(3L, FieldPosition.DP_DH, noFlag, 3),
             generate(4L, FieldPosition.SHORT_STOP, noFlag, 4),
-            generate(5L, FieldPosition.SUBSTITUTE, noFlag, Constants.SUBSTITUTE_ORDER_VALUE)
+            generate(5L, FieldPosition.SUBSTITUTE, noFlag, 0)
         )
     }
 
@@ -187,7 +187,7 @@ internal class SaveDpAndFlexTests : BaseUseCaseTests() {
             draft).getOrThrow()
 
         Assert.assertEquals(pitcher.order, updated.first { it.isDpDh() }.order)
-        val battingOrder = updated.filter { it.order in 1 until Constants.SUBSTITUTE_ORDER_VALUE }
+        val battingOrder = updated.filter { it.order > 0 && !it.isFlex() }
             .map { it.order }.sorted()
         Assert.assertEquals((1..11).toList(), battingOrder)
         Assert.assertEquals(11, updated.first { it.playerId == 22L }.order)

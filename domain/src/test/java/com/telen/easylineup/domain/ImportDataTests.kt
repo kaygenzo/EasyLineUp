@@ -717,6 +717,35 @@ internal class ImportDataTests {
         val captor = argumentCaptor<PlayerFieldPosition>()
         Mockito.verify(playerFieldPositionsDao).insertPlayerFieldPosition(captor.capture())
         assertEquals(FieldPosition.SUBSTITUTE.id, captor.firstValue.position)
-        assertEquals(Constants.SUBSTITUTE_ORDER_VALUE, captor.firstValue.order)
+        assertEquals(0, captor.firstValue.order)
+    }
+    @Test
+    fun shouldTakeTheBenchOfAnOlderFileOutOfTheBattingOrder() = runTest {
+        // Up to 3.0, a substitute on the bench only was exported at order 200: it holds no spot.
+        mockAllNotFound()
+        mockAllInsertsSucceed()
+        val team = exportBase.teams.single()
+        val tournament = team.tournaments.single()
+        val lineup = tournament.lineups.single()
+        val bench = lineup.playerPositions.single()
+            .copy(position = FieldPosition.SUBSTITUTE.id, order = 200, flags = 0)
+        val file = ExportBase(
+            listOf(
+                team.copy(
+                    tournaments = listOf(
+                        tournament.copy(
+                            lineups = listOf(lineup.copy(playerPositions = listOf(bench)))
+                        )
+                    )
+                )
+            )
+        )
+
+        assertTrue(importData(file, updateIfExists = false).isSuccess)
+
+        val captor = argumentCaptor<PlayerFieldPosition>()
+        Mockito.verify(playerFieldPositionsDao).insertPlayerFieldPosition(captor.capture())
+        assertEquals(FieldPosition.SUBSTITUTE.id, captor.firstValue.position)
+        assertEquals(0, captor.firstValue.order)
     }
 }

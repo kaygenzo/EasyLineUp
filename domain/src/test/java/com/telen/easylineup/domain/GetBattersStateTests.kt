@@ -149,7 +149,8 @@ internal abstract class GetBattersStateEditableTests : GetBattersStateTests() {
         applyUserCase()
 
         var i = batterSize + 1
-        result.filter { it.playerPosition == FieldPosition.SUBSTITUTE }
+        // the substitutes on the bench, order 0, come after: not what this test looks at
+        result.filter { it.playerPosition == FieldPosition.SUBSTITUTE && it.playerOrder > 0 }
             .forEach { batterState ->
                 // we don't test here the field position and desc, so let's use the same as the loop
                 // object
@@ -182,7 +183,8 @@ internal abstract class GetBattersStateEditableTests : GetBattersStateTests() {
         applyUserCase()
 
         var i = 1
-        result.filter { it.playerPosition == FieldPosition.SUBSTITUTE }
+        // the substitutes on the bench, order 0, come after: not what this test looks at
+        result.filter { it.playerPosition == FieldPosition.SUBSTITUTE && it.playerOrder > 0 }
             .forEach { batterState ->
                 // we don't test here the field position and desc, so let's use the same as the loop
                 // object
@@ -210,7 +212,7 @@ internal abstract class GetBattersStateEditableTests : GetBattersStateTests() {
     @Test
     fun shouldNotShowSubstitutesOrderIfCannotMoveWhenLineupEditable() = runTest {
         addPlayers()
-        addSubstitutes(Constants.SUBSTITUTE_ORDER_VALUE)
+        addSubstitutes(0)
         for (i in batterSize until (batterSize + extraHittersSize)) {
             players.edit(i) { copy(order = i + 1) }
         }
@@ -226,7 +228,7 @@ internal abstract class GetBattersStateEditableTests : GetBattersStateTests() {
                 val expected = BatterState(
                     i.toLong(),
                     PlayerFieldPosition.FLAG_NONE,
-                    if (subAllowBatting) i else Constants.SUBSTITUTE_ORDER_VALUE,
+                    if (subAllowBatting) i else 0,
                     "t$i",
                     i.toString(),
                     FieldPosition.SUBSTITUTE,
@@ -466,7 +468,8 @@ internal abstract class GetBattersStateNotEditableTests : GetBattersStateTests()
         applyUserCase()
 
         var i = batterSize + 1
-        result.filter { it.playerPosition == FieldPosition.SUBSTITUTE }
+        // the substitutes on the bench, order 0, come after: not what this test looks at
+        result.filter { it.playerPosition == FieldPosition.SUBSTITUTE && it.playerOrder > 0 }
             .forEach { batterState ->
                 // we don't test here the field position and desc, so let's use the same as the loop
                 // object
@@ -499,7 +502,8 @@ internal abstract class GetBattersStateNotEditableTests : GetBattersStateTests()
         applyUserCase()
 
         var i = 1
-        result.filter { it.playerPosition == FieldPosition.SUBSTITUTE }
+        // the substitutes on the bench, order 0, come after: not what this test looks at
+        result.filter { it.playerPosition == FieldPosition.SUBSTITUTE && it.playerOrder > 0 }
             .forEach { batterState ->
                 // we don't test here the field position and desc, so let's use the same as the loop
                 // object
@@ -527,7 +531,7 @@ internal abstract class GetBattersStateNotEditableTests : GetBattersStateTests()
     @Test
     fun shouldNotShowSubstitutesOrderIfCannotMove() = runTest {
         addPlayers()
-        addSubstitutes(Constants.SUBSTITUTE_ORDER_VALUE)
+        addSubstitutes(0)
         for (i in batterSize until (batterSize + extraHittersSize)) {
             players.edit(i) { copy(order = i + 1) }
         }
@@ -543,7 +547,7 @@ internal abstract class GetBattersStateNotEditableTests : GetBattersStateTests()
                 val expected = BatterState(
                     i.toLong(),
                     PlayerFieldPosition.FLAG_NONE,
-                    if (subAllowBatting) i else Constants.SUBSTITUTE_ORDER_VALUE,
+                    if (subAllowBatting) i else 0,
                     "t$i",
                     i.toString(),
                     FieldPosition.SUBSTITUTE,
@@ -825,11 +829,18 @@ internal abstract class GetBattersStateTests {
     }
 
     @Test
-    fun shouldFilterPlayersWithOrder0() = runTest {
+    fun benchSubstitutesComeAfterTheBattersWithoutAnOrder() = runTest {
+        // on the bench only: order 0, no spot in the batting order, listed after those who bat
         addPlayers()
         addSubstitutes()
         applyUserCase()
-        Assert.assertEquals(batterSize, result.count())
-        Assert.assertEquals(0, result.filter { it.playerOrder == 0 }.count())
+        Assert.assertEquals(batterSize + 10, result.count())
+        Assert.assertTrue(result.take(batterSize).all { it.playerOrder > 0 })
+        result.drop(batterSize).forEach {
+            Assert.assertEquals(FieldPosition.SUBSTITUTE, it.playerPosition)
+            Assert.assertEquals(0, it.playerOrder)
+            Assert.assertFalse(it.canShowOrder)
+            Assert.assertFalse(it.canMove)
+        }
     }
 }

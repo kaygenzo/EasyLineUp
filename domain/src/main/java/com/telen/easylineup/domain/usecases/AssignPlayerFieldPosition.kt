@@ -4,7 +4,6 @@
 
 package com.telen.easylineup.domain.usecases
 
-import com.telen.easylineup.domain.Constants
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.MODE_ENABLED
@@ -57,6 +56,7 @@ class AssignPlayerFieldPosition(
                 .takeIf { draft[index].isBattingSubstitute() && !position.isSubstitute() }
             draft.update(index) { it.copy(order = otherOrder ?: 0, position = position.id) }
 
+            var benchOnly = false
             when (position) {
                 FieldPosition.OLD_SUBSTITUTE, FieldPosition.SUBSTITUTE -> {
                     // it depends of the extra hitter size
@@ -67,11 +67,8 @@ class AssignPlayerFieldPosition(
                     // there are some cases where substitutes can me inserted before
                     // defense players. We authorize only maximum extraBatterSize
                     // substitutes to be batter
-                    if (nextAvailableOrder > batterSize + extraHittersSize
-                        || substitutesBatterSize >= extraHittersSize
-                    ) {
-                        draft.update(index) { it.copy(order = Constants.SUBSTITUTE_ORDER_VALUE) }
-                    }
+                    benchOnly = nextAvailableOrder > batterSize + extraHittersSize ||
+                        substitutesBatterSize >= extraHittersSize
                 }
 
                 FieldPosition.PITCHER -> {
@@ -98,8 +95,11 @@ class AssignPlayerFieldPosition(
                 }
             }
 
-            // we keep the order of the previous position, except if there wasn't
-            if (draft[index].order == 0) {
+            // we keep the order of the previous position, except if there wasn't; one on the
+            // bench only keeps none
+            if (benchOnly) {
+                draft.update(index) { it.copy(order = 0) }
+            } else if (draft[index].order == 0) {
                 val order = draft.getNextAvailableOrder()
                 draft.update(index) { it.copy(order = order) }
             }

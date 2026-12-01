@@ -8,6 +8,8 @@ import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.clashesWith
 import com.telen.easylineup.domain.model.sharesBattingSlotWith
+import com.telen.easylineup.domain.model.withoutLegacyBenchOrder
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -44,7 +46,20 @@ internal class PlayerFieldPositionClashTests {
         assertTrue(position(1, 1, order = 3).sharesBattingSlotWith(position(2, 2, order = 3)))
         assertFalse(position(1, 1, order = 3).sharesBattingSlotWith(position(2, 2, order = 4)))
         assertFalse(position(1, 1, order = 0).sharesBattingSlotWith(position(2, 2, order = 0)))
-        val bench = Constants.SUBSTITUTE_ORDER_VALUE
+        val bench = 0
         assertFalse(position(1, 16, bench).sharesBattingSlotWith(position(2, 16, bench)))
+    }
+    @Test
+    fun anOlderVersionsBenchOrderIsCleared() {
+        val sub = FieldPosition.SUBSTITUTE.id
+        assertEquals(0, position(1, sub, order = 200).withoutLegacyBenchOrder().order)
+        assertEquals(0, position(1, FieldPosition.OLD_SUBSTITUTE.id, 200)
+            .withoutLegacyBenchOrder().order)
+        // a substitute who bats, a fielder, and the flex of an unlimited lineup keep theirs
+        assertEquals(11, position(1, sub, order = 11).withoutLegacyBenchOrder().order)
+        assertEquals(200, position(1, 3, order = 200).withoutLegacyBenchOrder().order)
+        val flex = position(1, FieldPosition.PITCHER.id, order = 265)
+            .copy(flags = PlayerFieldPosition.FLAG_FLEX)
+        assertEquals(265, flex.withoutLegacyBenchOrder().order)
     }
 }

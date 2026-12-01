@@ -4,7 +4,6 @@
 
 package com.telen.easylineup.domain.model
 
-import com.telen.easylineup.domain.Constants
 import com.telen.easylineup.domain.model.export.PlayerPositionExport
 import java.util.UUID
 
@@ -60,7 +59,7 @@ fun PlayerFieldPosition.clashesWith(other: PlayerFieldPosition): Boolean {
 
 /** Whether these two bat at the same place; those who don't bat share no place. */
 fun PlayerFieldPosition.sharesBattingSlotWith(other: PlayerFieldPosition): Boolean =
-    order == other.order && order in 1 until Constants.SUBSTITUTE_ORDER_VALUE
+    order == other.order && order > 0
 
 /**
  * On the bench, not batting, if its position is none this version knows: a file edited by hand,
@@ -74,7 +73,20 @@ fun PlayerFieldPosition.onTheBenchIfUnknown(): PlayerFieldPosition =
             position = FieldPosition.SUBSTITUTE.id,
             x = 0f,
             y = 0f,
-            order = Constants.SUBSTITUTE_ORDER_VALUE,
+            order = 0,
             flags = PlayerFieldPosition.FLAG_NONE
         )
     }
+
+/**
+ * Up to 3.0, a substitute on the bench only was stored at order 200, to sort after those who bat.
+ * It now holds no spot at all, order 0: an export file of those versions is read that way.
+ */
+fun PlayerFieldPosition.withoutLegacyBenchOrder(): PlayerFieldPosition {
+    val bench = position == FieldPosition.SUBSTITUTE.id ||
+        position == FieldPosition.OLD_SUBSTITUTE.id
+    val isFlex = flags and PlayerFieldPosition.FLAG_FLEX != 0
+    return if (bench && !isFlex && order >= LEGACY_BENCH_ORDER) copy(order = 0) else this
+}
+
+private const val LEGACY_BENCH_ORDER = 200

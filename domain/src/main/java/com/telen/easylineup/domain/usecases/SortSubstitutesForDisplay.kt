@@ -15,6 +15,9 @@ import com.telen.easylineup.domain.model.isSubstitute
 class SortSubstitutesForDisplay {
     operator fun invoke(players: List<PlayerWithPosition>): List<PlayerWithPosition> {
         return players.filter { it.isSubstitute() }
-            .sortedWith(compareBy({ it.order }, { it.playerName.lowercase() }))
+            // those who bat first, in their batting order, then the bench (order 0)
+            .sortedWith(
+                compareBy({ it.order <= 0 }, { it.order }, { it.playerName.lowercase() })
+            )
     }
 }

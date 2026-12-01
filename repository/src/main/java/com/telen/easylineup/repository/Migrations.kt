@@ -41,7 +41,8 @@ internal object Migrations {
             migration20To21(),
             migration21To22(),
             migration22To23(),
-            migration23To24()
+            migration23To24(),
+            migration24To25()
         )
 
     private fun migration1To2(): Migration {
@@ -465,7 +466,23 @@ internal object Migrations {
         }
     }
 
-    /**
+        /**
+     * A substitute on the bench only was stored at order 200, to sort after those who bat; it
+     * now holds no spot in the batting order at all, order 0, as anyone else who doesn't bat.
+     * The flex keeps its order (it can be above 200 with unlimited extra hitters).
+     */
+    fun migration24To25(): Migration {
+        return object : Migration(24, 25) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL(
+                    "UPDATE playerFieldPosition SET `order` = 0 " +
+                        "WHERE `order` >= 200 AND position IN (0, 16) AND (flags & 1) = 0"
+                )
+            }
+        }
+    }
+
+/**
      * A lineup's roster, until now its players' ids joined by ";" in one text, moves to a table
      * of its own, where a player deleted leaves it. An id that is no longer a player's is
      * dropped. SQLite can't drop a column on the Android versions supported, so the lineups

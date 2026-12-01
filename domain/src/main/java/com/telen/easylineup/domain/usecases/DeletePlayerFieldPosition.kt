@@ -4,7 +4,6 @@
 
 package com.telen.easylineup.domain.usecases
 
-import com.telen.easylineup.domain.Constants
 import com.telen.easylineup.domain.model.MODE_ENABLED
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerWithPosition
@@ -47,29 +46,22 @@ class DeletePlayerFieldPosition(private val dispatcherProvider: DispatcherProvid
             } else {
                 // Back to the bench, but as a batter if an extra-hitter slot is still free,
                 // keeping their spot in the order - the same "will bat"/"bench only" rule as
-                // adding a substitute. A plain reset() left order 0, which matches neither and
-                // always showed as bench-only.
+                // adding a substitute. Otherwise on the bench only: no spot, order 0.
                 val previousOrder = player.order
-                val keepsBatting = previousOrder in 1 until Constants.SUBSTITUTE_ORDER_VALUE &&
+                val keepsBatting = previousOrder > 0 &&
                     draft.count { it.isBattingSubstitute() } < extraHitterSize
-                val order = if (keepsBatting) previousOrder else Constants.SUBSTITUTE_ORDER_VALUE
+                val order = if (keepsBatting) previousOrder else 0
                 draft.update(index) { it.reset().copy(order = order) }
             }
 
-            // check if substitutes was a batter, update the next substitutes order to replace
-            // it if necessary
-            if (playerIsSubstitute && playerOrder < Constants.SUBSTITUTE_ORDER_VALUE) {
-                val substitutes = draft.indices.filter {
-                    draft[it].isSubstitute() && draft[it].order > 0
-                }
-                var found = false
-                substitutes.forEachIndexed { rank, substituteIndex ->
-                    if (!found && rank < extraHitterSize
-                        && draft[substituteIndex].order == Constants.SUBSTITUTE_ORDER_VALUE
-                    ) {
-                        draft.update(substituteIndex) { it.copy(order = playerOrder) }
-                        found = true
-                    }
+            // a batting substitute removed frees an extra-hitter slot: the first one on the bench
+            // takes their spot in the order
+            if (playerIsSubstitute && playerOrder > 0 &&
+                draft.count { it.isBattingSubstitute() } < extraHitterSize
+            ) {
+                val benchOnly = draft.indexOfFirst { it.isSubstitute() && it.order <= 0 }
+                if (benchOnly >= 0) {
+                    draft.update(benchOnly) { it.copy(order = playerOrder) }
                 }
             }
             draft
