@@ -1,0 +1,111 @@
+/*
+    Copyright (c) Karim Yarboua. 2010-2024
+*/
+
+package com.telen.easylineup.domain
+
+import com.telen.easylineup.domain.model.FieldPosition
+import com.telen.easylineup.domain.model.Lineup
+import com.telen.easylineup.domain.model.MODE_DISABLED
+import com.telen.easylineup.domain.model.MODE_ENABLED
+import com.telen.easylineup.domain.model.PlayerFieldPosition
+import com.telen.easylineup.domain.model.PlayerWithPosition
+import com.telen.easylineup.domain.model.Team
+import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.TeamType
+import com.telen.easylineup.domain.model.getDesignatedPlayerOrder
+import com.telen.easylineup.domain.model.isPitcher
+import com.telen.easylineup.domain.model.reset
+import com.telen.easylineup.domain.model.toPlayer
+import com.telen.easylineup.domain.ports.repository.TeamRepository
+import com.telen.easylineup.domain.usecases.AssignPlayerFieldPosition
+import com.telen.easylineup.domain.usecases.GetTeam
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mock
+import org.mockito.junit.MockitoJUnitRunner
+import org.mockito.kotlin.whenever
+
+/**
+ * A substitute batting 11th, among substitutes batting 10th to 12th, put on the field: the
+ * substitute batting 12th moves up to the 11th, so the batting order keeps no hole.
+ */
+@RunWith(MockitoJUnitRunner::class)
+internal class AssignBattingSubstituteTests : BaseUseCaseTests() {
+    @Mock lateinit var teams: TeamRepository
+    private val strategy = TeamStrategy.STANDARD
+    private val lineup = Lineup(strategy = strategy.id, extraHitters = 3)
+    private lateinit var assign: AssignPlayerFieldPosition
+    private lateinit var players: MutableList<PlayerWithPosition>
+
+    @Before
+    fun init() {
+        assign = AssignPlayerFieldPosition(GetTeam(teams, testDispatcherProvider()),
+            testDispatcherProvider())
+        players = (generateFullLineup(lineup, strategy, withDpDh = false) + listOf(
+            generate(20L, FieldPosition.SUBSTITUTE, PlayerFieldPosition.FLAG_NONE, 10),
+            generate(21L, FieldPosition.SUBSTITUTE, PlayerFieldPosition.FLAG_NONE, 11),
+            generate(22L, FieldPosition.SUBSTITUTE, PlayerFieldPosition.FLAG_NONE, 12)
+        )).toMutableList()
+    }
+
+    @Test
+    fun replacingAFielder() = runTest {
+        val shortStopOrder = players.first { it.isShortStop() }.order
+
+        val updated = assign(FieldPosition.SHORT_STOP).getOrThrow()
+
+        assertEquals(shortStopOrder, updated.first { it.playerId == 21L }.order)
+        assertEquals((1..11).toList(), battingOrder(updated))
+        assertEquals(11, updated.first { it.playerId == 22L }.order)
+    }
+
+    @Test
+    fun onAnEmptyPosition() = runTest {
+        val shortStopOrder = players.first { it.isShortStop() }.order
+        players.edit({ it.isShortStop() }) { reset() }
+
+        val updated = assign(FieldPosition.SHORT_STOP).getOrThrow()
+
+        assertEquals(shortStopOrder, updated.first { it.playerId == 21L }.order)
+        assertEquals((1..11).toList(), battingOrder(updated))
+    }
+
+    @Test
+    fun asTheBaseballPitcherWithADh() = runTest {
+        // The pitcher bats as the flex, out of the order: the substitutes still close up.
+        players.edit({ it.isPitcher() }) { reset() }
+
+        val updated = assign(FieldPosition.PITCHER, MODE_ENABLED, TeamType.BASEBALL).getOrThrow()
+
+        assertEquals(strategy.getDesignatedPlayerOrder(lineup.extraHitters),
+            updated.first { it.playerId == 21L }.order)
+        assertEquals(11, updated.first { it.playerId == 22L }.order)
+    }
+
+    @Test
+    fun aSubstituteStaysOnTheBenchAsItWas() = runTest {
+        val updated = assign(FieldPosition.SUBSTITUTE).getOrThrow()
+
+        assertEquals(11, updated.first { it.playerId == 21L }.order)
+        assertEquals(12, updated.first { it.playerId == 22L }.order)
+    }
+
+    private suspend fun assign(
+        position: FieldPosition,
+        mode: Int = MODE_DISABLED,
+        type: TeamType = TeamType.SOFTBALL
+    ): Result<List<PlayerWithPosition>> {
+        whenever(teams.getTeams()).thenReturn(listOf(Team(id = 1, type = type.id, main = true)))
+        val substitute = players.first { it.playerId == 21L }.toPlayer()
+        return assign(substitute, position, lineup.copy(mode = mode), players)
+    }
+
+    private fun battingOrder(players: List<PlayerWithPosition>) = players
+        .filter { it.order in 1 until Constants.SUBSTITUTE_ORDER_VALUE && it.flags == 0 }
+        .map { it.order }
+        .sorted()
+}
