@@ -40,6 +40,8 @@
         tomt</string>
     <string name="lineup_creation_error_tournament_name_taken">Der findes allerede en turnering med
         dette navn</string>
+    <string name="lineup_creation_error_tournament_end_before_start">Turneringen kan ikke slutte,
+        før den begynder</string>
     <string name="dialog_delete_team_title">Slet holdet %s?</string>
     <string name="dialog_delete_lineup_title">Slet opstillingen?</string>
     <string name="dialog_delete_player_title">Slet spilleren?</string>

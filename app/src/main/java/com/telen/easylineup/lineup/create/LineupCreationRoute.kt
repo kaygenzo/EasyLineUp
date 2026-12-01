@@ -110,7 +110,12 @@ fun LineupCreationRoute(navController: NavController) {
                     stringResource(R.string.lineup_creation_error_tournament_empty)
                 NewTournamentError.NameTaken ->
                     stringResource(R.string.lineup_creation_error_tournament_name_taken)
-                null -> null
+                NewTournamentError.EndBeforeStart, null -> null
+            },
+            datesErrorText = when (uiState.newTournamentError) {
+                NewTournamentError.EndBeforeStart ->
+                    stringResource(R.string.lineup_creation_error_tournament_end_before_start)
+                else -> null
             },
             startTimeInMillis = uiState.newTournamentStartTime,
             endTimeInMillis = uiState.newTournamentEndTime,

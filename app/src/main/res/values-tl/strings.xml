@@ -44,6 +44,8 @@
         ng torneo</string>
     <string name="lineup_creation_error_tournament_name_taken">May torneo na sa pangalang
         ito</string>
+    <string name="lineup_creation_error_tournament_end_before_start">Hindi puwedeng matapos ang
+        torneo bago ito magsimula</string>
     <string name="dialog_delete_team_title">Burahin ang koponang %s?</string>
     <string name="dialog_delete_lineup_title">Burahin ang lineup?</string>
     <string name="dialog_delete_player_title">Burahin ang manlalaro?</string>

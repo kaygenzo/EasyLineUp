@@ -26,6 +26,7 @@ import com.telen.easylineup.domain.usecases.SaveTournament
 import com.telen.easylineup.domain.usecases.ToggleRosterPlayer
 import com.telen.easylineup.domain.usecases.exceptions.AlreadyExistingTournamentException
 import com.telen.easylineup.domain.usecases.exceptions.LineupNameEmptyException
+import com.telen.easylineup.domain.usecases.exceptions.TournamentEndBeforeStartException
 import com.telen.easylineup.domain.usecases.exceptions.TournamentNameEmptyException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -540,6 +541,28 @@ internal class LineupCreationViewModelTest {
         val state = viewModel.uiState.value
         assertTrue(state.showNewTournamentSheet)
         assertEquals(NewTournamentError.NameTaken, state.newTournamentError)
+    }
+
+    @Test
+    fun shouldShowAnEndBeforeStartErrorUntilADateIsPickedAgain() = runTest {
+        // Refused by SaveTournament, it used to go to the log only: Add did nothing visible.
+        runBlocking {
+            Mockito.`when`(saveTournament(any()))
+                .thenReturn(Result.failure(TournamentEndBeforeStartException()))
+        }
+        viewModel.onNewTournamentSheetOpen()
+        viewModel.onNewTournamentNameChanged("Cup")
+
+        viewModel.onAddNewTournament()
+        advanceUntilIdle()
+
+        assertTrue(viewModel.uiState.value.showNewTournamentSheet)
+        assertEquals(NewTournamentError.EndBeforeStart, viewModel.uiState.value.newTournamentError)
+
+        viewModel.onNewTournamentEndDateClick()
+        viewModel.onDatePicked(1_700_100_000_000L)
+
+        assertEquals(null, viewModel.uiState.value.newTournamentError)
     }
 
     @Test

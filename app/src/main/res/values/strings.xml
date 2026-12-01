@@ -53,6 +53,8 @@
     <string name="lineup_creation_error_tournament_empty">Tournament name cannot be empty</string>
     <string name="lineup_creation_error_tournament_name_taken">A tournament with this name already
         exists</string>
+    <string name="lineup_creation_error_tournament_end_before_start">The tournament can\'t end
+        before it starts</string>
 
 
     <string name="dialog_delete_team_title">Delete team %s ?</string>

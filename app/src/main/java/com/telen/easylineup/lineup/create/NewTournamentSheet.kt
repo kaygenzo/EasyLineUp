@@ -46,6 +46,7 @@ import com.telen.easylineup.utils.formatLocalizedDate
 fun NewTournamentSheet(
     name: String,
     nameErrorText: String?,
+    datesErrorText: String?,
     startTimeInMillis: Long,
     endTimeInMillis: Long,
     address: String,
@@ -146,6 +147,15 @@ fun NewTournamentSheet(
                         onClick = onEndDateClick
                     )
                 }
+                datesErrorText?.let {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = it,
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.fieldSupport
+                    )
+                }
                 Spacer(modifier = Modifier.height(20.dp))
 
                 FormLabel(stringResource(R.string.lineup_creation_new_tournament_location_label))
@@ -194,6 +204,7 @@ private fun NewTournamentSheetPreview() {
         NewTournamentSheet(
             name = "Fall Classic",
             nameErrorText = null,
+            datesErrorText = null,
             startTimeInMillis = 1760000000000L,
             endTimeInMillis = 1760003600000L,
             address = "Riverside Park",
@@ -214,8 +225,32 @@ private fun NewTournamentSheetNameTakenPreview() {
         NewTournamentSheet(
             name = "Fall Classic",
             nameErrorText = stringResource(R.string.lineup_creation_error_tournament_name_taken),
+            datesErrorText = null,
             startTimeInMillis = 1760000000000L,
             endTimeInMillis = 1760003600000L,
+            address = "",
+            onNameChanged = {},
+            onStartDateClick = {},
+            onEndDateClick = {},
+            onAddressChanged = {},
+            onDismiss = {},
+            onAddClick = {}
+        )
+    }
+}
+
+@DugoutPreviews
+@Composable
+private fun NewTournamentSheetEndBeforeStartPreview() {
+    DugoutTheme {
+        NewTournamentSheet(
+            name = "Fall Classic",
+            nameErrorText = null,
+            datesErrorText = stringResource(
+                R.string.lineup_creation_error_tournament_end_before_start
+            ),
+            startTimeInMillis = 1760003600000L,
+            endTimeInMillis = 1760000000000L,
             address = "",
             onNameChanged = {},
             onStartDateClick = {},

@@ -25,6 +25,7 @@ import com.telen.easylineup.domain.usecases.SaveTournament
 import com.telen.easylineup.domain.usecases.ToggleRosterPlayer
 import com.telen.easylineup.domain.usecases.exceptions.AlreadyExistingTournamentException
 import com.telen.easylineup.domain.usecases.exceptions.LineupNameEmptyException
+import com.telen.easylineup.domain.usecases.exceptions.TournamentEndBeforeStartException
 import com.telen.easylineup.domain.usecases.exceptions.TournamentNameEmptyException
 import java.io.Serializable
 import kotlinx.collections.immutable.ImmutableList
@@ -59,6 +60,7 @@ data object NewTournamentSaveFailed : LineupCreationEvent()
 sealed interface NewTournamentError {
     data object NameEmpty : NewTournamentError
     data object NameTaken : NewTournamentError
+    data object EndBeforeStart : NewTournamentError
 }
 
 /** Which of the screen's dates a date picker is open on. */
@@ -232,7 +234,12 @@ class LineupCreationViewModel(
                 LineupDatePicker.NEW_TOURNAMENT_START -> it.copy(newTournamentStartTime = millis)
                 LineupDatePicker.NEW_TOURNAMENT_END -> it.copy(newTournamentEndTime = millis)
                 null -> it
-            }.copy(openDatePicker = null)
+            }.copy(
+                openDatePicker = null,
+                // a date picked again may well fix the order, the next Add checks it anew
+                newTournamentError = it.newTournamentError
+                    .takeUnless { error -> error == NewTournamentError.EndBeforeStart }
+            )
         }
     }
 
@@ -325,6 +332,9 @@ class LineupCreationViewModel(
                         )
                         is AlreadyExistingTournamentException -> showNewTournamentError(
                             NewTournamentError.NameTaken
+                        )
+                        is TournamentEndBeforeStartException -> showNewTournamentError(
+                            NewTournamentError.EndBeforeStart
                         )
                         else -> {
                             Timber.e(throwable)

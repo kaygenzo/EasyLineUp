@@ -41,6 +41,8 @@
         vazio</string>
     <string name="lineup_creation_error_tournament_name_taken">Já existe um torneio com este
         nome</string>
+    <string name="lineup_creation_error_tournament_end_before_start">O torneio não pode terminar
+        antes de começar</string>
     <string name="dialog_delete_team_title">Excluir o time %s?</string>
     <string name="dialog_delete_lineup_title">Excluir a escalação?</string>
     <string name="dialog_delete_player_title">Excluir o jogador?</string>
