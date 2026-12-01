@@ -8,6 +8,7 @@ import com.telen.easylineup.domain.model.BatterState
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
 import com.telen.easylineup.domain.model.TeamType
+import com.telen.easylineup.domain.model.isBattingSubstitute
 import com.telen.easylineup.domain.model.isDefensePlayer
 import com.telen.easylineup.domain.model.isDpDh
 import com.telen.easylineup.domain.model.isFlex
@@ -64,7 +65,9 @@ class GetBattersState(
                     when {
                         player.isSubstitute() -> {
                             subsFoundNumber++
-                            if (position < maxBatterSize) {
+                            // a substitute on the bench (order 200) doesn't bat, however few
+                            // of the extra-hitter slots are taken
+                            if (position < maxBatterSize && player.isBattingSubstitute()) {
                                 canShowIndex = subsFoundNumber <= extraHitterSize
                             }
                         }
@@ -101,6 +104,10 @@ class GetBattersState(
                         // In case of substitutes are added before defense ones, let's prevent non
                         // authorized ones to be moved
                         if (subsFoundNumber > extraHitterSize) {
+                            canMove = false
+                        }
+                        // dragging it among the batters would hand them its bench order
+                        if (isSubstitute && !player.isBattingSubstitute()) {
                             canMove = false
                         }
                     } else {

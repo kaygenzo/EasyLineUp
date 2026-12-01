@@ -48,4 +48,12 @@ internal class SwapBattersOrderTests {
         assertEquals(1L, swappedFrom.playerId)
         assertEquals(2L, swappedTo.playerId)
     }
+    @Test
+    fun aBatterNeverTakesTheBenchOrder() {
+        val batter = batter(1L, order = 9)
+        val benchOnly = batter(2L, order = Constants.SUBSTITUTE_ORDER_VALUE)
+
+        assertEquals(benchOnly to batter, swapBattersOrder(benchOnly, batter))
+        assertEquals(batter to benchOnly, swapBattersOrder(batter, benchOnly))
+    }
 }

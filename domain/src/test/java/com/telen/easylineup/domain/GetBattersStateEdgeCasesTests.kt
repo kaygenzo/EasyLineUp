@@ -43,13 +43,15 @@ internal class GetBattersStateEdgeCasesTests {
 
     private suspend fun batters(
         vararg players: PlayerWithPosition,
-        teamType: TeamType = TeamType.BASEBALL
+        teamType: TeamType = TeamType.BASEBALL,
+        extraHitters: Int = 0,
+        editable: Boolean = false
     ): List<BatterState> = getBattersState(
         players = players.toList(),
         teamType = teamType.id,
         batterSize = 9,
-        extraHitterSize = 0,
-        isEditable = false
+        extraHitterSize = extraHitters,
+        isEditable = editable
     ).getOrThrow()
 
     @Test
@@ -80,5 +82,25 @@ internal class GetBattersStateEdgeCasesTests {
         val shortStop = player(FieldPosition.SHORT_STOP.id, order = 1)
 
         assertEquals("Player", batters(shortStop).single().playerName)
+    }
+    @Test
+    fun aBenchOnlySubstituteIsNeitherNumberedNorMovable() = runTest {
+        // Fewer substitutes bat than the extra hitters allow (the DH was turned off, say): the
+        // one on the bench still doesn't bat, so it shows no order and can't be dragged among
+        // the batters - dragging it handed its bench order to every batter it passed.
+        val batting = player(FieldPosition.SUBSTITUTE.id, order = 10)
+        val benchOnly = player(FieldPosition.SUBSTITUTE.id, order = BENCH)
+
+        val (battingState, benchState) =
+            batters(batting, benchOnly, extraHitters = 3, editable = true)
+
+        assertTrue(battingState.canShowOrder)
+        assertTrue(battingState.canMove)
+        assertFalse(benchState.canShowOrder)
+        assertFalse(benchState.canMove)
+    }
+
+    private companion object {
+        const val BENCH = Constants.SUBSTITUTE_ORDER_VALUE
     }
 }
