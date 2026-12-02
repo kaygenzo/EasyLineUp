@@ -10,12 +10,14 @@ import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
 import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.batIfExtraHitterSlotFree
 import com.telen.easylineup.domain.model.closeBattingSlot
 import com.telen.easylineup.domain.model.getDesignatedPlayerOrder
 import com.telen.easylineup.domain.model.getNextAvailableOrder
 import com.telen.easylineup.domain.model.isBattingSubstitute
 import com.telen.easylineup.domain.model.isDpDh
 import com.telen.easylineup.domain.model.isFlex
+import com.telen.easylineup.domain.model.isSubstitute
 import com.telen.easylineup.domain.model.reset
 import com.telen.easylineup.domain.model.update
 import com.telen.easylineup.domain.ports.DispatcherProvider
@@ -73,6 +75,15 @@ class SaveDpAndFlex(private val dispatcherProvider: DispatcherProvider) {
                     draft.closeBattingSlot(previousOrder)
                 }
             }
+            // whoever this sends to the bench, or an extra-hitter slot it frees, follows the
+            // substitutes' rule: the former DP, then the first one on the bench only, bat while
+            // an extra-hitter slot is free
+            draft.batIfExtraHitterSlotFree(oldDp, strategy.batterSize, lineup.extraHitters)
+            draft.batIfExtraHitterSlotFree(
+                draft.indexOfFirst { it.isSubstitute() && it.order <= 0 },
+                strategy.batterSize,
+                lineup.extraHitters
+            )
             draft
         }
     }

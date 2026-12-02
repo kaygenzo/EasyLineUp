@@ -54,13 +54,15 @@ internal class AssignBattingSubstituteTests : BaseUseCaseTests() {
 
     @Test
     fun replacingAFielder() = runTest {
-        val shortStopOrder = players.first { it.isShortStop() }.order
+        // The short stop replaced takes the extra-hitter slot the substitute left, at the end.
+        val shortStop = players.first { it.isShortStop() }
 
         val updated = assign(FieldPosition.SHORT_STOP).getOrThrow()
 
-        assertEquals(shortStopOrder, updated.first { it.playerId == 21L }.order)
-        assertEquals((1..11).toList(), battingOrder(updated))
+        assertEquals(shortStop.order, updated.first { it.playerId == 21L }.order)
+        assertEquals((1..12).toList(), battingOrder(updated))
         assertEquals(11, updated.first { it.playerId == 22L }.order)
+        assertEquals(12, updated.first { it.playerId == shortStop.playerId }.order)
     }
 
     @Test

@@ -170,3 +170,22 @@ internal fun MutableList<PlayerWithPosition>.closeBattingSlot(freedOrder: Int) {
             }
         }
 }
+
+/**
+ * The substitute on the bench only at [index] bats if an extra-hitter slot is still free, at the
+ * end of the order - the same "will bat"/"bench only" rule as adding a substitute. Otherwise they
+ * stay on the bench only.
+ */
+internal fun MutableList<PlayerWithPosition>.batIfExtraHitterSlotFree(
+    index: Int,
+    batterSize: Int,
+    extraHitters: Int
+) {
+    if (index < 0 || !this[index].isSubstitute() || this[index].order > 0) {
+        return
+    }
+    val order = getNextAvailableOrder()
+    if (count { it.isBattingSubstitute() } < extraHitters && order <= batterSize + extraHitters) {
+        update(index) { it.copy(order = order) }
+    }
+}

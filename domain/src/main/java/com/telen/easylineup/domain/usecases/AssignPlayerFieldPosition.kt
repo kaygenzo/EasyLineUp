@@ -12,6 +12,7 @@ import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
 import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
+import com.telen.easylineup.domain.model.batIfExtraHitterSlotFree
 import com.telen.easylineup.domain.model.closeBattingSlot
 import com.telen.easylineup.domain.model.getDesignatedPlayerOrder
 import com.telen.easylineup.domain.model.getNextAvailableOrder
@@ -114,6 +115,10 @@ class AssignPlayerFieldPosition(
             // a batting substitute put on the field leaves a slot no position will fill
             if (leftBattingSlot != null && draft[index].order != leftBattingSlot) {
                 draft.closeBattingSlot(leftBattingSlot)
+            }
+            // the player replaced goes to the bench, batting only if an extra-hitter slot is free
+            if (otherIndex >= 0) {
+                draft.batIfExtraHitterSlotFree(otherIndex, batterSize, extraHittersSize)
             }
             draft
         }
