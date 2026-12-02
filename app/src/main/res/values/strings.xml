@@ -268,7 +268,6 @@
     <string name="link_dp_and_flex_dialog_title">Link your DP and your Flex</string>
     <string name="link_dh_and_pitcher_dialog_title">Link your DH and your Pitcher</string>
 
-    <string name="generic_discard">Discard</string>
 
     <string name="settings_export_error_title">Cannot export</string>
     <string name="settings_import_error_title">Cannot import</string>
@@ -433,4 +432,11 @@
     <string name="title_baseball" translatable="false">Baseball</string>
     <string name="title_softball" translatable="false">Softball</string>
     <string name="title_baseball_5" translatable="false">Baseball5</string>
+    <string name="lineup_creation_error_tournament_missing">Choose a tournament</string>
+    <string name="settings_import_error_unreadable_file">This file isn\'t a backup the app can read.
+        Choose a .zip file exported from the app\'s settings.</string>
+    <string name="dialog_remove_substitute_message">This substitute leaves the lineup. Nothing is
+        saved until you save the lineup.</string>
+    <string name="action_remove">Remove</string>
+    <string name="lineup_creation_roster_select_all">Select all</string>
 </resources>

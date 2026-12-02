@@ -134,8 +134,8 @@ class PlayerProfileScreenTest {
 
         closeSoftKeyboard()
         pressBack()
-        composeTestRule.waitForText(string(R.string.generic_discard))
-        composeTestRule.onNodeWithText(string(R.string.generic_discard)).performClick()
+        composeTestRule.waitForText(string(R.string.action_discard))
+        composeTestRule.onNodeWithText(string(R.string.action_discard)).performClick()
 
         composeTestRule.waitForText("Starter 1")
         composeTestRule.onNodeWithText("Starter 1").assertIsDisplayed()

@@ -9,7 +9,7 @@ import androidx.lifecycle.viewModelScope
 import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.TeamRosterSummary
 import com.telen.easylineup.domain.model.Tournament
-import com.telen.easylineup.domain.usecases.ClearRoster
+import com.telen.easylineup.domain.usecases.ToggleWholeRoster
 import com.telen.easylineup.domain.usecases.GetLineupById
 import com.telen.easylineup.domain.usecases.GetRoster
 import com.telen.easylineup.domain.usecases.HasUnsavedLineupEdits
@@ -18,8 +18,7 @@ import com.telen.easylineup.domain.usecases.OverrideRosterPlayerNumber
 import com.telen.easylineup.domain.usecases.ResolveLineupEventTime
 import com.telen.easylineup.domain.usecases.SaveLineupChanges
 import com.telen.easylineup.domain.usecases.ToggleRosterPlayer
-import com.telen.easylineup.domain.usecases.exceptions.LineupNameEmptyException
-import com.telen.easylineup.domain.usecases.exceptions.TournamentNameEmptyException
+import com.telen.easylineup.domain.usecases.exceptions.LineupIncompleteException
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -92,7 +91,7 @@ class LineupEditionViewModel(
     private val saveLineupChanges: SaveLineupChanges,
     private val observeTournaments: ObserveTournaments,
     private val toggleRosterPlayer: ToggleRosterPlayer,
-    private val clearRoster: ClearRoster,
+    private val toggleWholeRoster: ToggleWholeRoster,
     private val overrideRosterPlayerNumber: OverrideRosterPlayerNumber,
     private val hasUnsavedLineupEdits: HasUnsavedLineupEdits,
     private val resolveLineupEventTime: ResolveLineupEventTime
@@ -167,7 +166,7 @@ class LineupEditionViewModel(
         it.copy(roster = overrideRosterPlayerNumber(it.roster, position, number, it.loaded.id))
     }
 
-    fun onClearAll() = updateForm { it.copy(roster = clearRoster(it.roster)) }
+    fun onToggleAll() = updateForm { it.copy(roster = toggleWholeRoster(it.roster)) }
 
     /** Closes the sheet, unless that would throw away an edit: then asks first. */
     fun onCancel() {
@@ -206,9 +205,12 @@ class LineupEditionViewModel(
                 .onSuccess { closeForm() }
                 .onFailure { throwable ->
                     when (throwable) {
-                        is LineupNameEmptyException -> updateForm { it.copy(nameError = true) }
-                        is TournamentNameEmptyException ->
-                            updateForm { it.copy(tournamentError = true) }
+                        is LineupIncompleteException -> updateForm {
+                            it.copy(
+                                nameError = throwable.nameMissing,
+                                tournamentError = throwable.tournamentMissing
+                            )
+                        }
                         else -> {
                             Timber.e(throwable)
                             _events.send(LineupUpdateFailed)

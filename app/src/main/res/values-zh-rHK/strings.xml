@@ -184,7 +184,6 @@
     <string name="settings_category_data">資料</string>
     <string name="link_dp_and_flex_dialog_title">連結 DP 與 Flex</string>
     <string name="link_dh_and_pitcher_dialog_title">連結 DH 與投手</string>
-    <string name="generic_discard">捨棄</string>
     <string name="settings_export_error_title">無法匯出</string>
     <string name="settings_import_error_title">無法匯入</string>
     <string name="settings_export_error_message">匯出時發生問題。請再試一次,並確認應用程式可以存取外部儲存空間。</string>
@@ -292,4 +291,9 @@
     <string name="tournament_stats_low_games_label">最少</string>
     <string name="tournament_stats_high_games_label">最多</string>
     <string name="tournament_stats_select_player_placeholder">選擇球員</string>
+    <string name="lineup_creation_error_tournament_missing">請選擇賽事</string>
+    <string name="settings_import_error_unreadable_file">此檔案不是應用程式可讀取的備份。請選擇從應用程式設定匯出的 .zip 檔案。</string>
+    <string name="dialog_remove_substitute_message">此後備將離開陣容。在你儲存陣容之前不會儲存任何內容。</string>
+    <string name="action_remove">移除</string>
+    <string name="lineup_creation_roster_select_all">全選</string>
 </resources>

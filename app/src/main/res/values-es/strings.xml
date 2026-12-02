@@ -215,7 +215,6 @@
     <string name="settings_category_data">Datos</string>
     <string name="link_dp_and_flex_dialog_title">Vincula tu DP y tu Flex</string>
     <string name="link_dh_and_pitcher_dialog_title">Vincula tu DH y tu lanzador</string>
-    <string name="generic_discard">Descartar</string>
     <string name="settings_export_error_title">No se puede exportar</string>
     <string name="settings_import_error_title">No se puede importar</string>
     <string name="settings_export_error_message">Algo salió mal durante la exportación. Inténtalo de
@@ -349,4 +348,12 @@
     <string name="tournament_stats_low_games_label">Mín.</string>
     <string name="tournament_stats_high_games_label">Máx.</string>
     <string name="tournament_stats_select_player_placeholder">Selecciona un jugador</string>
+    <string name="lineup_creation_error_tournament_missing">Elige un torneo</string>
+    <string name="settings_import_error_unreadable_file">Este archivo no es una copia de seguridad
+        que la aplicación pueda leer. Elige un archivo .zip exportado desde los ajustes de la
+        aplicación.</string>
+    <string name="dialog_remove_substitute_message">Este suplente sale de la alineación. No se
+        guarda nada hasta que guardes la alineación.</string>
+    <string name="action_remove">Quitar</string>
+    <string name="lineup_creation_roster_select_all">Seleccionar todo</string>
 </resources>

@@ -98,7 +98,7 @@ fun LineupCreationRoute(navController: NavController) {
             teamType = uiState.teamType,
             onDismiss = viewModel::onRosterSheetDismiss,
             onPlayerToggled = viewModel::onRosterPlayerToggled,
-            onClearAll = viewModel::onRosterClearAll
+            onToggleAll = viewModel::onRosterToggleAll
         )
     }
 

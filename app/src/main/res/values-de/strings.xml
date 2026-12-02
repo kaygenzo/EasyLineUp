@@ -211,7 +211,6 @@
     <string name="settings_category_data">Daten</string>
     <string name="link_dp_and_flex_dialog_title">DP und Flex verknüpfen</string>
     <string name="link_dh_and_pitcher_dialog_title">DH und Pitcher verknüpfen</string>
-    <string name="generic_discard">Verwerfen</string>
     <string name="settings_export_error_title">Export nicht möglich</string>
     <string name="settings_import_error_title">Import nicht möglich</string>
     <string name="settings_export_error_message">Beim Export ist ein Fehler aufgetreten. Bitte
@@ -351,4 +350,11 @@
     <string name="tournament_stats_low_games_label">Min.</string>
     <string name="tournament_stats_high_games_label">Max.</string>
     <string name="tournament_stats_select_player_placeholder">Spieler auswählen</string>
+    <string name="lineup_creation_error_tournament_missing">Wähle ein Turnier</string>
+    <string name="settings_import_error_unreadable_file">Diese Datei ist keine Sicherung, die die
+        App lesen kann. Wähle eine .zip-Datei, die in den Einstellungen der App exportiert wurde.</string>
+    <string name="dialog_remove_substitute_message">Dieser Ersatzspieler verlässt die Aufstellung.
+        Gespeichert wird erst, wenn du die Aufstellung speicherst.</string>
+    <string name="action_remove">Entfernen</string>
+    <string name="lineup_creation_roster_select_all">Alle auswählen</string>
 </resources>

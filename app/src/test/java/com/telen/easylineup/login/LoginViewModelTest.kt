@@ -27,6 +27,7 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -127,7 +128,7 @@ internal class LoginViewModelTest {
         viewModel.peekImportFile(uri)
         advanceUntilIdle()
 
-        assertEquals(listOf(ImportFailure), events)
+        assertEquals(listOf(ImportFailure(ImportFailureKind.UNREADABLE_FILE)), events)
         job.cancel()
     }
 
@@ -164,7 +165,7 @@ internal class LoginViewModelTest {
         viewModel.confirmImport(exportBase, false)
         advanceUntilIdle()
 
-        assertEquals(listOf(ImportFailure), events)
+        assertEquals(listOf(ImportFailure(ImportFailureKind.NOT_APPLIED)), events)
         job.cancel()
     }
 
@@ -260,9 +261,12 @@ internal class LoginViewModelTest {
 
         viewModel.peekImportFile(uri)
         advanceUntilIdle()
-        assertTrue(viewModel.importState.value.failed)
+        assertEquals(
+            ImportFailureKind.UNREADABLE_FILE,
+            viewModel.importState.value.failure
+        )
 
         viewModel.onImportFailureDismiss()
-        assertFalse(viewModel.importState.value.failed)
+        assertNull(viewModel.importState.value.failure)
     }
 }

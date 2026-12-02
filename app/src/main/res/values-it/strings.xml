@@ -218,7 +218,6 @@
     <string name="settings_category_data">Dati</string>
     <string name="link_dp_and_flex_dialog_title">Collega il tuo DP e il tuo Flex</string>
     <string name="link_dh_and_pitcher_dialog_title">Collega il tuo DH e il tuo lanciatore</string>
-    <string name="generic_discard">Scarta</string>
     <string name="settings_export_error_title">Impossibile esportare</string>
     <string name="settings_import_error_title">Impossibile importare</string>
     <string name="settings_export_error_message">Si è verificato un problema durante
@@ -351,4 +350,11 @@
     <string name="tournament_stats_low_games_label">Min</string>
     <string name="tournament_stats_high_games_label">Max</string>
     <string name="tournament_stats_select_player_placeholder">Seleziona un giocatore</string>
+    <string name="lineup_creation_error_tournament_missing">Scegli un torneo</string>
+    <string name="settings_import_error_unreadable_file">Questo file non è un backup che l\'app può
+        leggere. Scegli un file .zip esportato dalle impostazioni dell\'app.</string>
+    <string name="dialog_remove_substitute_message">Questa riserva lascia la formazione. Nulla viene
+        salvato finché non salvi la formazione.</string>
+    <string name="action_remove">Rimuovi</string>
+    <string name="lineup_creation_roster_select_all">Seleziona tutti</string>
 </resources>

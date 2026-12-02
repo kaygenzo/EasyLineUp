@@ -10,7 +10,7 @@ import com.telen.easylineup.domain.usecases.SaveLineupChanges
 import com.telen.easylineup.domain.usecases.SavePlayerNumberOverlay
 import com.telen.easylineup.domain.usecases.UpdateLineup
 import com.telen.easylineup.domain.usecases.UpdateLineupRoster
-import com.telen.easylineup.domain.usecases.exceptions.LineupNameEmptyException
+import com.telen.easylineup.domain.usecases.exceptions.LineupIncompleteException
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -75,11 +75,15 @@ internal class SaveLineupChangesTests {
     @Test
     fun shouldStopAtAnInvalidLineupBeforeTouchingTheRoster() = runTest {
         Mockito.`when`(updateLineup(lineup))
-            .thenReturn(Result.failure(LineupNameEmptyException()))
+            .thenReturn(
+                Result.failure(
+                    LineupIncompleteException(nameMissing = true, tournamentMissing = false)
+                )
+            )
 
         val result = saveLineupChanges(lineup, roster)
 
-        assertTrue(result.exceptionOrNull() is LineupNameEmptyException)
+        assertTrue(result.exceptionOrNull() is LineupIncompleteException)
         verify(updateLineupRoster, never()).invoke(any(), any())
         verify(savePlayerNumberOverlay, never()).invoke(any())
     }

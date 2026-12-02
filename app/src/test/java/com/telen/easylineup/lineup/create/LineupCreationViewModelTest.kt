@@ -15,7 +15,7 @@ import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.Tournament
 import com.telen.easylineup.domain.ports.Clock
-import com.telen.easylineup.domain.usecases.ClearRoster
+import com.telen.easylineup.domain.usecases.ToggleWholeRoster
 import com.telen.easylineup.domain.usecases.CreateLineup
 import com.telen.easylineup.domain.usecases.GetRoster
 import com.telen.easylineup.domain.usecases.GetTeam
@@ -25,7 +25,7 @@ import com.telen.easylineup.domain.usecases.ResolveLineupEventTime
 import com.telen.easylineup.domain.usecases.SaveTournament
 import com.telen.easylineup.domain.usecases.ToggleRosterPlayer
 import com.telen.easylineup.domain.usecases.exceptions.AlreadyExistingTournamentException
-import com.telen.easylineup.domain.usecases.exceptions.LineupNameEmptyException
+import com.telen.easylineup.domain.usecases.exceptions.LineupIncompleteException
 import com.telen.easylineup.domain.usecases.exceptions.TournamentEndBeforeStartException
 import com.telen.easylineup.domain.usecases.exceptions.TournamentNameEmptyException
 import kotlinx.coroutines.Dispatchers
@@ -64,7 +64,7 @@ internal class LineupCreationViewModelTest {
     @Mock lateinit var createLineup: CreateLineup
     @Mock lateinit var saveTournament: SaveTournament
     @Mock lateinit var toggleRosterPlayerUseCase: ToggleRosterPlayer
-    @Mock lateinit var clearRosterUseCase: ClearRoster
+    @Mock lateinit var toggleWholeRosterUseCase: ToggleWholeRoster
     @Mock lateinit var resolveLineupEventTimeUseCase: ResolveLineupEventTime
     private val clock = Clock { NOW }
 
@@ -106,7 +106,7 @@ internal class LineupCreationViewModelTest {
             createLineup,
             saveTournament,
             toggleRosterPlayerUseCase,
-            clearRosterUseCase,
+            toggleWholeRosterUseCase,
             resolveLineupEventTimeUseCase,
             HasUnsavedLineupChanges(),
             clock
@@ -139,7 +139,7 @@ internal class LineupCreationViewModelTest {
             createLineup,
             saveTournament,
             toggleRosterPlayerUseCase,
-            clearRosterUseCase,
+            toggleWholeRosterUseCase,
             resolveLineupEventTimeUseCase,
             HasUnsavedLineupChanges(),
             clock
@@ -175,9 +175,9 @@ internal class LineupCreationViewModelTest {
     @Test
     fun shouldDelegateRosterClearToUseCase() = runTest {
         val cleared = TeamRosterSummary(Constants.STATUS_PARTIAL, emptyList())
-        Mockito.`when`(clearRosterUseCase(viewModel.uiState.value.roster)).thenReturn(cleared)
+        Mockito.`when`(toggleWholeRosterUseCase(viewModel.uiState.value.roster)).thenReturn(cleared)
 
-        viewModel.onRosterClearAll()
+        viewModel.onRosterToggleAll()
 
         assertEquals(cleared, viewModel.uiState.value.roster)
     }
@@ -259,7 +259,11 @@ internal class LineupCreationViewModelTest {
     fun shouldFlagNameErrorWhenLineupNameIsEmpty() = runTest {
         runBlocking {
             Mockito.`when`(createLineup(any(), any()))
-                .thenReturn(Result.failure(LineupNameEmptyException()))
+                .thenReturn(
+                    Result.failure(
+                        LineupIncompleteException(nameMissing = true, tournamentMissing = false)
+                    )
+                )
         }
 
         viewModel.onSaveClick()
@@ -274,7 +278,11 @@ internal class LineupCreationViewModelTest {
         viewModel.onNameChanged("My lineup")
         runBlocking {
             Mockito.`when`(createLineup(any(), any()))
-                .thenReturn(Result.failure(TournamentNameEmptyException()))
+                .thenReturn(
+                    Result.failure(
+                        LineupIncompleteException(nameMissing = false, tournamentMissing = true)
+                    )
+                )
         }
 
         viewModel.onSaveClick()
@@ -431,7 +439,7 @@ internal class LineupCreationViewModelTest {
         createLineup,
         saveTournament,
         toggleRosterPlayerUseCase,
-        clearRosterUseCase,
+        toggleWholeRosterUseCase,
         resolveLineupEventTimeUseCase,
         HasUnsavedLineupChanges(),
         clock
@@ -653,7 +661,7 @@ internal class LineupCreationViewModelTest {
         createLineup,
         saveTournament,
         ToggleRosterPlayer(),
-        clearRosterUseCase,
+        toggleWholeRosterUseCase,
         resolveLineupEventTimeUseCase,
         HasUnsavedLineupChanges(),
         clock
@@ -720,7 +728,11 @@ internal class LineupCreationViewModelTest {
     fun shouldSaveAgainAfterAFailure() = runTest {
         runBlocking {
             Mockito.`when`(createLineup(any(), any()))
-                .thenReturn(Result.failure(LineupNameEmptyException()))
+                .thenReturn(
+                    Result.failure(
+                        LineupIncompleteException(nameMissing = true, tournamentMissing = false)
+                    )
+                )
         }
 
         viewModel.onSaveClick()

@@ -214,7 +214,6 @@
     <string name="settings_category_data">Dados</string>
     <string name="link_dp_and_flex_dialog_title">Vincule seu DP e seu Flex</string>
     <string name="link_dh_and_pitcher_dialog_title">Vincule seu DH e seu arremessador</string>
-    <string name="generic_discard">Descartar</string>
     <string name="settings_export_error_title">Não foi possível exportar</string>
     <string name="settings_import_error_title">Não foi possível importar</string>
     <string name="settings_export_error_message">Algo deu errado durante a exportação. Tente
@@ -348,4 +347,11 @@
     <string name="tournament_stats_low_games_label">Mín.</string>
     <string name="tournament_stats_high_games_label">Máx.</string>
     <string name="tournament_stats_select_player_placeholder">Selecione um jogador</string>
+    <string name="lineup_creation_error_tournament_missing">Escolha um torneio</string>
+    <string name="settings_import_error_unreadable_file">Este arquivo não é um backup que o
+        aplicativo consegue ler. Escolha um arquivo .zip exportado nas configurações do aplicativo.</string>
+    <string name="dialog_remove_substitute_message">Este reserva sai da escalação. Nada é salvo até
+        você salvar a escalação.</string>
+    <string name="action_remove">Remover</string>
+    <string name="lineup_creation_roster_select_all">Selecionar todos</string>
 </resources>

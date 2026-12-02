@@ -5,7 +5,7 @@
 package com.telen.easylineup.lineup
 
 import com.telen.easylineup.domain.usecases.ApplyRosterToLineup
-import com.telen.easylineup.domain.usecases.ClearRoster
+import com.telen.easylineup.domain.usecases.ToggleWholeRoster
 import com.telen.easylineup.domain.usecases.GetRoster
 import com.telen.easylineup.domain.usecases.OverrideRosterPlayerNumber
 import com.telen.easylineup.domain.usecases.ToggleRosterPlayer
@@ -18,6 +18,6 @@ class LineupRosterUseCases(
     val getRoster: GetRoster,
     val applyRosterToLineup: ApplyRosterToLineup,
     val toggleRosterPlayer: ToggleRosterPlayer,
-    val clearRoster: ClearRoster,
+    val toggleWholeRoster: ToggleWholeRoster,
     val overrideRosterPlayerNumber: OverrideRosterPlayerNumber
 )

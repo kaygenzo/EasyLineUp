@@ -203,8 +203,8 @@ class ScreenGalleryTest(
         composeTestRule.waitForText(string(R.string.player_form_title_create))
         capture("player_creation")
         pressBack()
-        composeTestRule.waitForText(string(R.string.generic_discard))
-        text(string(R.string.generic_discard)).performClick()
+        composeTestRule.waitForText(string(R.string.action_discard))
+        text(string(R.string.action_discard)).performClick()
         composeTestRule.waitForText(string(R.string.roster_sort_by_name).uppercase())
     }
 

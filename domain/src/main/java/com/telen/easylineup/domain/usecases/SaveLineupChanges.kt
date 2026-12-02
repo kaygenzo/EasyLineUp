@@ -13,8 +13,8 @@ import kotlinx.coroutines.withContext
 /**
  * Saves an edited lineup's fields, roster and per-lineup shirt numbers as one change: if any
  * step fails, none of them is kept, so the lineup never ends up with its new name but its old
- * roster. Validation errors from [UpdateLineup] (`LineupNameEmptyException`,
- * `TournamentNameEmptyException`) come back unchanged, before anything is written.
+ * roster. A validation error from [UpdateLineup] (`LineupIncompleteException`) comes back
+ * unchanged, before anything is written.
  */
 class SaveLineupChanges(
     private val updateLineup: UpdateLineup,

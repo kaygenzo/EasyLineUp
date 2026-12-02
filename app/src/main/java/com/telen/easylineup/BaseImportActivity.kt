@@ -23,6 +23,7 @@ import com.telen.easylineup.domain.model.export.toDataCounts
 import com.telen.easylineup.login.GetTeamFailed
 import com.telen.easylineup.login.GetTeamSuccess
 import com.telen.easylineup.login.ImportFailure
+import com.telen.easylineup.login.ImportFailureKind
 import com.telen.easylineup.login.ImportPreviewReady
 import com.telen.easylineup.login.ImportSuccessfulEvent
 import com.telen.easylineup.login.LoginViewModel
@@ -56,7 +57,7 @@ abstract class BaseImportActivity : BaseActivity() {
                         is ImportSuccessfulEvent -> analytics.importData()
 
                         // Shown by ImportSheets, from the ViewModel's own state.
-                        is ImportPreviewReady, ImportFailure -> Unit
+                        is ImportPreviewReady, is ImportFailure -> Unit
 
                         is GetTeamSuccess -> {
                             // the file contains at least one main team
@@ -111,10 +112,16 @@ abstract class BaseImportActivity : BaseActivity() {
             )
         }
 
-        if (state.failed) {
+        state.failure?.let { kind ->
             ErrorDialog(
                 title = stringResource(R.string.settings_import_error_title),
-                message = stringResource(R.string.settings_import_error_message),
+                message = stringResource(
+                    when (kind) {
+                        ImportFailureKind.UNREADABLE_FILE ->
+                            R.string.settings_import_error_unreadable_file
+                        ImportFailureKind.NOT_APPLIED -> R.string.settings_import_error_message
+                    }
+                ),
                 onDismiss = {
                     viewModel.onImportFailureDismiss()
                     onFailureDismissed()

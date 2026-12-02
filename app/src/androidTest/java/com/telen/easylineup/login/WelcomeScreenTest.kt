@@ -51,8 +51,8 @@ class WelcomeScreenTest {
         composeTestRule
             .onNodeWithContentDescription(string(R.string.team_form_close_content_description))
             .performClick()
-        composeTestRule.waitForText(string(R.string.generic_discard))
-        composeTestRule.onNodeWithText(string(R.string.generic_discard)).performClick()
+        composeTestRule.waitForText(string(R.string.action_discard))
+        composeTestRule.onNodeWithText(string(R.string.action_discard)).performClick()
 
         composeTestRule.waitForAbsence(string(R.string.team_form_title_create))
         composeTestRule.onNodeWithText(string(R.string.login_create)).assertIsDisplayed()

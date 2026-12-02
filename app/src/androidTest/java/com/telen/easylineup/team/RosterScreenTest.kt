@@ -118,8 +118,8 @@ class RosterScreenTest {
         // The form's BackHandler always shows a discard-changes confirmation first, even with
         // nothing typed yet - confirm it to actually leave the screen.
         pressBack()
-        composeTestRule.waitForText(string(R.string.generic_discard))
-        composeTestRule.onNodeWithText(string(R.string.generic_discard)).performClick()
+        composeTestRule.waitForText(string(R.string.action_discard))
+        composeTestRule.onNodeWithText(string(R.string.action_discard)).performClick()
 
         composeTestRule.waitForText(string(R.string.title_team))
         composeTestRule.onNodeWithText(string(R.string.title_team)).assertIsDisplayed()

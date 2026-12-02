@@ -8,7 +8,7 @@ import com.telen.easylineup.domain.usecases.ApplyRosterToLineup
 import com.telen.easylineup.domain.usecases.AssignPlayerFieldPosition
 import com.telen.easylineup.domain.usecases.CheckHashData
 import com.telen.easylineup.domain.usecases.CheckTeam
-import com.telen.easylineup.domain.usecases.ClearRoster
+import com.telen.easylineup.domain.usecases.ToggleWholeRoster
 import com.telen.easylineup.domain.usecases.CopyGalleryImages
 import com.telen.easylineup.domain.usecases.CreateDashboardTiles
 import com.telen.easylineup.domain.usecases.CreateLineup
@@ -91,7 +91,7 @@ object DomainModule {
         single { GetTeam(get(), get()) }
         single { GetAllTeams(get(), get()) }
         single { SaveCurrentTeam(get(), get()) }
-        single { GetDashboardTiles(get(), get(), get(), get(), get(), get(), get(), get()) }
+        single { GetDashboardTiles(get(), get(), get(), get(), get(), get(), get()) }
         single { ObserveDashboardTiles(get(), get(), get(), get()) }
         single { CreateDashboardTiles(get(), get()) }
         single { CreateLineup(get(), get(), get(), get()) }
@@ -148,7 +148,7 @@ object DomainModule {
         single { GetLineupById(get(), get()) }
         single { ObserveTeamPlayersAndMaybePositionsForLineup(get()) }
         single { ToggleRosterPlayer() }
-        single { ClearRoster() }
+        single { ToggleWholeRoster() }
         single { OverrideRosterPlayerNumber() }
         single { ResolveLineupEventTime(get()) }
         single { HasUnsavedLineupChanges() }

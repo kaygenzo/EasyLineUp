@@ -14,3 +14,6 @@ data class TeamRosterSummary(
     val status: Int,
     val players: List<RosterPlayerStatus>
 ) : Serializable
+
+/** Whether no player of the roster is selected - the whole-roster control then selects all. */
+fun TeamRosterSummary.nobodySelected(): Boolean = players.none { it.status }

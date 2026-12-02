@@ -14,7 +14,7 @@ import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.Tournament
 import com.telen.easylineup.domain.ports.Clock
-import com.telen.easylineup.domain.usecases.ClearRoster
+import com.telen.easylineup.domain.usecases.ToggleWholeRoster
 import com.telen.easylineup.domain.usecases.CreateLineup
 import com.telen.easylineup.domain.usecases.GetRoster
 import com.telen.easylineup.domain.usecases.GetTeam
@@ -24,7 +24,7 @@ import com.telen.easylineup.domain.usecases.ResolveLineupEventTime
 import com.telen.easylineup.domain.usecases.SaveTournament
 import com.telen.easylineup.domain.usecases.ToggleRosterPlayer
 import com.telen.easylineup.domain.usecases.exceptions.AlreadyExistingTournamentException
-import com.telen.easylineup.domain.usecases.exceptions.LineupNameEmptyException
+import com.telen.easylineup.domain.usecases.exceptions.LineupIncompleteException
 import com.telen.easylineup.domain.usecases.exceptions.TournamentEndBeforeStartException
 import com.telen.easylineup.domain.usecases.exceptions.TournamentNameEmptyException
 import java.io.Serializable
@@ -113,7 +113,7 @@ class LineupCreationViewModel(
     private val createLineup: CreateLineup,
     private val saveTournament: SaveTournament,
     private val toggleRosterPlayerUseCase: ToggleRosterPlayer,
-    private val clearRosterUseCase: ClearRoster,
+    private val toggleWholeRosterUseCase: ToggleWholeRoster,
     private val resolveLineupEventTimeUseCase: ResolveLineupEventTime,
     private val hasUnsavedLineupChanges: HasUnsavedLineupChanges,
     private val clock: Clock
@@ -257,8 +257,8 @@ class LineupCreationViewModel(
         }
     }
 
-    fun onRosterClearAll() {
-        _uiState.update { it.copy(roster = clearRosterUseCase(it.roster)) }
+    fun onRosterToggleAll() {
+        _uiState.update { it.copy(roster = toggleWholeRosterUseCase(it.roster)) }
     }
 
     fun onStrategySelected(strategy: TeamStrategy) {
@@ -384,10 +384,12 @@ class LineupCreationViewModel(
                 .onFailure {
                     saveStarted = false
                     when (it) {
-                        is LineupNameEmptyException ->
-                            _uiState.update { state -> state.copy(nameError = true) }
-                        is TournamentNameEmptyException ->
-                            _uiState.update { state -> state.copy(tournamentError = true) }
+                        is LineupIncompleteException -> _uiState.update { state ->
+                            state.copy(
+                                nameError = it.nameMissing,
+                                tournamentError = it.tournamentMissing
+                            )
+                        }
                         else -> {
                             Timber.e(it)
                             _events.send(LineupSaveFailed)

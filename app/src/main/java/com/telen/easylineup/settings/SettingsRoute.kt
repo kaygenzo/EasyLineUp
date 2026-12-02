@@ -47,6 +47,7 @@ import com.telen.easylineup.license.LicensesDialog
 import com.telen.easylineup.license.LicensesList
 import com.telen.easylineup.license.openSourceLibraries
 import com.telen.easylineup.login.ImportFailure
+import com.telen.easylineup.login.ImportFailureKind
 import com.telen.easylineup.login.ImportPreviewReady
 import com.telen.easylineup.login.ImportSuccessfulEvent
 import com.telen.easylineup.login.LoginActivity
@@ -128,7 +129,10 @@ fun SettingsRoute(navController: NavController) {
 
                     ImportSucceeded -> analytics.importData()
 
-                    ImportFailed -> transferError = TransferError.IMPORT
+                    is ImportFailed -> transferError = when (event.kind) {
+                        ImportFailureKind.UNREADABLE_FILE -> TransferError.IMPORT_FILE
+                        ImportFailureKind.NOT_APPLIED -> TransferError.IMPORT
+                    }
                 }
             }
     }
@@ -147,7 +151,7 @@ fun SettingsRoute(navController: NavController) {
 
                     is ImportSuccessfulEvent -> viewModel.onImportSuccess(event.result)
 
-                    ImportFailure -> viewModel.onImportFailure()
+                    is ImportFailure -> viewModel.onImportFailure(event.kind)
 
                     else -> {}
                 }
@@ -307,10 +311,10 @@ fun SettingsRoute(navController: NavController) {
                 }
             ),
             message = stringResource(
-                if (isExport) {
-                    R.string.settings_export_error_message
-                } else {
-                    R.string.settings_import_error_message
+                when (error) {
+                    TransferError.EXPORT -> R.string.settings_export_error_message
+                    TransferError.IMPORT -> R.string.settings_import_error_message
+                    TransferError.IMPORT_FILE -> R.string.settings_import_error_unreadable_file
                 }
             ),
             onDismiss = { transferError = null }
@@ -319,4 +323,4 @@ fun SettingsRoute(navController: NavController) {
 }
 
 /** Which data transfer failed, kept across rotation until the user dismisses its dialog. */
-private enum class TransferError { EXPORT, IMPORT }
+private enum class TransferError { EXPORT, IMPORT, IMPORT_FILE }

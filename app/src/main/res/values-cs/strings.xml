@@ -216,7 +216,6 @@
     <string name="settings_category_data">Data</string>
     <string name="link_dp_and_flex_dialog_title">Propojte DP a Flex</string>
     <string name="link_dh_and_pitcher_dialog_title">Propojte DH a nadhazovače</string>
-    <string name="generic_discard">Zahodit</string>
     <string name="settings_export_error_title">Export se nezdařil</string>
     <string name="settings_import_error_title">Import se nezdařil</string>
     <string name="settings_export_error_message">Při exportu se něco pokazilo. Zkuste to znovu a
@@ -341,4 +340,11 @@
     <string name="tournament_stats_low_games_label">Min.</string>
     <string name="tournament_stats_high_games_label">Max.</string>
     <string name="tournament_stats_select_player_placeholder">Vyberte hráče</string>
+    <string name="lineup_creation_error_tournament_missing">Vyberte turnaj</string>
+    <string name="settings_import_error_unreadable_file">Tento soubor není záloha, kterou aplikace
+        dokáže přečíst. Vyberte soubor .zip exportovaný z nastavení aplikace.</string>
+    <string name="dialog_remove_substitute_message">Tento náhradník opustí sestavu. Nic se neuloží,
+        dokud sestavu neuložíte.</string>
+    <string name="action_remove">Odebrat</string>
+    <string name="lineup_creation_roster_select_all">Vybrat vše</string>
 </resources>

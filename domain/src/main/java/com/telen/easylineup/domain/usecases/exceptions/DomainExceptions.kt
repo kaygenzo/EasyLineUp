@@ -5,7 +5,13 @@
 package com.telen.easylineup.domain.usecases.exceptions
 
 class NameEmptyException : Exception()
-class LineupNameEmptyException : Exception()
+
+/** A lineup can't be saved without a name and a tournament: says which are missing, both may. */
+class LineupIncompleteException(
+    val nameMissing: Boolean,
+    val tournamentMissing: Boolean
+) : Exception()
+
 class TournamentNameEmptyException : Exception()
 class TournamentEndBeforeStartException : Exception()
 class NeedAssignPitcherFirstException : Exception()

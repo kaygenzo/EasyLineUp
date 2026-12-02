@@ -213,7 +213,6 @@
     <string name="settings_category_data">Data</string>
     <string name="link_dp_and_flex_dialog_title">Iugnay ang iyong DP at Flex</string>
     <string name="link_dh_and_pitcher_dialog_title">Iugnay ang iyong DH at pitcher</string>
-    <string name="generic_discard">Itapon</string>
     <string name="settings_export_error_title">Hindi ma-export</string>
     <string name="settings_import_error_title">Hindi ma-import</string>
     <string name="settings_export_error_message">May nangyaring mali habang nag-e-export. Subukan
@@ -344,4 +343,11 @@
     <string name="tournament_stats_low_games_label">Pinakamababa</string>
     <string name="tournament_stats_high_games_label">Pinakamataas</string>
     <string name="tournament_stats_select_player_placeholder">Pumili ng manlalaro</string>
+    <string name="lineup_creation_error_tournament_missing">Pumili ng torneo</string>
+    <string name="settings_import_error_unreadable_file">Hindi ito backup na mababasa ng app. Pumili
+        ng .zip file na in-export mula sa settings ng app.</string>
+    <string name="dialog_remove_substitute_message">Aalis sa lineup ang reserbang ito. Walang
+        mase-save hangga\'t hindi mo sine-save ang lineup.</string>
+    <string name="action_remove">Alisin</string>
+    <string name="lineup_creation_roster_select_all">Piliin lahat</string>
 </resources>

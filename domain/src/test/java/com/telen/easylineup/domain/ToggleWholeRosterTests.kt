@@ -7,14 +7,14 @@ package com.telen.easylineup.domain
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.RosterPlayerStatus
 import com.telen.easylineup.domain.model.TeamRosterSummary
-import com.telen.easylineup.domain.usecases.ClearRoster
+import com.telen.easylineup.domain.usecases.ToggleWholeRoster
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
-internal class ClearRosterTests {
-    private lateinit var clearRoster: ClearRoster
+internal class ToggleWholeRosterTests {
+    private lateinit var toggleWholeRoster: ToggleWholeRoster
 
     private fun player(id: Long) =
         Player(
@@ -27,7 +27,7 @@ internal class ClearRosterTests {
 
     @Before
     fun init() {
-        clearRoster = ClearRoster()
+        toggleWholeRoster = ToggleWholeRoster()
     }
 
     @Test
@@ -40,7 +40,7 @@ internal class ClearRosterTests {
             )
         )
 
-        val result = clearRoster(roster)
+        val result = toggleWholeRoster(roster)
 
         assertTrue(result.players.none { it.status })
     }
@@ -56,8 +56,23 @@ internal class ClearRosterTests {
             ))
         )
 
-        val result = clearRoster(roster)
+        val result = toggleWholeRoster(roster)
 
         assertEquals(Constants.STATUS_PARTIAL, result.status)
+    }
+    @Test
+    fun shouldSelectEveryPlayerWhenNobodyIs() {
+        val roster = TeamRosterSummary(
+            status = Constants.STATUS_PARTIAL,
+            players = listOf(
+                RosterPlayerStatus(player(1L), status = false, playerNumberOverlay = null),
+                RosterPlayerStatus(player(2L), status = false, playerNumberOverlay = null)
+            )
+        )
+
+        val result = toggleWholeRoster(roster)
+
+        assertTrue(result.players.all { it.status })
+        assertEquals(Constants.STATUS_ALL, result.status)
     }
 }

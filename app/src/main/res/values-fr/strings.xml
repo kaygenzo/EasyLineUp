@@ -243,7 +243,6 @@
     <string name="settings_import_error_message">Un problème est survenu durant l\'import. Veuillez réessayer et vérifiez si l\'application a bien accès à la mémoire externe.</string>
     <string name="error_need_assign_pitcher_first_message">Selectionnez un Pitcher avant.</string>
     <string name="error_need_assign_both_players_message">Non sauvergardé! Selectionnez à la fois le DP et le Flex</string>
-    <string name="generic_discard">Jeter</string>
     <string name="settings_export_error_title">Impossible d\'exporter</string>
     <string name="settings_import_error_title">Impossible d\'importer</string>
     <string name="create_player_favorite_positions">Positions préférées: (Max 3)</string>
@@ -408,4 +407,12 @@
         réessayer.</string>
     <string name="error_shirt_number_search_failed">Impossible de rechercher ce numéro. Veuillez
         réessayer.</string>
+    <string name="lineup_creation_error_tournament_missing">Choisissez un tournoi</string>
+    <string name="settings_import_error_unreadable_file">Ce fichier n\'est pas une sauvegarde que
+        l\'application peut lire. Choisissez un fichier .zip exporté depuis les paramètres de
+        l\'application.</string>
+    <string name="dialog_remove_substitute_message">Ce remplaçant quitte le lineup. Rien n\'est
+        enregistré tant que le lineup ne l\'est pas.</string>
+    <string name="action_remove">Retirer</string>
+    <string name="lineup_creation_roster_select_all">Tout sélectionner</string>
 </resources>

@@ -221,7 +221,6 @@
     <string name="settings_category_data">Duomenys</string>
     <string name="link_dp_and_flex_dialog_title">Susiekite DP ir Flex</string>
     <string name="link_dh_and_pitcher_dialog_title">Susiekite DH ir metiką</string>
-    <string name="generic_discard">Atmesti</string>
     <string name="settings_export_error_title">Nepavyko eksportuoti</string>
     <string name="settings_import_error_title">Nepavyko importuoti</string>
     <string name="settings_export_error_message">Eksportuojant įvyko klaida. Bandykite dar kartą ir
@@ -354,4 +353,11 @@
     <string name="tournament_stats_low_games_label">Mažiausiai</string>
     <string name="tournament_stats_high_games_label">Daugiausiai</string>
     <string name="tournament_stats_select_player_placeholder">Pasirinkite žaidėją</string>
+    <string name="lineup_creation_error_tournament_missing">Pasirinkite turnyrą</string>
+    <string name="settings_import_error_unreadable_file">Šis failas nėra atsarginė kopija, kurią
+        programa gali perskaityti. Pasirinkite .zip failą, eksportuotą programos nustatymuose.</string>
+    <string name="dialog_remove_substitute_message">Šis atsarginis žaidėjas palieka sudėtį. Niekas
+        neišsaugoma, kol neišsaugosite sudėties.</string>
+    <string name="action_remove">Pašalinti</string>
+    <string name="lineup_creation_roster_select_all">Pažymėti visus</string>
 </resources>

@@ -221,8 +221,8 @@ fun LineupRoute(
     state.deleteConfirmPlayer?.let { player ->
         ConfirmSheet(
             title = stringResource(R.string.dialog_delete_substitute_title, player.name),
-            message = stringResource(R.string.dialog_delete_cannot_undo_message),
-            confirmLabel = stringResource(R.string.action_delete),
+            message = stringResource(R.string.dialog_remove_substitute_message),
+            confirmLabel = stringResource(R.string.action_remove),
             cancelLabel = stringResource(R.string.cancel_button),
             onDismiss = viewModel::onDeleteConfirmDismiss,
             onConfirm = { viewModel.onDeletePosition(player) }
@@ -280,7 +280,7 @@ fun LineupRoute(
             onDismiss = viewModel::onRosterEditDismissRequested,
             onPlayerToggled = viewModel::onRosterEditPlayerToggled,
             onNumberChanged = viewModel::onRosterEditNumberChanged,
-            onClearAll = viewModel::onRosterEditClearAll,
+            onToggleAll = viewModel::onRosterEditToggleAll,
             onDoneClick = viewModel::onRosterEditDone
         )
     }

@@ -195,7 +195,6 @@
     <string name="settings_category_data">ข้อมูล</string>
     <string name="link_dp_and_flex_dialog_title">เชื่อม DP กับ Flex</string>
     <string name="link_dh_and_pitcher_dialog_title">เชื่อม DH กับพิตเชอร์</string>
-    <string name="generic_discard">ทิ้ง</string>
     <string name="settings_export_error_title">ส่งออกไม่ได้</string>
     <string name="settings_import_error_title">นำเข้าไม่ได้</string>
     <string name="settings_export_error_message">เกิดปัญหาระหว่างการส่งออก
@@ -316,4 +315,11 @@
     <string name="tournament_stats_low_games_label">ต่ำสุด</string>
     <string name="tournament_stats_high_games_label">สูงสุด</string>
     <string name="tournament_stats_select_player_placeholder">เลือกผู้เล่น</string>
+    <string name="lineup_creation_error_tournament_missing">เลือกทัวร์นาเมนต์</string>
+    <string name="settings_import_error_unreadable_file">ไฟล์นี้ไม่ใช่ข้อมูลสำรองที่แอปอ่านได้
+        เลือกไฟล์ .zip ที่ส่งออกจากการตั้งค่าของแอป</string>
+    <string name="dialog_remove_substitute_message">ผู้เล่นสำรองคนนี้จะออกจากไลน์อัป
+        จะยังไม่มีการบันทึกจนกว่าคุณจะบันทึกไลน์อัป</string>
+    <string name="action_remove">นำออก</string>
+    <string name="lineup_creation_roster_select_all">เลือกทั้งหมด</string>
 </resources>

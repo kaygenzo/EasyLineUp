@@ -66,6 +66,7 @@ import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.TeamRosterSummary
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.matchesSearch
+import com.telen.easylineup.domain.model.nobodySelected
 import com.telen.easylineup.domain.model.shirtNumberDigits
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -75,7 +76,7 @@ fun RosterPickerSheet(
     teamType: TeamType,
     onDismiss: () -> Unit,
     onPlayerToggled: (Int, Boolean) -> Unit,
-    onClearAll: () -> Unit,
+    onToggleAll: () -> Unit,
     onNumberChanged: ((Int, Int) -> Unit)? = null
 ) {
     // Fully expanded from the start, like EditLineupSheet: half-open, Done sat below the screen.
@@ -88,7 +89,7 @@ fun RosterPickerSheet(
             roster = roster,
             teamType = teamType,
             onPlayerToggled = onPlayerToggled,
-            onClearAll = onClearAll,
+            onToggleAll = onToggleAll,
             onDoneClick = onDismiss,
             onNumberChanged = onNumberChanged
         )
@@ -104,7 +105,7 @@ private fun RosterPickerSheetPreview() {
             teamType = TeamType.BASEBALL,
             onDismiss = {},
             onPlayerToggled = { _, _ -> },
-            onClearAll = {},
+            onToggleAll = {},
             onNumberChanged = { _, _ -> }
         )
     }
@@ -122,7 +123,7 @@ fun RosterPickerContent(
     roster: TeamRosterSummary,
     teamType: TeamType,
     onPlayerToggled: (Int, Boolean) -> Unit,
-    onClearAll: () -> Unit,
+    onToggleAll: () -> Unit,
     onDoneClick: () -> Unit,
     onNumberChanged: ((Int, Int) -> Unit)? = null
 ) {
@@ -158,10 +159,16 @@ fun RosterPickerContent(
                 )
             }
             Text(
-                text = stringResource(R.string.lineup_creation_roster_clear_all),
+                text = stringResource(
+                    if (roster.nobodySelected()) {
+                        R.string.lineup_creation_roster_select_all
+                    } else {
+                        R.string.lineup_creation_roster_clear_all
+                    }
+                ),
                 color = MaterialTheme.colorScheme.primary,
                 style = MaterialTheme.typography.buttonLabel,
-                modifier = Modifier.clickable(onClick = onClearAll)
+                modifier = Modifier.clickable(onClick = onToggleAll)
             )
         }
         Spacer(modifier = Modifier.height(10.dp))
@@ -227,7 +234,7 @@ private fun RosterPickerContentPreview() {
             roster = LineupCreationPreviewRoster,
             teamType = TeamType.BASEBALL,
             onPlayerToggled = { _, _ -> },
-            onClearAll = {},
+            onToggleAll = {},
             onDoneClick = {},
             onNumberChanged = { _, _ -> }
         )

@@ -21,7 +21,7 @@ import com.telen.easylineup.domain.model.isAssigned
 import com.telen.easylineup.domain.model.reset
 import com.telen.easylineup.domain.usecases.ApplyRosterToLineup
 import com.telen.easylineup.domain.usecases.AssignPlayerFieldPosition
-import com.telen.easylineup.domain.usecases.ClearRoster
+import com.telen.easylineup.domain.usecases.ToggleWholeRoster
 import com.telen.easylineup.domain.usecases.DeleteLineup
 import com.telen.easylineup.domain.usecases.DeletePlayerFieldPosition
 import com.telen.easylineup.domain.usecases.GetBattersState
@@ -183,7 +183,7 @@ internal class LineupViewModelTest {
             getRosterUseCase,
             ApplyRosterToLineup(DeletePlayerFieldPosition(testDispatcherProvider())),
             ToggleRosterPlayer(),
-            ClearRoster(),
+            ToggleWholeRoster(),
             OverrideRosterPlayerNumber()
         ),
         lineupPdfWriter,
@@ -882,7 +882,7 @@ internal class LineupViewModelTest {
         val lineup = Lineup(id = 7L, name = "L", teamId = 1L, tournamentId = 1L)
         openRosterSheet(lineup, rosterOfOnePlayer())
 
-        viewModel.onRosterEditClearAll()
+        viewModel.onRosterEditToggleAll()
 
         assertFalse(viewModel.uiState.value.rosterEditSummary.players.single().status)
     }

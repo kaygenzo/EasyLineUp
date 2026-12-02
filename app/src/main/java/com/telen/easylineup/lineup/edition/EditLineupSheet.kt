@@ -67,7 +67,7 @@ fun EditLineupSheet(
     onRosterBackClick: () -> Unit,
     onPlayerToggled: (Int, Boolean) -> Unit,
     onNumberChanged: (Int, Int) -> Unit,
-    onClearAll: () -> Unit,
+    onToggleAll: () -> Unit,
     onCancelClick: () -> Unit,
     onSaveClick: () -> Unit
 ) {
@@ -116,7 +116,7 @@ fun EditLineupSheet(
                 onBackClick = onRosterBackClick,
                 onPlayerToggled = onPlayerToggled,
                 onNumberChanged = onNumberChanged,
-                onClearAll = onClearAll
+                onToggleAll = onToggleAll
             )
         }
     }
@@ -159,7 +159,7 @@ private fun EditLineupSheetPreview() {
             onRosterBackClick = {},
             onPlayerToggled = { _, _ -> },
             onNumberChanged = { _, _ -> },
-            onClearAll = {},
+            onToggleAll = {},
             onCancelClick = {},
             onSaveClick = {}
         )
@@ -330,7 +330,7 @@ private fun EditLineupRosterContent(
     onBackClick: () -> Unit,
     onPlayerToggled: (Int, Boolean) -> Unit,
     onNumberChanged: (Int, Int) -> Unit,
-    onClearAll: () -> Unit
+    onToggleAll: () -> Unit
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(
@@ -349,7 +349,7 @@ private fun EditLineupRosterContent(
             roster = roster,
             teamType = teamType,
             onPlayerToggled = onPlayerToggled,
-            onClearAll = onClearAll,
+            onToggleAll = onToggleAll,
             onDoneClick = onBackClick,
             onNumberChanged = onNumberChanged
         )
@@ -366,7 +366,7 @@ private fun EditLineupRosterContentPreview() {
             onBackClick = {},
             onPlayerToggled = { _, _ -> },
             onNumberChanged = { _, _ -> },
-            onClearAll = {}
+            onToggleAll = {}
         )
     }
 }

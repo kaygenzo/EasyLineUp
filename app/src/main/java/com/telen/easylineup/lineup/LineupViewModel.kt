@@ -742,9 +742,9 @@ class LineupViewModel(
         }
     }
 
-    fun onRosterEditClearAll() {
+    fun onRosterEditToggleAll() {
         _uiState.update {
-            it.copy(rosterEditSummary = rosterUseCases.clearRoster(it.rosterEditSummary))
+            it.copy(rosterEditSummary = rosterUseCases.toggleWholeRoster(it.rosterEditSummary))
         }
     }
 

@@ -238,7 +238,7 @@ class LineupCreationScreenTest {
 
         composeTestRule.onNodeWithText(string(R.string.lineup_creation_save)).performClick()
 
-        composeTestRule.waitForText(string(R.string.lineup_creation_error_tournament_empty))
+        composeTestRule.waitForText(string(R.string.lineup_creation_error_tournament_missing))
         composeTestRule
             .onNodeWithText(string(R.string.lineup_creation_header_title))
             .assertIsDisplayed()

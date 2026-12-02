@@ -97,7 +97,7 @@ fun LineupCreationScreen(
         null
     }
     val tournamentErrorText = if (state.tournamentError) {
-        stringResource(R.string.lineup_creation_error_tournament_empty)
+        stringResource(R.string.lineup_creation_error_tournament_missing)
     } else {
         null
     }

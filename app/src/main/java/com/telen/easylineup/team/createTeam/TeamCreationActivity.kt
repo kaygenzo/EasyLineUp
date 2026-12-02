@@ -133,7 +133,7 @@ class TeamCreationActivity : BaseActivity() {
                     ConfirmSheet(
                         title = stringResource(R.string.discard_change_title),
                         message = stringResource(R.string.discard_change_message),
-                        confirmLabel = stringResource(R.string.generic_discard),
+                        confirmLabel = stringResource(R.string.action_discard),
                         cancelLabel = stringResource(R.string.discard_keep_editing),
                         onDismiss = { showDiscardSheet = false },
                         onConfirm = ::finish

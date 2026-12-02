@@ -210,7 +210,6 @@
     <string name="settings_category_data">Gegevens</string>
     <string name="link_dp_and_flex_dialog_title">Koppel je DP en je Flex</string>
     <string name="link_dh_and_pitcher_dialog_title">Koppel je DH en je werper</string>
-    <string name="generic_discard">Weggooien</string>
     <string name="settings_export_error_title">Exporteren mislukt</string>
     <string name="settings_import_error_title">Importeren mislukt</string>
     <string name="settings_export_error_message">Er ging iets mis tijdens het exporteren. Probeer
@@ -351,4 +350,11 @@
     <string name="tournament_stats_low_games_label">Min.</string>
     <string name="tournament_stats_high_games_label">Max.</string>
     <string name="tournament_stats_select_player_placeholder">Kies een speler</string>
+    <string name="lineup_creation_error_tournament_missing">Kies een toernooi</string>
+    <string name="settings_import_error_unreadable_file">Dit bestand is geen back-up die de app kan
+        lezen. Kies een .zip-bestand dat is geëxporteerd vanuit de instellingen van de app.</string>
+    <string name="dialog_remove_substitute_message">Deze wissel verlaat de opstelling. Er wordt
+        niets opgeslagen tot je de opstelling opslaat.</string>
+    <string name="action_remove">Verwijderen</string>
+    <string name="lineup_creation_roster_select_all">Alles selecteren</string>
 </resources>

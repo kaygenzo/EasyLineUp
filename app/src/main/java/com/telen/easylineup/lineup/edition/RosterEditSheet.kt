@@ -32,7 +32,7 @@ fun RosterEditSheet(
     onDismiss: () -> Unit,
     onPlayerToggled: (Int, Boolean) -> Unit,
     onNumberChanged: (Int, Int) -> Unit,
-    onClearAll: () -> Unit,
+    onToggleAll: () -> Unit,
     onDoneClick: () -> Unit
 ) {
     // Same dismiss-gating as EditLineupSheet: intercept the scrim-tap/back auto-hide so a dirty
@@ -60,7 +60,7 @@ fun RosterEditSheet(
             roster = roster,
             teamType = teamType,
             onPlayerToggled = onPlayerToggled,
-            onClearAll = onClearAll,
+            onToggleAll = onToggleAll,
             onDoneClick = onDoneClick,
             onNumberChanged = onNumberChanged
         )
@@ -85,7 +85,7 @@ private fun RosterEditSheetPreview() {
             onDismiss = {},
             onPlayerToggled = { _, _ -> },
             onNumberChanged = { _, _ -> },
-            onClearAll = {},
+            onToggleAll = {},
             onDoneClick = {}
         )
     }

@@ -38,7 +38,14 @@ data class ImportPreviewReady(val fileName: String, val exportBase: ExportBase) 
  * @property result per-entity inserted/updated counts, for the success sheet
  */
 data class ImportSuccessfulEvent(val result: ImportResult) : LoginEvent()
-object ImportFailure : LoginEvent()
+/** Why an import stopped, for the message: [kind] says at which step. */
+data class ImportFailure(val kind: ImportFailureKind) : LoginEvent()
+
+/**
+ * The step an import failed at: the file couldn't be read as a backup of the app (not a backup,
+ * damaged, or not openable), or it was read but writing it to the device didn't work.
+ */
+enum class ImportFailureKind { UNREADABLE_FILE, NOT_APPLIED }
 /**
  * @property team
  */
@@ -58,7 +65,7 @@ data class ImportUiState(
     val fileName: String = "",
     val preview: ExportBase? = null,
     val result: ImportResult? = null,
-    val failed: Boolean = false
+    val failure: ImportFailureKind? = null
 )
 
 /**
@@ -122,8 +129,9 @@ class LoginViewModel(
                 }
                 .onFailure {
                     Timber.e(it)
-                    _importState.update { state -> state.copy(failed = true) }
-                    _events.send(ImportFailure)
+                    val kind = ImportFailureKind.UNREADABLE_FILE
+                    _importState.update { state -> state.copy(failure = kind) }
+                    _events.send(ImportFailure(kind))
                 }
         }
     }
@@ -141,8 +149,9 @@ class LoginViewModel(
                 }
                 .onFailure {
                     Timber.e(it)
-                    _importState.update { state -> state.copy(failed = true) }
-                    _events.send(ImportFailure)
+                    val kind = ImportFailureKind.NOT_APPLIED
+                    _importState.update { state -> state.copy(failure = kind) }
+                    _events.send(ImportFailure(kind))
                 }
         }
     }
@@ -160,7 +169,7 @@ class LoginViewModel(
     }
 
     fun onImportFailureDismiss() {
-        _importState.update { it.copy(failed = false) }
+        _importState.update { it.copy(failure = null) }
     }
 
     fun getMainTeam() {

@@ -69,7 +69,7 @@ class RosterNumberOverrideTest {
                         roster = roster,
                         teamType = TeamType.BASEBALL,
                         onPlayerToggled = { _, _ -> },
-                        onClearAll = {},
+                        onToggleAll = {},
                         onDoneClick = {},
                         onNumberChanged = { position, number ->
                             lastReported = number

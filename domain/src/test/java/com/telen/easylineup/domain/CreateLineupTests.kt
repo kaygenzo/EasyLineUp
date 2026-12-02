@@ -16,11 +16,11 @@ import com.telen.easylineup.domain.ports.repository.LineupRepository
 import com.telen.easylineup.domain.ports.repository.TeamRepository
 import com.telen.easylineup.domain.usecases.CreateLineup
 import com.telen.easylineup.domain.usecases.GetTeam
-import com.telen.easylineup.domain.usecases.exceptions.LineupNameEmptyException
-import com.telen.easylineup.domain.usecases.exceptions.TournamentNameEmptyException
+import com.telen.easylineup.domain.usecases.exceptions.LineupIncompleteException
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -173,14 +173,24 @@ internal abstract class CreateLineupTests {
     @Test
     fun shouldTriggerAnExceptionIfLineupNameEmpty() = runTest {
         lineup = lineup.copy(name = "      ")
-        val result = createLineup(lineup, roster)
-        assertTrue(result.exceptionOrNull() is LineupNameEmptyException)
+        val error = createLineup(lineup, roster).exceptionOrNull() as LineupIncompleteException
+        assertTrue(error.nameMissing)
+        assertFalse(error.tournamentMissing)
     }
 
     @Test
-    fun shouldTriggerAnExceptionIfTournamentNameEmpty() = runTest {
+    fun shouldTriggerAnExceptionIfTournamentMissing() = runTest {
         lineup = lineup.copy(tournamentId = 0)
-        val result = createLineup(lineup, roster)
-        assertTrue(result.exceptionOrNull() is TournamentNameEmptyException)
+        val error = createLineup(lineup, roster).exceptionOrNull() as LineupIncompleteException
+        assertFalse(error.nameMissing)
+        assertTrue(error.tournamentMissing)
+    }
+
+    @Test
+    fun shouldReportBothMissingFieldsAtOnce() = runTest {
+        lineup = lineup.copy(name = "", tournamentId = 0)
+        val error = createLineup(lineup, roster).exceptionOrNull() as LineupIncompleteException
+        assertTrue(error.nameMissing)
+        assertTrue(error.tournamentMissing)
     }
 }

@@ -142,7 +142,7 @@ fun TournamentListRoute(navController: NavController) {
             nameError = stringResource(R.string.lineup_creation_error_name_empty)
                 .takeIf { form.nameError },
             selectedTournament = form.tournament,
-            tournamentError = stringResource(R.string.lineup_creation_error_tournament_empty)
+            tournamentError = stringResource(R.string.lineup_creation_error_tournament_missing)
                 .takeIf { form.tournamentError },
             eventTimeMoveText = form.eventTimeMove?.let { move ->
                 stringResource(
@@ -161,7 +161,7 @@ fun TournamentListRoute(navController: NavController) {
             onRosterBackClick = editionViewModel::onRosterBackClick,
             onPlayerToggled = editionViewModel::onPlayerToggled,
             onNumberChanged = editionViewModel::onNumberChanged,
-            onClearAll = editionViewModel::onClearAll,
+            onToggleAll = editionViewModel::onToggleAll,
             onCancelClick = editionViewModel::onCancel,
             onSaveClick = editionViewModel::onSave
         )

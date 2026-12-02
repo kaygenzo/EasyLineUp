@@ -209,7 +209,6 @@
     <string name="settings_category_data">Data</string>
     <string name="link_dp_and_flex_dialog_title">Forbind din DP og din Flex</string>
     <string name="link_dh_and_pitcher_dialog_title">Forbind din DH og din pitcher</string>
-    <string name="generic_discard">Kassér</string>
     <string name="settings_export_error_title">Kan ikke eksportere</string>
     <string name="settings_import_error_title">Kan ikke importere</string>
     <string name="settings_export_error_message">Noget gik galt under eksporten. Prøv igen, og
@@ -335,4 +334,11 @@
     <string name="tournament_stats_low_games_label">Min.</string>
     <string name="tournament_stats_high_games_label">Maks.</string>
     <string name="tournament_stats_select_player_placeholder">Vælg en spiller</string>
+    <string name="lineup_creation_error_tournament_missing">Vælg en turnering</string>
+    <string name="settings_import_error_unreadable_file">Denne fil er ikke en sikkerhedskopi, som
+        appen kan læse. Vælg en .zip-fil eksporteret fra appens indstillinger.</string>
+    <string name="dialog_remove_substitute_message">Denne reserve forlader holdopstillingen. Intet
+        gemmes, før du gemmer holdopstillingen.</string>
+    <string name="action_remove">Fjern</string>
+    <string name="lineup_creation_roster_select_all">Vælg alle</string>
 </resources>

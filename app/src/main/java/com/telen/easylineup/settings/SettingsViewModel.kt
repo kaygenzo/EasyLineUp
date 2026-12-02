@@ -20,6 +20,7 @@ import com.telen.easylineup.domain.usecases.ExportData
 import com.telen.easylineup.domain.usecases.GenerateExportFileName
 import com.telen.easylineup.domain.usecases.ImportResult
 import com.telen.easylineup.domain.usecases.runCatchingCancellable
+import com.telen.easylineup.login.ImportFailureKind
 import com.telen.easylineup.utils.UserPreferencesStore
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -52,7 +53,7 @@ data object DeleteAllDataFailed : SettingsEvent()
 data object ExportSucceeded : SettingsEvent()
 data object ExportFailed : SettingsEvent()
 data object ImportSucceeded : SettingsEvent()
-data object ImportFailed : SettingsEvent()
+data class ImportFailed(val kind: ImportFailureKind) : SettingsEvent()
 
 /** Everything [SettingsScreen] and its export/import sheets need, except the team info card. */
 data class SettingsUiState(
@@ -208,8 +209,8 @@ class SettingsViewModel(
         viewModelScope.launch { _events.send(ImportSucceeded) }
     }
 
-    fun onImportFailure() {
-        viewModelScope.launch { _events.send(ImportFailed) }
+    fun onImportFailure(kind: ImportFailureKind) {
+        viewModelScope.launch { _events.send(ImportFailed(kind)) }
     }
 
     fun onImportSuccessDismiss() {

@@ -15,6 +15,7 @@ import com.telen.easylineup.domain.usecases.DeleteAllData
 import com.telen.easylineup.domain.usecases.ExportData
 import com.telen.easylineup.domain.usecases.GenerateExportFileName
 import com.telen.easylineup.domain.usecases.ImportResult
+import com.telen.easylineup.login.ImportFailureKind
 import com.telen.easylineup.testDispatcherProvider
 import com.telen.easylineup.utils.UserPreferences
 import com.telen.easylineup.utils.UserPreferencesStore
@@ -342,10 +343,10 @@ internal class SettingsViewModelTest {
         val events = mutableListOf<SettingsEvent>()
         val job = launch { viewModel.events.collect { events.add(it) } }
 
-        viewModel.onImportFailure()
+        viewModel.onImportFailure(ImportFailureKind.UNREADABLE_FILE)
         advanceUntilIdle()
 
-        assertEquals(listOf(ImportFailed), events)
+        assertEquals(listOf(ImportFailed(ImportFailureKind.UNREADABLE_FILE)), events)
         job.cancel()
     }
 

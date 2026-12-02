@@ -10,7 +10,7 @@ import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.RosterPlayerStatus
 import com.telen.easylineup.domain.model.TeamRosterSummary
 import com.telen.easylineup.domain.model.Tournament
-import com.telen.easylineup.domain.usecases.ClearRoster
+import com.telen.easylineup.domain.usecases.ToggleWholeRoster
 import com.telen.easylineup.domain.usecases.GetLineupById
 import com.telen.easylineup.domain.usecases.GetRoster
 import com.telen.easylineup.domain.usecases.HasUnsavedLineupEdits
@@ -19,8 +19,7 @@ import com.telen.easylineup.domain.usecases.OverrideRosterPlayerNumber
 import com.telen.easylineup.domain.usecases.ResolveLineupEventTime
 import com.telen.easylineup.domain.usecases.SaveLineupChanges
 import com.telen.easylineup.domain.usecases.ToggleRosterPlayer
-import com.telen.easylineup.domain.usecases.exceptions.LineupNameEmptyException
-import com.telen.easylineup.domain.usecases.exceptions.TournamentNameEmptyException
+import com.telen.easylineup.domain.usecases.exceptions.LineupIncompleteException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
@@ -81,7 +80,7 @@ internal class LineupEditionViewModelTest {
             saveLineupChanges,
             observeTournaments,
             ToggleRosterPlayer(),
-            ClearRoster(),
+            ToggleWholeRoster(),
             OverrideRosterPlayerNumber(),
             HasUnsavedLineupEdits(),
             ResolveLineupEventTime({ 0L })
@@ -208,7 +207,7 @@ internal class LineupEditionViewModelTest {
         viewModel.onNumberChanged(0, 42)
         assertEquals(42, form!!.roster.players[0].playerNumberOverlay?.number)
         assertEquals(1L, form!!.roster.players[0].playerNumberOverlay?.lineupId)
-        viewModel.onClearAll()
+        viewModel.onToggleAll()
         assertFalse(form!!.roster.players[0].status)
     }
 
@@ -262,7 +261,11 @@ internal class LineupEditionViewModelTest {
     fun aBlankNameIsFlaggedOnTheForm() = runTest {
         runBlocking {
             Mockito.`when`(saveLineupChanges(lineup.copy(name = " "), roster.players))
-                .thenReturn(Result.failure(LineupNameEmptyException()))
+                .thenReturn(
+                    Result.failure(
+                        LineupIncompleteException(nameMissing = true, tournamentMissing = false)
+                    )
+                )
         }
         openForm()
         viewModel.onNameChanged(" ")
@@ -279,7 +282,11 @@ internal class LineupEditionViewModelTest {
     fun aMissingTournamentIsFlaggedOnTheForm() = runTest {
         runBlocking {
             Mockito.`when`(saveLineupChanges(lineup, roster.players))
-                .thenReturn(Result.failure(TournamentNameEmptyException()))
+                .thenReturn(
+                    Result.failure(
+                        LineupIncompleteException(nameMissing = false, tournamentMissing = true)
+                    )
+                )
         }
         openForm()
 

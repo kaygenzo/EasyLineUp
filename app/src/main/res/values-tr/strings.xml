@@ -208,7 +208,6 @@
     <string name="settings_category_data">Veri</string>
     <string name="link_dp_and_flex_dialog_title">DP ve Flex oyuncunuzu bağlayın</string>
     <string name="link_dh_and_pitcher_dialog_title">DH ve atıcınızı bağlayın</string>
-    <string name="generic_discard">Vazgeç</string>
     <string name="settings_export_error_title">Dışa aktarılamıyor</string>
     <string name="settings_import_error_title">İçe aktarılamıyor</string>
     <string name="settings_export_error_message">Dışa aktarma sırasında bir sorun oluştu. Lütfen
@@ -337,4 +336,11 @@
     <string name="tournament_stats_low_games_label">En az</string>
     <string name="tournament_stats_high_games_label">En çok</string>
     <string name="tournament_stats_select_player_placeholder">Oyuncu seçin</string>
+    <string name="lineup_creation_error_tournament_missing">Bir turnuva seçin</string>
+    <string name="settings_import_error_unreadable_file">Bu dosya uygulamanın okuyabileceği bir
+        yedek değil. Uygulama ayarlarından dışa aktarılmış bir .zip dosyası seçin.</string>
+    <string name="dialog_remove_substitute_message">Bu yedek oyuncu kadrodan çıkar. Kadroyu
+        kaydedene kadar hiçbir şey kaydedilmez.</string>
+    <string name="action_remove">Çıkar</string>
+    <string name="lineup_creation_roster_select_all">Tümünü seç</string>
 </resources>

@@ -212,7 +212,6 @@
     <string name="settings_category_data">Date</string>
     <string name="link_dp_and_flex_dialog_title">Leagă DP-ul și Flex-ul</string>
     <string name="link_dh_and_pitcher_dialog_title">Leagă DH-ul și aruncătorul</string>
-    <string name="generic_discard">Renunță</string>
     <string name="settings_export_error_title">Exportul nu a reușit</string>
     <string name="settings_import_error_title">Importul nu a reușit</string>
     <string name="settings_export_error_message">A apărut o problemă la export. Încearcă din nou și
@@ -346,4 +345,11 @@
     <string name="tournament_stats_low_games_label">Min.</string>
     <string name="tournament_stats_high_games_label">Max.</string>
     <string name="tournament_stats_select_player_placeholder">Alege un jucător</string>
+    <string name="lineup_creation_error_tournament_missing">Alege un turneu</string>
+    <string name="settings_import_error_unreadable_file">Acest fișier nu este o copie de rezervă pe
+        care aplicația o poate citi. Alege un fișier .zip exportat din setările aplicației.</string>
+    <string name="dialog_remove_substitute_message">Acest rezervă părăsește formația. Nimic nu se
+        salvează până nu salvezi formația.</string>
+    <string name="action_remove">Elimină</string>
+    <string name="lineup_creation_roster_select_all">Selectează tot</string>
 </resources>
