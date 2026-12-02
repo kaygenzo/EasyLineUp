@@ -157,35 +157,49 @@ class LineupPdfWriterImpl(
 
         val orderPaint = bodyPaint(bold = true)
         val namePaint = bodyPaint(bold = false)
-        val firstRowY = titleY + BATTING_ROWS_GAP
-        val (fitting, left) = batters.splitAt(rowsThatFit(firstRowY))
-        var rowY = firstRowY
-        fitting.forEach { batter ->
-            canvas.drawText("${batter.playerOrder}", MARGIN, rowY, orderPaint)
-            canvas.drawText(
+        // A long name wraps within the column instead of running under the defense diagram.
+        val rows = batters.map { batter ->
+            batter to wrapText(
                 "${batter.playerName} (#${batter.playerNumber})",
-                MARGIN + BATTING_NAME_INDENT,
-                rowY,
-                namePaint
+                BATTING_COLUMN_WIDTH - BATTING_NAME_INDENT,
+                namePaint::measureText
             )
-            canvas.drawLine(
-                MARGIN,
-                rowY + ROW_RULE_OFFSET,
-                MARGIN + BATTING_COLUMN_WIDTH,
-                rowY + ROW_RULE_OFFSET,
-                rulePaint()
-            )
-            rowY += ROW_HEIGHT
         }
-        return left
+        var rowY = titleY + BATTING_ROWS_GAP
+        val (fitting, left) = rows.splitWhereFull(rowY)
+        fitting.forEach { (batter, lines) ->
+            canvas.drawText("${batter.playerOrder}", MARGIN, rowY, orderPaint)
+            lines.forEachIndexed { index, line ->
+                canvas.drawText(
+                    line,
+                    MARGIN + BATTING_NAME_INDENT,
+                    rowY + index * LINE_HEIGHT,
+                    namePaint
+                )
+            }
+            val ruleY = rowY + (lines.size - 1) * LINE_HEIGHT + ROW_RULE_OFFSET
+            canvas.drawLine(MARGIN, ruleY, MARGIN + BATTING_COLUMN_WIDTH, ruleY, rulePaint())
+            rowY += rowHeight(lines)
+        }
+        return left.map { it.first }
     }
 
-    /** How many rows starting at [firstRowY] fit above the bottom margin. */
-    private fun rowsThatFit(firstRowY: Float): Int =
-        ((PAGE_HEIGHT - MARGIN - firstRowY) / ROW_HEIGHT).toInt() + 1
+    /** A row of [lines] wrapped lines: one row height, plus a line height per extra line. */
+    private fun rowHeight(lines: List<String>): Float =
+        ROW_HEIGHT + (lines.size - 1) * LINE_HEIGHT
 
-    private fun <T> List<T>.splitAt(count: Int): Pair<List<T>, List<T>> =
-        take(count) to drop(count)
+    /** The rows that fit from [firstRowY] down to the bottom margin, and the ones left. */
+    private fun <T> List<Pair<T, List<String>>>.splitWhereFull(
+        firstRowY: Float
+    ): Pair<List<Pair<T, List<String>>>, List<Pair<T, List<String>>>> {
+        var bottom = firstRowY
+        val fitting = takeWhile { (_, lines) ->
+            val fits = bottom + (lines.size - 1) * LINE_HEIGHT <= PAGE_HEIGHT - MARGIN
+            bottom += rowHeight(lines)
+            fits
+        }
+        return fitting to drop(fitting.size)
+    }
 
     /** Returns the y just past the diamond, so the substitutes section can start below it. */
     private fun drawDefenseDiamond(canvas: Canvas, data: LineupExportData): Float {
@@ -202,12 +216,24 @@ class LineupPdfWriterImpl(
 
         val shortNames = stringResourcesProvider.positionShortNames(data.teamType.id)
         val labelPaint = diamondLabelPaint()
-        data.defensePlayers.filterNot { it.isSubstitute() }.forEach { player ->
-            val position = FieldPosition.getFieldPositionById(player.position) ?: return@forEach
+        data.defensePlayers.forEach { player ->
+            // only those on a field position: not the bench, nor the team's players who aren't
+            // in this lineup (no position row: position 0, read as the old substitute one)
+            val position = FieldPosition.getFieldPositionById(player.position)
+                ?.takeUnless { it.isSubstitute() }
+                ?: return@forEach
             val label = shortNames.getOrNull(position.id).orEmpty()
-            val px = DIAMOND_LEFT + player.x / 100f * DIAMOND_SIZE
+            // The name wraps to a narrow block, under its position: side by side on one line, a
+            // long name ran into its neighbour's label and off the page.
+            val lines = listOf(label) +
+                wrapText(player.playerName, DIAMOND_LABEL_WIDTH, labelPaint::measureText)
+            val halfWidth = lines.maxOf { labelPaint.measureText(it) } / 2f
+            val px = (DIAMOND_LEFT + player.x / 100f * DIAMOND_SIZE)
+                .coerceIn(MARGIN + halfWidth, PAGE_WIDTH - MARGIN - halfWidth)
             val py = DIAMOND_TOP + player.y / 100f * DIAMOND_SIZE
-            canvas.drawText("$label ${player.playerName}", px, py, labelPaint)
+            lines.forEachIndexed { index, line ->
+                canvas.drawText(line, px, py + index * DIAMOND_LINE_HEIGHT, labelPaint)
+            }
         }
         return DIAMOND_TOP + DIAMOND_SIZE
     }
@@ -233,19 +259,22 @@ class LineupPdfWriterImpl(
         )
 
         val paint = bodyPaint(bold = false)
-        val firstRowY = startY + ROW_HEIGHT
-        val (fitting, left) = substitutes.splitAt(rowsThatFit(firstRowY))
-        var rowY = firstRowY
-        fitting.forEach { player ->
-            canvas.drawText(
+        val rows = substitutes.map { player ->
+            player to wrapText(
                 "${player.playerName} (#${player.shirtNumber})",
-                DIAMOND_LEFT,
-                rowY,
-                paint
+                PAGE_WIDTH - MARGIN - DIAMOND_LEFT,
+                paint::measureText
             )
-            rowY += ROW_HEIGHT
         }
-        return left
+        var rowY = startY + ROW_HEIGHT
+        val (fitting, left) = rows.splitWhereFull(rowY)
+        fitting.forEach { (_, lines) ->
+            lines.forEachIndexed { index, line ->
+                canvas.drawText(line, DIAMOND_LEFT, rowY + index * LINE_HEIGHT, paint)
+            }
+            rowY += rowHeight(lines)
+        }
+        return left.map { it.first }
     }
 
     private fun outfieldPath(): Path {
@@ -361,12 +390,15 @@ class LineupPdfWriterImpl(
         const val BATTING_NAME_INDENT = 24f
         const val BATTING_COLUMN_WIDTH = 240f
         const val ROW_HEIGHT = 24f
+        const val LINE_HEIGHT = 15f
         const val ROW_RULE_OFFSET = 6f
 
         const val DIAMOND_LEFT = 320f
         const val DIAMOND_TOP = 150f
         const val DIAMOND_SIZE = 235f
         const val DIAMOND_LABEL_TEXT_SIZE = 10f
+        const val DIAMOND_LABEL_WIDTH = 64f
+        const val DIAMOND_LINE_HEIGHT = 11f
 
         const val SECTION_GAP = 30f
 
@@ -374,4 +406,43 @@ class LineupPdfWriterImpl(
         const val FILE_SUFFIX = ".pdf"
         const val OLD_CARD_AGE_MILLIS = 24 * 60 * 60 * 1000L
     }
+}
+
+/**
+ * [text] cut into lines no wider than [maxWidth], as [measure] measures them: at spaces or after
+ * a hyphen, and within a word only when a piece of it alone is wider than a line.
+ */
+internal fun wrapText(text: String, maxWidth: Float, measure: (String) -> Float): List<String> {
+    // each piece and whether a space separates it from the previous one
+    val pieces = text.split(' ').filter { it.isNotEmpty() }.flatMap { word ->
+        word.split(Regex("(?<=-)")).filter { it.isNotEmpty() }
+            .mapIndexed { index, piece -> piece to (index == 0) }
+    }
+    val lines = mutableListOf<String>()
+    var current = ""
+    pieces.forEach { (piece, spaced) ->
+        val candidate = when {
+            current.isEmpty() -> piece
+            spaced -> "$current $piece"
+            else -> current + piece
+        }
+        if (measure(candidate) <= maxWidth) {
+            current = candidate
+        } else {
+            if (current.isNotEmpty()) {
+                lines += current
+            }
+            current = piece
+            while (measure(current) > maxWidth && current.length > 1) {
+                val fits = (1 until current.length)
+                    .lastOrNull { measure(current.take(it)) <= maxWidth } ?: 1
+                lines += current.take(fits)
+                current = current.drop(fits)
+            }
+        }
+    }
+    if (current.isNotEmpty() || lines.isEmpty()) {
+        lines += current
+    }
+    return lines
 }
