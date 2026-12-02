@@ -95,6 +95,8 @@
     <string name="edit_lineup_footnote">Naka-lock na ang petsa, estratehiya at dagdag na hitter
         kapag nagawa na ang lineup — kapag binago ang mga ito matapos italaga ang mga posisyon,
         masisira ang batting order at ang diagram ng field.</string>
+    <string name="edit_lineup_event_time_moved">Ililipat ang petsa ng lineup mula %1$s papuntang
+        %2$s, ang unang araw ng torneong ito</string>
     <string name="edit_lineup_save_changes">I-save ang mga pagbabago</string>
     <string name="lineup_creation_new_tournament_title">Bagong torneo</string>
     <string name="lineup_creation_new_tournament_subtitle">Kapag pinili mo ito rito, maidaragdag din

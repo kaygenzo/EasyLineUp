@@ -32,6 +32,8 @@ import com.telen.easylineup.lineup.edition.LineupUpdateFailed
 import com.telen.easylineup.navigation.Routes
 import com.telen.easylineup.team.TeamViewModel
 import com.telen.easylineup.utils.AnalyticsTracker
+import com.telen.easylineup.utils.DATE_SKELETON_WEEKDAY_DAY_MONTH
+import com.telen.easylineup.utils.formatLocalizedDate
 import com.telen.easylineup.utils.startActivityOrNotify
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
@@ -142,6 +144,13 @@ fun TournamentListRoute(navController: NavController) {
             selectedTournament = form.tournament,
             tournamentError = stringResource(R.string.lineup_creation_error_tournament_empty)
                 .takeIf { form.tournamentError },
+            eventTimeMoveText = form.eventTimeMove?.let { move ->
+                stringResource(
+                    R.string.edit_lineup_event_time_moved,
+                    formatLocalizedDate(move.fromMillis, DATE_SKELETON_WEEKDAY_DAY_MONTH),
+                    formatLocalizedDate(move.toMillis, DATE_SKELETON_WEEKDAY_DAY_MONTH)
+                )
+            },
             roster = form.roster,
             step = form.step,
             teamType = uiState.teamType,

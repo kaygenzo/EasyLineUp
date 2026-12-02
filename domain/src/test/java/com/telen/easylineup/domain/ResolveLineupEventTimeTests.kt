@@ -73,6 +73,21 @@ internal class ResolveLineupEventTimeTests {
     private fun resolve(tournament: Tournament, time: Long) =
         ResolveLineupEventTime(fixedClock()) { PARIS }(tournament, time)
 
+    @Test
+    fun aMovedLineupGoesToTheFirstDayOfATournamentItIsOutsideOf() {
+        val tournament = Tournament(name = "t", createdAt = 0, startTime = 100L, endTime = 200L)
+
+        assertEquals(150L, resolveLineupEventTime.forLineupMovedTo(tournament, 150L))
+        assertEquals(100L, resolveLineupEventTime.forLineupMovedTo(tournament, 200L + DAY))
+    }
+
+    @Test
+    fun aMovedLineupKeepsItsDateInATournamentWithoutDates() {
+        val undated = Tournament(name = "t", createdAt = 0, startTime = 0L, endTime = 0L)
+
+        assertEquals(150L, resolveLineupEventTime.forLineupMovedTo(undated, 150L))
+    }
+
     private fun midnight(year: Int, month: Int, day: Int): Long =
         Calendar.getInstance(PARIS).apply {
             clear()

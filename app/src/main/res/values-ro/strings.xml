@@ -90,6 +90,8 @@
     <string name="edit_lineup_footnote">Data, strategia și batătorii suplimentari sunt blocați după
         crearea formației — schimbarea lor după atribuirea pozițiilor ar invalida ordinea la bătaie
         și schema terenului.</string>
+    <string name="edit_lineup_event_time_moved">Data formației se va muta de pe %1$s pe %2$s, prima
+        zi a acestui turneu</string>
     <string name="edit_lineup_save_changes">Salvează modificările</string>
     <string name="lineup_creation_new_tournament_title">Turneu nou</string>
     <string name="lineup_creation_new_tournament_subtitle">Dacă îl alegi aici, este adăugat și în

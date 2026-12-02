@@ -98,6 +98,8 @@
         supplémentaires sont verrouillés une fois le lineup créé — les modifier après
         que les positions ont été assignées invaliderait l\'ordre de batte et le schéma
         de terrain.</string>
+    <string name="edit_lineup_event_time_moved">La date du lineup passera du %1$s au %2$s, premier
+        jour de ce tournoi</string>
     <string name="edit_lineup_save_changes">Enregistrer les modifications</string>
 
     <string name="lineup_creation_new_tournament_title">Nouveau tournoi</string>

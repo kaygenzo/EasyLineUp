@@ -93,6 +93,8 @@
     <string name="edit_lineup_footnote">Sukūrus rikiuotę, data, strategija ir papildomi mušėjai
         užrakinami — juos pakeitus po pozicijų paskirstymo, mušimo eilė ir aikštės schema taptų
         netinkamos.</string>
+    <string name="edit_lineup_event_time_moved">Sudėties data bus pakeista iš %1$s į %2$s, pirmąją
+        šio turnyro dieną</string>
     <string name="edit_lineup_save_changes">Išsaugoti pakeitimus</string>
     <string name="lineup_creation_new_tournament_title">Naujas turnyras</string>
     <string name="lineup_creation_new_tournament_subtitle">Pasirinkus čia, jis taip pat įtraukiamas

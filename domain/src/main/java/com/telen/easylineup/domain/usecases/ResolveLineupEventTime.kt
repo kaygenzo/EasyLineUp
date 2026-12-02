@@ -33,6 +33,15 @@ class ResolveLineupEventTime(
         }
     }
 
+    /**
+     * The event time of a lineup moved to [tournament], so a lineup always falls within its
+     * tournament's dates: kept if it falls within them, the tournament's first day if it falls
+     * outside them. A tournament without dates keeps it as well: the lineup's date was chosen,
+     * and nothing contradicts it.
+     */
+    fun forLineupMovedTo(tournament: Tournament, eventTime: Long): Long =
+        if (tournament.hasDateWindow()) invoke(tournament, eventTime) else eventTime
+
     /** Midnight after the day [time] falls on, in local time: 23 or 25 hours on a DST change. */
     private fun startOfNextDay(time: Long): Long =
         Calendar.getInstance(timeZone()).apply {

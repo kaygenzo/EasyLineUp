@@ -85,6 +85,7 @@
     <string name="edit_lineup_title">라인업 편집</string>
     <string name="edit_lineup_footnote">라인업을 만든 뒤에는 날짜, 전략, 추가 타자를 바꿀 수 없습니다. 수비 위치를 정한 뒤 바꾸면 타순과
         수비도가 맞지 않게 됩니다.</string>
+    <string name="edit_lineup_event_time_moved">라인업 날짜가 %1$s에서 이 대회의 첫날인 %2$s(으)로 바뀝니다</string>
     <string name="edit_lineup_save_changes">변경사항 저장</string>
     <string name="lineup_creation_new_tournament_title">새 대회</string>
     <string name="lineup_creation_new_tournament_subtitle">여기서 선택하면 대회 목록에도 추가됩니다</string>

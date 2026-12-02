@@ -93,6 +93,8 @@
     <string name="edit_lineup_footnote">Datum, Strategie und Extra-Hitter sind fest, sobald die
         Aufstellung existiert — eine Änderung nach der Positionsvergabe würde Schlagreihenfolge und
         Feldplan ungültig machen.</string>
+    <string name="edit_lineup_event_time_moved">Das Datum der Aufstellung wird vom %1$s auf den %2$s
+        verschoben, den ersten Tag dieses Turniers</string>
     <string name="edit_lineup_save_changes">Änderungen speichern</string>
     <string name="lineup_creation_new_tournament_title">Neues Turnier</string>
     <string name="lineup_creation_new_tournament_subtitle">Wenn du es hier auswählst, wird es auch

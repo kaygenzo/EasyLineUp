@@ -16,6 +16,7 @@ import com.telen.easylineup.domain.usecases.GetRoster
 import com.telen.easylineup.domain.usecases.HasUnsavedLineupEdits
 import com.telen.easylineup.domain.usecases.ObserveTournaments
 import com.telen.easylineup.domain.usecases.OverrideRosterPlayerNumber
+import com.telen.easylineup.domain.usecases.ResolveLineupEventTime
 import com.telen.easylineup.domain.usecases.SaveLineupChanges
 import com.telen.easylineup.domain.usecases.ToggleRosterPlayer
 import com.telen.easylineup.domain.usecases.exceptions.LineupNameEmptyException
@@ -82,7 +83,8 @@ internal class LineupEditionViewModelTest {
             ToggleRosterPlayer(),
             ClearRoster(),
             OverrideRosterPlayerNumber(),
-            HasUnsavedLineupEdits()
+            HasUnsavedLineupEdits(),
+            ResolveLineupEventTime({ 0L })
         )
     }
 
@@ -211,6 +213,34 @@ internal class LineupEditionViewModelTest {
     }
 
     @Test
+    fun aLineupMovedOutsideItsNewTournamentsDatesGoesToItsFirstDay() = runTest {
+        // Dated December 15th, moved to a tournament of November 29th to December 1st.
+        val dated = lineup.copy(eventTimeInMillis = DEC_15)
+        val other = Tournament(
+            id = 2L, name = "Fall", createdAt = 0L, startTime = NOV_29, endTime = DEC_1
+        )
+        val expected = dated.copy(tournamentId = 2L, eventTimeInMillis = NOV_29)
+        runBlocking {
+            Mockito.`when`(getLineupById(1L)).thenReturn(Result.success(dated))
+            Mockito.`when`(getRoster(1L)).thenReturn(Result.success(roster))
+            Mockito.`when`(saveLineupChanges(expected, roster.players))
+                .thenReturn(Result.success(Unit))
+        }
+        viewModel.onEditLineup(1L)
+
+        viewModel.onTournamentSelected(other)
+        assertEquals(EventTimeMove(DEC_15, NOV_29), form!!.eventTimeMove)
+        viewModel.onTournamentSelected(tournament)
+        assertNull("its own tournament has no dates", form!!.eventTimeMove)
+
+        viewModel.onTournamentSelected(other)
+        viewModel.onSave()
+        advanceUntilIdle()
+
+        assertNull(form)
+    }
+
+    @Test
     fun savingAppliesTheEditsToTheLoadedLineupAndClosesTheForm() = runTest {
         val other = Tournament(id = 2L, name = "Fall", createdAt = 0L, startTime = 0L, endTime = 0L)
         val expected = lineup.copy(name = "Game 2", tournamentId = 2L)
@@ -278,5 +308,12 @@ internal class LineupEditionViewModelTest {
         assertEquals(listOf(LineupUpdateFailed), events)
         assertEquals("Game 1", form?.name)
         job.cancel()
+    }
+
+    private companion object {
+        const val DAY = 24 * 60 * 60 * 1000L
+        const val NOV_29 = 1_796_000_000_000L
+        const val DEC_1 = NOV_29 + 2 * DAY
+        const val DEC_15 = NOV_29 + 16 * DAY
     }
 }

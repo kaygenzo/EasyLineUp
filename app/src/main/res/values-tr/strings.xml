@@ -90,6 +90,8 @@
     <string name="edit_lineup_footnote">Diziliş oluşturulduktan sonra tarih, strateji ve ek
         vurucular kilitlenir — pozisyonlar atandıktan sonra değiştirmek vuruş sırasını ve saha
         şemasını geçersiz kılar.</string>
+    <string name="edit_lineup_event_time_moved">Kadronun tarihi %1$s tarihinden bu turnuvanın ilk
+        günü olan %2$s tarihine taşınacak</string>
     <string name="edit_lineup_save_changes">Değişiklikleri kaydet</string>
     <string name="lineup_creation_new_tournament_title">Yeni turnuva</string>
     <string name="lineup_creation_new_tournament_subtitle">Burada seçtiğinizde turnuva listesine de

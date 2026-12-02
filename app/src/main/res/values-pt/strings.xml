@@ -92,6 +92,8 @@
     <string name="edit_lineup_footnote">Data, estratégia e rebatedores extras ficam travados depois
         que a escalação existe — mudá-los com as posições já atribuídas invalidaria a ordem de
         rebatida e o diagrama do campo.</string>
+    <string name="edit_lineup_event_time_moved">A data da escalação passará de %1$s para %2$s,
+        primeiro dia deste torneio</string>
     <string name="edit_lineup_save_changes">Salvar alterações</string>
     <string name="lineup_creation_new_tournament_title">Novo torneio</string>
     <string name="lineup_creation_new_tournament_subtitle">Ao selecioná-lo aqui, ele também é

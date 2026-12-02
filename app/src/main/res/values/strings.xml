@@ -114,6 +114,8 @@
     <string name="edit_lineup_footnote">Date, strategy and extra hitters are locked once a
         lineup exists — changing them after positions are already assigned would invalidate
         the batting order and field diagram underneath.</string>
+    <string name="edit_lineup_event_time_moved">The lineup\'s date will move from %1$s to %2$s, this
+        tournament\'s first day</string>
     <string name="edit_lineup_save_changes">Save changes</string>
 
     <string name="lineup_creation_new_tournament_title">New tournament</string>

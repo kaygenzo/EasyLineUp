@@ -93,6 +93,8 @@
     <string name="edit_lineup_footnote">La fecha, la estrategia y los bateadores extra quedan
         fijados una vez creada la alineación: cambiarlos con las posiciones ya asignadas invalidaría
         el orden al bate y el diagrama del campo.</string>
+    <string name="edit_lineup_event_time_moved">La fecha de la alineación pasará del %1$s al %2$s,
+        primer día de este torneo</string>
     <string name="edit_lineup_save_changes">Guardar cambios</string>
     <string name="lineup_creation_new_tournament_title">Nuevo torneo</string>
     <string name="lineup_creation_new_tournament_subtitle">Al seleccionarlo aquí también se añade a

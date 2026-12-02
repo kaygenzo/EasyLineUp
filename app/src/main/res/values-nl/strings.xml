@@ -92,6 +92,8 @@
     <string name="edit_lineup_footnote">Datum, strategie en extra slagmensen liggen vast zodra de
         opstelling bestaat — ze wijzigen nadat posities zijn toegewezen zou de slagvolgorde en het
         veldschema ongeldig maken.</string>
+    <string name="edit_lineup_event_time_moved">De datum van de opstelling verschuift van %1$s naar
+        %2$s, de eerste dag van dit toernooi</string>
     <string name="edit_lineup_save_changes">Wijzigingen opslaan</string>
     <string name="lineup_creation_new_tournament_title">Nieuw toernooi</string>
     <string name="lineup_creation_new_tournament_subtitle">Als je het hier kiest, wordt het ook aan

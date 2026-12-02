@@ -91,6 +91,8 @@
     <string name="edit_lineup_footnote">Dato, strategi og ekstra slagmænd låses, når opstillingen er
         oprettet — at ændre dem efter at positionerne er fordelt, ville gøre slagrækkefølgen og
         banetegningen ugyldig.</string>
+    <string name="edit_lineup_event_time_moved">Holdopstillingens dato flyttes fra %1$s til %2$s,
+        turneringens første dag</string>
     <string name="edit_lineup_save_changes">Gem ændringer</string>
     <string name="lineup_creation_new_tournament_title">Ny turnering</string>
     <string name="lineup_creation_new_tournament_subtitle">Når du vælger den her, føjes den også til

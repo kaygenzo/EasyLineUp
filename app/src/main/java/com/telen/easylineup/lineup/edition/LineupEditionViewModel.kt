@@ -15,6 +15,7 @@ import com.telen.easylineup.domain.usecases.GetRoster
 import com.telen.easylineup.domain.usecases.HasUnsavedLineupEdits
 import com.telen.easylineup.domain.usecases.ObserveTournaments
 import com.telen.easylineup.domain.usecases.OverrideRosterPlayerNumber
+import com.telen.easylineup.domain.usecases.ResolveLineupEventTime
 import com.telen.easylineup.domain.usecases.SaveLineupChanges
 import com.telen.easylineup.domain.usecases.ToggleRosterPlayer
 import com.telen.easylineup.domain.usecases.exceptions.LineupNameEmptyException
@@ -45,6 +46,12 @@ data object LineupUpdateFailed : LineupEditionEvent()
 data object LineupLoadFailed : LineupEditionEvent()
 
 /**
+ * The lineup's date moving from [fromMillis] to [toMillis], the first day of the tournament it is
+ * moved to: it fell outside that tournament's dates.
+ */
+data class EventTimeMove(val fromMillis: Long, val toMillis: Long)
+
+/**
  * The Edit Lineup sheet's form, from the moment a lineup is loaded into it until it is saved or
  * dismissed.
  *
@@ -52,6 +59,7 @@ data object LineupLoadFailed : LineupEditionEvent()
  * @property loadedRoster the roster as it was loaded, to tell an edit from no edit
  * @property nameError the save was refused for a blank name
  * @property tournamentError the save was refused for a missing tournament
+ * @property eventTimeMove the date the save will move the lineup to, null if it keeps its own
  */
 data class EditLineupForm(
     val loaded: Lineup,
@@ -60,6 +68,7 @@ data class EditLineupForm(
     val nameError: Boolean = false,
     val tournament: Tournament?,
     val tournamentError: Boolean = false,
+    val eventTimeMove: EventTimeMove? = null,
     val roster: TeamRosterSummary,
     val step: EditLineupStep = EditLineupStep.FIELDS,
     val showTournamentSheet: Boolean = false,
@@ -85,7 +94,8 @@ class LineupEditionViewModel(
     private val toggleRosterPlayer: ToggleRosterPlayer,
     private val clearRoster: ClearRoster,
     private val overrideRosterPlayerNumber: OverrideRosterPlayerNumber,
-    private val hasUnsavedLineupEdits: HasUnsavedLineupEdits
+    private val hasUnsavedLineupEdits: HasUnsavedLineupEdits,
+    private val resolveLineupEventTime: ResolveLineupEventTime
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(LineupEditionUiState())
     val uiState: StateFlow<LineupEditionUiState> = _uiState.asStateFlow()
@@ -136,8 +146,15 @@ class LineupEditionViewModel(
 
     fun onTournamentSheetDismiss() = updateForm { it.copy(showTournamentSheet = false) }
 
-    fun onTournamentSelected(tournament: Tournament) =
-        updateForm { it.copy(tournament = tournament, tournamentError = false) }
+    fun onTournamentSelected(tournament: Tournament) = updateForm {
+        val eventTime = it.loaded.eventTimeInMillis
+        val moved = resolveLineupEventTime.forLineupMovedTo(tournament, eventTime)
+        it.copy(
+            tournament = tournament,
+            tournamentError = false,
+            eventTimeMove = EventTimeMove(eventTime, moved).takeIf { moved != eventTime }
+        )
+    }
 
     fun onRosterClick() = updateForm { it.copy(step = EditLineupStep.ROSTER) }
 
@@ -179,7 +196,11 @@ class LineupEditionViewModel(
             return
         }
         val form = _uiState.value.form ?: return
-        val updated = form.loaded.copy(name = form.name, tournamentId = form.tournament?.id ?: 0)
+        val updated = form.loaded.copy(
+            name = form.name,
+            tournamentId = form.tournament?.id ?: 0,
+            eventTimeInMillis = form.eventTimeMove?.toMillis ?: form.loaded.eventTimeInMillis
+        )
         saveJob = viewModelScope.launch {
             saveLineupChanges(updated, form.roster.players)
                 .onSuccess { closeForm() }

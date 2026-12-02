@@ -56,6 +56,7 @@ fun EditLineupSheet(
     nameError: String?,
     selectedTournament: Tournament?,
     tournamentError: String?,
+    eventTimeMoveText: String?,
     roster: TeamRosterSummary,
     step: EditLineupStep,
     teamType: TeamType,
@@ -100,6 +101,7 @@ fun EditLineupSheet(
                 nameError = nameError,
                 selectedTournament = selectedTournament,
                 tournamentError = tournamentError,
+                eventTimeMoveText = eventTimeMoveText,
                 roster = roster,
                 onNameChanged = onNameChanged,
                 onTournamentClick = onTournamentClick,
@@ -146,6 +148,7 @@ private fun EditLineupSheetPreview() {
             nameError = null,
             selectedTournament = EditLineupPreviewTournament,
             tournamentError = null,
+            eventTimeMoveText = null,
             roster = EditLineupPreviewRoster,
             step = EditLineupStep.FIELDS,
             teamType = TeamType.BASEBALL,
@@ -169,6 +172,7 @@ private fun EditLineupFieldsContent(
     nameError: String?,
     selectedTournament: Tournament?,
     tournamentError: String?,
+    eventTimeMoveText: String?,
     roster: TeamRosterSummary,
     onNameChanged: (String) -> Unit,
     onTournamentClick: () -> Unit,
@@ -234,6 +238,14 @@ private fun EditLineupFieldsContent(
                 errorText = tournamentError,
                 onClick = onTournamentClick
             )
+            eventTimeMoveText?.let {
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = it,
+                    color = MaterialTheme.colorScheme.tertiary,
+                    style = MaterialTheme.typography.fieldSupport
+                )
+            }
             Spacer(modifier = Modifier.height(20.dp))
 
             val rosterSummary = stringResource(
@@ -276,6 +288,31 @@ private fun EditLineupFieldsContentPreview() {
             nameError = null,
             selectedTournament = EditLineupPreviewTournament,
             tournamentError = null,
+            eventTimeMoveText = null,
+            roster = EditLineupPreviewRoster,
+            onNameChanged = {},
+            onTournamentClick = {},
+            onRosterClick = {},
+            onCancelClick = {},
+            onSaveClick = {}
+        )
+    }
+}
+
+@DugoutPreviews
+@Composable
+private fun EditLineupFieldsContentDateMovedPreview() {
+    DugoutTheme {
+        EditLineupFieldsContent(
+            name = "Game 3 — Starters",
+            nameError = null,
+            selectedTournament = EditLineupPreviewTournament,
+            tournamentError = null,
+            eventTimeMoveText = stringResource(
+                R.string.edit_lineup_event_time_moved,
+                "Sat, Dec 12",
+                "Sat, Nov 28"
+            ),
             roster = EditLineupPreviewRoster,
             onNameChanged = {},
             onTournamentClick = {},

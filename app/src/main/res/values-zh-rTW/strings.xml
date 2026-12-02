@@ -82,6 +82,7 @@
     <string name="action_discard">捨棄</string>
     <string name="edit_lineup_title">編輯陣容</string>
     <string name="edit_lineup_footnote">陣容建立後,日期、戰術和額外打者就會鎖定——在分配守備位置後再變更,會使棒次和守備圖失效。</string>
+    <string name="edit_lineup_event_time_moved">陣容日期將從%1$s改為本賽事的第一天%2$s</string>
     <string name="edit_lineup_save_changes">儲存變更</string>
     <string name="lineup_creation_new_tournament_title">新賽事</string>
     <string name="lineup_creation_new_tournament_subtitle">在這裡選取後,也會加入賽事清單</string>

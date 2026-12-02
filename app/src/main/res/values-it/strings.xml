@@ -95,6 +95,8 @@
     <string name="edit_lineup_footnote">Data, strategia e battitori extra sono bloccati una volta
         creata la formazione: cambiarli dopo aver assegnato i ruoli invaliderebbe l\'ordine di
         battuta e lo schema del campo.</string>
+    <string name="edit_lineup_event_time_moved">La data della formazione passerà dal %1$s al %2$s,
+        primo giorno di questo torneo</string>
     <string name="edit_lineup_save_changes">Salva modifiche</string>
     <string name="lineup_creation_new_tournament_title">Nuovo torneo</string>
     <string name="lineup_creation_new_tournament_subtitle">Selezionandolo qui viene aggiunto anche

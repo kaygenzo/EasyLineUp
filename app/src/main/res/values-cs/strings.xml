@@ -91,6 +91,8 @@
     <string name="edit_lineup_footnote">Datum, strategie a pálkaři navíc jsou po vytvoření sestavy
         uzamčeny — jejich změna po přidělení pozic by zneplatnila pořadí na pálce i plánek
         hřiště.</string>
+    <string name="edit_lineup_event_time_moved">Datum sestavy se posune z %1$s na %2$s, první den
+        tohoto turnaje</string>
     <string name="edit_lineup_save_changes">Uložit změny</string>
     <string name="lineup_creation_new_tournament_title">Nový turnaj</string>
     <string name="lineup_creation_new_tournament_subtitle">Když ho vyberete tady, přidá se i do

@@ -87,6 +87,8 @@
     <string name="edit_lineup_footnote">เมื่อสร้างไลน์อัปแล้ว วันที่ กลยุทธ์
         และผู้ตีเพิ่มเติมจะถูกล็อก — หากเปลี่ยนหลังจากกำหนดตำแหน่งแล้ว
         ลำดับการตีและแผนผังสนามจะใช้ไม่ได้</string>
+    <string name="edit_lineup_event_time_moved">วันที่ของไลน์อัปจะเปลี่ยนจาก %1$s เป็น %2$s
+        ซึ่งเป็นวันแรกของทัวร์นาเมนต์นี้</string>
     <string name="edit_lineup_save_changes">บันทึกการเปลี่ยนแปลง</string>
     <string name="lineup_creation_new_tournament_title">ทัวร์นาเมนต์ใหม่</string>
     <string name="lineup_creation_new_tournament_subtitle">เมื่อเลือกที่นี่
