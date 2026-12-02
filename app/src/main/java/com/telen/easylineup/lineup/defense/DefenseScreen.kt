@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -454,45 +455,70 @@ private fun SubstituteAddRow(
     onClick: () -> Unit,
     getSubstituteBattingSlots: GetSubstituteBattingSlots = GetSubstituteBattingSlots()
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick),
-        verticalAlignment = Alignment.CenterVertically,
-        // Same as the DP toggle: keep the slots hint off the button's label on small screens.
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_add_white_24dp),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(15.dp)
-            )
-            Text(
-                text = stringResource(R.string.defense_add_substitute_content_description),
-                style = MaterialTheme.typography.buttonLabel,
-                color = MaterialTheme.colorScheme.primary
-            )
-        }
-        val hint = when (val slots = getSubstituteBattingSlots(players, extraHitters)) {
-            SubstituteBattingSlots.Unlimited ->
-                stringResource(R.string.defense_substitute_slots_unlimited)
+    val hint = when (val slots = getSubstituteBattingSlots(players, extraHitters)) {
+        SubstituteBattingSlots.Unlimited ->
+            stringResource(R.string.defense_substitute_slots_unlimited)
 
-            is SubstituteBattingSlots.Limited ->
-                stringResource(R.string.defense_substitute_slots_free, slots.remaining, slots.total)
+        is SubstituteBattingSlots.Limited ->
+            stringResource(R.string.defense_substitute_slots_free, slots.remaining, slots.total)
+    }
+    // Side by side, the slots hint takes what the button leaves: in a narrow pane (a small
+    // screen in landscape, where the field takes half the width) that was a column a few
+    // letters wide, breaking words in the middle. There it goes under the button instead.
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth().clickable(onClick = onClick)) {
+        if (maxWidth < SUBSTITUTE_ROW_MIN_WIDTH) {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                SubstituteAddButton()
+                SubstituteSlotsHint(hint, TextAlign.Start)
+            }
+        } else {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                // Same as the DP toggle: keep the slots hint off the button's label.
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                SubstituteAddButton()
+                SubstituteSlotsHint(hint, TextAlign.End, Modifier.weight(1f))
+            }
         }
+    }
+}
+
+private val SUBSTITUTE_ROW_MIN_WIDTH = 320.dp
+
+@Composable
+private fun SubstituteAddButton() {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_add_white_24dp),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(15.dp)
+        )
         Text(
-            text = hint,
-            style = MaterialTheme.typography.footnote,
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-            textAlign = TextAlign.End,
-            modifier = Modifier.weight(1f)
+            text = stringResource(R.string.defense_add_substitute_content_description),
+            style = MaterialTheme.typography.buttonLabel,
+            color = MaterialTheme.colorScheme.primary
         )
     }
+}
+
+@Composable
+private fun SubstituteSlotsHint(
+    hint: String,
+    textAlign: TextAlign,
+    modifier: Modifier = Modifier
+) {
+    Text(
+        text = hint,
+        style = MaterialTheme.typography.footnote,
+        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+        textAlign = textAlign,
+        modifier = modifier
+    )
 }
 
 @Composable
@@ -932,6 +958,33 @@ private fun DpDhSlotRowUnassignedPreview() {
 private fun SubstituteAddRowPreview() {
     DugoutTheme {
         SubstituteAddRow(extraHitters = 2, players = DefensePreviewPlayers, onClick = {})
+    }
+}
+
+@DugoutPreviews
+@Composable
+private fun SubstituteAddRowNarrowPreview() {
+    DugoutTheme {
+        // The field's half of a small screen in landscape.
+        Box(modifier = Modifier.width(260.dp)) {
+            SubstituteAddRow(extraHitters = 2, players = DefensePreviewPlayers, onClick = {})
+        }
+    }
+}
+
+@DugoutPreviews
+@Composable
+private fun SubstituteAddButtonPreview() {
+    DugoutTheme {
+        SubstituteAddButton()
+    }
+}
+
+@DugoutPreviews
+@Composable
+private fun SubstituteSlotsHintPreview() {
+    DugoutTheme {
+        SubstituteSlotsHint("Free extra hitter slots: 1 of 2", TextAlign.Start)
     }
 }
 
