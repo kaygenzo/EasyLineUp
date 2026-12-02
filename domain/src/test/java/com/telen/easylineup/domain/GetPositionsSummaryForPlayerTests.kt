@@ -68,16 +68,25 @@ internal class GetPositionsSummaryForPlayerTests {
     }
 
     @Test
-    fun shouldReturnMapOfAllPositions() = runTest {
-        val result = getPositionsSummaryForPlayer(1L)
-        assertTrue(result.isSuccess)
-        val positionsSummary = result.getOrNull().orEmpty()
-        Assert.assertEquals(5, positionsSummary.count())
+    fun shouldCountEveryPositionButTheBench() = runTest {
+        val positionsSummary = getPositionsSummaryForPlayer(1L).getOrThrow().positionCounts
+        Assert.assertEquals(4, positionsSummary.count())
 
-        Assert.assertEquals(1, positionsSummary[FieldPosition.SUBSTITUTE])
+        Assert.assertEquals(null, positionsSummary[FieldPosition.SUBSTITUTE])
         Assert.assertEquals(1, positionsSummary[FieldPosition.DP_DH])
         Assert.assertEquals(5, positionsSummary[FieldPosition.CATCHER])
         Assert.assertEquals(2, positionsSummary[FieldPosition.PITCHER])
         Assert.assertEquals(1, positionsSummary[FieldPosition.RIGHT_FIELD])
+    }
+
+    @Test
+    fun shouldCountTheGamesPlayedOnTheFieldOrBattingAsASubstitute() = runTest {
+        // 9 on the field (the DP included) and one on the bench only, then one batting sub
+        Assert.assertEquals(9, getPositionsSummaryForPlayer(1L).getOrThrow().gamesPlayed)
+
+        Mockito.`when`(playerFieldPositionsDao.getAllPositionsForPlayer(1L)).thenReturn(
+            positions + PositionWithLineup(position = FieldPosition.SUBSTITUTE.id, order = 10)
+        )
+        Assert.assertEquals(10, getPositionsSummaryForPlayer(1L).getOrThrow().gamesPlayed)
     }
 }

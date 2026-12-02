@@ -86,4 +86,8 @@ internal class LineupRepositoryImpl(private val lineupDao: LineupDao) : LineupRe
             it.toDomain()
         }
     }
+
+    override suspend fun getAllPlayerPositionsForTeam(teamId: Long): List<PlayerInLineup> {
+        return lineupDao.getAllPlayerPositionsForTeam(teamId).map { it.toDomain() }
+    }
 }

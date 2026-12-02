@@ -7,13 +7,12 @@ package com.telen.easylineup.dashboard
 import com.telen.easylineup.domain.model.DashboardTile
 import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.Player
-import com.telen.easylineup.domain.model.PlayerGamesCount
+import com.telen.easylineup.domain.model.PlayerInLineup
 import com.telen.easylineup.domain.model.ShirtNumberEntry
 import com.telen.easylineup.domain.model.Team
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.tiles.TileType
 import com.telen.easylineup.domain.ports.repository.LineupRepository
-import com.telen.easylineup.domain.ports.repository.PlayerFieldPositionRepository
 import com.telen.easylineup.domain.ports.repository.PlayerNumberOverlayRepository
 import com.telen.easylineup.domain.ports.repository.PlayerRepository
 import com.telen.easylineup.domain.ports.repository.TeamRepository
@@ -68,9 +67,6 @@ internal class DashboardViewModelTest {
     lateinit var lineupRepository: LineupRepository
 
     @Mock
-    lateinit var playerFieldPositionRepository: PlayerFieldPositionRepository
-
-    @Mock
     lateinit var tilesRepository: TilesRepository
 
     @Mock
@@ -109,7 +105,6 @@ internal class DashboardViewModelTest {
                 GetDashboardTiles(
                     playerRepository,
                     lineupRepository,
-                    playerFieldPositionRepository,
                     tilesRepository,
                     tournamentRepository,
                     getTeam,
@@ -241,8 +236,12 @@ internal class DashboardViewModelTest {
             licenseNumber = "1"
         )
         Mockito.`when`(playerRepository.getPlayersByTeamId(1L)).thenReturn(listOf(ace))
-        Mockito.`when`(playerFieldPositionRepository.getMostUsedPlayers(1L))
-            .thenReturn(listOf(PlayerGamesCount(playerId = 2L, size = 7)))
+        Mockito.`when`(lineupRepository.getAllPlayerPositionsForTeam(1L)).thenReturn(
+            List(7) {
+                PlayerInLineup(lineupId = it.toLong(), position = 3, playerName = "Ace",
+                    playerId = 2L, order = 1)
+            }
+        )
         Mockito.`when`(playerRepository.getPlayerById(2L)).thenReturn(ace)
         Mockito.`when`(lineupRepository.getLastLineup(1L)).thenReturn(
             Lineup(id = 5L, name = "Game 1", teamId = 1L, eventTimeInMillis = 1_000L)

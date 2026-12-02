@@ -7,7 +7,6 @@ package com.telen.easylineup.repository.adapters.impl
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.repository.dao.PlayerFieldPositionsDao
 import com.telen.easylineup.repository.model.RoomPlayerFieldPosition
-import com.telen.easylineup.repository.model.RoomPlayerGamesCount
 import com.telen.easylineup.repository.model.RoomPlayerWithPosition
 import com.telen.easylineup.repository.model.RoomPositionWithLineup
 import kotlinx.coroutines.test.runTest
@@ -198,13 +197,4 @@ internal class PlayerFieldPositionRepositoryImplTest {
         assertEquals(listOf("L"), result.map { it.lineupName })
     }
 
-    @Test
-    fun shouldGetMostUsedPlayersMappedToDomain() = runTest {
-        val rooms = listOf(RoomPlayerGamesCount(playerId = 1L, size = 5))
-        Mockito.`when`(dao.getMostUsedPlayers(1L)).thenReturn(rooms)
-
-        val result = repository.getMostUsedPlayers(1L)
-
-        assertEquals(listOf(5), result.map { it.size })
-    }
 }

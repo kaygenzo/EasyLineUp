@@ -8,6 +8,7 @@ import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.Player
+import com.telen.easylineup.domain.model.PlayerPositionsSummary
 import com.telen.easylineup.domain.model.PlayerSide
 import com.telen.easylineup.domain.model.PlayerSideSelection
 import com.telen.easylineup.domain.model.Sex
@@ -150,7 +151,11 @@ internal class PlayerViewModelTest {
         Mockito.`when`(observePlayer(5L)).thenReturn(flowOf(existing))
         runBlocking {
             Mockito.`when`(getPlayerPositionsSummaryUseCase(5L))
-                .thenReturn(Result.success(mapOf(FieldPosition.SHORT_STOP to 3)))
+                .thenReturn(
+                    Result.success(
+                        PlayerPositionsSummary(3, mapOf(FieldPosition.SHORT_STOP to 3))
+                    )
+                )
         }
 
         viewModel = buildViewModel(5L)
@@ -168,6 +173,7 @@ internal class PlayerViewModelTest {
         assertEquals(PlayerSide.LEFT, state.battingSide)
         assertEquals(PlayerSide.RIGHT, state.pitchingSide)
         assertEquals(mapOf(FieldPosition.SHORT_STOP to 3), state.positionsData)
+        assertEquals(3, state.gamesPlayed)
     }
 
     @Test
@@ -516,7 +522,7 @@ internal class PlayerViewModelTest {
         Mockito.`when`(observePlayer(5L)).thenReturn(flowOf(existing))
         runBlocking {
             Mockito.`when`(getPlayerPositionsSummaryUseCase(5L))
-                .thenReturn(Result.success(emptyMap()))
+                .thenReturn(Result.success(PlayerPositionsSummary()))
         }
 
         viewModel = buildViewModel(5L)
@@ -534,7 +540,7 @@ internal class PlayerViewModelTest {
         Mockito.`when`(observePlayer(5L)).thenReturn(flowOf(player(5L)))
         runBlocking {
             Mockito.`when`(getPlayerPositionsSummaryUseCase(5L))
-                .thenReturn(Result.success(emptyMap()))
+                .thenReturn(Result.success(PlayerPositionsSummary()))
         }
 
         viewModel = buildViewModel(5L)
@@ -623,7 +629,7 @@ internal class PlayerViewModelTest {
         Mockito.`when`(observePlayer(5L)).thenReturn(dbUpdates)
         runBlocking {
             Mockito.`when`(getPlayerPositionsSummaryUseCase(5L))
-                .thenReturn(Result.success(emptyMap()))
+                .thenReturn(Result.success(PlayerPositionsSummary()))
         }
         dbUpdates.emit(player(5L))
         val beforeKill = viewModelWith(handle, 5L)
@@ -645,7 +651,7 @@ internal class PlayerViewModelTest {
         Mockito.`when`(observePlayer(5L)).thenReturn(dbUpdates)
         runBlocking {
             Mockito.`when`(getPlayerPositionsSummaryUseCase(5L))
-                .thenReturn(Result.success(emptyMap()))
+                .thenReturn(Result.success(PlayerPositionsSummary()))
         }
         dbUpdates.emit(player(5L))
         val viewModel = viewModelWith(handle, 5L)
@@ -666,7 +672,7 @@ internal class PlayerViewModelTest {
         Mockito.`when`(observePlayer(5L)).thenReturn(dbUpdates)
         runBlocking {
             Mockito.`when`(getPlayerPositionsSummaryUseCase(5L))
-                .thenReturn(Result.success(emptyMap()))
+                .thenReturn(Result.success(PlayerPositionsSummary()))
         }
         dbUpdates.emit(player(5L))
         val viewModel = viewModelWith(handle, 5L)

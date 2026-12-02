@@ -20,7 +20,7 @@ import org.junit.runner.RunWith
  * Checks whether a `playerFieldPosition` row referencing a `playerID`/`lineupID` that does not
  * exist (a real scenario that could, in principle, arise from several years of migrations plus
  * player deletions) can even exist in this database, and if so, whether the INNER JOIN queries
- * that read it ([PlayerFieldPositionsDao.getMostUsedPlayers], etc.) would crash on it rather
+ * that read it ([LineupDao.getAllPlayerPositionsForTeam], etc.) would crash on it rather
  * than just filtering it out.
  *
  * Empirically: Room enforces FOREIGN KEY constraints by default - this in-memory database

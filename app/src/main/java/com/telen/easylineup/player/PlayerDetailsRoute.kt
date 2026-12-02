@@ -186,6 +186,7 @@ internal fun PlayerProfilePage(
             email = state.email,
             phoneNumber = state.phone,
             positionsData = state.positionsData,
+            gamesPlayed = state.gamesPlayed,
             teamType = state.teamType,
             strategy = state.strategy,
             selectedStrategyIndex = state.teamType.getStrategies().indexOf(state.strategy)

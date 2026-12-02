@@ -7,7 +7,7 @@ package com.telen.easylineup.domain
 import com.telen.easylineup.domain.model.DashboardTile
 import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.Player
-import com.telen.easylineup.domain.model.PlayerGamesCount
+import com.telen.easylineup.domain.model.PlayerInLineup
 import com.telen.easylineup.domain.model.Team
 import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.Tournament
@@ -22,7 +22,6 @@ import com.telen.easylineup.domain.model.tiles.KEY_LINEUP_STRATEGY
 import com.telen.easylineup.domain.model.tiles.KEY_LINEUP_TOURNAMENT_NAME
 import com.telen.easylineup.domain.model.tiles.TileType
 import com.telen.easylineup.domain.ports.repository.LineupRepository
-import com.telen.easylineup.domain.ports.repository.PlayerFieldPositionRepository
 import com.telen.easylineup.domain.ports.repository.PlayerRepository
 import com.telen.easylineup.domain.ports.repository.TeamRepository
 import com.telen.easylineup.domain.ports.repository.TilesRepository
@@ -48,7 +47,6 @@ import org.mockito.kotlin.any
 internal class GetDashboardTilesTests {
     @Mock lateinit var playerDao: PlayerRepository
     @Mock lateinit var lineupDao: LineupRepository
-    @Mock lateinit var playerFieldPositionDao: PlayerFieldPositionRepository
     @Mock lateinit var tilesRepo: TilesRepository
     @Mock lateinit var tournamentDao: TournamentRepository
     @Mock lateinit var teamDao: TeamRepository
@@ -62,7 +60,6 @@ internal class GetDashboardTilesTests {
         getDashboardTiles = GetDashboardTiles(
             playerDao,
             lineupDao,
-            playerFieldPositionDao,
             tilesRepo,
             tournamentDao,
             GetTeam(teamDao, testDispatcherProvider()),
@@ -117,6 +114,22 @@ internal class GetDashboardTilesTests {
     private fun tournament(id: Long, name: String) =
         Tournament(id = id, name = name, createdAt = 0L, startTime = 0L, endTime = 0L)
 
+    private fun position(playerId: Long, position: Int, order: Int) = PlayerInLineup(
+        lineupName = "", lineupId = 1L, position = position, playerName = "",
+        playerId = playerId, order = order
+    )
+
+    @Test
+    fun aTieOnGamesPlayedGoesToTheFirstPlayerAdded() = runTest {
+        Mockito.`when`(lineupDao.getAllPlayerPositionsForTeam(team.id))
+            .thenReturn(listOf(position(5L, 3, 1), position(2L, 4, 2)))
+        Mockito.`when`(playerDao.getPlayerById(2L)).thenReturn(
+            Player(id = 2L, teamId = 1L, name = "First", shirtNumber = 1, licenseNumber = "1")
+        )
+
+        assertEquals("First", singleTileData(TileType.MOST_USED_PLAYER)?.get(KEY_DATA_NAME))
+    }
+
     private fun tile(type: TileType) = DashboardTile(id = 1L, position = 0, type = type.type)
 
     private suspend fun singleTileData(type: TileType): Map<Int, Any>? {
@@ -126,9 +139,12 @@ internal class GetDashboardTilesTests {
 
     @Test
     fun shouldResolveMostUsedPlayerTileFromTheFirstRankedPlayer() = runTest {
-        Mockito.`when`(playerFieldPositionDao.getMostUsedPlayers(team.id)).thenReturn(
-            listOf(PlayerGamesCount(playerId = 2L, size = 7), PlayerGamesCount(3L, 1))
-        )
+        // Player 2 on the field 5 times, batting as a substitute twice and on the bench 4 times:
+        // 7 games. Player 3 played once, player 4 only sat on the bench.
+        val rows = List(5) { position(2L, 3, it + 1) } + List(2) { position(2L, 16, 10) } +
+            List(4) { position(2L, 16, 0) } + position(3L, 1, 1) +
+            List(9) { position(4L, 16, 0) }
+        Mockito.`when`(lineupDao.getAllPlayerPositionsForTeam(team.id)).thenReturn(rows)
         Mockito.`when`(playerDao.getPlayerById(2L)).thenReturn(
             Player(id = 2L, teamId = 1L, name = "Ace", shirtNumber = 12, licenseNumber = "1")
         )
@@ -142,7 +158,8 @@ internal class GetDashboardTilesTests {
 
     @Test
     fun shouldDropMostUsedPlayerTileWhenNobodyPlayedYet() = runTest {
-        Mockito.`when`(playerFieldPositionDao.getMostUsedPlayers(team.id)).thenReturn(emptyList())
+        Mockito.`when`(lineupDao.getAllPlayerPositionsForTeam(team.id))
+            .thenReturn(listOf(position(4L, 16, 0)))
 
         assertNull(singleTileData(TileType.MOST_USED_PLAYER))
     }

@@ -5,7 +5,6 @@
 package com.telen.easylineup.repository.adapters.impl
 
 import com.telen.easylineup.domain.model.PlayerFieldPosition
-import com.telen.easylineup.domain.model.PlayerGamesCount
 import com.telen.easylineup.domain.model.PlayerWithPosition
 import com.telen.easylineup.domain.model.PositionWithLineup
 import com.telen.easylineup.domain.ports.repository.PlayerFieldPositionRepository
@@ -94,8 +93,4 @@ internal class PlayerFieldPositionRepositoryImpl(
             .map { it.toDomain() }
     }
 
-    override suspend fun getMostUsedPlayers(teamId: Long): List<PlayerGamesCount> {
-        return playerFieldPositionsDao.getMostUsedPlayers(teamId)
-            .map { it.toDomain() }
-    }
 }

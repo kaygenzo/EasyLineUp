@@ -19,7 +19,8 @@ internal data class RoomPlayerInLineup(
     @ColumnInfo(name = "lineupID") val lineupId: Long = 0,
     @ColumnInfo(name = "position") val position: Int?,
     @ColumnInfo(name = "playerName") val playerName: String?,
-    @ColumnInfo(name = "playerID") val playerId: Long?
+    @ColumnInfo(name = "playerID") val playerId: Long?,
+    @ColumnInfo(name = "order") val order: Int? = 0
 )
 
 internal fun RoomPlayerInLineup.toDomain(): PlayerInLineup {
@@ -28,6 +29,7 @@ internal fun RoomPlayerInLineup.toDomain(): PlayerInLineup {
         lineupId = lineupId,
         position = position,
         playerName = playerName,
-        playerId = playerId
+        playerId = playerId,
+        order = order
     )
 }

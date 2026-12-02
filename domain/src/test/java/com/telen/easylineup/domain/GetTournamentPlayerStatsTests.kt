@@ -108,4 +108,23 @@ internal class GetTournamentPlayerStatsTests {
         assertEquals(0, nakamura.totalGames)
         assertTrue(nakamura.positionCounts.isEmpty())
     }
+    @Test
+    fun aBattingSubstitutePlayedTheGameWithoutHoldingAPosition() = runTest {
+        Mockito.`when`(lineupDao.getAllPlayerPositionsForTournament(tournament.id, team.id))
+            .thenReturn(
+                listOf(
+                    PlayerInLineup(
+                        position = FieldPosition.SUBSTITUTE.id,
+                        playerName = "Theo Nakamura",
+                        playerId = 2L,
+                        order = 10
+                    )
+                )
+            )
+
+        val nakamura = getTournamentPlayerStats(tournament).getOrThrow().single()
+
+        assertEquals(1, nakamura.totalGames)
+        assertTrue(nakamura.positionCounts.isEmpty())
+    }
 }

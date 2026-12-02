@@ -22,14 +22,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Exercises [PlayerFieldPositionsDao.getMostUsedPlayers] against a real in-memory Room database
- * instead of a mocked DAO. This exact query's tie-break behavior (`GROUP BY playerID ORDER BY 2
- * DESC`, no secondary sort key) already produced one false positive during the Compose
- * instrumented-test rewrite - a shirt-number search test had to switch shirt numbers because two
- * players tied on games-played and the query's own tie order collided with which one the UI
- * happened to pick. Locking that real, currently-undocumented behavior here so a query rewrite
- * that changes it is a deliberate decision, not a silent regression discovered the same way
- * again.
+ * Exercises the players' positions queries against a real in-memory Room database instead of a
+ * mocked DAO. (Which player is the most used is the domain's to count, GetDashboardTiles, from
+ * [com.telen.easylineup.repository.dao.LineupDao.getAllPlayerPositionsForTeam].)
  */
 @RunWith(AndroidJUnit4::class)
 class PlayerFieldPositionsDaoTest {
@@ -68,29 +63,32 @@ class PlayerFieldPositionsDaoTest {
             val lineupId = insertLineup(teamId, tournamentId, "Game ${playerId}_$index")
             dao.insertPlayerFieldPositions(
                 listOf(
-                    RoomPlayerFieldPosition(playerId = playerId, lineupId = lineupId, position = 0)
+                    RoomPlayerFieldPosition(
+                        playerId = playerId,
+                        lineupId = lineupId,
+                        position = 3,
+                        order = 4
+                    )
                 )
             )
         }
     }
 
     @Test
-    fun ordersPlayersByGamesPlayedDescending() = runBlocking {
+    fun teamPositionsCarryTheBattingOrderOfEveryLineup() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
         val tournamentId = insertTournament("Fall Classic")
-        val mostPlayedId = insertPlayer(teamId, "Starter 1")
-        val leastPlayedId = insertPlayer(teamId, "Starter 2")
-        playGames(mostPlayedId, teamId, tournamentId, count = 3)
-        playGames(leastPlayedId, teamId, tournamentId, count = 1)
+        val playerId = insertPlayer(teamId, "Starter")
+        playGames(playerId, teamId, tournamentId, count = 3)
 
-        val result = dao.getMostUsedPlayers(teamId)
+        val rows = db.lineupDao().getAllPlayerPositionsForTeam(teamId)
 
-        assertEquals(listOf(mostPlayedId, leastPlayedId), result.map { it.playerId })
-        assertEquals(listOf(3, 1), result.map { it.size })
+        assertEquals(listOf(playerId, playerId, playerId), rows.map { it.playerId })
+        assertEquals(listOf(4, 4, 4), rows.map { it.order })
     }
 
     @Test
-    fun excludesPlayersFromAnotherTeam() = runBlocking {
+    fun teamPositionsExcludePlayersFromAnotherTeam() = runBlocking {
         val teamAId = insertTeam("Riverside Hawks")
         val teamBId = insertTeam("Lakeside Tigers")
         val tournamentId = insertTournament("Fall Classic")
@@ -99,26 +97,9 @@ class PlayerFieldPositionsDaoTest {
         playGames(teamAPlayerId, teamAId, tournamentId, count = 1)
         playGames(teamBPlayerId, teamBId, tournamentId, count = 5)
 
-        val result = dao.getMostUsedPlayers(teamAId)
+        val rows = db.lineupDao().getAllPlayerPositionsForTeam(teamAId)
 
-        assertEquals(listOf(teamAPlayerId), result.map { it.playerId })
-    }
-
-    @Test
-    fun aTieOnGamesPlayedBreaksByInsertionOrder() = runBlocking {
-        // The tie-break is explicit (playerID ASC, i.e. insertion order): it used to come from
-        // whichever order SQLite happened to scan the rows in, which the foreign key indexes
-        // added in schema 21 changed.
-        val teamId = insertTeam("Riverside Hawks")
-        val tournamentId = insertTournament("Fall Classic")
-        val firstInsertedId = insertPlayer(teamId, "Starter 1")
-        val secondInsertedId = insertPlayer(teamId, "Starter 2")
-        playGames(firstInsertedId, teamId, tournamentId, count = 2)
-        playGames(secondInsertedId, teamId, tournamentId, count = 2)
-
-        val result = dao.getMostUsedPlayers(teamId)
-
-        assertEquals(listOf(firstInsertedId, secondInsertedId), result.map { it.playerId })
+        assertEquals(listOf(teamAPlayerId), rows.map { it.playerId })
     }
 
     @Test

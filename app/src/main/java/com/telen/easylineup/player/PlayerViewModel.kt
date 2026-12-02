@@ -69,6 +69,7 @@ data class PlayerUiState(
     val phone: String = "",
     val phoneError: Boolean = false,
     val positionsData: Map<FieldPosition, Int> = emptyMap(),
+    val gamesPlayed: Int = 0,
     val teamType: TeamType = TeamType.getTypeById(0),
     val strategy: TeamStrategy = TeamStrategy.STANDARD,
     val battingSide: PlayerSide? = null,
@@ -192,7 +193,14 @@ class PlayerViewModel(
 
         viewModelScope.launch {
             getPlayerPositionsSummaryUseCase(id)
-                .onSuccess { summary -> _uiState.update { it.copy(positionsData = summary) } }
+                .onSuccess { summary ->
+                    _uiState.update {
+                        it.copy(
+                            positionsData = summary.positionCounts,
+                            gamesPlayed = summary.gamesPlayed
+                        )
+                    }
+                }
                 .onFailure { Timber.e(it) }
         }
     }

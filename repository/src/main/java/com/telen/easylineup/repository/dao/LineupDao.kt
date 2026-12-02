@@ -133,6 +133,7 @@ internal interface LineupDao {
         lineups.name as lineupName,
         lineups.id as lineupID,
         position,
+        playerFieldPosition.`order`,
         players.name as playerName,
         players.id as playerID
         FROM lineups
@@ -145,4 +146,21 @@ internal interface LineupDao {
         tournamentId: Long,
         teamId: Long
     ): List<RoomPlayerInLineup>
+
+    @Query(
+        """
+        SELECT
+        lineups.name as lineupName,
+        lineups.id as lineupID,
+        position,
+        playerFieldPosition.`order`,
+        players.name as playerName,
+        players.id as playerID
+        FROM lineups
+        INNER JOIN playerFieldPosition ON playerFieldPosition.lineupID = lineups.id
+        INNER JOIN players ON playerFieldPosition.playerID = players.id
+        WHERE lineups.teamID = :teamId
+    """
+    )
+    suspend fun getAllPlayerPositionsForTeam(teamId: Long): List<RoomPlayerInLineup>
 }

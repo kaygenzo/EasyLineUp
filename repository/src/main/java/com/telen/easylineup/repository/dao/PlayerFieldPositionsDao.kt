@@ -10,7 +10,6 @@ import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
 import com.telen.easylineup.repository.model.RoomPlayerFieldPosition
-import com.telen.easylineup.repository.model.RoomPlayerGamesCount
 import com.telen.easylineup.repository.model.RoomPlayerWithPosition
 import com.telen.easylineup.repository.model.RoomPositionWithLineup
 
@@ -109,15 +108,4 @@ internal interface PlayerFieldPositionsDao {
     """
     )
     suspend fun getAllPositionsForPlayer(playerId: Long): List<RoomPositionWithLineup>
-
-    @Query(
-        """
-        SELECT playerID, COUNT(*) as size FROM playerFieldPosition
-        INNER JOIN lineups ON lineups.id = playerFieldPosition.lineupID
-        INNER JOIN teams ON teams.id = lineups.teamID
-        WHERE teams.id = :teamId
-        GROUP BY playerID ORDER BY 2 DESC, playerID ASC
-     """
-    )
-    suspend fun getMostUsedPlayers(teamId: Long): List<RoomPlayerGamesCount>
 }

@@ -30,4 +30,7 @@ interface LineupRepository {
         tournamentId: Long,
         teamId: Long
     ): List<PlayerInLineup>
+
+    /** Every player's position in every lineup of [teamId]. */
+    suspend fun getAllPlayerPositionsForTeam(teamId: Long): List<PlayerInLineup>
 }

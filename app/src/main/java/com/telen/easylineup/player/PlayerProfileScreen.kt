@@ -75,6 +75,7 @@ data class PlayerProfileState(
     val email: String,
     val phoneNumber: String,
     val positionsData: Map<FieldPosition, Int>,
+    val gamesPlayed: Int = positionsData.values.sum(),
     val teamType: TeamType,
     val strategy: TeamStrategy,
     val selectedStrategyIndex: Int
@@ -144,7 +145,7 @@ fun PlayerProfileScreen(
             InfoCell(
                 modifier = Modifier.weight(1f),
                 label = stringResource(R.string.tile_most_used_player_games_played),
-                value = state.positionsData.values.sum().toString()
+                value = state.gamesPlayed.toString()
             )
         }
         Spacer(modifier = Modifier.height(8.dp))

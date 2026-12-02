@@ -5,7 +5,6 @@
 package com.telen.easylineup.domain.ports.repository
 
 import com.telen.easylineup.domain.model.PlayerFieldPosition
-import com.telen.easylineup.domain.model.PlayerGamesCount
 import com.telen.easylineup.domain.model.PlayerWithPosition
 import com.telen.easylineup.domain.model.PositionWithLineup
 
@@ -27,5 +26,4 @@ interface PlayerFieldPositionRepository {
     suspend fun getAllPlayersWithPositionsForLineup(lineupId: Long): List<PlayerWithPosition>
     suspend fun getPlayerPositionFor(lineupId: Long, playerId: Long): PlayerFieldPosition?
     suspend fun getAllPositionsForPlayer(playerId: Long): List<PositionWithLineup>
-    suspend fun getMostUsedPlayers(teamId: Long): List<PlayerGamesCount>
 }
