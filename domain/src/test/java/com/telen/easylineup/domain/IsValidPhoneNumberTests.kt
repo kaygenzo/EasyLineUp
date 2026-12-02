@@ -54,4 +54,14 @@ internal class IsValidPhoneNumberTests {
 
         assertFalse(isValidPhoneNumber("not-a-phone"))
     }
+    @Test
+    fun shouldIgnoreTheSpacesAndParenthesesThatGroupTheDigits() {
+        // The platform's check refuses them: the demo's own numbers couldn't be saved again.
+        Mockito.`when`(phoneNumberValidator.isGlobalPhoneNumber("+33612345601")).thenReturn(true)
+        Mockito.`when`(phoneNumberValidator.isGlobalPhoneNumber("+330612345601")).thenReturn(true)
+
+        assertTrue(isValidPhoneNumber("+33 6 12 34 56 01"))
+        assertTrue(isValidPhoneNumber("+33\u00A06\u202F12 34 56 01"))
+        assertTrue(isValidPhoneNumber("+33 (0)6 12 34 56 01"))
+    }
 }
