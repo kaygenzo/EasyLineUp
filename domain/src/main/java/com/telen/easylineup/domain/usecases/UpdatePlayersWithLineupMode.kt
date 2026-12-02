@@ -11,7 +11,9 @@ import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
 import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
+import com.telen.easylineup.domain.model.closeBattingSlot
 import com.telen.easylineup.domain.model.getDesignatedPlayerOrder
+import com.telen.easylineup.domain.model.isDpDh
 import com.telen.easylineup.domain.model.isDpDhOrFlex
 import com.telen.easylineup.domain.model.isPitcher
 import com.telen.easylineup.domain.model.reset
@@ -53,9 +55,14 @@ class UpdatePlayersWithLineupMode(private val dispatcherProvider: DispatcherProv
                     else -> throw IllegalArgumentException()
                 }
 
-                MODE_DISABLED -> draft.indices
-                    .filter { draft[it].isDpDhOrFlex() }
-                    .forEach { draft.update(it) { player -> player.reset() } }
+                MODE_DISABLED -> {
+                    // both go to the bench, and the batters after the DP move up into its slot
+                    val dpOrder = draft.firstOrNull { it.isDpDh() }?.order ?: 0
+                    draft.indices
+                        .filter { draft[it].isDpDhOrFlex() }
+                        .forEach { draft.update(it) { player -> player.reset() } }
+                    draft.closeBattingSlot(dpOrder)
+                }
             }
             draft
         }

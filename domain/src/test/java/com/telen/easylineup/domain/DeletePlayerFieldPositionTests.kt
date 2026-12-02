@@ -253,6 +253,7 @@ internal abstract class DeletePlayerFieldPositionTests(
 
         val player = Player((strategy.batterSize - 1).toLong(), 1, "", 9, "9", null, 1)
         val playerOrder = players.first { it.playerId == player.id }.order
+        val nextBatter = players.first { it.order == playerOrder + 1 }.playerId
         startUseCase(players, player)
 
         if (extraHitterSize > 0) {
@@ -265,7 +266,8 @@ internal abstract class DeletePlayerFieldPositionTests(
                 players.first { it.order == playerOrder }.position
             )
         } else {
-            Assert.assertEquals(0, players.filter { it.order == playerOrder }.size)
+            // nobody on the bench may bat: the batter after them moves up, leaving no hole
+            Assert.assertEquals(nextBatter, players.first { it.order == playerOrder }.playerId)
         }
     }
     @Test

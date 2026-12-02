@@ -10,7 +10,7 @@ import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
 import com.telen.easylineup.domain.model.TeamStrategy
-import com.telen.easylineup.domain.model.closeSubstituteSlot
+import com.telen.easylineup.domain.model.closeBattingSlot
 import com.telen.easylineup.domain.model.getDesignatedPlayerOrder
 import com.telen.easylineup.domain.model.getNextAvailableOrder
 import com.telen.easylineup.domain.model.isBattingSubstitute
@@ -70,7 +70,7 @@ class SaveDpAndFlex(private val dispatcherProvider: DispatcherProvider) {
                 val order = draft.getNextAvailableOrder(listOf(previousOrder))
                 draft.update(newDp) { it.copy(order = order) }
                 if (wasBattingSubstitute && order != previousOrder) {
-                    draft.closeSubstituteSlot(previousOrder)
+                    draft.closeBattingSlot(previousOrder)
                 }
             }
             draft

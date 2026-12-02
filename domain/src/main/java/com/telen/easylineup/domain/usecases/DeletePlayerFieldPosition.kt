@@ -7,8 +7,11 @@ package com.telen.easylineup.domain.usecases
 import com.telen.easylineup.domain.model.MODE_ENABLED
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerWithPosition
+import com.telen.easylineup.domain.model.closeBattingSlot
 import com.telen.easylineup.domain.model.isBattingSubstitute
+import com.telen.easylineup.domain.model.isDpDh
 import com.telen.easylineup.domain.model.isDpDhOrFlex
+import com.telen.easylineup.domain.model.isFlex
 import com.telen.easylineup.domain.model.isSubstitute
 import com.telen.easylineup.domain.model.reset
 import com.telen.easylineup.domain.model.unassign
@@ -36,9 +39,12 @@ class DeletePlayerFieldPosition(private val dispatcherProvider: DispatcherProvid
             val playerIsSubstitute = player.isSubstitute()
             val playerOrder = player.order
             if (lineupMode == MODE_ENABLED && player.isDpDhOrFlex()) {
+                // the DP bats in the flex's place: both leave, and so does the DP's slot
+                val dpOrder = draft.firstOrNull { it.isDpDh() }?.order ?: 0
                 draft.indices
                     .filter { draft[it].isDpDhOrFlex() }
                     .forEach { draft.update(it) { p -> p.reset() } }
+                draft.closeBattingSlot(dpOrder)
             } else if (playerIsSubstitute) {
                 // already on the bench - "deleting" them removes them from the lineup
                 // entirely, rather than resetting them back to the same substitute state
@@ -52,16 +58,21 @@ class DeletePlayerFieldPosition(private val dispatcherProvider: DispatcherProvid
                     draft.count { it.isBattingSubstitute() } < extraHitterSize
                 val order = if (keepsBatting) previousOrder else 0
                 draft.update(index) { it.reset().copy(order = order) }
+                if (!keepsBatting && !player.isFlex()) {
+                    draft.closeBattingSlot(previousOrder)
+                }
             }
 
             // a batting substitute removed frees an extra-hitter slot: the first one on the bench
-            // takes their spot in the order
-            if (playerIsSubstitute && playerOrder > 0 &&
-                draft.count { it.isBattingSubstitute() } < extraHitterSize
-            ) {
+            // takes their spot in the order, or with nobody on the bench the batters after them
+            // move up
+            if (playerIsSubstitute && playerOrder > 0) {
                 val benchOnly = draft.indexOfFirst { it.isSubstitute() && it.order <= 0 }
-                if (benchOnly >= 0) {
+                val slotFree = draft.count { it.isBattingSubstitute() } < extraHitterSize
+                if (slotFree && benchOnly >= 0) {
                     draft.update(benchOnly) { it.copy(order = playerOrder) }
+                } else {
+                    draft.closeBattingSlot(playerOrder)
                 }
             }
             draft

@@ -194,8 +194,8 @@ internal class SaveDpAndFlexTests : BaseUseCaseTests() {
     }
 
     @Test
-    fun aSubstituteOnlyMovesUpToAFreeSlot() = runTest {
-        // The 12th is a fielder's: the substitute batting 13th can't move up past it.
+    fun everyBatterAfterTheFreedSlotMovesUp() = runTest {
+        // The 12th is a fielder's: the fielder moves up to the 11th, the substitute to the 12th.
         val unlimited = Lineup(strategy = strategy.id, extraHitters = UNLIMITED)
         val noFlag = PlayerFieldPosition.FLAG_NONE
         val draft = listOf(
@@ -208,8 +208,8 @@ internal class SaveDpAndFlexTests : BaseUseCaseTests() {
         val updated = useCase(unlimited, draft[2].toPlayer(), draft[0].toPlayer(), draft)
             .getOrThrow()
 
-        Assert.assertEquals(12, updated.first { it.playerId == 2L }.order)
-        Assert.assertEquals(13, updated.first { it.playerId == 21L }.order)
+        Assert.assertEquals(11, updated.first { it.playerId == 2L }.order)
+        Assert.assertEquals(12, updated.first { it.playerId == 21L }.order)
     }
 
     private companion object {

@@ -153,13 +153,15 @@ fun List<PlayerWithPosition>.getNextAvailableOrder(excludedOrders: List<Int>? = 
 }
 
 /**
- * Closes the batting slot [freedOrder] that a substitute left by leaving the bench. A field
- * player's empty slot waits for whoever takes the position, but a substitute's is tied to no
- * position: the batting substitutes after it move up one slot each, so the order keeps no hole -
- * only into a free slot, never past another batter.
+ * Closes the batting slot [freedOrder] that someone left by leaving the batting order: everyone
+ * batting after it moves up one slot, so the order stays continuous, with no hole. The flex keeps
+ * the designated player's order, outside the sequence.
  */
-internal fun MutableList<PlayerWithPosition>.closeSubstituteSlot(freedOrder: Int) {
-    indices.filter { this[it].isBattingSubstitute() && this[it].order > freedOrder }
+internal fun MutableList<PlayerWithPosition>.closeBattingSlot(freedOrder: Int) {
+    if (freedOrder <= 0) {
+        return
+    }
+    indices.filter { this[it].isBatter() && !this[it].isFlex() && this[it].order > freedOrder }
         .sortedBy { this[it].order }
         .forEach { index ->
             val target = this[index].order - 1

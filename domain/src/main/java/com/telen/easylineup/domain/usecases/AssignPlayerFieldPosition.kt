@@ -12,7 +12,7 @@ import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
 import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
-import com.telen.easylineup.domain.model.closeSubstituteSlot
+import com.telen.easylineup.domain.model.closeBattingSlot
 import com.telen.easylineup.domain.model.getDesignatedPlayerOrder
 import com.telen.easylineup.domain.model.getNextAvailableOrder
 import com.telen.easylineup.domain.model.getPositionPercentage
@@ -113,7 +113,7 @@ class AssignPlayerFieldPosition(
             }
             // a batting substitute put on the field leaves a slot no position will fill
             if (leftBattingSlot != null && draft[index].order != leftBattingSlot) {
-                draft.closeSubstituteSlot(leftBattingSlot)
+                draft.closeBattingSlot(leftBattingSlot)
             }
             draft
         }
