@@ -314,9 +314,9 @@
     <string name="defense_substitute_slots_unlimited">Onbeperkt extra slagmensen</string>
     <string name="defense_turn_off_dh_title_baseball">DH uitzetten?</string>
     <string name="defense_turn_off_dh_title_softball">DP/Flex uitzetten?</string>
-    <string name="defense_turn_off_dh_message">%1$s en %2$s worden helemaal uit deze opstelling
-        gehaald — niet alleen ontkoppeld. Je moet ze opnieuw toevoegen om weer te slaan of te
-        verdedigen.</string>
+    <string name="defense_turn_off_dh_message">%1$s en %2$s gaan allebei naar de bank. %1$s blijft
+        alleen slaan als er een plek voor een extra slagman vrij is, en de veldpositie van %2$s
+        blijft leeg.</string>
     <string name="defense_turn_off_dh_confirm">Uitzetten</string>
     <string name="defense_keep_dh_on">DH behouden</string>
     <string name="defense_keep_dp_flex_on">DP/Flex behouden</string>
@@ -357,4 +357,11 @@
         niets opgeslagen tot je de opstelling opslaat.</string>
     <string name="action_remove">Verwijderen</string>
     <string name="lineup_creation_roster_select_all">Alles selecteren</string>
+    <string name="team_type_change_title">Teamtype wijzigen?</string>
+    <string name="team_type_change_confirm">Wijzigen</string>
+    <string name="roster_message_no_phone">Nog geen enkele speler heeft een telefoonnummer</string>
+    <string name="roster_message_no_email">Nog geen enkele speler heeft een e-mailadres</string>
+    <string name="team_type_change_message">Dit team heeft al opstellingen voor het huidige type:
+        posities en slagvolgorde passen mogelijk niet bij het nieuwe. Controleer ze na de wijziging.</string>
+    <string name="lineup_pdf_no_date">n.v.t.</string>
 </resources>

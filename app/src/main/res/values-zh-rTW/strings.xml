@@ -262,8 +262,8 @@
     <string name="defense_substitute_slots_unlimited">額外打者不限</string>
     <string name="defense_turn_off_dh_title_baseball">關閉 DH?</string>
     <string name="defense_turn_off_dh_title_softball">關閉 DP/Flex?</string>
-    <string name="defense_turn_off_dh_message">%1$s 和 %2$s
-        將完全移出此陣容,而不只是取消連結。需重新新增他們才能再次打擊或守備。</string>
+    <string name="defense_turn_off_dh_message">%1$s 和 %2$s 都會回到板凳。只有在仍有額外打者名額時，%1$s 才會繼續打擊，而 %2$s
+        的守備位置會空出來。</string>
     <string name="defense_turn_off_dh_confirm">關閉</string>
     <string name="defense_keep_dh_on">保留 DH</string>
     <string name="defense_keep_dp_flex_on">保留 DP/Flex</string>
@@ -296,4 +296,10 @@
     <string name="dialog_remove_substitute_message">此替補將離開陣容。在你儲存陣容之前不會儲存任何內容。</string>
     <string name="action_remove">移除</string>
     <string name="lineup_creation_roster_select_all">全選</string>
+    <string name="team_type_change_title">要變更球隊類型嗎？</string>
+    <string name="team_type_change_confirm">變更</string>
+    <string name="roster_message_no_phone">尚無球員填寫電話號碼</string>
+    <string name="roster_message_no_email">尚無球員填寫電子郵件</string>
+    <string name="team_type_change_message">這支球隊已有為目前類型建立的陣容：守備位置和打序可能不適用於新類型。變更後請檢查。</string>
+    <string name="lineup_pdf_no_date">不適用</string>
 </resources>

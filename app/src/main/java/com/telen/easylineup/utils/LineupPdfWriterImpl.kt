@@ -18,6 +18,7 @@ import com.telen.easylineup.domain.model.BatterState
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
 import com.telen.easylineup.domain.model.battingOnly
+import com.telen.easylineup.domain.model.getPositionPercentage
 import com.telen.easylineup.domain.model.isSubstitute
 import com.telen.easylineup.domain.ports.StringResourcesProvider
 import com.telen.easylineup.domain.usecases.SortSubstitutesForDisplay
@@ -125,10 +126,9 @@ class LineupPdfWriterImpl(
     }
 
     private fun drawHeader(canvas: Canvas, data: LineupExportData) {
-        val dateLabel = context.getString(
-            R.string.lineup_pdf_date_label,
-            dateFormatter().format(Date(data.eventTimeInMillis))
-        )
+        val date = data.eventTimeInMillis?.let { dateFormatter().format(Date(it)) }
+            ?: context.getString(R.string.lineup_pdf_no_date)
+        val dateLabel = context.getString(R.string.lineup_pdf_date_label, date)
         val opponentLabel = context.getString(R.string.lineup_pdf_opponent_label, data.lineupName)
         val paint = headerPaint()
         canvas.drawText(dateLabel, MARGIN, HEADER_Y, paint)
@@ -228,9 +228,13 @@ class LineupPdfWriterImpl(
             val lines = listOf(label) +
                 wrapText(player.playerName, DIAMOND_LABEL_WIDTH, labelPaint::measureText)
             val halfWidth = lines.maxOf { labelPaint.measureText(it) } / 2f
-            val px = (DIAMOND_LEFT + player.x / 100f * DIAMOND_SIZE)
+            // Where the field screen puts the position, not the player's stored x/y: those
+            // were never meant to be read back (imported lineups can carry anything there).
+            val spot = runCatching { position.getPositionPercentage(data.strategy) }
+                .getOrElse { return@forEach }
+            val px = (DIAMOND_LEFT + spot.x / 100f * DIAMOND_SIZE)
                 .coerceIn(MARGIN + halfWidth, PAGE_WIDTH - MARGIN - halfWidth)
-            val py = DIAMOND_TOP + player.y / 100f * DIAMOND_SIZE
+            val py = DIAMOND_TOP + spot.y / 100f * DIAMOND_SIZE
             lines.forEachIndexed { index, line ->
                 canvas.drawText(line, px, py + index * DIAMOND_LINE_HEIGHT, labelPaint)
             }

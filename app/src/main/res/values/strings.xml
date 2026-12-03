@@ -377,8 +377,9 @@
     <string name="defense_substitute_slots_unlimited">Unlimited extra hitters</string>
     <string name="defense_turn_off_dh_title_baseball">Turn off DH?</string>
     <string name="defense_turn_off_dh_title_softball">Turn off DP/Flex?</string>
-    <string name="defense_turn_off_dh_message">%1$s and %2$s will both be removed from this lineup
-        entirely — not just unlinked. You\'ll need to re-add them to bat or field again.</string>
+    <string name="defense_turn_off_dh_message">%1$s and %2$s both go to the bench. %1$s keeps
+        batting only if an extra-hitter slot is free, and the field position %2$s held is left
+        empty.</string>
     <string name="defense_turn_off_dh_confirm">Turn off</string>
     <string name="defense_keep_dh_on">Keep DH on</string>
     <string name="defense_keep_dp_flex_on">Keep DP/Flex on</string>
@@ -439,4 +440,12 @@
         saved until you save the lineup.</string>
     <string name="action_remove">Remove</string>
     <string name="lineup_creation_roster_select_all">Select all</string>
+    <string name="team_type_change_title">Change the team type?</string>
+    <string name="team_type_change_confirm">Change</string>
+    <string name="roster_message_no_phone">No player has a phone number yet</string>
+    <string name="roster_message_no_email">No player has an email yet</string>
+    <string name="team_type_change_message">This team already has lineups, built for its current
+        type: their positions and batting order may not fit the new one. Check them after the
+        change.</string>
+    <string name="lineup_pdf_no_date">N/A</string>
 </resources>

@@ -125,6 +125,7 @@ fun LineupRoute(
                         Toast.LENGTH_LONG
                     ).show()
                     LineupEvent.DpFlexIncomplete -> analytics.missingDpFlex()
+                    LineupEvent.NothingToDiscard -> goBack()
                 }
             }
     }

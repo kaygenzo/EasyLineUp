@@ -312,9 +312,9 @@
     <string name="defense_substitute_slots_unlimited">Bateadores extra ilimitados</string>
     <string name="defense_turn_off_dh_title_baseball">¿Desactivar el DH?</string>
     <string name="defense_turn_off_dh_title_softball">¿Desactivar DP/Flex?</string>
-    <string name="defense_turn_off_dh_message">%1$s y %2$s se quitarán por completo de esta
-        alineación, no solo se desvincularán. Tendrás que volver a añadirlos para que bateen o
-        defiendan.</string>
+    <string name="defense_turn_off_dh_message">%1$s y %2$s pasan al banquillo. %1$s sigue bateando
+        solo si hay un puesto de bateador extra libre, y la posición de %2$s en el campo queda
+        vacía.</string>
     <string name="defense_turn_off_dh_confirm">Desactivar</string>
     <string name="defense_keep_dh_on">Mantener el DH</string>
     <string name="defense_keep_dp_flex_on">Mantener DP/Flex</string>
@@ -356,4 +356,12 @@
         guarda nada hasta que guardes la alineación.</string>
     <string name="action_remove">Quitar</string>
     <string name="lineup_creation_roster_select_all">Seleccionar todo</string>
+    <string name="team_type_change_title">¿Cambiar el tipo de equipo?</string>
+    <string name="team_type_change_confirm">Cambiar</string>
+    <string name="roster_message_no_phone">Ningún jugador tiene número de teléfono todavía</string>
+    <string name="roster_message_no_email">Ningún jugador tiene correo electrónico todavía</string>
+    <string name="team_type_change_message">Este equipo ya tiene alineaciones creadas para su tipo
+        actual: sus posiciones y orden de bateo pueden no encajar con el nuevo. Revísalas después
+        del cambio.</string>
+    <string name="lineup_pdf_no_date">N/D</string>
 </resources>

@@ -308,8 +308,9 @@
         hitter</string>
     <string name="defense_turn_off_dh_title_baseball">I-off ang DH?</string>
     <string name="defense_turn_off_dh_title_softball">I-off ang DP/Flex?</string>
-    <string name="defense_turn_off_dh_message">Tuluyang aalisin sina %1$s at %2$s sa lineup na ito —
-        hindi lang ihihiwalay. Kailangan mo silang idagdag ulit para pumalo o dumepensa.</string>
+    <string name="defense_turn_off_dh_message">Pupunta sa bench sina %1$s at %2$s. Patuloy na papalo
+        si %1$s kung may bakanteng puwesto lang para sa extra hitter, at maiiwang bakante ang
+        posisyon ni %2$s sa field.</string>
     <string name="defense_turn_off_dh_confirm">I-off</string>
     <string name="defense_keep_dh_on">Panatilihin ang DH</string>
     <string name="defense_keep_dp_flex_on">Panatilihin ang DP/Flex</string>
@@ -350,4 +351,12 @@
         mase-save hangga\'t hindi mo sine-save ang lineup.</string>
     <string name="action_remove">Alisin</string>
     <string name="lineup_creation_roster_select_all">Piliin lahat</string>
+    <string name="team_type_change_title">Palitan ang uri ng team?</string>
+    <string name="team_type_change_confirm">Palitan</string>
+    <string name="roster_message_no_phone">Wala pang player na may numero ng telepono</string>
+    <string name="roster_message_no_email">Wala pang player na may email</string>
+    <string name="team_type_change_message">May mga lineup na ang team na ito para sa kasalukuyang
+        uri nito: maaaring hindi tumugma sa bago ang mga posisyon at batting order. Suriin ang mga
+        ito pagkatapos ng pagbabago.</string>
+    <string name="lineup_pdf_no_date">N/A</string>
 </resources>

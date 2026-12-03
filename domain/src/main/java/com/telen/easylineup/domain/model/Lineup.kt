@@ -119,3 +119,6 @@ fun Lineup.toLineupExport(
         playerNumberOverlays
     )
 }
+
+/** A lineup created without a game date keeps 0 there: it has no date to show. */
+fun Lineup.hasEventDate(): Boolean = eventTimeInMillis > 0

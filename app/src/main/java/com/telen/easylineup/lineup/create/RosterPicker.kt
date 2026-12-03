@@ -47,7 +47,9 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.telen.easylineup.R
@@ -296,19 +298,23 @@ private fun RosterPickerRow(
                 // Keyed on the player only: every keystroke reports a new override, and keying
                 // on it too would rebuild this state mid-typing ("1" reformatted to "01", cursor
                 // moved), which made the field nearly impossible to type into.
-                var text by remember(player.id) { mutableStateOf("%02d".format(shownNumber)) }
+                // The cursor stays at the end: a tap anywhere in two or three digits lands after
+                // them, so typing replaces the number from where it reads instead of mid-number.
+                var text by remember(player.id) {
+                    mutableStateOf(atEnd("%02d".format(shownNumber)))
+                }
                 // Still follow a number changed from outside the field (e.g. the roster being
                 // reset), but never fight what the user is typing.
                 LaunchedEffect(shownNumber) {
-                    if (text.toIntOrNull() != shownNumber) {
-                        text = "%02d".format(shownNumber)
+                    if (text.text.toIntOrNull() != shownNumber) {
+                        text = atEnd("%02d".format(shownNumber))
                     }
                 }
                 BasicTextField(
                     value = text,
                     onValueChange = { newValue ->
-                        val digitsOnly = shirtNumberDigits(newValue)
-                        text = digitsOnly
+                        val digitsOnly = shirtNumberDigits(newValue.text)
+                        text = atEnd(digitsOnly)
                         digitsOnly.toIntOrNull()?.let(onNumberChange)
                     },
                     modifier = Modifier.width(36.dp),
@@ -342,6 +348,9 @@ private fun RosterPickerRow(
         }
     }
 }
+
+/** [text] with the cursor after its last character. */
+private fun atEnd(text: String) = TextFieldValue(text, TextRange(text.length))
 
 @DugoutPreviews
 @Composable

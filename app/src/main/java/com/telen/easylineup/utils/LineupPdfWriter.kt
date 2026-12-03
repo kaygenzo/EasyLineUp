@@ -24,7 +24,7 @@ import com.telen.easylineup.domain.model.TeamType
  */
 data class LineupExportData(
     val lineupName: String,
-    val eventTimeInMillis: Long,
+    val eventTimeInMillis: Long?,
     val teamType: TeamType,
     val strategy: TeamStrategy,
     val battingOrder: List<BatterState>,

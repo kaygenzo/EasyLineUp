@@ -299,8 +299,8 @@
     <string name="defense_substitute_slots_unlimited">Ubegrænset antal ekstra slagmænd</string>
     <string name="defense_turn_off_dh_title_baseball">Slå DH fra?</string>
     <string name="defense_turn_off_dh_title_softball">Slå DP/Flex fra?</string>
-    <string name="defense_turn_off_dh_message">%1$s og %2$s fjernes helt fra opstillingen — ikke kun
-        frakoblet. Du skal tilføje dem igen, før de kan slå eller forsvare.</string>
+    <string name="defense_turn_off_dh_message">%1$s og %2$s går begge på bænken. %1$s slår kun
+        videre, hvis der er en ledig plads til en ekstra batter, og positionen %2$s havde, står tom.</string>
     <string name="defense_turn_off_dh_confirm">Slå fra</string>
     <string name="defense_keep_dh_on">Behold DH</string>
     <string name="defense_keep_dp_flex_on">Behold DP/Flex</string>
@@ -341,4 +341,12 @@
         gemmes, før du gemmer holdopstillingen.</string>
     <string name="action_remove">Fjern</string>
     <string name="lineup_creation_roster_select_all">Vælg alle</string>
+    <string name="team_type_change_title">Skift holdtype?</string>
+    <string name="team_type_change_confirm">Skift</string>
+    <string name="roster_message_no_phone">Ingen spillere har et telefonnummer endnu</string>
+    <string name="roster_message_no_email">Ingen spillere har en e-mail endnu</string>
+    <string name="team_type_change_message">Dette hold har allerede opstillinger lavet til dets
+        nuværende type: deres positioner og slagrækkefølge passer måske ikke til den nye. Tjek dem
+        efter ændringen.</string>
+    <string name="lineup_pdf_no_date">I/T</string>
 </resources>

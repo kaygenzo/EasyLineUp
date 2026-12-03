@@ -300,9 +300,9 @@
     <string name="defense_substitute_slots_unlimited">Sınırsız ek vurucu</string>
     <string name="defense_turn_off_dh_title_baseball">DH kapatılsın mı?</string>
     <string name="defense_turn_off_dh_title_softball">DP/Flex kapatılsın mı?</string>
-    <string name="defense_turn_off_dh_message">%1$s ve %2$s bu dizilişten tamamen çıkarılacak —
-        yalnızca bağlantıları kesilmeyecek. Tekrar vurmaları veya savunma yapmaları için yeniden
-        eklemeniz gerekir.</string>
+    <string name="defense_turn_off_dh_message">%1$s ve %2$s yedek kulübesine geçer. %1$s yalnızca
+        boş bir ek vurucu yeri varsa vurmaya devam eder ve %2$s oyuncusunun saha pozisyonu boş
+        kalır.</string>
     <string name="defense_turn_off_dh_confirm">Kapat</string>
     <string name="defense_keep_dh_on">DH açık kalsın</string>
     <string name="defense_keep_dp_flex_on">DP/Flex açık kalsın</string>
@@ -343,4 +343,11 @@
         kaydedene kadar hiçbir şey kaydedilmez.</string>
     <string name="action_remove">Çıkar</string>
     <string name="lineup_creation_roster_select_all">Tümünü seç</string>
+    <string name="team_type_change_title">Takım türü değiştirilsin mi?</string>
+    <string name="team_type_change_confirm">Değiştir</string>
+    <string name="roster_message_no_phone">Henüz hiçbir oyuncunun telefon numarası yok</string>
+    <string name="roster_message_no_email">Henüz hiçbir oyuncunun e-postası yok</string>
+    <string name="team_type_change_message">Bu takımın mevcut türü için oluşturulmuş kadroları var:
+        pozisyonlar ve vuruş sırası yeni türe uymayabilir. Değişiklikten sonra kontrol edin.</string>
+    <string name="lineup_pdf_no_date">Yok</string>
 </resources>

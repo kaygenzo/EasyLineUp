@@ -311,9 +311,9 @@
     <string name="defense_substitute_slots_unlimited">Rebatedores extras ilimitados</string>
     <string name="defense_turn_off_dh_title_baseball">Desativar o DH?</string>
     <string name="defense_turn_off_dh_title_softball">Desativar DP/Flex?</string>
-    <string name="defense_turn_off_dh_message">%1$s e %2$s serão removidos totalmente desta
-        escalação — não só desvinculados. Você terá de adicioná-los de novo para rebater ou
-        defender.</string>
+    <string name="defense_turn_off_dh_message">%1$s e %2$s vão ambos para o banco. %1$s continua
+        rebatendo só se houver uma vaga de rebatedor extra livre, e a posição de %2$s no campo fica
+        vazia.</string>
     <string name="defense_turn_off_dh_confirm">Desativar</string>
     <string name="defense_keep_dh_on">Manter o DH</string>
     <string name="defense_keep_dp_flex_on">Manter DP/Flex</string>
@@ -354,4 +354,11 @@
         você salvar a escalação.</string>
     <string name="action_remove">Remover</string>
     <string name="lineup_creation_roster_select_all">Selecionar todos</string>
+    <string name="team_type_change_title">Alterar o tipo de equipe?</string>
+    <string name="team_type_change_confirm">Alterar</string>
+    <string name="roster_message_no_phone">Nenhum jogador tem número de telefone ainda</string>
+    <string name="roster_message_no_email">Nenhum jogador tem e-mail ainda</string>
+    <string name="team_type_change_message">Esta equipe já tem escalações criadas para o tipo atual:
+        as posições e a ordem de rebatidas podem não servir para o novo. Confira-as após a mudança.</string>
+    <string name="lineup_pdf_no_date">N/D</string>
 </resources>

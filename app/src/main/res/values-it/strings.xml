@@ -314,9 +314,9 @@
     <string name="defense_substitute_slots_unlimited">Battitori extra illimitati</string>
     <string name="defense_turn_off_dh_title_baseball">Disattivare il DH?</string>
     <string name="defense_turn_off_dh_title_softball">Disattivare DP/Flex?</string>
-    <string name="defense_turn_off_dh_message">%1$s e %2$s verranno rimossi del tutto da questa
-        formazione, non solo scollegati. Dovrai aggiungerli di nuovo perché battano o
-        difendano.</string>
+    <string name="defense_turn_off_dh_message">%1$s e %2$s vanno entrambi in panchina. %1$s continua
+        a battere solo se c\'è un posto libero per un battitore extra, e la posizione in campo di
+        %2$s resta vuota.</string>
     <string name="defense_turn_off_dh_confirm">Disattiva</string>
     <string name="defense_keep_dh_on">Mantieni il DH</string>
     <string name="defense_keep_dp_flex_on">Mantieni DP/Flex</string>
@@ -357,4 +357,12 @@
         salvato finché non salvi la formazione.</string>
     <string name="action_remove">Rimuovi</string>
     <string name="lineup_creation_roster_select_all">Seleziona tutti</string>
+    <string name="team_type_change_title">Cambiare il tipo di squadra?</string>
+    <string name="team_type_change_confirm">Cambia</string>
+    <string name="roster_message_no_phone">Nessun giocatore ha ancora un numero di telefono</string>
+    <string name="roster_message_no_email">Nessun giocatore ha ancora un\'e-mail</string>
+    <string name="team_type_change_message">Questa squadra ha già formazioni create per il tipo
+        attuale: posizioni e ordine di battuta potrebbero non adattarsi al nuovo. Controllale dopo
+        la modifica.</string>
+    <string name="lineup_pdf_no_date">N/D</string>
 </resources>

@@ -318,8 +318,8 @@
     <string name="defense_substitute_slots_unlimited">Neribota papildomų mušėjų</string>
     <string name="defense_turn_off_dh_title_baseball">Išjungti DH?</string>
     <string name="defense_turn_off_dh_title_softball">Išjungti DP/Flex?</string>
-    <string name="defense_turn_off_dh_message">%1$s ir %2$s bus visiškai pašalinti iš šios rikiuotės
-        — ne tik atsieti. Kad vėl muštų ar gintųsi, juos reikės pridėti iš naujo.</string>
+    <string name="defense_turn_off_dh_message">%1$s ir %2$s abu eina ant suolo. %1$s toliau muša tik
+        jei yra laisva papildomo mušėjo vieta, o %2$s pozicija aikštėje lieka tuščia.</string>
     <string name="defense_turn_off_dh_confirm">Išjungti</string>
     <string name="defense_keep_dh_on">Palikti DH</string>
     <string name="defense_keep_dp_flex_on">Palikti DP/Flex</string>
@@ -360,4 +360,11 @@
         neišsaugoma, kol neišsaugosite sudėties.</string>
     <string name="action_remove">Pašalinti</string>
     <string name="lineup_creation_roster_select_all">Pažymėti visus</string>
+    <string name="team_type_change_title">Keisti komandos tipą?</string>
+    <string name="team_type_change_confirm">Keisti</string>
+    <string name="roster_message_no_phone">Dar nė vienas žaidėjas neturi telefono numerio</string>
+    <string name="roster_message_no_email">Dar nė vienas žaidėjas neturi el. pašto</string>
+    <string name="team_type_change_message">Ši komanda jau turi sudėčių, sukurtų dabartiniam tipui:
+        jų pozicijos ir mušimo tvarka gali netikti naujam. Patikrinkite jas po pakeitimo.</string>
+    <string name="lineup_pdf_no_date">N/A</string>
 </resources>

@@ -340,9 +340,9 @@
     <string name="defense_substitute_slots_unlimited">Frappeurs supplémentaires illimités</string>
     <string name="defense_turn_off_dh_title_baseball">Désactiver le DH ?</string>
     <string name="defense_turn_off_dh_title_softball">Désactiver le DP/Flex ?</string>
-    <string name="defense_turn_off_dh_message">%1$s et %2$s seront tous les deux retirés de ce
-        lineup entièrement — pas seulement déliés. Vous devrez les rajouter pour frapper ou
-        défendre à nouveau.</string>
+    <string name="defense_turn_off_dh_message">%1$s et %2$s passent tous les deux sur le banc. %1$s
+        continue de frapper seulement si une place de frappeur supplémentaire est libre, et la
+        position de %2$s sur le terrain reste vide.</string>
     <string name="defense_turn_off_dh_confirm">Désactiver</string>
     <string name="defense_keep_dh_on">Garder le DH actif</string>
     <string name="defense_keep_dp_flex_on">Garder le DP/Flex actif</string>
@@ -415,4 +415,12 @@
         enregistré tant que le lineup ne l\'est pas.</string>
     <string name="action_remove">Retirer</string>
     <string name="lineup_creation_roster_select_all">Tout sélectionner</string>
+    <string name="team_type_change_title">Changer le type d\'équipe ?</string>
+    <string name="team_type_change_confirm">Changer</string>
+    <string name="roster_message_no_phone">Aucun joueur n\'a de numéro renseigné</string>
+    <string name="roster_message_no_email">Aucun joueur n\'a d\'e-mail renseigné</string>
+    <string name="team_type_change_message">Cette équipe a déjà des lineups, créées pour son type
+        actuel : leurs positions et leur ordre de frappe peuvent ne pas convenir au nouveau.
+        Vérifiez-les après le changement.</string>
+    <string name="lineup_pdf_no_date">N/A</string>
 </resources>

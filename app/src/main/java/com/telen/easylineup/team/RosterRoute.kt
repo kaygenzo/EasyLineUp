@@ -147,6 +147,9 @@ fun RosterRoute(navController: NavController) {
                         ("smsto:" + numbers.joinToString(";")).toUri()
                     )
                     context.startActivityOrNotify(intent)
+                } else {
+                    Toast.makeText(context, R.string.roster_message_no_phone, Toast.LENGTH_SHORT)
+                        .show()
                 }
             },
             onEmailClick = {
@@ -157,6 +160,9 @@ fun RosterRoute(navController: NavController) {
                         putExtra(Intent.EXTRA_EMAIL, emails.toTypedArray())
                     }
                     context.startActivityOrNotify(intent)
+                } else {
+                    Toast.makeText(context, R.string.roster_message_no_email, Toast.LENGTH_SHORT)
+                        .show()
                 }
             },
             onShareAnotherWayClick = {

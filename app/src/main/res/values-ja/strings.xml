@@ -262,7 +262,7 @@
     <string name="defense_substitute_slots_unlimited">エキストラヒッター無制限</string>
     <string name="defense_turn_off_dh_title_baseball">DHをオフにしますか?</string>
     <string name="defense_turn_off_dh_title_softball">DP/Flexをオフにしますか?</string>
-    <string name="defense_turn_off_dh_message">%1$sと%2$sはひも付けが外れるだけでなく、このオーダーから完全に外れます。再び打つ・守るには追加し直す必要があります。</string>
+    <string name="defense_turn_off_dh_message">%1$sと%2$sは両方ともベンチに下がります。%1$sは追加打者の枠が空いている場合のみ打順に残り、%2$sの守備位置は空きになります。</string>
     <string name="defense_turn_off_dh_confirm">オフにする</string>
     <string name="defense_keep_dh_on">DHを続ける</string>
     <string name="defense_keep_dp_flex_on">DP/Flexを続ける</string>
@@ -296,4 +296,10 @@
     <string name="dialog_remove_substitute_message">この控え選手はオーダーから外れます。オーダーを保存するまで何も保存されません。</string>
     <string name="action_remove">外す</string>
     <string name="lineup_creation_roster_select_all">すべて選択</string>
+    <string name="team_type_change_title">チームの種類を変更しますか？</string>
+    <string name="team_type_change_confirm">変更</string>
+    <string name="roster_message_no_phone">電話番号が登録された選手はまだいません</string>
+    <string name="roster_message_no_email">メールアドレスが登録された選手はまだいません</string>
+    <string name="team_type_change_message">このチームには現在の種類用に作成されたラインナップがあります。ポジションと打順が新しい種類に合わない場合があります。変更後に確認してください。</string>
+    <string name="lineup_pdf_no_date">なし</string>
 </resources>

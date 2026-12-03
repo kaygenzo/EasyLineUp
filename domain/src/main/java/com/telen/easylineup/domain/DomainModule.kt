@@ -50,6 +50,7 @@ import com.telen.easylineup.domain.usecases.SeedDemoData
 import com.telen.easylineup.domain.usecases.IsEmailValid
 import com.telen.easylineup.domain.usecases.IsExtraHittersUnlimited
 import com.telen.easylineup.domain.usecases.IsPlayingTimeUnderused
+import com.telen.easylineup.domain.usecases.IsTeamTypeChangeAffectingLineups
 import com.telen.easylineup.domain.usecases.IsValidPhoneNumber
 import com.telen.easylineup.domain.usecases.ObserveAllTournamentsWithLineups
 import com.telen.easylineup.domain.usecases.ObserveCurrentTeam
@@ -106,6 +107,7 @@ object DomainModule {
         single { ObservePlayers(get()) }
         single { ObservePlayerNumberOverlays(get()) }
         single { SaveTeam(get(), get(), get(), get(), get(), get()) }
+        single { IsTeamTypeChangeAffectingLineups(get(), get()) }
         single { CheckTeam(get()) }
         single { ObserveCurrentTeam(get()) }
         single { AssignPlayerFieldPosition(get(), get()) }

@@ -269,8 +269,8 @@
     <string name="defense_substitute_slots_unlimited">추가 타자 무제한</string>
     <string name="defense_turn_off_dh_title_baseball">DH를 끌까요?</string>
     <string name="defense_turn_off_dh_title_softball">DP/Flex를 끌까요?</string>
-    <string name="defense_turn_off_dh_message">%1$s, %2$s 선수는 연결만 풀리는 것이 아니라 이 라인업에서 완전히 빠집니다. 다시
-        타격하거나 수비하려면 다시 추가해야 합니다.</string>
+    <string name="defense_turn_off_dh_message">%1$s와 %2$s 모두 벤치로 갑니다. %1$s는 추가 타자 자리가 비어 있을 때만 계속
+        타격하고, %2$s의 수비 위치는 비게 됩니다.</string>
     <string name="defense_turn_off_dh_confirm">끄기</string>
     <string name="defense_keep_dh_on">DH 유지</string>
     <string name="defense_keep_dp_flex_on">DP/Flex 유지</string>
@@ -308,4 +308,11 @@
         않습니다.</string>
     <string name="action_remove">제외</string>
     <string name="lineup_creation_roster_select_all">모두 선택</string>
+    <string name="team_type_change_title">팀 유형을 변경할까요?</string>
+    <string name="team_type_change_confirm">변경</string>
+    <string name="roster_message_no_phone">아직 전화번호가 있는 선수가 없습니다</string>
+    <string name="roster_message_no_email">아직 이메일이 있는 선수가 없습니다</string>
+    <string name="team_type_change_message">이 팀에는 현재 유형으로 만든 라인업이 있습니다. 포지션과 타순이 새 유형에 맞지 않을 수 있으니
+        변경 후 확인하세요.</string>
+    <string name="lineup_pdf_no_date">없음</string>
 </resources>

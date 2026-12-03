@@ -21,6 +21,7 @@ import com.telen.easylineup.domain.model.PlayerWithPosition
 import com.telen.easylineup.domain.model.TeamRosterSummary
 import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
+import com.telen.easylineup.domain.model.hasEventDate
 import com.telen.easylineup.domain.ports.DispatcherProvider
 import com.telen.easylineup.domain.usecases.AssignPlayerFieldPosition
 import com.telen.easylineup.domain.usecases.DeleteLineup
@@ -120,6 +121,9 @@ sealed interface LineupEvent {
 
     /** A change of the draft (a drop, an assignment) was refused: the draft is as it was. */
     data object EditFailed : LineupEvent
+
+    /** Leaving the edit with nothing changed: there is nothing to discard, so no sheet asks. */
+    data object NothingToDiscard : LineupEvent
 }
 
 const val LINEUP_DEFENSE_TAB = 0
@@ -488,7 +492,7 @@ class LineupViewModel(
             val state = _uiState.value
             val data = LineupExportData(
                 lineupName = currentLineup?.name.orEmpty(),
-                eventTimeInMillis = currentLineup?.eventTimeInMillis ?: 0L,
+                eventTimeInMillis = currentLineup?.takeIf { it.hasEventDate() }?.eventTimeInMillis,
                 teamType = state.teamType,
                 strategy = state.defenseStrategy,
                 battingOrder = state.batters,
@@ -601,7 +605,12 @@ class LineupViewModel(
         _uiState.update { it.copy(infoMessage = null) }
     }
 
+    /** Asks before dropping changes, and only when there are some. */
     fun onDiscardSheetRequested() {
+        if (!hasUnsavedChanges) {
+            viewModelScope.launch { _events.send(LineupEvent.NothingToDiscard) }
+            return
+        }
         _uiState.update { it.copy(showDiscardSheet = true) }
     }
 

@@ -46,6 +46,7 @@ class TeamCreationActivity : BaseActivity() {
     private var teamType by mutableStateOf(TeamType.BASEBALL)
     private var nameError by mutableStateOf<String?>(null)
     private var showDiscardSheet by mutableStateOf(false)
+    private var showTypeChangeSheet by mutableStateOf(false)
 
     private val pickImage = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) {
         it?.let { uri -> viewModel.onImagePicked(uri.toString()) }
@@ -88,6 +89,7 @@ class TeamCreationActivity : BaseActivity() {
                         R.string.error_image_copy_failed,
                         Toast.LENGTH_LONG
                     ).show()
+                    SetupEvent.TypeChangeAffectsLineups -> showTypeChangeSheet = true
                     SetupEvent.TeamSaveFailed -> Toast.makeText(
                         this@TeamCreationActivity,
                         R.string.error_team_save_failed,
@@ -102,7 +104,9 @@ class TeamCreationActivity : BaseActivity() {
                 // Not an onBackPressed() override: with targetSdk 36, Android 16 dispatches the
                 // system back through OnBackPressedDispatcher and never calls it. While the
                 // sheet is open it handles back itself.
-                BackHandler(enabled = !showDiscardSheet) { showDiscardDialog("back_pressed") }
+                BackHandler(enabled = !showDiscardSheet && !showTypeChangeSheet) {
+                    showDiscardDialog("back_pressed")
+                }
 
                 TeamFormScreen(
                     state = TeamFormState(
@@ -128,6 +132,20 @@ class TeamCreationActivity : BaseActivity() {
                     onTypeSelected = { viewModel.setTeamType(it) },
                     onSaveClick = ::onSaveClicked
                 )
+
+                if (showTypeChangeSheet) {
+                    ConfirmSheet(
+                        title = stringResource(R.string.team_type_change_title),
+                        message = stringResource(R.string.team_type_change_message),
+                        confirmLabel = stringResource(R.string.team_type_change_confirm),
+                        cancelLabel = stringResource(R.string.cancel_button),
+                        onDismiss = { showTypeChangeSheet = false },
+                        onConfirm = {
+                            showTypeChangeSheet = false
+                            viewModel.onTypeChangeConfirmed()
+                        }
+                    )
+                }
 
                 if (showDiscardSheet) {
                     ConfirmSheet(

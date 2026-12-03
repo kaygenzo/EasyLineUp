@@ -305,8 +305,8 @@
     <string name="defense_substitute_slots_unlimited">Neomezeně pálkařů navíc</string>
     <string name="defense_turn_off_dh_title_baseball">Vypnout DH?</string>
     <string name="defense_turn_off_dh_title_softball">Vypnout DP/Flex?</string>
-    <string name="defense_turn_off_dh_message">%1$s a %2$s budou ze sestavy úplně odebráni — nejen
-        odpojeni. Aby znovu pálili nebo bránili, musíte je přidat znovu.</string>
+    <string name="defense_turn_off_dh_message">%1$s i %2$s půjdou na lavičku. %1$s bude dál pálit,
+        jen pokud je volné místo pro dalšího pálkaře, a pozice, kterou hrál %2$s, zůstane prázdná.</string>
     <string name="defense_turn_off_dh_confirm">Vypnout</string>
     <string name="defense_keep_dh_on">Ponechat DH</string>
     <string name="defense_keep_dp_flex_on">Ponechat DP/Flex</string>
@@ -347,4 +347,11 @@
         dokud sestavu neuložíte.</string>
     <string name="action_remove">Odebrat</string>
     <string name="lineup_creation_roster_select_all">Vybrat vše</string>
+    <string name="team_type_change_title">Změnit typ týmu?</string>
+    <string name="team_type_change_confirm">Změnit</string>
+    <string name="roster_message_no_phone">Zatím žádný hráč nemá telefonní číslo</string>
+    <string name="roster_message_no_email">Zatím žádný hráč nemá e-mail</string>
+    <string name="team_type_change_message">Tento tým už má sestavy vytvořené pro jeho současný typ:
+        jejich pozice a pálkařské pořadí nemusí novému typu odpovídat. Po změně je zkontrolujte.</string>
+    <string name="lineup_pdf_no_date">N/A</string>
 </resources>

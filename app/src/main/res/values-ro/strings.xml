@@ -309,9 +309,9 @@
     <string name="defense_substitute_slots_unlimited">Batători suplimentari nelimitați</string>
     <string name="defense_turn_off_dh_title_baseball">Dezactivezi DH-ul?</string>
     <string name="defense_turn_off_dh_title_softball">Dezactivezi DP/Flex?</string>
-    <string name="defense_turn_off_dh_message">%1$s și %2$s vor fi eliminați complet din această
-        formație — nu doar dezlegați. Va trebui să-i adaugi din nou ca să bată sau să
-        apere.</string>
+    <string name="defense_turn_off_dh_message">%1$s și %2$s merg amândoi pe bancă. %1$s continuă la
+        bătaie doar dacă există un loc liber de batter suplimentar, iar poziția lui %2$s pe teren
+        rămâne liberă.</string>
     <string name="defense_turn_off_dh_confirm">Dezactivează</string>
     <string name="defense_keep_dh_on">Păstrează DH-ul</string>
     <string name="defense_keep_dp_flex_on">Păstrează DP/Flex</string>
@@ -352,4 +352,12 @@
         salvează până nu salvezi formația.</string>
     <string name="action_remove">Elimină</string>
     <string name="lineup_creation_roster_select_all">Selectează tot</string>
+    <string name="team_type_change_title">Schimbi tipul echipei?</string>
+    <string name="team_type_change_confirm">Schimbă</string>
+    <string name="roster_message_no_phone">Niciun jucător nu are încă un număr de telefon</string>
+    <string name="roster_message_no_email">Niciun jucător nu are încă un e-mail</string>
+    <string name="team_type_change_message">Această echipă are deja formații create pentru tipul
+        actual: pozițiile și ordinea la bătaie s-ar putea să nu se potrivească noului tip.
+        Verifică-le după schimbare.</string>
+    <string name="lineup_pdf_no_date">N/A</string>
 </resources>

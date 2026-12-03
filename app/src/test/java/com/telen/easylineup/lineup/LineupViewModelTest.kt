@@ -611,12 +611,30 @@ internal class LineupViewModelTest {
     }
 
     @Test
-    fun shouldToggleDiscardSheet() {
+    fun shouldToggleDiscardSheetOnceTheDraftChanged() = runTest {
+        runBlocking {
+            Mockito.`when`(updatePlayersWithBattersUseCase(any(), any()))
+                .thenAnswer(returnsPlayersArgument(0))
+        }
+        viewModel.onBattersChanged(emptyList())
+        advanceUntilIdle()
+
         viewModel.onDiscardSheetRequested()
         assertTrue(viewModel.uiState.value.showDiscardSheet)
 
         viewModel.onDiscardSheetDismiss()
         assertFalse(viewModel.uiState.value.showDiscardSheet)
+    }
+
+    @Test
+    fun shouldLeaveWithoutAskingWhenNothingChanged() = runTest {
+        val events = collectEvents(viewModel.events)
+
+        viewModel.onDiscardSheetRequested()
+        advanceUntilIdle()
+
+        assertFalse(viewModel.uiState.value.showDiscardSheet)
+        assertEquals(listOf<LineupEvent>(LineupEvent.NothingToDiscard), events)
     }
 
     @Test
@@ -1006,7 +1024,7 @@ internal class LineupViewModelTest {
 
         Mockito.verify(lineupPdfWriter).write(captor.capture())
         assertEquals("", captor.firstValue.lineupName)
-        assertEquals(0L, captor.firstValue.eventTimeInMillis)
+        assertNull(captor.firstValue.eventTimeInMillis)
     }
 
     @Test
