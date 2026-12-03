@@ -7,6 +7,7 @@ package com.telen.easylineup.domain.usecases
 import com.telen.easylineup.domain.model.MODE_ENABLED
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerWithPosition
+import com.telen.easylineup.domain.model.batIfExtraHitterSlotFree
 import com.telen.easylineup.domain.model.closeBattingSlot
 import com.telen.easylineup.domain.model.isBattingSubstitute
 import com.telen.easylineup.domain.model.isDpDh
@@ -39,12 +40,16 @@ class DeletePlayerFieldPosition(private val dispatcherProvider: DispatcherProvid
             val playerIsSubstitute = player.isSubstitute()
             val playerOrder = player.order
             if (lineupMode == MODE_ENABLED && player.isDpDhOrFlex()) {
-                // the DP bats in the flex's place: both leave, and so does the DP's slot
-                val dpOrder = draft.firstOrNull { it.isDpDh() }?.order ?: 0
+                // the DP bats in the flex's place: both leave, and so does the DP's slot. The
+                // former DP then follows the substitutes' rule; the flex stays on the bench only,
+                // so that no pitcher is left on the field without their DP
+                val dpIndex = draft.indexOfFirst { it.isDpDh() }
+                val dpOrder = draft.getOrNull(dpIndex)?.order ?: 0
                 draft.indices
                     .filter { draft[it].isDpDhOrFlex() }
                     .forEach { draft.update(it) { p -> p.reset() } }
                 draft.closeBattingSlot(dpOrder)
+                draft.batIfExtraHitterSlotFree(dpIndex, null, extraHitterSize)
             } else if (playerIsSubstitute) {
                 // already on the bench - "deleting" them removes them from the lineup
                 // entirely, rather than resetting them back to the same substitute state

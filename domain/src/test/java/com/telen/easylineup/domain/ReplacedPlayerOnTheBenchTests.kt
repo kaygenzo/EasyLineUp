@@ -6,6 +6,7 @@ package com.telen.easylineup.domain
 
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.Lineup
+import com.telen.easylineup.domain.model.MODE_DISABLED
 import com.telen.easylineup.domain.model.MODE_ENABLED
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
@@ -18,8 +19,10 @@ import com.telen.easylineup.domain.model.isSubstitute
 import com.telen.easylineup.domain.model.toPlayer
 import com.telen.easylineup.domain.ports.repository.TeamRepository
 import com.telen.easylineup.domain.usecases.AssignPlayerFieldPosition
+import com.telen.easylineup.domain.usecases.DeletePlayerFieldPosition
 import com.telen.easylineup.domain.usecases.GetTeam
 import com.telen.easylineup.domain.usecases.SaveDpAndFlex
+import com.telen.easylineup.domain.usecases.UpdatePlayersWithLineupMode
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -105,5 +108,45 @@ internal class ReplacedPlayerOnTheBenchTests : BaseUseCaseTests() {
 
         assertEquals(FieldPosition.DP_DH.id, updated.first { it.playerId == 20L }.position)
         assertEquals(10, updated.first { it.playerId == 42L }.order)
+    }
+
+    private fun dpLineup(extraHitters: Int) =
+        generateFullLineup(lineup(extraHitters), strategy, withDpDh = true)
+
+    @Test
+    fun theDpRemovedBatsWhileAnExtraHitterSlotIsFree() = runTest {
+        // The DP (42) bats 1st for the flex pitcher: removed, both go to the bench, the batters
+        // move up, and the former DP bats 9th in the free extra-hitter slot. The flex doesn't.
+        val players = dpLineup(extraHitters = 1)
+
+        val updated = DeletePlayerFieldPosition(testDispatcherProvider())(players,
+            players.first { it.playerId == 42L }.toPlayer(), MODE_ENABLED, 1).getOrThrow()
+
+        val flex = players.first { it.isFlex() }.playerId
+        assertEquals(9, updated.first { it.playerId == 42L }.order)
+        assertEquals(0, updated.first { it.playerId == flex }.order)
+        assertEquals((1..9).toList(), updated.filter { it.order > 0 }.map { it.order }.sorted())
+    }
+
+    @Test
+    fun theDpRemovedSitsOnTheBenchOnlyWithoutAnExtraHitterSlot() = runTest {
+        val players = dpLineup(extraHitters = 0)
+
+        val updated = DeletePlayerFieldPosition(testDispatcherProvider())(players,
+            players.first { it.playerId == 42L }.toPlayer(), MODE_ENABLED, 0).getOrThrow()
+
+        assertEquals(0, updated.first { it.playerId == 42L }.order)
+    }
+
+    @Test
+    fun theDpTurnedOffBatsWhileAnExtraHitterSlotIsFree() = runTest {
+        val players = dpLineup(extraHitters = 1)
+
+        val updated = UpdatePlayersWithLineupMode(testDispatcherProvider())(players,
+            lineup(1).copy(mode = MODE_DISABLED), TeamType.SOFTBALL.id).getOrThrow()
+
+        val flex = players.first { it.isFlex() }.playerId
+        assertEquals(9, updated.first { it.playerId == 42L }.order)
+        assertEquals(0, updated.first { it.playerId == flex }.order)
     }
 }

@@ -11,6 +11,7 @@ import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
 import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
+import com.telen.easylineup.domain.model.batIfExtraHitterSlotFree
 import com.telen.easylineup.domain.model.closeBattingSlot
 import com.telen.easylineup.domain.model.getDesignatedPlayerOrder
 import com.telen.easylineup.domain.model.isDpDh
@@ -56,12 +57,20 @@ class UpdatePlayersWithLineupMode(private val dispatcherProvider: DispatcherProv
                 }
 
                 MODE_DISABLED -> {
-                    // both go to the bench, and the batters after the DP move up into its slot
-                    val dpOrder = draft.firstOrNull { it.isDpDh() }?.order ?: 0
+                    // both go to the bench, and the batters after the DP move up into its slot;
+                    // the former DP then follows the substitutes' rule, the flex stays on the
+                    // bench only
+                    val dpIndex = draft.indexOfFirst { it.isDpDh() }
+                    val dpOrder = draft.getOrNull(dpIndex)?.order ?: 0
                     draft.indices
                         .filter { draft[it].isDpDhOrFlex() }
                         .forEach { draft.update(it) { player -> player.reset() } }
                     draft.closeBattingSlot(dpOrder)
+                    draft.batIfExtraHitterSlotFree(
+                        dpIndex,
+                        TeamStrategy.getStrategyById(lineup.strategy).batterSize,
+                        lineup.extraHitters
+                    )
                 }
             }
             draft

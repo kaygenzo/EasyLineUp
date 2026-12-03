@@ -13,6 +13,7 @@ import com.telen.easylineup.domain.model.PlayerWithPosition
 import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.isBattingSubstitute
+import com.telen.easylineup.domain.model.isDpDh
 import com.telen.easylineup.domain.model.isDpDhOrFlex
 import com.telen.easylineup.domain.model.isPitcher
 import com.telen.easylineup.domain.model.isSubstitute
@@ -122,6 +123,7 @@ internal abstract class DeletePlayerFieldPositionTests(
         val target = players.firstOrNull { it.playerId == player.id }
         val wasSubstitute = target?.isSubstitute() ?: false
         val wasDpOrFlex = target?.isDpDhOrFlex() ?: false
+        val wasDp = target?.isDpDh() ?: false
         val previousOrder = target?.order ?: 0
         val battingSubstitutes = players.count { it.isBattingSubstitute() }
         val original = players.toList()
@@ -147,7 +149,13 @@ internal abstract class DeletePlayerFieldPositionTests(
                         battingSubstitutes < extraHitterSize -> previousOrder
                     else -> 0
                 }
-                Assert.assertEquals("The player batting order", expectedOrder, it.order)
+                // the former DP follows the substitutes' rule: they bat, at the end of the
+                // order, while an extra-hitter slot is free
+                if (wasDp && battingSubstitutes < extraHitterSize) {
+                    Assert.assertTrue("The former DP bats", it.order > 0)
+                } else {
+                    Assert.assertEquals("The player batting order", expectedOrder, it.order)
+                }
                 Assert.assertEquals(
                     "The player position is reset",
                     // a substitute being deleted is fully unassigned (-1), a field player
@@ -162,6 +170,12 @@ internal abstract class DeletePlayerFieldPositionTests(
     private fun assertPlayerDeleted(player: PlayerWithPosition) {
         Assert.assertEquals(FieldPosition.SUBSTITUTE.id, player.position)
         Assert.assertEquals(0, player.order)
+    }
+
+    /** The former DP: on the bench, batting only while an extra-hitter slot is free. */
+    private fun assertFormerDp(player: PlayerWithPosition) {
+        Assert.assertEquals(FieldPosition.SUBSTITUTE.id, player.position)
+        Assert.assertEquals(extraHitterSize > 0, player.order > 0)
     }
 
     private fun assertPlayerNotDeleted(player: PlayerWithPosition) {
@@ -194,7 +208,7 @@ internal abstract class DeletePlayerFieldPositionTests(
         setupDpAndFlex()
         startUseCase(players, player)
         assertPlayerDeleted(players.first { it.playerId == player.id })
-        assertPlayerDeleted(substitute)
+        assertFormerDp(substitute)
     }
 
     @Test
@@ -202,7 +216,7 @@ internal abstract class DeletePlayerFieldPositionTests(
         setupDpAndFlex()
         startUseCase(players, substitute.toPlayer())
         assertPlayerDeleted(players.first { it.playerId == player.id })
-        assertPlayerDeleted(substitute)
+        assertFormerDp(substitute)
     }
 
     @Test
