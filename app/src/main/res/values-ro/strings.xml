@@ -138,7 +138,7 @@
     <string name="share_lineup_subject">Iată formația pentru: %s</string>
     <string name="lineup_pdf_title">Formație</string>
     <string name="lineup_pdf_date_label">Data: %s</string>
-    <string name="lineup_pdf_opponent_label">Adversar: %s</string>
+    <string name="lineup_pdf_name_label">Numele formației: %s</string>
     <string name="lineup_pdf_batting_order_title">Ordinea la bătaie</string>
     <string name="lineup_pdf_defense_title">Apărare</string>
     <string name="lineup_pdf_substitutes_title">Rezerve</string>

@@ -60,7 +60,7 @@ import com.telen.easylineup.compose.rowSubtitle
 import com.telen.easylineup.compose.rowTitle
 import com.telen.easylineup.domain.model.BatterState
 import com.telen.easylineup.domain.model.FieldPosition
-import com.telen.easylineup.domain.model.isSubstitute
+import com.telen.easylineup.domain.model.isExtraHitter
 import com.telen.easylineup.domain.usecases.SwapBattersOrder
 
 /**
@@ -211,8 +211,11 @@ fun AttackScreen(
 
 @Composable
 private fun PositionLegendDialog(editable: Boolean, onDismiss: () -> Unit) {
-    val body = stringResource(R.string.attack_legend_body) +
-        if (editable) stringResource(R.string.attack_legend_body_editable_suffix) else ""
+    // The resource compiler trims the suffix's leading space, so the two are joined with one.
+    val body = listOfNotNull(
+        stringResource(R.string.attack_legend_body),
+        stringResource(R.string.attack_legend_body_editable_suffix).takeIf { editable }
+    ).joinToString(" ")
     AlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = {
@@ -242,7 +245,7 @@ private fun BatterRow(
     onDrag: (Float) -> Unit,
     onDragEnd: () -> Unit
 ) {
-    val isExtraHitter = batter.playerPosition.isSubstitute() && batter.canShowOrder
+    val isExtraHitter = batter.isExtraHitter()
     val positionNumber = batter.playerPosition.position.takeIf { batter.canShowPosition }
     val positionDesc = if (batter.canShowPosition || batter.canShowDescription) {
         batter.playerPositionDesc.takeIf { it.isNotBlank() }

@@ -8,7 +8,10 @@ import com.telen.easylineup.domain.model.BatterState
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.battingOnly
+import com.telen.easylineup.domain.model.isExtraHitter
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 internal class BatterStateTests {
@@ -51,5 +54,13 @@ internal class BatterStateTests {
         )
 
         assertEquals(listOf(2, 3), batters.battingOnly().map { it.playerOrder })
+    }
+
+    @Test
+    fun onlyASubstituteWhoBatsIsAnExtraHitter() {
+        assertTrue(batter(1L, 10, FieldPosition.SUBSTITUTE, canShowOrder = true).isExtraHitter())
+        assertFalse(batter(2L, 0, FieldPosition.SUBSTITUTE, canShowOrder = false).isExtraHitter())
+        assertFalse(batter(3L, 1, FieldPosition.DP_DH, canShowOrder = true).isExtraHitter())
+        assertFalse(batter(4L, 2, FieldPosition.CATCHER, canShowOrder = true).isExtraHitter())
     }
 }

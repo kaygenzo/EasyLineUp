@@ -12,6 +12,8 @@ import android.graphics.Path
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
 import android.net.Uri
+import android.text.TextPaint
+import android.text.TextUtils
 import androidx.core.content.FileProvider
 import com.telen.easylineup.R
 import com.telen.easylineup.domain.model.BatterState
@@ -19,6 +21,7 @@ import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
 import com.telen.easylineup.domain.model.battingOnly
 import com.telen.easylineup.domain.model.getPositionPercentage
+import com.telen.easylineup.domain.model.isExtraHitter
 import com.telen.easylineup.domain.model.isSubstitute
 import com.telen.easylineup.domain.ports.StringResourcesProvider
 import com.telen.easylineup.domain.usecases.SortSubstitutesForDisplay
@@ -129,10 +132,18 @@ class LineupPdfWriterImpl(
         val date = data.eventTimeInMillis?.let { dateFormatter().format(Date(it)) }
             ?: context.getString(R.string.lineup_pdf_no_date)
         val dateLabel = context.getString(R.string.lineup_pdf_date_label, date)
-        val opponentLabel = context.getString(R.string.lineup_pdf_opponent_label, data.lineupName)
+        val nameLabel = context.getString(R.string.lineup_pdf_name_label, data.lineupName)
         val paint = headerPaint()
         canvas.drawText(dateLabel, MARGIN, HEADER_Y, paint)
-        canvas.drawText(opponentLabel, OPPONENT_X, HEADER_Y, paint)
+        // Longer than the old "Opponent" label in some languages, and the name is free text:
+        // cut short rather than run off the page.
+        val nameWidth = PAGE_WIDTH - MARGIN - NAME_X
+        canvas.drawText(
+            TextUtils.ellipsize(nameLabel, paint, nameWidth, TextUtils.TruncateAt.END).toString(),
+            NAME_X,
+            HEADER_Y,
+            paint
+        )
     }
 
     /**
@@ -158,9 +169,12 @@ class LineupPdfWriterImpl(
         val orderPaint = bodyPaint(bold = true)
         val namePaint = bodyPaint(bold = false)
         // A long name wraps within the column instead of running under the defense diagram.
+        // A batting substitute is also in the substitutes' section: the mark says why they bat.
+        val extraHitter = context.getString(R.string.attack_extra_hitter_suffix)
         val rows = batters.map { batter ->
+            val name = "${batter.playerName} (#${batter.playerNumber})"
             batter to wrapText(
-                "${batter.playerName} (#${batter.playerNumber})",
+                if (batter.isExtraHitter()) "$name ($extraHitter)" else name,
                 BATTING_COLUMN_WIDTH - BATTING_NAME_INDENT,
                 namePaint::measureText
             )
@@ -319,7 +333,7 @@ class LineupPdfWriterImpl(
         isAntiAlias = true
     }
 
-    private fun headerPaint() = Paint().apply {
+    private fun headerPaint() = TextPaint().apply {
         color = INK_COLOR
         textSize = HEADER_TEXT_SIZE
         isAntiAlias = true
@@ -381,7 +395,7 @@ class LineupPdfWriterImpl(
         const val TITLE_TEXT_SIZE = 32f
         const val HEADER_Y = 95f
         const val HEADER_TEXT_SIZE = 13f
-        const val OPPONENT_X = 320f
+        const val NAME_X = 320f
         const val HEADER_RULE_Y = 110f
 
         const val COLUMNS_TITLE_Y = 140f

@@ -14,6 +14,7 @@ import com.telen.easylineup.domain.model.batIfExtraHitterSlotFree
 import com.telen.easylineup.domain.model.closeBattingSlot
 import com.telen.easylineup.domain.model.getDesignatedPlayerOrder
 import com.telen.easylineup.domain.model.getNextAvailableOrder
+import com.telen.easylineup.domain.model.isBatter
 import com.telen.easylineup.domain.model.isBattingSubstitute
 import com.telen.easylineup.domain.model.isDpDh
 import com.telen.easylineup.domain.model.isFlex
@@ -42,6 +43,10 @@ class SaveDpAndFlex(private val dispatcherProvider: DispatcherProvider) {
 
             // assign the new player as flex
             val newFlex = draft.indexOfFirst { it.playerId == theFlex.id }
+            // the slot the flex leaves in the batting order, which the DP takes
+            val flexFreedOrder = draft.getOrNull(newFlex)
+                ?.takeIf { it.isBatter() && !it.isFlex() }
+                ?.order
             if (newFlex >= 0) {
                 draft.update(newFlex) {
                     it.copy(
@@ -69,7 +74,16 @@ class SaveDpAndFlex(private val dispatcherProvider: DispatcherProvider) {
                 val wasBattingSubstitute = draft[newDp].isBattingSubstitute()
                 val previousOrder = draft[newDp].order
                 draft.update(newDp) { it.copy(position = FieldPosition.DP_DH.id) }
-                val order = draft.getNextAvailableOrder(listOf(previousOrder))
+                // The DP bats in the flex's place, wherever the DP batted before (a batting
+                // substitute's own slot then closes, so the order stays continuous). Without
+                // such a slot still free - the flex didn't bat, or the former flex took it back -
+                // the DP takes the first free one.
+                val order = flexFreedOrder?.takeIf { freed ->
+                    draft.indices.none { index ->
+                        index != newDp && draft[index].isBatter() && !draft[index].isFlex() &&
+                            draft[index].order == freed
+                    }
+                } ?: draft.getNextAvailableOrder(listOf(previousOrder))
                 draft.update(newDp) { it.copy(order = order) }
                 if (wasBattingSubstitute && order != previousOrder) {
                     draft.closeBattingSlot(previousOrder)

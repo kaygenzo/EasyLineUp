@@ -141,7 +141,7 @@
     <string name="share_lineup_subject">Tady je sestava: %s</string>
     <string name="lineup_pdf_title">Sestava</string>
     <string name="lineup_pdf_date_label">Datum: %s</string>
-    <string name="lineup_pdf_opponent_label">Soupeř: %s</string>
+    <string name="lineup_pdf_name_label">Název sestavy: %s</string>
     <string name="lineup_pdf_batting_order_title">Pořadí na pálce</string>
     <string name="lineup_pdf_defense_title">Obrana</string>
     <string name="lineup_pdf_substitutes_title">Náhradníci</string>

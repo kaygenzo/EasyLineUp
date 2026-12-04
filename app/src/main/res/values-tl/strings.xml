@@ -139,7 +139,7 @@
     <string name="share_lineup_subject">Narito ang lineup ng: %s</string>
     <string name="lineup_pdf_title">Lineup</string>
     <string name="lineup_pdf_date_label">Petsa: %s</string>
-    <string name="lineup_pdf_opponent_label">Kalaban: %s</string>
+    <string name="lineup_pdf_name_label">Pangalan ng lineup: %s</string>
     <string name="lineup_pdf_batting_order_title">Batting order</string>
     <string name="lineup_pdf_defense_title">Depensa</string>
     <string name="lineup_pdf_substitutes_title">Mga reserba</string>

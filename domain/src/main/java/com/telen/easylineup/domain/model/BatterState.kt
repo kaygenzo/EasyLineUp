@@ -42,3 +42,9 @@ data class BatterState(
  */
 fun List<BatterState>.battingOnly(): List<BatterState> =
     filter { it.canShowOrder }.sortedBy { it.playerOrder }
+
+/**
+ * A substitute who bats: they hold one of the extra-hitter slots, on top of the players in the
+ * field. A substitute on the bench only has no batting order, so isn't one.
+ */
+fun BatterState.isExtraHitter(): Boolean = playerPosition.isSubstitute() && canShowOrder

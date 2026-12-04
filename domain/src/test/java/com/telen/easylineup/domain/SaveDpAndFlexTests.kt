@@ -212,6 +212,29 @@ internal class SaveDpAndFlexTests : BaseUseCaseTests() {
         Assert.assertEquals(12, updated.first { it.playerId == 21L }.order)
     }
 
+    @Test
+    fun aBattingSubstituteMadeTheDpTakesTheFlexSlotEvenAfterTheirOwn() = runTest {
+        // The substitute batting 11th becomes the DP and the catcher, batting 13th, the flex:
+        // the DP takes the catcher's place, the 11th closes, so the DP ends up 12th and the
+        // substitute batting 12th moves up to the 11th.
+        val unlimited = Lineup(strategy = strategy.id, extraHitters = UNLIMITED)
+        val noFlag = PlayerFieldPosition.FLAG_NONE
+        val draft = listOf(
+            generate(1L, FieldPosition.PITCHER, noFlag, 1),
+            generate(2L, FieldPosition.CATCHER, noFlag, 13),
+            generate(20L, FieldPosition.SUBSTITUTE, noFlag, 11),
+            generate(21L, FieldPosition.SUBSTITUTE, noFlag, 12),
+            generate(22L, FieldPosition.SUBSTITUTE, noFlag, 14)
+        )
+
+        val updated = useCase(unlimited, draft[2].toPlayer(), draft[1].toPlayer(), draft)
+            .getOrThrow()
+
+        Assert.assertEquals(11, updated.first { it.playerId == 21L }.order)
+        Assert.assertEquals(12, updated.first { it.isDpDh() }.order)
+        Assert.assertEquals(13, updated.first { it.playerId == 22L }.order)
+    }
+
     private companion object {
         const val UNLIMITED = 255
     }

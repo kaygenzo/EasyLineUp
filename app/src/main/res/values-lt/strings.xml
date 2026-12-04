@@ -144,7 +144,7 @@
     <string name="share_lineup_subject">Štai rikiuotė: %s</string>
     <string name="lineup_pdf_title">Rikiuotė</string>
     <string name="lineup_pdf_date_label">Data: %s</string>
-    <string name="lineup_pdf_opponent_label">Varžovas: %s</string>
+    <string name="lineup_pdf_name_label">Rikiuotės pavadinimas: %s</string>
     <string name="lineup_pdf_batting_order_title">Mušimo eilė</string>
     <string name="lineup_pdf_defense_title">Gynyba</string>
     <string name="lineup_pdf_substitutes_title">Atsarginiai</string>

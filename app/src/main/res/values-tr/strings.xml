@@ -135,7 +135,7 @@
     <string name="share_lineup_subject">İşte diziliş: %s</string>
     <string name="lineup_pdf_title">Diziliş</string>
     <string name="lineup_pdf_date_label">Tarih: %s</string>
-    <string name="lineup_pdf_opponent_label">Rakip: %s</string>
+    <string name="lineup_pdf_name_label">Diziliş adı: %s</string>
     <string name="lineup_pdf_batting_order_title">Vuruş sırası</string>
     <string name="lineup_pdf_defense_title">Savunma</string>
     <string name="lineup_pdf_substitutes_title">Yedekler</string>

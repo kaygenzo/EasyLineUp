@@ -138,7 +138,7 @@
     <string name="share_lineup_subject">Hier ist die Aufstellung von: %s</string>
     <string name="lineup_pdf_title">Aufstellung</string>
     <string name="lineup_pdf_date_label">Datum: %s</string>
-    <string name="lineup_pdf_opponent_label">Gegner: %s</string>
+    <string name="lineup_pdf_name_label">Name der Aufstellung: %s</string>
     <string name="lineup_pdf_batting_order_title">Schlagreihenfolge</string>
     <string name="lineup_pdf_defense_title">Defensive</string>
     <string name="lineup_pdf_substitutes_title">Ersatzspieler</string>

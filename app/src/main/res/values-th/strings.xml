@@ -127,7 +127,7 @@
     <string name="share_lineup_subject">ไลน์อัป: %s</string>
     <string name="lineup_pdf_title">ไลน์อัป</string>
     <string name="lineup_pdf_date_label">วันที่: %s</string>
-    <string name="lineup_pdf_opponent_label">คู่แข่ง: %s</string>
+    <string name="lineup_pdf_name_label">ชื่อไลน์อัป: %s</string>
     <string name="lineup_pdf_batting_order_title">ลำดับการตี</string>
     <string name="lineup_pdf_defense_title">รับ</string>
     <string name="lineup_pdf_substitutes_title">ตัวสำรอง</string>

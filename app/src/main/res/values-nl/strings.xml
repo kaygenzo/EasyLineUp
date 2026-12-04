@@ -137,7 +137,7 @@
     <string name="share_lineup_subject">Dit is de opstelling van: %s</string>
     <string name="lineup_pdf_title">Opstelling</string>
     <string name="lineup_pdf_date_label">Datum: %s</string>
-    <string name="lineup_pdf_opponent_label">Tegenstander: %s</string>
+    <string name="lineup_pdf_name_label">Naam van de opstelling: %s</string>
     <string name="lineup_pdf_batting_order_title">Slagvolgorde</string>
     <string name="lineup_pdf_defense_title">Verdediging</string>
     <string name="lineup_pdf_substitutes_title">Wissels</string>

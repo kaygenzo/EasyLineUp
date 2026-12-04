@@ -159,7 +159,7 @@
 
     <string name="lineup_pdf_title">Lineup</string>
     <string name="lineup_pdf_date_label">Date : %s</string>
-    <string name="lineup_pdf_opponent_label">Adversaire : %s</string>
+    <string name="lineup_pdf_name_label">Nom du lineup : %s</string>
     <string name="lineup_pdf_batting_order_title">Ordre de batte</string>
     <string name="lineup_pdf_defense_title">Defense</string>
     <string name="lineup_pdf_substitutes_title">Remplaçants</string>

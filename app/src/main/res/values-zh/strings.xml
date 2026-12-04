@@ -119,7 +119,7 @@
     <string name="share_lineup_subject">阵容:%s</string>
     <string name="lineup_pdf_title">阵容</string>
     <string name="lineup_pdf_date_label">日期:%s</string>
-    <string name="lineup_pdf_opponent_label">对手:%s</string>
+    <string name="lineup_pdf_name_label">阵容名称:%s</string>
     <string name="lineup_pdf_batting_order_title">棒次</string>
     <string name="lineup_pdf_defense_title">防守</string>
     <string name="lineup_pdf_substitutes_title">替补</string>

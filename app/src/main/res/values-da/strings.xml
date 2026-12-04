@@ -137,7 +137,7 @@
     <string name="share_lineup_subject">Her er opstillingen for: %s</string>
     <string name="lineup_pdf_title">Opstilling</string>
     <string name="lineup_pdf_date_label">Dato: %s</string>
-    <string name="lineup_pdf_opponent_label">Modstander: %s</string>
+    <string name="lineup_pdf_name_label">Opstillingens navn: %s</string>
     <string name="lineup_pdf_batting_order_title">Slagrækkefølge</string>
     <string name="lineup_pdf_defense_title">Forsvar</string>
     <string name="lineup_pdf_substitutes_title">Udskiftere</string>

@@ -119,7 +119,7 @@
     <string name="share_lineup_subject">オーダー:%s</string>
     <string name="lineup_pdf_title">オーダー</string>
     <string name="lineup_pdf_date_label">日付:%s</string>
-    <string name="lineup_pdf_opponent_label">対戦相手:%s</string>
+    <string name="lineup_pdf_name_label">オーダー名:%s</string>
     <string name="lineup_pdf_batting_order_title">打順</string>
     <string name="lineup_pdf_defense_title">守備</string>
     <string name="lineup_pdf_substitutes_title">控え</string>

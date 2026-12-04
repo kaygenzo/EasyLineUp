@@ -140,7 +140,7 @@
     <string name="share_lineup_subject">Esta é a escalação de: %s</string>
     <string name="lineup_pdf_title">Escalação</string>
     <string name="lineup_pdf_date_label">Data: %s</string>
-    <string name="lineup_pdf_opponent_label">Adversário: %s</string>
+    <string name="lineup_pdf_name_label">Nome da escalação: %s</string>
     <string name="lineup_pdf_batting_order_title">Ordem de rebatida</string>
     <string name="lineup_pdf_defense_title">Defesa</string>
     <string name="lineup_pdf_substitutes_title">Reservas</string>

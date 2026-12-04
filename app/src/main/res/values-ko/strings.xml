@@ -122,7 +122,7 @@
     <string name="share_lineup_subject">라인업: %s</string>
     <string name="lineup_pdf_title">라인업</string>
     <string name="lineup_pdf_date_label">날짜: %s</string>
-    <string name="lineup_pdf_opponent_label">상대: %s</string>
+    <string name="lineup_pdf_name_label">라인업 이름: %s</string>
     <string name="lineup_pdf_batting_order_title">타순</string>
     <string name="lineup_pdf_defense_title">수비</string>
     <string name="lineup_pdf_substitutes_title">후보</string>

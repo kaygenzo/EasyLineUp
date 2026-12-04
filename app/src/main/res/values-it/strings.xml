@@ -144,7 +144,7 @@
     <string name="share_lineup_subject">Ecco la formazione di: %s</string>
     <string name="lineup_pdf_title">Formazione</string>
     <string name="lineup_pdf_date_label">Data: %s</string>
-    <string name="lineup_pdf_opponent_label">Avversario: %s</string>
+    <string name="lineup_pdf_name_label">Nome della formazione: %s</string>
     <string name="lineup_pdf_batting_order_title">Ordine di battuta</string>
     <string name="lineup_pdf_defense_title">Difesa</string>
     <string name="lineup_pdf_substitutes_title">Riserve</string>

@@ -141,7 +141,7 @@
     <string name="share_lineup_subject">Esta es la alineación de: %s</string>
     <string name="lineup_pdf_title">Alineación</string>
     <string name="lineup_pdf_date_label">Fecha: %s</string>
-    <string name="lineup_pdf_opponent_label">Rival: %s</string>
+    <string name="lineup_pdf_name_label">Nombre de la alineación: %s</string>
     <string name="lineup_pdf_batting_order_title">Orden al bate</string>
     <string name="lineup_pdf_defense_title">Defensa</string>
     <string name="lineup_pdf_substitutes_title">Suplentes</string>
