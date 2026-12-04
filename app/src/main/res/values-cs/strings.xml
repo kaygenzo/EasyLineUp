@@ -84,8 +84,8 @@
     <string name="lineup_creation_roster_search_placeholder">Najít hráče…</string>
     <string name="lineup_creation_roster_clear_all">Zrušit výběr</string>
     <string name="lineup_creation_roster_selected_format">Vybráno %1$d z %2$d</string>
-    <string name="lineup_creation_roster_status_default">obvykle #%1$d</string>
-    <string name="lineup_creation_roster_status_override">dnes s #%1$d</string>
+    <string name="lineup_creation_roster_status_default">obvykle %1$s</string>
+    <string name="lineup_creation_roster_status_override">dnes s %1$s</string>
     <string name="lineup_creation_roster_status_sitting_out">Nehraje</string>
     <string name="lineup_creation_roster_done">Hotovo</string>
     <string name="lineup_creation_save">Vytvořit sestavu</string>

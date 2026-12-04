@@ -85,8 +85,8 @@
     <string name="lineup_creation_roster_search_placeholder">Speler zoeken…</string>
     <string name="lineup_creation_roster_clear_all">Alles wissen</string>
     <string name="lineup_creation_roster_selected_format">%1$d van %2$d geselecteerd</string>
-    <string name="lineup_creation_roster_status_default">standaard #%1$d</string>
-    <string name="lineup_creation_roster_status_override">vanavond #%1$d</string>
+    <string name="lineup_creation_roster_status_default">standaard %1$s</string>
+    <string name="lineup_creation_roster_status_override">vanavond %1$s</string>
     <string name="lineup_creation_roster_status_sitting_out">Speelt niet</string>
     <string name="lineup_creation_roster_done">Klaar</string>
     <string name="lineup_creation_save">Opstelling maken</string>

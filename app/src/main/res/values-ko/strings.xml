@@ -76,8 +76,8 @@
     <string name="lineup_creation_roster_search_placeholder">선수 검색…</string>
     <string name="lineup_creation_roster_clear_all">모두 해제</string>
     <string name="lineup_creation_roster_selected_format">%2$d명 중 %1$d명 선택</string>
-    <string name="lineup_creation_roster_status_default">기본 #%1$d</string>
-    <string name="lineup_creation_roster_status_override">오늘 #%1$d</string>
+    <string name="lineup_creation_roster_status_default">기본 %1$s</string>
+    <string name="lineup_creation_roster_status_override">오늘 %1$s</string>
     <string name="lineup_creation_roster_status_sitting_out">결장</string>
     <string name="lineup_creation_roster_done">완료</string>
     <string name="lineup_creation_save">라인업 만들기</string>

@@ -88,8 +88,8 @@
     <string name="lineup_creation_roster_search_placeholder">Cerca un giocatore…</string>
     <string name="lineup_creation_roster_clear_all">Deseleziona tutti</string>
     <string name="lineup_creation_roster_selected_format">%1$d di %2$d selezionati</string>
-    <string name="lineup_creation_roster_status_default">abituale #%1$d</string>
-    <string name="lineup_creation_roster_status_override">stasera con il #%1$d</string>
+    <string name="lineup_creation_roster_status_default">abituale %1$s</string>
+    <string name="lineup_creation_roster_status_override">stasera con il %1$s</string>
     <string name="lineup_creation_roster_status_sitting_out">Non gioca</string>
     <string name="lineup_creation_roster_done">Fatto</string>
     <string name="lineup_creation_save">Crea formazione</string>

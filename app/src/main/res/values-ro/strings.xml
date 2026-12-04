@@ -83,8 +83,8 @@
     <string name="lineup_creation_roster_search_placeholder">Găsește un jucător…</string>
     <string name="lineup_creation_roster_clear_all">Deselectează tot</string>
     <string name="lineup_creation_roster_selected_format">%1$d din %2$d selectați</string>
-    <string name="lineup_creation_roster_status_default">de obicei #%1$d</string>
-    <string name="lineup_creation_roster_status_override">astă-seară cu #%1$d</string>
+    <string name="lineup_creation_roster_status_default">de obicei %1$s</string>
+    <string name="lineup_creation_roster_status_override">astă-seară cu %1$s</string>
     <string name="lineup_creation_roster_status_sitting_out">Nu joacă</string>
     <string name="lineup_creation_roster_done">Gata</string>
     <string name="lineup_creation_save">Creează formația</string>

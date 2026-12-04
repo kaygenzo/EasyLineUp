@@ -124,6 +124,7 @@ fun LineupScreen(
             editable = editable,
             onReorder = onReorder,
             sideBySide = sideBySide,
+            legendAvailable = defenseStrategy != TeamStrategy.B5_DEFAULT,
             // Side by side, the DP/DH toggle sits above the batting order it changes.
             header = if (editable && sideBySide) {
                 {

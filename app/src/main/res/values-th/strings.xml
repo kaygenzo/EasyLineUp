@@ -79,8 +79,8 @@
     <string name="lineup_creation_roster_search_placeholder">ค้นหาผู้เล่น…</string>
     <string name="lineup_creation_roster_clear_all">ยกเลิกทั้งหมด</string>
     <string name="lineup_creation_roster_selected_format">เลือก %1$d จาก %2$d</string>
-    <string name="lineup_creation_roster_status_default">ปกติ #%1$d</string>
-    <string name="lineup_creation_roster_status_override">คืนนี้ใส่ #%1$d</string>
+    <string name="lineup_creation_roster_status_default">ปกติ %1$s</string>
+    <string name="lineup_creation_roster_status_override">คืนนี้ใส่ %1$s</string>
     <string name="lineup_creation_roster_status_sitting_out">ไม่ลงเล่น</string>
     <string name="lineup_creation_roster_done">เสร็จ</string>
     <string name="lineup_creation_save">สร้างไลน์อัป</string>

@@ -104,7 +104,9 @@ fun AppNavHost(
     ) {
         composable<Routes.Dashboard> { DashboardRoute(navController, homeViewModel) }
         composable<Routes.Roster> { RosterRoute(navController) }
-        composable<Routes.Tournaments> { TournamentListRoute(navController) }
+        composable<Routes.Tournaments> { backStackEntry ->
+            TournamentListRoute(navController, backStackEntry.savedStateHandle)
+        }
         composable<Routes.Settings> { SettingsRoute(navController) }
         composable<Routes.PlayerDetails> { backStackEntry ->
             val route = backStackEntry.toRoute<Routes.PlayerDetails>()

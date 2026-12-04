@@ -75,8 +75,8 @@
     <string name="lineup_creation_roster_search_placeholder">選手を検索…</string>
     <string name="lineup_creation_roster_clear_all">すべて解除</string>
     <string name="lineup_creation_roster_selected_format">%2$d人中%1$d人を選択</string>
-    <string name="lineup_creation_roster_status_default">通常 #%1$d</string>
-    <string name="lineup_creation_roster_status_override">今日は #%1$d</string>
+    <string name="lineup_creation_roster_status_default">通常 %1$s</string>
+    <string name="lineup_creation_roster_status_override">今日は %1$s</string>
     <string name="lineup_creation_roster_status_sitting_out">欠場</string>
     <string name="lineup_creation_roster_done">完了</string>
     <string name="lineup_creation_save">オーダーを作成</string>

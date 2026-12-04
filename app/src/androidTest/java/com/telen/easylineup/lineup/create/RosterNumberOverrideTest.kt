@@ -80,14 +80,15 @@ class RosterNumberOverrideTest {
             }
         }
 
-        // The sheet's search field is the first editable node, the number field the second.
+        // The sheet's search field is the first editable node, the number field the second. It
+        // shows the "#" every shirt number has, in front of the digits typed.
         val numberField = { composeTestRule.onAllNodes(hasSetTextAction())[1] }
-        numberField().assertTextEquals("$PLAYER_NUMBER")
+        numberField().assertTextEquals("#$PLAYER_NUMBER")
         numberField().performTextClearance()
         numberField().performTextInput("7")
         numberField().performTextInput("3")
 
-        numberField().assertTextEquals("73")
+        numberField().assertTextEquals("#73")
         assertEquals(73, lastReported)
     }
 

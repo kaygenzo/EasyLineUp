@@ -85,8 +85,8 @@
     <string name="lineup_creation_roster_search_placeholder">Buscar um jogador…</string>
     <string name="lineup_creation_roster_clear_all">Desmarcar todos</string>
     <string name="lineup_creation_roster_selected_format">%1$d de %2$d selecionados</string>
-    <string name="lineup_creation_roster_status_default">padrão #%1$d</string>
-    <string name="lineup_creation_roster_status_override">hoje com o #%1$d</string>
+    <string name="lineup_creation_roster_status_default">padrão %1$s</string>
+    <string name="lineup_creation_roster_status_override">hoje com o %1$s</string>
     <string name="lineup_creation_roster_status_sitting_out">Fora do jogo</string>
     <string name="lineup_creation_roster_done">Concluído</string>
     <string name="lineup_creation_save">Criar escalação</string>

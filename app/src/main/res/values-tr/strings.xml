@@ -83,8 +83,8 @@
     <string name="lineup_creation_roster_search_placeholder">Oyuncu bul…</string>
     <string name="lineup_creation_roster_clear_all">Tümünü kaldır</string>
     <string name="lineup_creation_roster_selected_format">%2$d oyuncudan %1$d seçili</string>
-    <string name="lineup_creation_roster_status_default">varsayılan #%1$d</string>
-    <string name="lineup_creation_roster_status_override">bu akşam #%1$d</string>
+    <string name="lineup_creation_roster_status_default">varsayılan %1$s</string>
+    <string name="lineup_creation_roster_status_override">bu akşam %1$s</string>
     <string name="lineup_creation_roster_status_sitting_out">Oynamıyor</string>
     <string name="lineup_creation_roster_done">Bitti</string>
     <string name="lineup_creation_save">Diziliş oluştur</string>

@@ -89,8 +89,8 @@
     <string name="lineup_creation_roster_search_placeholder">Maghanap ng manlalaro…</string>
     <string name="lineup_creation_roster_clear_all">Alisin lahat</string>
     <string name="lineup_creation_roster_selected_format">%1$d sa %2$d ang napili</string>
-    <string name="lineup_creation_roster_status_default">karaniwan #%1$d</string>
-    <string name="lineup_creation_roster_status_override">suot ang #%1$d ngayong gabi</string>
+    <string name="lineup_creation_roster_status_default">karaniwan %1$s</string>
+    <string name="lineup_creation_roster_status_override">suot ang %1$s ngayong gabi</string>
     <string name="lineup_creation_roster_status_sitting_out">Hindi maglalaro</string>
     <string name="lineup_creation_roster_done">Tapos na</string>
     <string name="lineup_creation_save">Gumawa ng lineup</string>

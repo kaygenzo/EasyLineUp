@@ -47,9 +47,13 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.input.TransformedText
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.telen.easylineup.R
@@ -70,6 +74,7 @@ import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.matchesSearch
 import com.telen.easylineup.domain.model.nobodySelected
 import com.telen.easylineup.domain.model.shirtNumberDigits
+import com.telen.easylineup.utils.shirtNumberLabel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -259,9 +264,15 @@ private fun RosterPickerRow(
     val isOverridden = overrideNumber != null && overrideNumber != player.shirtNumber
     val statusText = if (checked) {
         if (isOverridden) {
-            stringResource(R.string.lineup_creation_roster_status_override, overrideNumber)
+            stringResource(
+                R.string.lineup_creation_roster_status_override,
+                shirtNumberLabel(overrideNumber)
+            )
         } else {
-            stringResource(R.string.lineup_creation_roster_status_default, player.shirtNumber)
+            stringResource(
+                R.string.lineup_creation_roster_status_default,
+                shirtNumberLabel(player.shirtNumber)
+            )
         }
     } else {
         stringResource(R.string.lineup_creation_roster_status_sitting_out)
@@ -317,8 +328,10 @@ private fun RosterPickerRow(
                         text = atEnd(digitsOnly)
                         digitsOnly.toIntOrNull()?.let(onNumberChange)
                     },
-                    modifier = Modifier.width(36.dp),
+                    modifier = Modifier.width(40.dp),
                     singleLine = true,
+                    // Shown as "#07" like every other shirt number; only the digits are typed.
+                    visualTransformation = ShirtNumberPrefix,
                     textStyle = MaterialTheme.typography.jerseyNumber.copy(
                         color = numberTint,
                         textAlign = TextAlign.Center
@@ -328,7 +341,7 @@ private fun RosterPickerRow(
                 )
             } else {
                 Text(
-                    text = "%02d".format(player.shirtNumber),
+                    text = shirtNumberLabel(player.shirtNumber),
                     color = numberTint,
                     style = MaterialTheme.typography.jerseyNumber
                 )
@@ -425,4 +438,16 @@ private fun PrimaryPositionLabelPreview() {
             ).orEmpty()
         )
     }
+}
+
+/** Prints the "#" of a shirt number in front of the digits a number field holds. */
+private val ShirtNumberPrefix = VisualTransformation { text ->
+    TransformedText(
+        AnnotatedString("#") + text,
+        object : OffsetMapping {
+            override fun originalToTransformed(offset: Int): Int = offset + 1
+
+            override fun transformedToOriginal(offset: Int): Int = (offset - 1).coerceAtLeast(0)
+        }
+    )
 }

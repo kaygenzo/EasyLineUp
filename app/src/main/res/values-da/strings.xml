@@ -84,8 +84,8 @@
     <string name="lineup_creation_roster_search_placeholder">Find en spiller…</string>
     <string name="lineup_creation_roster_clear_all">Fravælg alle</string>
     <string name="lineup_creation_roster_selected_format">%1$d af %2$d valgt</string>
-    <string name="lineup_creation_roster_status_default">normalt #%1$d</string>
-    <string name="lineup_creation_roster_status_override">har #%1$d i aften</string>
+    <string name="lineup_creation_roster_status_default">normalt %1$s</string>
+    <string name="lineup_creation_roster_status_override">har %1$s i aften</string>
     <string name="lineup_creation_roster_status_sitting_out">Spiller ikke</string>
     <string name="lineup_creation_roster_done">Færdig</string>
     <string name="lineup_creation_save">Opret opstilling</string>

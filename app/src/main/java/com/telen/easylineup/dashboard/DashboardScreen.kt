@@ -75,6 +75,7 @@ import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.utils.DATE_SKELETON_DAY_MONTH_YEAR
 import com.telen.easylineup.utils.formatLocalizedDate
 import com.telen.easylineup.utils.titleRes
+import com.telen.easylineup.utils.shirtNumberLabel
 import java.text.DateFormat
 import java.util.Date
 
@@ -143,7 +144,7 @@ fun DashboardScreen(
                 modifier = Modifier.weight(1f),
                 label = stringResource(R.string.dashboard_mini_most_used_label),
                 value = state.mostUsedPlayer?.let {
-                    "#${it.shirtNumber.toString().padStart(2, '0')}"
+                    shirtNumberLabel(it.shirtNumber)
                 } ?: "—",
                 footer = state.mostUsedPlayer?.name
             )
@@ -503,7 +504,7 @@ private fun ShirtNumberInputBoxPreview() {
 @Composable
 fun ShirtNumberHistorySheet(history: List<ShirtNumberEntry>, onDismiss: () -> Unit) {
     val distinctPlayerCount = history.map { it.playerId }.distinct().size
-    val number = history.firstOrNull()?.number?.toString()?.padStart(2, '0').orEmpty()
+    val number = history.firstOrNull()?.number?.let(::shirtNumberLabel).orEmpty()
 
     DugoutBottomSheet(
         onDismissRequest = onDismiss,
@@ -608,7 +609,7 @@ private fun ShirtNumberHistoryRow(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = entry.number.toString().padStart(2, '0'),
+                    text = shirtNumberLabel(entry.number),
                     color = if (isCurrent) {
                         MaterialTheme.colorScheme.primary
                     } else {

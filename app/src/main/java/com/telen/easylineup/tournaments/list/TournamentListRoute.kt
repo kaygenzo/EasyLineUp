@@ -16,6 +16,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.flowWithLifecycle
@@ -38,9 +39,15 @@ import com.telen.easylineup.utils.startActivityOrNotify
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
+/**
+ * Set on this destination's saved state by a lineup saved right after its creation: the list
+ * opens that lineup's tournament and scrolls to it, wherever it sits (an old tournament too).
+ */
+internal const val REVEAL_LINEUP_ID_KEY = "reveal_lineup_id"
+
 /** The tournaments and their lineups, the `navigation_lineups` root tab. */
 @Composable
-fun TournamentListRoute(navController: NavController) {
+fun TournamentListRoute(navController: NavController, savedState: SavedStateHandle) {
     val analytics = koinInject<AnalyticsTracker>()
     val viewModel = koinViewModel<LineupListViewModel>()
     val teamViewModel = koinViewModel<TeamViewModel>()
@@ -52,6 +59,8 @@ fun TournamentListRoute(navController: NavController) {
     val editionUiState by editionViewModel.uiState.collectAsStateWithLifecycle()
 
     var tournamentPendingDeletion by rememberSaveable { mutableStateOf<Tournament?>(null) }
+    val revealLineupId by savedState.getStateFlow<Long?>(REVEAL_LINEUP_ID_KEY, null)
+        .collectAsStateWithLifecycle()
 
     LaunchedEffect(viewModel) {
         viewModel.events
@@ -94,6 +103,8 @@ fun TournamentListRoute(navController: NavController) {
             mapsByTournamentId = uiState.mapsByTournamentId,
             searchQuery = uiState.searchQuery
         ),
+        revealLineupId = revealLineupId,
+        onLineupRevealed = { savedState[REVEAL_LINEUP_ID_KEY] = null },
         onBackClick = { navController.navigateUp() },
         onSearchQueryChanged = viewModel::onSearchQueryChanged,
         onCreateLineupClick = {

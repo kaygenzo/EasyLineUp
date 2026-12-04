@@ -19,9 +19,11 @@ import com.telen.easylineup.R
 import com.telen.easylineup.domain.model.BatterState
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
-import com.telen.easylineup.domain.model.battingOnly
+import com.telen.easylineup.domain.model.battingOnlyThenFlex
 import com.telen.easylineup.domain.model.getPositionPercentage
+import com.telen.easylineup.domain.model.isDpDh
 import com.telen.easylineup.domain.model.isExtraHitter
+import com.telen.easylineup.domain.model.isFlex
 import com.telen.easylineup.domain.model.isSubstitute
 import com.telen.easylineup.domain.ports.StringResourcesProvider
 import com.telen.easylineup.domain.usecases.SortSubstitutesForDisplay
@@ -87,9 +89,15 @@ class LineupPdfWriterImpl(
         canvas.drawLine(MARGIN, HEADER_RULE_Y, PAGE_WIDTH - MARGIN, HEADER_RULE_Y, rulePaint())
 
         // The bench has its own section, and the flex doesn't bat: numbering them as batters
-        // printed a batting order the team doesn't have.
-        var battersLeft =
-            drawBattingOrder(canvas, data.battingOrder.battingOnly(), COLUMNS_TITLE_Y)
+        // printed a batting order the team doesn't have. The flex comes last, unnumbered.
+        val dpLabel = stringResourcesProvider.positionShortNames(data.teamType.id)
+            .getOrNull(FieldPosition.DP_DH.id).orEmpty()
+        var battersLeft = drawBattingOrder(
+            canvas,
+            data.battingOrder.battingOnlyThenFlex(),
+            COLUMNS_TITLE_Y,
+            dpLabel
+        )
         val diamondBottom = drawDefenseDiamond(canvas, data)
 
         // Placed under the diamond rather than after the batting order: a full roster's batting
@@ -105,8 +113,13 @@ class LineupPdfWriterImpl(
             pageNumber++
             val next = document.startPage(pageInfo(pageNumber))
             drawBackground(next.canvas)
-            battersLeft =
-                drawBattingOrder(next.canvas, battersLeft, CONTINUED_TITLE_Y, continued = true)
+            battersLeft = drawBattingOrder(
+                next.canvas,
+                battersLeft,
+                CONTINUED_TITLE_Y,
+                dpLabel,
+                continued = true
+            )
             substitutesLeft = drawSubstitutes(next.canvas, substitutesLeft, CONTINUED_TITLE_Y)
             document.finishPage(next)
         }
@@ -154,6 +167,7 @@ class LineupPdfWriterImpl(
         canvas: Canvas,
         batters: List<BatterState>,
         titleY: Float,
+        dpLabel: String,
         continued: Boolean = false
     ): List<BatterState> {
         if (batters.isEmpty() && continued) {
@@ -170,11 +184,19 @@ class LineupPdfWriterImpl(
         val namePaint = bodyPaint(bold = false)
         // A long name wraps within the column instead of running under the defense diagram.
         // A batting substitute is also in the substitutes' section: the mark says why they bat.
+        // The DP (DH in baseball) and the flex are marked the same way: who bats for whom.
         val extraHitter = context.getString(R.string.attack_extra_hitter_suffix)
+        val flex = context.getString(R.string.lineup_pdf_flex_mark)
         val rows = batters.map { batter ->
-            val name = "${batter.playerName} (#${batter.playerNumber})"
+            val name = "${batter.playerName} (${shirtNumberLabel(batter.playerNumber)})"
+            val mark = when {
+                batter.isExtraHitter() -> extraHitter
+                batter.isDpDh() -> dpLabel
+                batter.isFlex() -> flex
+                else -> null
+            }
             batter to wrapText(
-                if (batter.isExtraHitter()) "$name ($extraHitter)" else name,
+                mark?.let { "$name ($it)" } ?: name,
                 BATTING_COLUMN_WIDTH - BATTING_NAME_INDENT,
                 namePaint::measureText
             )
@@ -182,7 +204,9 @@ class LineupPdfWriterImpl(
         var rowY = titleY + BATTING_ROWS_GAP
         val (fitting, left) = rows.splitWhereFull(rowY)
         fitting.forEach { (batter, lines) ->
-            canvas.drawText("${batter.playerOrder}", MARGIN, rowY, orderPaint)
+            if (!batter.isFlex()) {
+                canvas.drawText("${batter.playerOrder}", MARGIN, rowY, orderPaint)
+            }
             lines.forEachIndexed { index, line ->
                 canvas.drawText(
                     line,
@@ -279,7 +303,7 @@ class LineupPdfWriterImpl(
         val paint = bodyPaint(bold = false)
         val rows = substitutes.map { player ->
             player to wrapText(
-                "${player.playerName} (#${player.shirtNumber})",
+                "${player.playerName} (${shirtNumberLabel(player.shirtNumber)})",
                 PAGE_WIDTH - MARGIN - DIAMOND_LEFT,
                 paint::measureText
             )

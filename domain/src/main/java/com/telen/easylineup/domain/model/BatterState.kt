@@ -44,6 +44,19 @@ fun List<BatterState>.battingOnly(): List<BatterState> =
     filter { it.canShowOrder }.sortedBy { it.playerOrder }
 
 /**
+ * The batting order as a lineup card prints it: those who bat, then the flex, who has no slot of
+ * their own but is named so the reader knows whose place the DP (or the DH) takes.
+ */
+fun List<BatterState>.battingOnlyThenFlex(): List<BatterState> =
+    battingOnly() + filter { it.isFlex() && !it.canShowOrder }
+
+/** The fielder the DP (or the DH) bats for: they play without batting. */
+fun BatterState.isFlex(): Boolean = playerFlag and PlayerFieldPosition.FLAG_FLEX > 0
+
+/** The DP (or the DH, in baseball): they bat in the flex's place, without playing the field. */
+fun BatterState.isDpDh(): Boolean = playerPosition == FieldPosition.DP_DH
+
+/**
  * A substitute who bats: they hold one of the extra-hitter slots, on top of the players in the
  * field. A substitute on the bench only has no batting order, so isn't one.
  */

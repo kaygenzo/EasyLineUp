@@ -64,6 +64,7 @@ import com.telen.easylineup.domain.model.BatterState
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.isExtraHitter
 import com.telen.easylineup.domain.usecases.SwapBattersOrder
+import com.telen.easylineup.utils.shirtNumberLabel
 
 /**
  * The drag handle has no text or content description of its own to find it by; the list is
@@ -86,6 +87,7 @@ fun AttackScreen(
     editable: Boolean,
     onReorder: (List<BatterState>) -> Unit,
     sideBySide: Boolean = false,
+    legendAvailable: Boolean = true,
     header: (@Composable RowScope.() -> Unit)? = null,
     swapBattersOrder: SwapBattersOrder = SwapBattersOrder()
 ) {
@@ -109,8 +111,11 @@ fun AttackScreen(
     Column(modifier = Modifier.fillMaxSize()) {
         // Side by side, the lineup's header shows the one editing badge, and the legend button
         // is left out: its row would take height from the batters for a hint. The row then only
-        // holds [header] (the DP/DH toggle), and isn't there at all without one.
-        if (!sideBySide || header != null) {
+        // holds [header] (the DP/DH toggle), and isn't there at all without one. Without a
+        // legend to offer (Baseball5: no position under the names, no DP), a fixed list has no
+        // row either.
+        val showLegendButton = !sideBySide && legendAvailable
+        if (header != null || showLegendButton || (!sideBySide && editable)) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -128,7 +133,7 @@ fun AttackScreen(
                     editable -> ModeBadge(stringResource(R.string.attack_editing_order_badge))
                     else -> Box {}
                 }
-                if (!sideBySide) {
+                if (showLegendButton) {
                     IconButton(onClick = { showLegend = true }) {
                         Icon(
                             painter = painterResource(R.drawable.ic_settings_info),
@@ -371,7 +376,7 @@ private fun BatterRow(
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = batter.playerNumber,
+                text = shirtNumberLabel(batter.playerNumber),
                 color = MaterialTheme.colorScheme.onSurface,
                 style = MaterialTheme.typography.jerseyNumber
             )

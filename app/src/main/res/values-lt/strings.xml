@@ -86,8 +86,8 @@
     <string name="lineup_creation_roster_search_placeholder">Rasti žaidėją…</string>
     <string name="lineup_creation_roster_clear_all">Atžymėti visus</string>
     <string name="lineup_creation_roster_selected_format">Pasirinkta %1$d iš %2$d</string>
-    <string name="lineup_creation_roster_status_default">įprastai #%1$d</string>
-    <string name="lineup_creation_roster_status_override">šįvakar #%1$d</string>
+    <string name="lineup_creation_roster_status_default">įprastai %1$s</string>
+    <string name="lineup_creation_roster_status_override">šįvakar %1$s</string>
     <string name="lineup_creation_roster_status_sitting_out">Nežaidžia</string>
     <string name="lineup_creation_roster_done">Atlikta</string>
     <string name="lineup_creation_save">Sukurti rikiuotę</string>

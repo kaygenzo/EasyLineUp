@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
@@ -31,6 +32,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -103,11 +105,25 @@ fun TournamentListScreen(
     onEditLineupClick: (Lineup) -> Unit,
     onStatsClick: (Tournament) -> Unit,
     onDeleteClick: (Tournament) -> Unit,
-    onMapClick: (GeoLocation) -> Unit
+    onMapClick: (GeoLocation) -> Unit,
+    revealLineupId: Long? = null,
+    onLineupRevealed: () -> Unit = {}
 ) {
     // Wide, the list is a list-detail: tapping a ticket shows its lineups in the other pane
     // instead of expanding it in place, which pushed every other tournament off the screen.
     var selectedTournamentId by rememberSaveable { mutableStateOf<Long?>(null) }
+    val listState = rememberLazyListState()
+    // A lineup just created: its tournament opens (selected, when wide) and scrolls into view,
+    // however far down an old tournament sits.
+    val revealIndex = revealLineupId?.let { lineupId ->
+        state.items.indexOfFirst { item -> item.lineups.any { it.id == lineupId } }
+    }?.takeIf { it >= 0 }
+    LaunchedEffect(revealIndex) {
+        if (revealIndex != null) {
+            selectedTournamentId = state.items[revealIndex].tournament.id
+            listState.scrollToItem(revealIndex)
+        }
+    }
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
@@ -138,10 +154,15 @@ fun TournamentListScreen(
                     if (state.items.isEmpty()) {
                         TournamentsEmptyState(isSearching = state.searchQuery.isNotBlank())
                     } else {
-                        LazyColumn(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                        LazyColumn(
+                            state = listState,
+                            verticalArrangement = Arrangement.spacedBy(9.dp)
+                        ) {
                             items(items = state.items, key = { it.tournament.id }) { item ->
                                 TournamentTicketCard(
                                     item = item,
+                                    revealLineupId = revealLineupId,
+                                    onLineupRevealed = onLineupRevealed,
                                     teamType = state.teamType,
                                     mapLocation = state.mapsByTournamentId[item.tournament.id],
                                     onLineupClick = onLineupClick,
@@ -300,12 +321,25 @@ private fun TournamentTicketCard(
     onDeleteClick: () -> Unit,
     onMapClick: (GeoLocation) -> Unit,
     selected: Boolean = false,
-    onSelect: (() -> Unit)? = null
+    onSelect: (() -> Unit)? = null,
+    revealLineupId: Long? = null,
+    onLineupRevealed: () -> Unit = {}
 ) {
     // With an [onSelect] (wide list-detail), a tap selects the ticket for the other pane to show
     // its lineups, instead of expanding it in place.
     var expanded by rememberSaveable { mutableStateOf(false) }
     var showAllLineups by rememberSaveable { mutableStateOf(false) }
+    // A lineup just created in this tournament opens it, past "show more" if it's further down.
+    val revealedIndex = item.lineups.indexOfFirst { it.id == revealLineupId }
+    LaunchedEffect(revealedIndex) {
+        if (revealedIndex >= 0) {
+            expanded = true
+            if (revealedIndex >= 2) {
+                showAllLineups = true
+            }
+            onLineupRevealed()
+        }
+    }
     val chevronRotation by animateFloatAsState(
         targetValue = if (expanded) 180f else 0f,
         label = "chevron-rotation"

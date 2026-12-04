@@ -90,8 +90,8 @@
     <string name="lineup_creation_roster_search_placeholder">Rechercher un joueur…</string>
     <string name="lineup_creation_roster_clear_all">Tout désélectionner</string>
     <string name="lineup_creation_roster_selected_format">%1$d sur %2$d sélectionnés</string>
-    <string name="lineup_creation_roster_status_default">N° %1$d par défaut</string>
-    <string name="lineup_creation_roster_status_override">porte le n°%1$d ce soir</string>
+    <string name="lineup_creation_roster_status_default">%1$s par défaut</string>
+    <string name="lineup_creation_roster_status_override">porte le %1$s ce soir</string>
     <string name="lineup_creation_roster_status_sitting_out">Ne joue pas</string>
     <string name="lineup_creation_roster_done">Terminé</string>
     <string name="lineup_creation_save">Créer le lineup</string>
@@ -247,7 +247,7 @@
     <string name="settings_export_error_message">Un problème est survenu durant l\'export. Veuillez réessayer et vérifiez si l\'application a bien accès à la mémoire externe.</string>
     <string name="settings_import_error_message">Un problème est survenu durant l\'import. Veuillez réessayer et vérifiez si l\'application a bien accès à la mémoire externe.</string>
     <string name="error_need_assign_pitcher_first_message">Selectionnez un Pitcher avant.</string>
-    <string name="error_need_assign_both_players_message">Non sauvergardé! Selectionnez à la fois le DP et le Flex</string>
+    <string name="error_need_assign_both_players_message">Sélectionnez à la fois le DP et le Flex</string>
     <string name="settings_export_error_title">Impossible d\'exporter</string>
     <string name="settings_import_error_title">Impossible d\'importer</string>
     <string name="create_player_favorite_positions">Positions préférées: (Max 3)</string>
@@ -296,7 +296,7 @@
     <string name="player_creation_error_invalid_email_format">Format d\'email invalide</string>
     <string name="player_creation_error_invalid_phone_format">Format de n° de téléphone invalide</string>
 
-    <string name="form_lineup_creation_extra_hitters_label">Batteurs supplém.</string>
+    <string name="form_lineup_creation_extra_hitters_label">Frappeurs supplémentaires</string>
     <string name="form_lineup_creation_strategy_label">Stratégie</string>
 
 

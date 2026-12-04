@@ -87,8 +87,8 @@
     <string name="lineup_creation_roster_search_placeholder">Spieler suchen…</string>
     <string name="lineup_creation_roster_clear_all">Alle abwählen</string>
     <string name="lineup_creation_roster_selected_format">%1$d von %2$d ausgewählt</string>
-    <string name="lineup_creation_roster_status_default">Standard #%1$d</string>
-    <string name="lineup_creation_roster_status_override">heute mit #%1$d</string>
+    <string name="lineup_creation_roster_status_default">Standard %1$s</string>
+    <string name="lineup_creation_roster_status_override">heute mit %1$s</string>
     <string name="lineup_creation_roster_status_sitting_out">Setzt aus</string>
     <string name="lineup_creation_roster_done">Fertig</string>
     <string name="lineup_creation_save">Aufstellung erstellen</string>

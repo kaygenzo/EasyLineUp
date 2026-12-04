@@ -104,10 +104,10 @@
     <string
         name="lineup_creation_roster_selected_format"
         tools:ignore="PluralsCandidate">%1$d of %2$d selected</string>
-    <string name="lineup_creation_roster_status_default">default #%1$d</string>
+    <string name="lineup_creation_roster_status_default">default %1$s</string>
     <string
         name="lineup_creation_roster_status_override"
-        tools:ignore="PluralsCandidate">wearing #%1$d tonight</string>
+        tools:ignore="PluralsCandidate">wearing %1$s tonight</string>
     <string name="lineup_creation_roster_status_sitting_out">Sitting out</string>
     <string name="lineup_creation_roster_done">Done</string>
     <string name="lineup_creation_save">Create lineup</string>
@@ -158,6 +158,7 @@
     <string name="field_position_dp" translatable="false">DP</string>
     <string name="field_position_dh" translatable="false">DH</string>
     <string name="field_position_flex" translatable="false">FLEX</string>
+    <string name="lineup_pdf_flex_mark" translatable="false">Flex</string>
     <string name="field_position_pitcher" translatable="false">PITCHER</string>
 
     <string name="action_add_dp_flex">Use DP/Flex</string>

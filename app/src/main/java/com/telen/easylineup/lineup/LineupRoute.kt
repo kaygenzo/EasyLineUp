@@ -23,6 +23,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.flowWithLifecycle
 import androidx.navigation.NavController
+import androidx.navigation.NavDestination.Companion.hasRoute
 import com.telen.easylineup.R
 import com.telen.easylineup.compose.ConfirmSheet
 import com.telen.easylineup.compose.LoadFailedState
@@ -36,6 +37,7 @@ import com.telen.easylineup.lineup.defense.AvailablePlayersSheet
 import com.telen.easylineup.lineup.defense.DpFlexLinkSheet
 import com.telen.easylineup.lineup.edition.RosterEditSheet
 import com.telen.easylineup.navigation.Routes
+import com.telen.easylineup.tournaments.list.REVEAL_LINEUP_ID_KEY
 import com.telen.easylineup.utils.AnalyticsTracker
 import com.telen.easylineup.utils.startActivityOrNotify
 import kotlinx.coroutines.launch
@@ -101,7 +103,15 @@ fun LineupRoute(
             .flowWithLifecycle(lifecycleOwner.lifecycle, Lifecycle.State.STARTED)
             .collect { event ->
                 when (event) {
-                    LineupEvent.Saved -> goBack()
+                    LineupEvent.Saved -> {
+                        // Back on the tournaments list (a lineup just created): it opens the
+                        // lineup's tournament and scrolls to it.
+                        navController.previousBackStackEntry
+                            ?.takeIf { it.destination.hasRoute<Routes.Tournaments>() }
+                            ?.savedStateHandle
+                            ?.set(REVEAL_LINEUP_ID_KEY, lineupId)
+                        goBack()
+                    }
                     LineupEvent.SaveFailed -> Toast.makeText(
                         context,
                         R.string.error_lineup_save_failed,

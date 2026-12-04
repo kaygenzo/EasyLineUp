@@ -10,8 +10,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -26,6 +29,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.telen.easylineup.R
+import com.telen.easylineup.utils.shirtNumberLabel
 
 /**
  * Photo-or-dashed-silhouette tile with a corner jersey-number badge, shared by anything that
@@ -81,7 +85,9 @@ fun PlayerPhotoTile(imageUri: Uri?, shirtNumber: Int, size: Dp) {
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .offset(x = size * 0.12f, y = size * 0.12f)
-                .size(badgeSize)
+                // As wide as "#07" (or "#100") needs, never narrower than square.
+                .height(badgeSize)
+                .widthIn(min = badgeSize)
                 .clip(RoundedCornerShape(badgeSize * 0.3f))
                 .background(MaterialTheme.colorScheme.primary)
                 .border(
@@ -92,7 +98,8 @@ fun PlayerPhotoTile(imageUri: Uri?, shirtNumber: Int, size: Dp) {
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = shirtNumber.toString().padStart(2, '0'),
+                text = shirtNumberLabel(shirtNumber),
+                modifier = Modifier.padding(horizontal = badgeSize * 0.15f),
                 color = MaterialTheme.colorScheme.onPrimary,
                 style = MaterialTheme.typography.badgeNumber(badgeSize)
             )

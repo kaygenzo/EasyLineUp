@@ -75,8 +75,8 @@
     <string name="lineup_creation_roster_search_placeholder">查找球员…</string>
     <string name="lineup_creation_roster_clear_all">全部取消</string>
     <string name="lineup_creation_roster_selected_format">已选 %1$d / %2$d</string>
-    <string name="lineup_creation_roster_status_default">默认 #%1$d</string>
-    <string name="lineup_creation_roster_status_override">今天穿 #%1$d</string>
+    <string name="lineup_creation_roster_status_default">默认 %1$s</string>
+    <string name="lineup_creation_roster_status_override">今天穿 %1$s</string>
     <string name="lineup_creation_roster_status_sitting_out">不出场</string>
     <string name="lineup_creation_roster_done">完成</string>
     <string name="lineup_creation_save">创建阵容</string>

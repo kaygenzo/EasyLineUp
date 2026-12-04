@@ -8,7 +8,10 @@ import com.telen.easylineup.domain.model.BatterState
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.battingOnly
+import com.telen.easylineup.domain.model.battingOnlyThenFlex
+import com.telen.easylineup.domain.model.isDpDh
 import com.telen.easylineup.domain.model.isExtraHitter
+import com.telen.easylineup.domain.model.isFlex
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -62,5 +65,37 @@ internal class BatterStateTests {
         assertFalse(batter(2L, 0, FieldPosition.SUBSTITUTE, canShowOrder = false).isExtraHitter())
         assertFalse(batter(3L, 1, FieldPosition.DP_DH, canShowOrder = true).isExtraHitter())
         assertFalse(batter(4L, 2, FieldPosition.CATCHER, canShowOrder = true).isExtraHitter())
+    }
+
+    @Test
+    fun aCardListsTheFlexAfterThoseWhoBat() {
+        val batters = listOf(
+            batter(4L, order = 10, FieldPosition.PITCHER, canShowOrder = false,
+                flag = PlayerFieldPosition.FLAG_FLEX),
+            batter(1L, order = 2, FieldPosition.CATCHER, canShowOrder = true),
+            batter(2L, order = 1, FieldPosition.DP_DH, canShowOrder = true),
+            batter(5L, order = 0, FieldPosition.SUBSTITUTE, canShowOrder = false)
+        )
+
+        assertEquals(listOf(2L, 1L, 4L), batters.battingOnlyThenFlex().map { it.playerId })
+    }
+
+    @Test
+    fun aCardWithoutAFlexListsOnlyThoseWhoBat() {
+        val batters = listOf(
+            batter(1L, order = 1, FieldPosition.CATCHER, canShowOrder = true),
+            batter(2L, order = 0, FieldPosition.SUBSTITUTE, canShowOrder = false)
+        )
+
+        assertEquals(listOf(1L), batters.battingOnlyThenFlex().map { it.playerId })
+    }
+
+    @Test
+    fun theFlexIsTheFlaggedFielderAndTheDpTheDpDhPosition() {
+        assertTrue(batter(1L, 10, FieldPosition.PITCHER, canShowOrder = false,
+            flag = PlayerFieldPosition.FLAG_FLEX).isFlex())
+        assertFalse(batter(2L, 1, FieldPosition.PITCHER, canShowOrder = true).isFlex())
+        assertTrue(batter(3L, 1, FieldPosition.DP_DH, canShowOrder = true).isDpDh())
+        assertFalse(batter(4L, 2, FieldPosition.CATCHER, canShowOrder = true).isDpDh())
     }
 }
