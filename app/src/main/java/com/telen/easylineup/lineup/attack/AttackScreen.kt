@@ -19,7 +19,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -211,11 +213,11 @@ fun AttackScreen(
 
 @Composable
 private fun PositionLegendDialog(editable: Boolean, onDismiss: () -> Unit) {
-    // The resource compiler trims the suffix's leading space, so the two are joined with one.
+    // The edit-mode paragraph comes after the others, separated the same way.
     val body = listOfNotNull(
         stringResource(R.string.attack_legend_body),
         stringResource(R.string.attack_legend_body_editable_suffix).takeIf { editable }
-    ).joinToString(" ")
+    ).joinToString("\n\n")
     AlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = {
@@ -232,7 +234,14 @@ private fun PositionLegendDialog(editable: Boolean, onDismiss: () -> Unit) {
                 style = MaterialTheme.typography.dialogTitle
             )
         },
-        text = { Text(body, style = MaterialTheme.typography.message) }
+        // Several paragraphs: on a small screen, in landscape, they scroll inside the dialog.
+        text = {
+            Text(
+                body,
+                style = MaterialTheme.typography.message,
+                modifier = Modifier.verticalScroll(rememberScrollState())
+            )
+        }
     )
 }
 

@@ -56,8 +56,10 @@
     <string name="lineup_editing_badge">正在編輯</string>
     <string name="attack_legend_content_description">如何閱讀這份清單</string>
     <string name="attack_legend_title">如何閱讀這份清單</string>
-    <string name="attack_legend_body">左邊的數字是棒次。每位球員姓名下方是守備位置:記錄表上的經典編號(1–9)及其簡稱。右邊的數字是背號。</string>
-    <string name="attack_legend_body_editable_suffix"> 編輯時,長按左側的拖曳控點即可把球員拖到新的棒次。</string>
+    <string name="attack_legend_body">每一行是一名球員:\n• 左側:他的棒次;\n• 名字下方:他的守備位置,即記錄表上的經典編號(1 至 9)及其縮寫;\n•
+        右側:他的球衣號碼。\n\nSUB · 額外打者:在額外打者名額上打擊的後備球員。沒有編號的 SUB 留在後備席,不打擊。\n\nDP 或
+        DH:代替高亮行的球員(Flex)打擊。Flex 只守備不打擊,在棒次中沒有編號。</string>
+    <string name="attack_legend_body_editable_suffix">在編輯模式下,按住球員左側的拖動柄並拖動,即可更改他的棒次。高亮行和後備席上的後備球員不會移動。</string>
     <string name="form_lineup_creation_date_label">日期</string>
     <string name="form_lineup_creation_roster_label">此陣容的名單</string>
     <string name="lineup_creation_header_eyebrow">陣容</string>
@@ -276,7 +278,6 @@
     <string name="defense_add_substitute_bench_only">僅板凳</string>
     <string name="defense_add_substitute_candidate_position_format">%1$s · 板凳</string>
     <string name="defense_add_substitute_bench_label">板凳</string>
-    <string name="defense_add_substitute_footnote">上方的空餘名額用完後,之後新增的替補都只坐板凳、沒有打擊機會——直到你把他們換成已在棒次中的球員。</string>
     <string name="link_dp_flex_locked_footnote">鎖定的名額與場上擔任投手的球員綁定——在場上更換投手即可變更連結對象。</string>
     <string name="link_dp_flex_batting_role_format">%1$s · 第 %2$d 棒</string>
     <string name="link_dp_flex_wont_bat_role_format">%1$s · 不打擊</string>

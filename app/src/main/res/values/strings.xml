@@ -76,11 +76,15 @@
     <string name="lineup_editing_badge">Editing</string>
     <string name="attack_legend_content_description">How to read this list</string>
     <string name="attack_legend_title">How to read this list</string>
-    <string name="attack_legend_body">The number on the left is the batting order. Below each
-        player\'s name is their defensive position: the classic scorebook number (1-9) followed
-        by its short name. The number on the right is their jersey number.</string>
-    <string name="attack_legend_body_editable_suffix"> While editing, press and hold the handle on
-        the left to drag a player to a new spot.</string>
+    <string name="attack_legend_body">Each row is a player:\n• left: their place in the batting
+        order;\n• under the name: their defensive position, the classic scorecard number (1 to 9)
+        and its abbreviation;\n• right: their jersey number.\n\nSUB · extra hitter: a substitute who
+        bats, in one of the extra-hitter slots. A SUB with no number stays on the bench and doesn\'t
+        bat.\n\nDP or DH: bats in place of the player on the highlighted row, the Flex, who plays
+        defense without batting and has no number in the order.</string>
+    <string name="attack_legend_body_editable_suffix">In edit mode, hold the handle on the left of a
+        player, then drag to change their place in the batting order. The highlighted row and the
+        substitutes on the bench don\'t move.</string>
 
     <string name="form_lineup_creation_date_label">Date</string>
     <string name="form_lineup_creation_roster_label">Roster for this lineup</string>
@@ -395,9 +399,6 @@
     <string name="defense_add_substitute_bench_only">Bench only</string>
     <string name="defense_add_substitute_candidate_position_format">%1$s · Bench</string>
     <string name="defense_add_substitute_bench_label">Bench</string>
-    <string name="defense_add_substitute_footnote">Once the free slot above is used, every other
-        substitute you add sits on the bench with no batting turn — until you swap them in for
-        someone already in the order.</string>
     <string name="link_dp_flex_locked_footnote">The locked slot is tied to whoever\'s assigned to
         pitcher on the field — change the pitcher there to change who this links to.</string>
     <string name="link_dp_flex_batting_role_format">%1$s · batting #%2$d</string>

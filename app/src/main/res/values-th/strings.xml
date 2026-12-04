@@ -56,11 +56,14 @@
     <string name="lineup_editing_badge">กำลังแก้ไข</string>
     <string name="attack_legend_content_description">วิธีอ่านรายการนี้</string>
     <string name="attack_legend_title">วิธีอ่านรายการนี้</string>
-    <string name="attack_legend_body">ตัวเลขทางซ้ายคือลำดับการตี ใต้ชื่อผู้เล่นแต่ละคนคือตำแหน่งรับ:
-        หมายเลขแบบดั้งเดิมในสมุดบันทึกคะแนน (1-9) ตามด้วยชื่อย่อ
-        ตัวเลขทางขวาคือหมายเลขเสื้อ</string>
-    <string name="attack_legend_body_editable_suffix"> ระหว่างแก้ไข
-        กดค้างที่ที่จับด้านซ้ายเพื่อลากผู้เล่นไปยังลำดับใหม่</string>
+    <string name="attack_legend_body">แต่ละแถวคือผู้เล่นหนึ่งคน:\n• ด้านซ้าย: ลำดับการตี;\n•
+        ใต้ชื่อ: ตำแหน่งป้องกัน หมายเลขในใบบันทึกคะแนน (1 ถึง 9) และตัวย่อ;\n• ด้านขวา:
+        หมายเลขเสื้อ\n\nSUB · ผู้ตีเพิ่มเติม: ผู้เล่นสำรองที่ได้ตีในช่องผู้ตีเพิ่มเติม SUB
+        ที่ไม่มีหมายเลขจะนั่งสำรองและไม่ได้ตี\n\nDP หรือ DH: ตีแทนผู้เล่นในแถวที่ไฮไลต์ คือ Flex
+        ซึ่งเล่นเกมรับโดยไม่ตีและไม่มีหมายเลขในลำดับ</string>
+    <string name="attack_legend_body_editable_suffix">ในโหมดแก้ไข
+        ให้กดที่จับด้านซ้ายของผู้เล่นค้างไว้แล้วลากเพื่อเปลี่ยนลำดับการตี
+        แถวที่ไฮไลต์และผู้เล่นสำรองที่นั่งม้านั่งจะไม่เลื่อน</string>
     <string name="form_lineup_creation_date_label">วันที่</string>
     <string name="form_lineup_creation_roster_label">รายชื่อสำหรับไลน์อัปนี้</string>
     <string name="lineup_creation_header_eyebrow">ไลน์อัป</string>
@@ -297,9 +300,6 @@
     <string name="defense_add_substitute_bench_only">ม้านั่งเท่านั้น</string>
     <string name="defense_add_substitute_candidate_position_format">%1$s · ม้านั่ง</string>
     <string name="defense_add_substitute_bench_label">ม้านั่ง</string>
-    <string name="defense_add_substitute_footnote">เมื่อใช้ที่ว่างด้านบนแล้ว
-        ตัวสำรองทุกคนที่เพิ่มหลังจากนั้นจะนั่งม้านั่งโดยไม่มีลำดับตี —
-        จนกว่าคุณจะสลับกับคนที่อยู่ในลำดับแล้ว</string>
     <string name="link_dp_flex_locked_footnote">ช่องที่ล็อกผูกกับคนที่เป็นพิตเชอร์ในสนาม —
         เปลี่ยนพิตเชอร์ที่นั่นเพื่อเปลี่ยนการเชื่อม</string>
     <string name="link_dp_flex_batting_role_format">%1$s · ลำดับ #%2$d</string>

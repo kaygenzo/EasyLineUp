@@ -61,11 +61,15 @@
     <string name="lineup_editing_badge">Bewerken</string>
     <string name="attack_legend_content_description">Hoe lees je deze lijst</string>
     <string name="attack_legend_title">Hoe lees je deze lijst</string>
-    <string name="attack_legend_body">Het nummer links is de slagvolgorde. Onder de naam van elke
-        speler staat zijn verdedigende positie: het klassieke scorebladnummer (1-9) gevolgd door de
-        afkorting. Het nummer rechts is het rugnummer.</string>
-    <string name="attack_legend_body_editable_suffix"> Houd tijdens het bewerken de greep links
-        ingedrukt om een speler naar een andere plek te slepen.</string>
+    <string name="attack_legend_body">Elke rij is een speler:\n• links: zijn plaats in de
+        slagvolgorde;\n• onder de naam: zijn verdedigende positie, het klassieke scorebladnummer (1
+        tot 9) en de afkorting;\n• rechts: zijn rugnummer.\n\nSUB · extra slagman: een wissel die
+        slaat, op een van de plaatsen voor extra slagmannen. Een SUB zonder nummer blijft op de bank
+        en slaat niet.\n\nDP of DH: slaat in plaats van de speler op de gemarkeerde rij, de Flex,
+        die verdedigt zonder te slaan en geen nummer in de volgorde heeft.</string>
+    <string name="attack_legend_body_editable_suffix">Houd in de bewerkmodus de greep links van een
+        speler ingedrukt en sleep om zijn plaats in de slagvolgorde te wijzigen. De gemarkeerde rij
+        en de wissels op de bank verplaatsen niet.</string>
     <string name="form_lineup_creation_date_label">Datum</string>
     <string name="form_lineup_creation_roster_label">Selectie voor deze opstelling</string>
     <string name="lineup_creation_header_eyebrow">Opstellingen</string>
@@ -332,9 +336,6 @@
     <string name="defense_add_substitute_bench_only">Alleen bank</string>
     <string name="defense_add_substitute_candidate_position_format">%1$s · Bank</string>
     <string name="defense_add_substitute_bench_label">Bank</string>
-    <string name="defense_add_substitute_footnote">Zodra de vrije plek hierboven bezet is, zit elke
-        volgende wissel op de bank zonder slagbeurt — tot je hem wisselt met iemand die al in de
-        volgorde staat.</string>
     <string name="link_dp_flex_locked_footnote">De vergrendelde plek hoort bij wie op het veld werpt
         — wijzig daar de werper om de koppeling te veranderen.</string>
     <string name="link_dp_flex_batting_role_format">%1$s · beurt #%2$d</string>

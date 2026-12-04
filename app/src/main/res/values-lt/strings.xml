@@ -62,11 +62,15 @@
     <string name="lineup_editing_badge">Redaguojama</string>
     <string name="attack_legend_content_description">Kaip skaityti šį sąrašą</string>
     <string name="attack_legend_title">Kaip skaityti šį sąrašą</string>
-    <string name="attack_legend_body">Skaičius kairėje yra mušimo eilė. Po kiekvieno žaidėjo vardu
-        nurodyta gynybos pozicija: klasikinis protokolo numeris (1-9) ir jo santrumpa. Skaičius
-        dešinėje yra marškinėlių numeris.</string>
-    <string name="attack_legend_body_editable_suffix"> Redaguodami palaikykite rankenėlę kairėje ir
-        nuvilkite žaidėją į kitą vietą.</string>
+    <string name="attack_legend_body">Kiekviena eilutė yra vienas žaidėjas:\n• kairėje: jo vieta
+        mušimo eilėje;\n• po vardu: jo gynybos pozicija, klasikinis protokolo numeris (nuo 1 iki 9)
+        ir jos santrumpa;\n• dešinėje: jo marškinėlių numeris.\n\nSUB · papildomas mušėjas:
+        atsarginis žaidėjas, kuris muša vienoje iš papildomų mušėjų vietų. SUB be numerio lieka ant
+        suolo ir nemuša.\n\nDP arba DH: muša vietoj žaidėjo paryškintoje eilutėje, Flex, kuris
+        žaidžia gynyboje nemušdamas ir neturi numerio eilėje.</string>
+    <string name="attack_legend_body_editable_suffix">Redagavimo režime palaikykite rankenėlę
+        žaidėjo kairėje ir vilkite, kad pakeistumėte jo vietą mušimo eilėje. Paryškinta eilutė ir
+        atsarginiai ant suolo nejuda.</string>
     <string name="form_lineup_creation_date_label">Data</string>
     <string name="form_lineup_creation_roster_label">Šios rikiuotės sudėtis</string>
     <string name="lineup_creation_header_eyebrow">Rikiuotės</string>
@@ -335,9 +339,6 @@
     <string name="defense_add_substitute_bench_only">Tik suolas</string>
     <string name="defense_add_substitute_candidate_position_format">%1$s · Suolas</string>
     <string name="defense_add_substitute_bench_label">Suolas</string>
-    <string name="defense_add_substitute_footnote">Užpildžius laisvą vietą aukščiau, kiekvienas
-        kitas pridėtas atsarginis sėdi ant suolo be mušimo eilės — kol neiškeisite jo į ką nors, kas
-        jau yra eilėje.</string>
     <string name="link_dp_flex_locked_footnote">Užrakinta vieta susieta su tuo, kas aikštėje meta —
         pakeiskite ten metiką, kad pakeistumėte susiejimą.</string>
     <string name="link_dp_flex_batting_role_format">%1$s · eilė #%2$d</string>

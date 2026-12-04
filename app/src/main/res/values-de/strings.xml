@@ -62,11 +62,16 @@
     <string name="lineup_editing_badge">Bearbeitung</string>
     <string name="attack_legend_content_description">So liest du diese Liste</string>
     <string name="attack_legend_title">So liest du diese Liste</string>
-    <string name="attack_legend_body">Die Zahl links ist die Schlagreihenfolge. Unter dem Namen
-        jedes Spielers steht seine Defensivposition: die klassische Scorebook-Nummer (1-9) und ihr
-        Kürzel. Die Zahl rechts ist die Trikotnummer.</string>
-    <string name="attack_legend_body_editable_suffix"> Halte beim Bearbeiten den Griff links
-        gedrückt, um einen Spieler an eine andere Stelle zu ziehen.</string>
+    <string name="attack_legend_body">Jede Zeile ist ein Spieler:\n• links: sein Platz in der
+        Schlagreihenfolge;\n• unter dem Namen: seine Defensivposition, die klassische Nummer des
+        Spielberichts (1 bis 9) und ihre Abkürzung;\n• rechts: seine Trikotnummer.\n\nSUB ·
+        Extra-Hitter: ein Ersatzspieler, der schlägt, auf einem der Extra-Hitter-Plätze. Ein SUB
+        ohne Nummer bleibt auf der Bank und schlägt nicht.\n\nDP oder DH: schlägt anstelle des
+        Spielers in der hervorgehobenen Zeile, des Flex, der verteidigt, ohne zu schlagen, und keine
+        Nummer in der Reihenfolge hat.</string>
+    <string name="attack_legend_body_editable_suffix">Halte im Bearbeitungsmodus den Griff links
+        neben einem Spieler gedrückt und ziehe, um seinen Platz in der Schlagreihenfolge zu ändern.
+        Die hervorgehobene Zeile und die Ersatzspieler auf der Bank bleiben, wo sie sind.</string>
     <string name="form_lineup_creation_date_label">Datum</string>
     <string name="form_lineup_creation_roster_label">Kader für diese Aufstellung</string>
     <string name="lineup_creation_header_eyebrow">Aufstellungen</string>
@@ -332,9 +337,6 @@
     <string name="defense_add_substitute_bench_only">Nur Bank</string>
     <string name="defense_add_substitute_candidate_position_format">%1$s · Bank</string>
     <string name="defense_add_substitute_bench_label">Bank</string>
-    <string name="defense_add_substitute_footnote">Sobald der freie Platz oben vergeben ist, sitzt
-        jeder weitere Ersatzspieler ohne Schlagrecht auf der Bank — bis du ihn gegen jemanden in der
-        Reihenfolge tauschst.</string>
     <string name="link_dp_flex_locked_footnote">Der gesperrte Platz gehört zu dem, der auf dem Feld
         pitcht — ändere dort den Pitcher, um die Verknüpfung zu ändern.</string>
     <string name="link_dp_flex_batting_role_format">%1$s · Platz #%2$d</string>

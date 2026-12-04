@@ -60,11 +60,15 @@
     <string name="lineup_editing_badge">Redigerer</string>
     <string name="attack_legend_content_description">Sådan læser du listen</string>
     <string name="attack_legend_title">Sådan læser du listen</string>
-    <string name="attack_legend_body">Tallet til venstre er slagrækkefølgen. Under hver spillers
-        navn står den defensive position: det klassiske scorebogsnummer (1-9) efterfulgt af
-        forkortelsen. Tallet til højre er trøjenummeret.</string>
-    <string name="attack_legend_body_editable_suffix"> Under redigering kan du holde håndtaget til
-        venstre nede og trække en spiller til en ny plads.</string>
+    <string name="attack_legend_body">Hver række er en spiller:\n• til venstre: spillerens plads i
+        slagrækkefølgen;\n• under navnet: spillerens forsvarsposition, det klassiske scorekortnummer
+        (1 til 9) og dets forkortelse;\n• til højre: spillerens trøjenummer.\n\nSUB · ekstra
+        slagmand: en reserve, der slår, på en af pladserne til ekstra slagmænd. En SUB uden nummer
+        bliver på bænken og slår ikke.\n\nDP eller DH: slår i stedet for spilleren på den fremhævede
+        række, Flex, som spiller forsvar uden at slå og ikke har noget nummer i rækkefølgen.</string>
+    <string name="attack_legend_body_editable_suffix">I redigeringstilstand skal du holde håndtaget
+        til venstre for en spiller og trække for at ændre spillerens plads i slagrækkefølgen. Den
+        fremhævede række og reserverne på bænken flytter sig ikke.</string>
     <string name="form_lineup_creation_date_label">Dato</string>
     <string name="form_lineup_creation_roster_label">Trup til denne opstilling</string>
     <string name="lineup_creation_header_eyebrow">Opstillinger</string>
@@ -316,9 +320,6 @@
     <string name="defense_add_substitute_bench_only">Kun bænk</string>
     <string name="defense_add_substitute_candidate_position_format">%1$s · Bænk</string>
     <string name="defense_add_substitute_bench_label">Bænk</string>
-    <string name="defense_add_substitute_footnote">Når den ledige plads ovenfor er brugt, sidder
-        hver ny udskifter på bænken uden slagtur — indtil du bytter dem ind for en, der allerede er
-        i rækkefølgen.</string>
     <string name="link_dp_flex_locked_footnote">Den låste plads hører til den, der pitcher på banen
         — skift pitcher der for at ændre forbindelsen.</string>
     <string name="link_dp_flex_batting_role_format">%1$s · nr. %2$d</string>

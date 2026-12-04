@@ -62,11 +62,15 @@
     <string name="lineup_editing_badge">Editando</string>
     <string name="attack_legend_content_description">Cómo leer esta lista</string>
     <string name="attack_legend_title">Cómo leer esta lista</string>
-    <string name="attack_legend_body">El número de la izquierda es el orden al bate. Bajo el nombre
-        de cada jugador aparece su posición defensiva: el número clásico de la hoja de anotación
-        (1-9) seguido de su abreviatura. El número de la derecha es su dorsal.</string>
-    <string name="attack_legend_body_editable_suffix"> Mientras editas, mantén pulsada el asa de la
-        izquierda para arrastrar a un jugador a otro puesto.</string>
+    <string name="attack_legend_body">Cada fila es un jugador:\n• a la izquierda, su lugar en el
+        orden al bate;\n• bajo el nombre, su posición defensiva: el número clásico de la hoja de
+        anotación (1 a 9) y su abreviatura;\n• a la derecha, su número de camiseta.\n\nSUB ·
+        bateador extra: un suplente que batea, en uno de los puestos de bateador extra. Un SUB sin
+        número se queda en el banquillo y no batea.\n\nDP o DH: batea en lugar del jugador de la
+        fila resaltada, el Flex, que defiende sin batear y no tiene número en el orden.</string>
+    <string name="attack_legend_body_editable_suffix">En modo edición, mantén pulsado el asa a la
+        izquierda de un jugador y arrástralo para cambiar su lugar en el orden al bate. La fila
+        resaltada y los suplentes del banquillo no se mueven.</string>
     <string name="form_lineup_creation_date_label">Fecha</string>
     <string name="form_lineup_creation_roster_label">Plantilla para esta alineación</string>
     <string name="lineup_creation_header_eyebrow">Alineaciones</string>
@@ -330,9 +334,6 @@
     <string name="defense_add_substitute_bench_only">Solo banquillo</string>
     <string name="defense_add_substitute_candidate_position_format">%1$s · Banquillo</string>
     <string name="defense_add_substitute_bench_label">Banquillo</string>
-    <string name="defense_add_substitute_footnote">Una vez usado el puesto libre de arriba, cada
-        suplente que añadas se queda en el banquillo sin turno al bate, hasta que lo cambies por
-        alguien que ya esté en el orden.</string>
     <string name="link_dp_flex_locked_footnote">El puesto bloqueado va ligado a quien juegue de
         lanzador en el campo: cambia allí el lanzador para cambiar a quién se vincula.</string>
     <string name="link_dp_flex_batting_role_format">%1$s · turno #%2$d</string>

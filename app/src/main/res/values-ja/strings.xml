@@ -56,8 +56,10 @@
     <string name="lineup_editing_badge">編集中</string>
     <string name="attack_legend_content_description">このリストの見方</string>
     <string name="attack_legend_title">このリストの見方</string>
-    <string name="attack_legend_body">左の数字は打順です。各選手の名前の下は守備位置で、スコアブックの番号(1〜9)と略称を表示します。右の数字は背番号です。</string>
-    <string name="attack_legend_body_editable_suffix"> 編集中は、左のハンドルを長押しして選手を別の打順へドラッグできます。</string>
+    <string name="attack_legend_body">各行が1人の選手です:\n• 左:打順;\n• 名前の下:守備位置(スコアブックの番号1〜9と略称);\n•
+        右:背番号。\n\nSUB ·
+        エキストラヒッター:エキストラヒッター枠で打つ控え選手です。番号のないSUBはベンチに残り、打席に立ちません。\n\nDPまたはDH:強調表示された行の選手(Flex)の代わりに打ちます。Flexは守備だけを行い、打順に番号はありません。</string>
+    <string name="attack_legend_body_editable_suffix">編集モードでは、選手の左にあるハンドルを長押ししてドラッグすると打順を変更できます。強調表示された行とベンチの控え選手は移動しません。</string>
     <string name="form_lineup_creation_date_label">日付</string>
     <string name="form_lineup_creation_roster_label">このオーダーのメンバー</string>
     <string name="lineup_creation_header_eyebrow">オーダー</string>
@@ -276,7 +278,6 @@
     <string name="defense_add_substitute_bench_only">ベンチのみ</string>
     <string name="defense_add_substitute_candidate_position_format">%1$s · ベンチ</string>
     <string name="defense_add_substitute_bench_label">ベンチ</string>
-    <string name="defense_add_substitute_footnote">上の空き枠を使い切ると、以降に追加した控えは打席のないベンチ入りになります。打順にいる選手と入れ替えるまでそのままです。</string>
     <string name="link_dp_flex_locked_footnote">ロックされた枠は守備の投手にひも付いています。ひも付け先を変えるには、守備で投手を変更してください。</string>
     <string name="link_dp_flex_batting_role_format">%1$s · %2$d番</string>
     <string name="link_dp_flex_wont_bat_role_format">%1$s · 打席なし</string>

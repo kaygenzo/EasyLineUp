@@ -64,11 +64,16 @@
     <string name="lineup_editing_badge">Ine-edit</string>
     <string name="attack_legend_content_description">Paano basahin ang listahang ito</string>
     <string name="attack_legend_title">Paano basahin ang listahang ito</string>
-    <string name="attack_legend_body">Ang numero sa kaliwa ay ang batting order. Sa ilalim ng
-        pangalan ng bawat manlalaro ay ang posisyon niya sa depensa: ang klasikong numero sa
-        scorebook (1-9) at ang daglat nito. Ang numero sa kanan ay ang numero ng jersey.</string>
-    <string name="attack_legend_body_editable_suffix"> Habang nag-e-edit, pindutin nang matagal ang
-        hawakan sa kaliwa para i-drag ang manlalaro sa ibang puwesto.</string>
+    <string name="attack_legend_body">Bawat hanay ay isang manlalaro:\n• sa kaliwa: ang puwesto niya
+        sa batting order;\n• sa ilalim ng pangalan: ang posisyon niya sa depensa, ang klasikong
+        numero sa scorecard (1 hanggang 9) at ang daglat nito;\n• sa kanan: ang numero ng jersey
+        niya.\n\nSUB · dagdag na hitter: isang reserba na pumapalo, sa isa sa mga puwesto ng dagdag
+        na hitter. Ang SUB na walang numero ay nasa bench at hindi pumapalo.\n\nDP o DH: pumapalo
+        kapalit ng manlalaro sa naka-highlight na hanay, ang Flex, na naglalaro sa depensa nang
+        hindi pumapalo at walang numero sa order.</string>
+    <string name="attack_legend_body_editable_suffix">Sa edit mode, pindutin nang matagal ang
+        hawakan sa kaliwa ng manlalaro, saka i-drag para baguhin ang puwesto niya sa batting order.
+        Hindi gumagalaw ang naka-highlight na hanay at ang mga reserba sa bench.</string>
     <string name="form_lineup_creation_date_label">Petsa</string>
     <string name="form_lineup_creation_roster_label">Roster para sa lineup na ito</string>
     <string name="lineup_creation_header_eyebrow">Mga lineup</string>
@@ -326,9 +331,6 @@
     <string name="defense_add_substitute_bench_only">Bench lang</string>
     <string name="defense_add_substitute_candidate_position_format">%1$s · Bench</string>
     <string name="defense_add_substitute_bench_label">Bench</string>
-    <string name="defense_add_substitute_footnote">Kapag nagamit na ang bakanteng puwesto sa itaas,
-        uupo sa bench nang walang turno sa pagpalo ang bawat idaragdag mong reserba — hanggang
-        ipalit mo sila sa isang nasa order na.</string>
     <string name="link_dp_flex_locked_footnote">Nakatali ang naka-lock na puwesto sa kung sino ang
         pitcher sa field — palitan doon ang pitcher para baguhin kung kanino ito nakaugnay.</string>
     <string name="link_dp_flex_batting_role_format">%1$s · turno #%2$d</string>

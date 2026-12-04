@@ -63,11 +63,16 @@
     <string name="lineup_editing_badge">Modification</string>
     <string name="attack_legend_content_description">Comment lire cette liste</string>
     <string name="attack_legend_title">Comment lire cette liste</string>
-    <string name="attack_legend_body">Le chiffre à gauche est l\'ordre de passage au batting. Sous
-        le nom du joueur se trouve son poste défensif : le numéro classique de feuille de match
-        (1 à 9) suivi de son abréviation. Le chiffre à droite est son numéro de maillot.</string>
-    <string name="attack_legend_body_editable_suffix"> En mode édition, maintenez l\'icône à
-        gauche pour faire glisser un joueur vers une nouvelle position.</string>
+    <string name="attack_legend_body">Chaque ligne est un joueur :\n• à gauche, sa place dans
+        l\'ordre de passage ;\n• sous son nom, son poste défensif : le numéro classique de feuille
+        de match (1 à 9) et son abréviation ;\n• à droite, son numéro de maillot.\n\nSUB · frappeur
+        supplémentaire : un remplaçant qui frappe, sur une des places de frappeur supplémentaire. Un
+        SUB sans numéro reste sur le banc et ne frappe pas.\n\nDP ou DH : frappe à la place du
+        joueur de la ligne surlignée, le Flex, qui défend sans frapper et n\'a pas de numéro dans
+        l\'ordre.</string>
+    <string name="attack_legend_body_editable_suffix">En mode édition, maintenez la poignée à gauche
+        d\'un joueur puis faites-le glisser pour changer sa place dans l\'ordre de passage. La ligne
+        surlignée et les remplaçants sur le banc ne se déplacent pas.</string>
 
     <string name="form_lineup_creation_date_label">Date</string>
     <string name="form_lineup_creation_roster_label">Joueurs pour ce lineup</string>
@@ -358,9 +363,6 @@
     <string name="defense_add_substitute_bench_only">Banc seulement</string>
     <string name="defense_add_substitute_candidate_position_format">%1$s · Banc</string>
     <string name="defense_add_substitute_bench_label">Banc</string>
-    <string name="defense_add_substitute_footnote">Une fois la place libre ci-dessus utilisée,
-        chaque autre remplaçant ajouté reste sur le banc sans tour de frappe — jusqu\'à ce que
-        vous l\'échangiez avec un joueur déjà dans l\'ordre de passage.</string>
     <string name="link_dp_flex_locked_footnote">La place verrouillée est liée au joueur assigné
         au lanceur sur le terrain — changez le lanceur là-bas pour changer ce lien.</string>
     <string name="link_dp_flex_batting_role_format">%1$s · frappe n°%2$d</string>

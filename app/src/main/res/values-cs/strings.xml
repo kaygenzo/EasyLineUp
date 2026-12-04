@@ -60,11 +60,15 @@
     <string name="lineup_editing_badge">Úpravy</string>
     <string name="attack_legend_content_description">Jak číst tento seznam</string>
     <string name="attack_legend_title">Jak číst tento seznam</string>
-    <string name="attack_legend_body">Číslo vlevo je pořadí na pálce. Pod jménem každého hráče je
-        jeho obranná pozice: klasické číslo ze zápisu (1-9) a její zkratka. Číslo vpravo je číslo
-        dresu.</string>
-    <string name="attack_legend_body_editable_suffix"> Při úpravách podržte úchyt vlevo a přetáhněte
-        hráče na jiné místo.</string>
+    <string name="attack_legend_body">Každý řádek je jeden hráč:\n• vlevo: jeho místo v pálkařském
+        pořadí;\n• pod jménem: jeho obranná pozice, klasické číslo ze zápisu (1 až 9) a její
+        zkratka;\n• vpravo: číslo jeho dresu.\n\nSUB · pálkař navíc: náhradník, který pálkuje na
+        jednom z míst pro pálkaře navíc. SUB bez čísla zůstává na lavičce a nepálkuje.\n\nDP nebo
+        DH: pálkuje místo hráče na zvýrazněném řádku, Flexe, který hraje v obraně, nepálkuje a nemá
+        v pořadí číslo.</string>
+    <string name="attack_legend_body_editable_suffix">V režimu úprav podržte úchyt vlevo od hráče a
+        přetažením změňte jeho místo v pálkařském pořadí. Zvýrazněný řádek a náhradníci na lavičce
+        se nepřesouvají.</string>
     <string name="form_lineup_creation_date_label">Datum</string>
     <string name="form_lineup_creation_roster_label">Soupiska pro tuto sestavu</string>
     <string name="lineup_creation_header_eyebrow">Sestavy</string>
@@ -322,9 +326,6 @@
     <string name="defense_add_substitute_bench_only">Jen lavička</string>
     <string name="defense_add_substitute_candidate_position_format">%1$s · Lavička</string>
     <string name="defense_add_substitute_bench_label">Lavička</string>
-    <string name="defense_add_substitute_footnote">Jakmile se volné místo výše obsadí, každý další
-        náhradník sedí na lavičce bez pálení — dokud ho nevyměníte za někoho, kdo už v pořadí
-        je.</string>
     <string name="link_dp_flex_locked_footnote">Uzamčené místo patří tomu, kdo na hřišti nadhazuje —
         změňte tam nadhazovače, abyste změnili propojení.</string>
     <string name="link_dp_flex_batting_role_format">%1$s · pořadí #%2$d</string>

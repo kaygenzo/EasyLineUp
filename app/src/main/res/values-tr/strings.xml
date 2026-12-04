@@ -59,11 +59,15 @@
     <string name="lineup_editing_badge">Düzenleniyor</string>
     <string name="attack_legend_content_description">Bu liste nasıl okunur</string>
     <string name="attack_legend_title">Bu liste nasıl okunur</string>
-    <string name="attack_legend_body">Soldaki sayı vuruş sırasıdır. Her oyuncunun adının altında
-        savunma pozisyonu yer alır: skor defterindeki klasik numara (1-9) ve kısaltması. Sağdaki
-        sayı forma numarasıdır.</string>
-    <string name="attack_legend_body_editable_suffix"> Düzenlerken, bir oyuncuyu başka bir sıraya
-        sürüklemek için soldaki tutamağa basılı tutun.</string>
+    <string name="attack_legend_body">Her satır bir oyuncudur:\n• solda: vuruş sırasındaki yeri;\n•
+        adının altında: savunma pozisyonu, klasik skor kartı numarası (1 ile 9 arası) ve
+        kısaltması;\n• sağda: forma numarası.\n\nSUB · ek vurucu: ek vurucu yerlerinden birinde
+        vuruş yapan yedek oyuncu. Numarası olmayan bir SUB yedek kulübesinde kalır ve vuruş
+        yapmaz.\n\nDP veya DH: vurgulanan satırdaki oyuncunun, yani Flex\'in yerine vuruş yapar.
+        Flex vuruş yapmadan savunma oynar ve sırada numarası yoktur.</string>
+    <string name="attack_legend_body_editable_suffix">Düzenleme modunda bir oyuncunun solundaki
+        tutamağa basılı tutun ve vuruş sırasındaki yerini değiştirmek için sürükleyin. Vurgulanan
+        satır ve yedek kulübesindeki oyuncular yer değiştirmez.</string>
     <string name="form_lineup_creation_date_label">Tarih</string>
     <string name="form_lineup_creation_roster_label">Bu dizilişin kadrosu</string>
     <string name="lineup_creation_header_eyebrow">Dizilişler</string>
@@ -318,9 +322,6 @@
     <string name="defense_add_substitute_bench_only">Yalnızca kulübe</string>
     <string name="defense_add_substitute_candidate_position_format">%1$s · Kulübe</string>
     <string name="defense_add_substitute_bench_label">Kulübe</string>
-    <string name="defense_add_substitute_footnote">Yukarıdaki boş yer kullanıldıktan sonra
-        eklediğiniz her yedek, vuruş sırası olmadan kulübede oturur — onu sıradaki biriyle
-        değiştirene kadar.</string>
     <string name="link_dp_flex_locked_footnote">Kilitli yer, sahada atıcı olan oyuncuya bağlıdır —
         bağlantıyı değiştirmek için oradaki atıcıyı değiştirin.</string>
     <string name="link_dp_flex_batting_role_format">%1$s · sıra #%2$d</string>

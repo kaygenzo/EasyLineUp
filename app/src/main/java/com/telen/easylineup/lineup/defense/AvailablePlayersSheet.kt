@@ -36,7 +36,6 @@ import com.telen.easylineup.compose.DugoutBottomSheet
 import com.telen.easylineup.compose.DugoutPreviews
 import com.telen.easylineup.compose.DugoutTheme
 import com.telen.easylineup.compose.chipLabel
-import com.telen.easylineup.compose.footnote
 import com.telen.easylineup.compose.rowSubtitle
 import com.telen.easylineup.compose.rowTitle
 import com.telen.easylineup.compose.sheetSubtitle
@@ -57,7 +56,7 @@ import com.telen.easylineup.views.StateDefense
  * logic (a player's own eligible positions highlighted against [filterPosition]), as a Compose
  * `ModalBottomSheet`. Picking a substitute (`filterPosition == FieldPosition.SUBSTITUTE`) gets
  * the mockup's extra-hitter budget framing: a subtitle stating how many slots are free, a
- * "Will bat"/"Bench only" pill, and a footnote - otherwise this is a plain roster picker.
+ * "Will bat"/"Bench only" pill - otherwise this is a plain roster picker.
  * The pill is the same for every row: `AssignPlayerFieldPosition` decides purely from how many
  * slots are free at the moment of picking, not from which candidate gets picked - whichever one
  * the user taps first gets the free slot, so there is no meaningful per-row difference to show.
@@ -202,14 +201,6 @@ fun AvailablePlayersSheet(
                     }
                     HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f))
                 }
-            }
-            if (isSubstituteSheet) {
-                Text(
-                    text = stringResource(R.string.defense_add_substitute_footnote),
-                    style = MaterialTheme.typography.footnote,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                    modifier = Modifier.padding(horizontal = 18.dp, vertical = 12.dp)
-                )
             }
         }
     }

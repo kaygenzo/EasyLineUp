@@ -61,11 +61,15 @@
     <string name="lineup_editing_badge">Editando</string>
     <string name="attack_legend_content_description">Como ler esta lista</string>
     <string name="attack_legend_title">Como ler esta lista</string>
-    <string name="attack_legend_body">O número à esquerda é a ordem de rebatida. Abaixo do nome de
-        cada jogador está a posição defensiva: o número clássico da súmula (1-9) seguido da
-        abreviação. O número à direita é o número da camisa.</string>
-    <string name="attack_legend_body_editable_suffix"> Durante a edição, mantenha pressionada a alça
-        à esquerda para arrastar um jogador para outra posição.</string>
+    <string name="attack_legend_body">Cada linha é um jogador:\n• à esquerda, o seu lugar na ordem
+        de rebatida;\n• sob o nome, a sua posição defensiva: o número clássico da súmula (1 a 9) e a
+        sua abreviatura;\n• à direita, o número da camisa.\n\nSUB · rebatedor extra: um reserva que
+        rebate, numa das vagas de rebatedor extra. Um SUB sem número fica no banco e não
+        rebate.\n\nDP ou DH: rebate no lugar do jogador da linha destacada, o Flex, que defende sem
+        rebater e não tem número na ordem.</string>
+    <string name="attack_legend_body_editable_suffix">No modo de edição, mantenha pressionada a alça
+        à esquerda de um jogador e arraste para mudar o seu lugar na ordem de rebatida. A linha
+        destacada e os reservas no banco não se movem.</string>
     <string name="form_lineup_creation_date_label">Data</string>
     <string name="form_lineup_creation_roster_label">Elenco desta escalação</string>
     <string name="lineup_creation_header_eyebrow">Escalações</string>
@@ -329,9 +333,6 @@
     <string name="defense_add_substitute_bench_only">Só banco</string>
     <string name="defense_add_substitute_candidate_position_format">%1$s · Banco</string>
     <string name="defense_add_substitute_bench_label">Banco</string>
-    <string name="defense_add_substitute_footnote">Depois que a vaga livre acima for usada, todo
-        reserva que você adicionar fica no banco sem vez de rebater — até você trocá-lo por alguém
-        que já está na ordem.</string>
     <string name="link_dp_flex_locked_footnote">A vaga travada está ligada a quem arremessa no campo
         — troque o arremessador lá para mudar o vínculo.</string>
     <string name="link_dp_flex_batting_role_format">%1$s · vez #%2$d</string>

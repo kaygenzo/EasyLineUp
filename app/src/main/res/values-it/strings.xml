@@ -64,11 +64,15 @@
     <string name="lineup_editing_badge">Modifica</string>
     <string name="attack_legend_content_description">Come leggere questa lista</string>
     <string name="attack_legend_title">Come leggere questa lista</string>
-    <string name="attack_legend_body">Il numero a sinistra è l\'ordine di battuta. Sotto il nome di
-        ogni giocatore c\'è il suo ruolo difensivo: il classico numero del foglio segnapunti (1-9)
-        seguito dalla sigla. Il numero a destra è il numero di maglia.</string>
-    <string name="attack_legend_body_editable_suffix"> Durante la modifica, tieni premuta la
-        maniglia a sinistra per trascinare un giocatore in un altro posto.</string>
+    <string name="attack_legend_body">Ogni riga è un giocatore:\n• a sinistra, il suo posto
+        nell\'ordine di battuta;\n• sotto il nome, il suo ruolo difensivo: il numero classico del
+        referto (da 1 a 9) e la sua abbreviazione;\n• a destra, il suo numero di maglia.\n\nSUB ·
+        battitore extra: un sostituto che batte, in uno dei posti da battitore extra. Un SUB senza
+        numero resta in panchina e non batte.\n\nDP o DH: batte al posto del giocatore della riga
+        evidenziata, il Flex, che difende senza battere e non ha un numero nell\'ordine.</string>
+    <string name="attack_legend_body_editable_suffix">In modalità modifica, tieni premuta la
+        maniglia a sinistra di un giocatore e trascinalo per cambiare il suo posto nell\'ordine di
+        battuta. La riga evidenziata e i sostituti in panchina non si spostano.</string>
     <string name="form_lineup_creation_date_label">Data</string>
     <string name="form_lineup_creation_roster_label">Roster per questa formazione</string>
     <string name="lineup_creation_header_eyebrow">Formazioni</string>
@@ -332,9 +336,6 @@
     <string name="defense_add_substitute_bench_only">Solo panchina</string>
     <string name="defense_add_substitute_candidate_position_format">%1$s · Panchina</string>
     <string name="defense_add_substitute_bench_label">Panchina</string>
-    <string name="defense_add_substitute_footnote">Una volta usato il posto libero sopra, ogni altra
-        riserva che aggiungi resta in panchina senza turno di battuta, finché non la scambi con
-        qualcuno già nell\'ordine.</string>
     <string name="link_dp_flex_locked_footnote">Il posto bloccato è legato a chi lancia in campo:
         cambia lì il lanciatore per cambiare il collegamento.</string>
     <string name="link_dp_flex_batting_role_format">%1$s · turno #%2$d</string>

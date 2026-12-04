@@ -56,10 +56,11 @@
     <string name="lineup_editing_badge">편집 중</string>
     <string name="attack_legend_content_description">목록 보는 법</string>
     <string name="attack_legend_title">목록 보는 법</string>
-    <string name="attack_legend_body">왼쪽 숫자는 타순입니다. 선수 이름 아래에는 수비 위치가 표시됩니다. 기록지의 번호(1-9)와 약어입니다.
-        오른쪽 숫자는 등번호입니다.</string>
-    <string name="attack_legend_body_editable_suffix"> 편집 중에는 왼쪽 손잡이를 길게 눌러 선수를 다른 타순으로 끌어 옮길 수
-        있습니다.</string>
+    <string name="attack_legend_body">각 행은 한 명의 선수입니다:\n• 왼쪽: 타순;\n• 이름 아래: 수비 위치, 기록지의 번호(1~9)와
+        약어;\n• 오른쪽: 등번호.\n\nSUB · 추가 타자: 추가 타자 자리 중 하나에서 타격하는 교체 선수입니다. 번호가 없는 SUB는 벤치에 남아 타격하지
+        않습니다.\n\nDP 또는 DH: 강조된 행의 선수인 Flex 대신 타격합니다. Flex는 타격 없이 수비만 하며 타순 번호가 없습니다.</string>
+    <string name="attack_legend_body_editable_suffix">편집 모드에서 선수 왼쪽의 핸들을 길게 누른 뒤 드래그하면 타순을 바꿀 수
+        있습니다. 강조된 행과 벤치의 교체 선수는 움직이지 않습니다.</string>
     <string name="form_lineup_creation_date_label">날짜</string>
     <string name="form_lineup_creation_roster_label">이 라인업의 명단</string>
     <string name="lineup_creation_header_eyebrow">라인업</string>
@@ -284,8 +285,6 @@
     <string name="defense_add_substitute_bench_only">벤치만</string>
     <string name="defense_add_substitute_candidate_position_format">%1$s · 벤치</string>
     <string name="defense_add_substitute_bench_label">벤치</string>
-    <string name="defense_add_substitute_footnote">위의 빈자리를 쓰고 나면, 이후 추가하는 후보는 타순 없이 벤치에 앉습니다. 타순에 있는
-        선수와 교체할 때까지 그대로입니다.</string>
     <string name="link_dp_flex_locked_footnote">잠긴 자리는 수비에서 투수를 맡은 선수와 연결됩니다. 연결 대상을 바꾸려면 수비에서 투수를
         바꾸세요.</string>
     <string name="link_dp_flex_batting_role_format">%1$s · %2$d번</string>
