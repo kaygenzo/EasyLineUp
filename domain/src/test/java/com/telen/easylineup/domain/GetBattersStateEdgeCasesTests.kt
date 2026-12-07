@@ -7,7 +7,9 @@ package com.telen.easylineup.domain
 import com.telen.easylineup.domain.model.BatterState
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
+import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
+import com.telen.easylineup.domain.model.isDefensePlayer
 import com.telen.easylineup.domain.ports.StringResourcesProvider
 import com.telen.easylineup.domain.usecases.GetBattersState
 import kotlinx.coroutines.test.runTest
@@ -53,6 +55,23 @@ internal class GetBattersStateEdgeCasesTests {
         extraHitterSize = extraHitters,
         isEditable = editable
     ).getOrThrow()
+
+    @Test
+    fun aFielderBattingAfterEveryExtraHitterKeepsANumberedMovableSlot() = runTest {
+        // Eight fielders, the three extra hitters (9th to 11th), then a fielder batting 12th.
+        val fielders = TeamStrategy.STANDARD.positions
+            .filter { it.isDefensePlayer() && it != FieldPosition.SHORT_STOP }
+            .mapIndexed { index, position -> player(position.id, order = index + 1) }
+        val extraHitters = (9..11).map { player(FieldPosition.SUBSTITUTE.id, order = it) }
+        val shortStop = player(FieldPosition.SHORT_STOP.id, order = 12)
+
+        val last = batters(*(fielders + extraHitters + shortStop).toTypedArray(),
+            extraHitters = 3, editable = true).last()
+
+        assertEquals(12, last.playerOrder)
+        assertTrue(last.canShowOrder)
+        assertTrue(last.canMove)
+    }
 
     @Test
     fun substitutesOutsideTheBattingOrderHideTheirOrder() = runTest {

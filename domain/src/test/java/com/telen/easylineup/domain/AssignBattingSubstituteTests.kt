@@ -121,6 +121,32 @@ internal class AssignBattingSubstituteTests : BaseUseCaseTests() {
         assertEquals(11, updated.first { it.playerId == 22L }.order)
     }
 
+    @Test
+    fun aFielderStillBatsWhenEveryExtraHitterSlotIsTaken() = runTest {
+        // Eight fielders batting 1st to 8th and the three extra-hitter slots all taken (9th to
+        // 11th): a player put on the empty short stop bats after them, 12th, not bench-only.
+        val noFlag = PlayerFieldPosition.FLAG_NONE
+        val draft = generateFullLineup(lineup, strategy, withDpDh = false)
+            .filterNot { it.isShortStop() }
+            .sortedBy { it.order }
+            .mapIndexed { index, player -> player.copy(order = index + 1) }
+            .toMutableList()
+        draft += listOf(
+            generate(20L, FieldPosition.SUBSTITUTE, noFlag, 9),
+            generate(21L, FieldPosition.SUBSTITUTE, noFlag, 10),
+            generate(22L, FieldPosition.SUBSTITUTE, noFlag, 11),
+            generate(30L, null, noFlag, 0)
+        )
+        whenever(teams.getTeams())
+            .thenReturn(listOf(Team(id = 1, type = TeamType.SOFTBALL.id, main = true)))
+
+        val updated = assign(draft.first { it.playerId == 30L }.toPlayer(),
+            FieldPosition.SHORT_STOP, lineup, draft).getOrThrow()
+
+        assertEquals(12, updated.first { it.playerId == 30L }.order)
+        assertEquals((1..12).toList(), battingOrder(updated))
+    }
+
     private suspend fun assign(
         position: FieldPosition,
         mode: Int = MODE_DISABLED,
