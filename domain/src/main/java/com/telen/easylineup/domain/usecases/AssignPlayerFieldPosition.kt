@@ -120,6 +120,14 @@ class AssignPlayerFieldPosition(
             if (otherIndex >= 0) {
                 draft.batIfExtraHitterSlotFree(otherIndex, batterSize, extraHittersSize)
             }
+            // then the extra-hitter slot the substitute left goes to the first one on the bench
+            if (leftBattingSlot != null) {
+                draft.batIfExtraHitterSlotFree(
+                    draft.indexOfFirst { it.isSubstitute() && it.order <= 0 },
+                    batterSize,
+                    extraHittersSize
+                )
+            }
             draft
         }
     }

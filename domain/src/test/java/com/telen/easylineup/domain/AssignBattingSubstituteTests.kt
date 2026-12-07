@@ -68,7 +68,8 @@ internal class AssignBattingSubstituteTests : BaseUseCaseTests() {
     @Test
     fun onAnEmptyPosition() = runTest {
         val shortStopOrder = players.first { it.isShortStop() }.order
-        players.edit({ it.isShortStop() }) { reset() }
+        // out of the lineup altogether: reset() would leave them on the bench, next to bat
+        players.removeAll { it.isShortStop() }
 
         val updated = assign(FieldPosition.SHORT_STOP).getOrThrow()
 
@@ -94,6 +95,30 @@ internal class AssignBattingSubstituteTests : BaseUseCaseTests() {
 
         assertEquals(11, updated.first { it.playerId == 21L }.order)
         assertEquals(12, updated.first { it.playerId == 22L }.order)
+    }
+
+    @Test
+    fun theSlotLeftGoesToTheFirstOnTheBench() = runTest {
+        // Two extra hitters, batting 10th and 11th, and one more on the bench: the one batting
+        // 11th goes on an empty position, and the one on the bench takes the 11th.
+        val limited = lineup.copy(extraHitters = 2)
+        val noFlag = PlayerFieldPosition.FLAG_NONE
+        val draft = generateFullLineup(limited, strategy, withDpDh = false).toMutableList()
+        val shortStopOrder = draft.first { it.isShortStop() }.order
+        draft.removeAll { it.isShortStop() }
+        draft += listOf(
+            generate(20L, FieldPosition.SUBSTITUTE, noFlag, 10),
+            generate(21L, FieldPosition.SUBSTITUTE, noFlag, 11),
+            generate(22L, FieldPosition.SUBSTITUTE, noFlag, 0)
+        )
+        whenever(teams.getTeams())
+            .thenReturn(listOf(Team(id = 1, type = TeamType.SOFTBALL.id, main = true)))
+
+        val updated = assign(draft.first { it.playerId == 21L }.toPlayer(),
+            FieldPosition.SHORT_STOP, limited, draft).getOrThrow()
+
+        assertEquals(shortStopOrder, updated.first { it.playerId == 21L }.order)
+        assertEquals(11, updated.first { it.playerId == 22L }.order)
     }
 
     private suspend fun assign(

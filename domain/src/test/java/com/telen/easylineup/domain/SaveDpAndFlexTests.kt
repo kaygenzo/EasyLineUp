@@ -235,6 +235,55 @@ internal class SaveDpAndFlexTests : BaseUseCaseTests() {
         Assert.assertEquals(13, updated.first { it.playerId == 22L }.order)
     }
 
+    @Test
+    fun confirmingTheSameDpAndFlexAgainLeavesTheBenchAsItWas() = runTest {
+        // A substitute on the bench only, with unlimited extra hitters (as an imported lineup can
+        // have): confirming the same DP and flex again frees no slot, so nobody joins the order.
+        val unlimited = Lineup(strategy = strategy.id, extraHitters = UNLIMITED)
+        val draft = generateFullLineup(unlimited, strategy, withDpDh = true) +
+            generate(20L, FieldPosition.SUBSTITUTE, PlayerFieldPosition.FLAG_NONE, 0)
+        val dp = draft.first { it.isDpDh() }
+        val flex = draft.first { it.isFlex() }
+
+        val updated = useCase(unlimited, dp.toPlayer(), flex.toPlayer(), draft).getOrThrow()
+
+        Assert.assertEquals(0, updated.first { it.playerId == 20L }.order)
+        Assert.assertEquals(dp.order, updated.first { it.isDpDh() }.order)
+    }
+
+    @Test
+    fun changingTheFlexLeavesTheBenchAsItWas() = runTest {
+        val unlimited = Lineup(strategy = strategy.id, extraHitters = UNLIMITED)
+        val draft = generateFullLineup(unlimited, strategy, withDpDh = true) +
+            generate(20L, FieldPosition.SUBSTITUTE, PlayerFieldPosition.FLAG_NONE, 0)
+        val dp = draft.first { it.isDpDh() }
+        val catcher = draft.first { it.position == FieldPosition.CATCHER.id }
+
+        val updated = useCase(unlimited, dp.toPlayer(), catcher.toPlayer(), draft).getOrThrow()
+
+        Assert.assertEquals(0, updated.first { it.playerId == 20L }.order)
+    }
+
+    @Test
+    fun aBattingSubstituteMadeTheDpLetsTheFirstOnTheBenchBat() = runTest {
+        // Two extra hitters, batting 10th and 11th, and one more on the bench: the one batting
+        // 10th becomes the DP, the 11th moves up, and the one on the bench takes the 11th.
+        val limited = Lineup(strategy = strategy.id, extraHitters = 2)
+        val noFlag = PlayerFieldPosition.FLAG_NONE
+        val draft = generateFullLineup(limited, strategy, withDpDh = false) + listOf(
+            generate(20L, FieldPosition.SUBSTITUTE, noFlag, 10),
+            generate(21L, FieldPosition.SUBSTITUTE, noFlag, 11),
+            generate(22L, FieldPosition.SUBSTITUTE, noFlag, 0)
+        )
+        val pitcher = draft.first { it.position == FieldPosition.PITCHER.id }
+
+        val updated = useCase(limited, draft.first { it.playerId == 20L }.toPlayer(),
+            pitcher.toPlayer(), draft).getOrThrow()
+
+        Assert.assertEquals(10, updated.first { it.playerId == 21L }.order)
+        Assert.assertEquals(11, updated.first { it.playerId == 22L }.order)
+    }
+
     private companion object {
         const val UNLIMITED = 255
     }

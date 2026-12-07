@@ -38,6 +38,7 @@ class SaveDpAndFlex(private val dispatcherProvider: DispatcherProvider) {
             val theFlex = flex ?: throw NeedAssignBothPlayersException()
             val strategy = TeamStrategy.getStrategyById(lineup.strategy)
             val draft = players.toMutableList()
+            val battingSubstitutesBefore = players.count { it.isBattingSubstitute() }
 
             val oldFlex = draft.indices.filter { draft[it].isFlex() }
 
@@ -89,15 +90,17 @@ class SaveDpAndFlex(private val dispatcherProvider: DispatcherProvider) {
                     draft.closeBattingSlot(previousOrder)
                 }
             }
-            // whoever this sends to the bench, or an extra-hitter slot it frees, follows the
-            // substitutes' rule: the former DP, then the first one on the bench only, bat while
-            // an extra-hitter slot is free
+            // whoever this sends to the bench follows the substitutes' rule: the former DP bats
+            // while an extra-hitter slot is free; then, only if this freed an extra-hitter slot (a
+            // batting substitute became the DP), the first one on the bench only takes it
             draft.batIfExtraHitterSlotFree(oldDp, strategy.batterSize, lineup.extraHitters)
-            draft.batIfExtraHitterSlotFree(
-                draft.indexOfFirst { it.isSubstitute() && it.order <= 0 },
-                strategy.batterSize,
-                lineup.extraHitters
-            )
+            if (draft.count { it.isBattingSubstitute() } < battingSubstitutesBefore) {
+                draft.batIfExtraHitterSlotFree(
+                    draft.indexOfFirst { it.isSubstitute() && it.order <= 0 },
+                    strategy.batterSize,
+                    lineup.extraHitters
+                )
+            }
             draft
         }
     }
