@@ -79,6 +79,7 @@
     <string name="lineup_creation_tournament_sheet_title">Turnuva seçin</string>
     <string name="lineup_creation_tournament_search_placeholder">Turnuva ara…</string>
     <string name="lineup_creation_tournament_create_row">Yeni turnuva oluştur</string>
+    <string name="lineup_creation_tournament_create_named_row">“%1$s” oluştur</string>
     <string name="lineup_creation_tournament_selected_pill">Seçili</string>
     <string name="lineup_creation_roster_search_placeholder">Oyuncu bul…</string>
     <string name="lineup_creation_roster_clear_all">Tümünü kaldır</string>

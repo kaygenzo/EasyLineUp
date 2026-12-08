@@ -280,13 +280,14 @@ class LineupCreationViewModel(
         _uiState.update { it.copy(extraHitters = count) }
     }
 
-    fun onNewTournamentSheetOpen() {
+    /** [name]: the picker's search when it found nothing, to start the new tournament from. */
+    fun onNewTournamentSheetOpen(name: String = "") {
         val now = clock.nowMillis()
         _uiState.update {
             it.copy(
                 showTournamentSheet = false,
                 showNewTournamentSheet = true,
-                newTournamentName = "",
+                newTournamentName = name,
                 newTournamentStartTime = now,
                 newTournamentEndTime = now,
                 newTournamentAddress = "",

@@ -65,12 +65,14 @@ fun TournamentPickerSheet(
     selectedTournamentId: Long?,
     onDismiss: () -> Unit,
     onTournamentSelected: (Tournament) -> Unit,
-    onCreateTournamentClick: (() -> Unit)? = null
+    onCreateTournamentClick: ((name: String) -> Unit)? = null
 ) {
     var query by rememberSaveable { mutableStateOf("") }
     val filtered = remember(query, tournaments) {
         tournaments.filter { it.name.matchesSearch(query) }
     }
+    // A search finding nothing is likely a tournament still to create: offered by its name.
+    val nameToCreate = query.trim().takeIf { it.isNotEmpty() && filtered.isEmpty() }
 
     // Opened whole, never half: the list must not start cut off under the screen's edge.
     DugoutBottomSheet(
@@ -98,7 +100,10 @@ fun TournamentPickerSheet(
             // Above the list rather than its last row: reachable without a scroll, however many
             // tournaments the team has.
             if (onCreateTournamentClick != null) {
-                CreateTournamentRow(onClick = onCreateTournamentClick)
+                CreateTournamentRow(
+                    name = nameToCreate,
+                    onClick = { onCreateTournamentClick(nameToCreate.orEmpty()) }
+                )
                 HorizontalDivider(
                     modifier = Modifier.padding(horizontal = 18.dp),
                     color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
@@ -246,7 +251,7 @@ private fun SelectedPillPreview() {
 }
 
 @Composable
-private fun CreateTournamentRow(onClick: () -> Unit) {
+private fun CreateTournamentRow(name: String?, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -269,7 +274,9 @@ private fun CreateTournamentRow(onClick: () -> Unit) {
             )
         }
         Text(
-            text = stringResource(R.string.lineup_creation_tournament_create_row),
+            text = name
+                ?.let { stringResource(R.string.lineup_creation_tournament_create_named_row, it) }
+                ?: stringResource(R.string.lineup_creation_tournament_create_row),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             style = MaterialTheme.typography.rowTitle
         )
@@ -280,6 +287,14 @@ private fun CreateTournamentRow(onClick: () -> Unit) {
 @Composable
 private fun CreateTournamentRowPreview() {
     DugoutTheme {
-        CreateTournamentRow(onClick = {})
+        CreateTournamentRow(name = null, onClick = {})
+    }
+}
+
+@DugoutPreviews
+@Composable
+private fun CreateTournamentRowNamedPreview() {
+    DugoutTheme {
+        CreateTournamentRow(name = "Spring Cup", onClick = {})
     }
 }

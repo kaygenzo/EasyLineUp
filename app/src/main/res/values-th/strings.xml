@@ -75,6 +75,7 @@
     <string name="lineup_creation_tournament_sheet_title">เลือกทัวร์นาเมนต์</string>
     <string name="lineup_creation_tournament_search_placeholder">ค้นหาทัวร์นาเมนต์…</string>
     <string name="lineup_creation_tournament_create_row">สร้างทัวร์นาเมนต์ใหม่</string>
+    <string name="lineup_creation_tournament_create_named_row">สร้าง “%1$s”</string>
     <string name="lineup_creation_tournament_selected_pill">เลือกแล้ว</string>
     <string name="lineup_creation_roster_search_placeholder">ค้นหาผู้เล่น…</string>
     <string name="lineup_creation_roster_clear_all">ยกเลิกทั้งหมด</string>

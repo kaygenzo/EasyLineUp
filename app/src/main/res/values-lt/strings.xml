@@ -82,6 +82,7 @@
     <string name="lineup_creation_tournament_sheet_title">Pasirinkite turnyrą</string>
     <string name="lineup_creation_tournament_search_placeholder">Ieškoti turnyrų…</string>
     <string name="lineup_creation_tournament_create_row">Sukurti naują turnyrą</string>
+    <string name="lineup_creation_tournament_create_named_row">Sukurti „%1$s“</string>
     <string name="lineup_creation_tournament_selected_pill">Pasirinkta</string>
     <string name="lineup_creation_roster_search_placeholder">Rasti žaidėją…</string>
     <string name="lineup_creation_roster_clear_all">Atžymėti visus</string>

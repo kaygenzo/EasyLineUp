@@ -398,6 +398,14 @@ internal class LineupCreationViewModelTest {
     }
 
     @Test
+    fun shouldStartTheNewTournamentFromTheSearchedName() = runTest {
+        viewModel.onNewTournamentSheetOpen("Spring Cup")
+
+        assertEquals("Spring Cup", viewModel.uiState.value.newTournamentName)
+        assertTrue(viewModel.uiState.value.showNewTournamentSheet)
+    }
+
+    @Test
     fun shouldStartTheEventTimeAtNow() = runTest {
         assertEquals(NOW, viewModel.uiState.value.eventTimeInMillis)
     }

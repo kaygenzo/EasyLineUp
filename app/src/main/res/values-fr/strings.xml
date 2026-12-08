@@ -86,6 +86,7 @@
     <string name="lineup_creation_tournament_sheet_title">Choisir un tournoi</string>
     <string name="lineup_creation_tournament_search_placeholder">Rechercher un tournoi…</string>
     <string name="lineup_creation_tournament_create_row">Créer un nouveau tournoi</string>
+    <string name="lineup_creation_tournament_create_named_row">Créer « %1$s »</string>
     <string name="lineup_creation_tournament_selected_pill">Sélectionné</string>
     <string name="lineup_creation_roster_search_placeholder">Rechercher un joueur…</string>
     <string name="lineup_creation_roster_clear_all">Tout désélectionner</string>

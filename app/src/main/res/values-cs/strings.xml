@@ -80,6 +80,7 @@
     <string name="lineup_creation_tournament_sheet_title">Vyberte turnaj</string>
     <string name="lineup_creation_tournament_search_placeholder">Hledat turnaje…</string>
     <string name="lineup_creation_tournament_create_row">Vytvořit nový turnaj</string>
+    <string name="lineup_creation_tournament_create_named_row">Vytvořit „%1$s“</string>
     <string name="lineup_creation_tournament_selected_pill">Vybráno</string>
     <string name="lineup_creation_roster_search_placeholder">Najít hráče…</string>
     <string name="lineup_creation_roster_clear_all">Zrušit výběr</string>

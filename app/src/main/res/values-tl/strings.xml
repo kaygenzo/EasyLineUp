@@ -85,6 +85,7 @@
     <string name="lineup_creation_tournament_sheet_title">Pumili ng torneo</string>
     <string name="lineup_creation_tournament_search_placeholder">Maghanap ng torneo…</string>
     <string name="lineup_creation_tournament_create_row">Gumawa ng bagong torneo</string>
+    <string name="lineup_creation_tournament_create_named_row">Gumawa ng “%1$s”</string>
     <string name="lineup_creation_tournament_selected_pill">Napili</string>
     <string name="lineup_creation_roster_search_placeholder">Maghanap ng manlalaro…</string>
     <string name="lineup_creation_roster_clear_all">Alisin lahat</string>

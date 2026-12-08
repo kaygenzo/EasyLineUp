@@ -71,6 +71,7 @@
     <string name="lineup_creation_tournament_sheet_title">大会を選ぶ</string>
     <string name="lineup_creation_tournament_search_placeholder">大会を検索…</string>
     <string name="lineup_creation_tournament_create_row">新しい大会を作成</string>
+    <string name="lineup_creation_tournament_create_named_row">「%1$s」を作成</string>
     <string name="lineup_creation_tournament_selected_pill">選択中</string>
     <string name="lineup_creation_roster_search_placeholder">選手を検索…</string>
     <string name="lineup_creation_roster_clear_all">すべて解除</string>

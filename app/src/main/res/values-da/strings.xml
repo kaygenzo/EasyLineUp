@@ -80,6 +80,7 @@
     <string name="lineup_creation_tournament_sheet_title">Vælg en turnering</string>
     <string name="lineup_creation_tournament_search_placeholder">Søg i turneringer…</string>
     <string name="lineup_creation_tournament_create_row">Opret en ny turnering</string>
+    <string name="lineup_creation_tournament_create_named_row">Opret “%1$s”</string>
     <string name="lineup_creation_tournament_selected_pill">Valgt</string>
     <string name="lineup_creation_roster_search_placeholder">Find en spiller…</string>
     <string name="lineup_creation_roster_clear_all">Fravælg alle</string>

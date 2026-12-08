@@ -98,6 +98,7 @@
     <string name="lineup_creation_tournament_sheet_title">Pick a tournament</string>
     <string name="lineup_creation_tournament_search_placeholder">Search tournaments…</string>
     <string name="lineup_creation_tournament_create_row">Create a new tournament</string>
+    <string name="lineup_creation_tournament_create_named_row">Create “%1$s”</string>
     <string name="lineup_creation_tournament_selected_pill">Selected</string>
     <string name="lineup_creation_roster_search_placeholder">Find a player…</string>
     <string name="lineup_creation_roster_clear_all">Clear all</string>

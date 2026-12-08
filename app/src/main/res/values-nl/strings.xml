@@ -81,6 +81,7 @@
     <string name="lineup_creation_tournament_sheet_title">Kies een toernooi</string>
     <string name="lineup_creation_tournament_search_placeholder">Toernooien zoeken…</string>
     <string name="lineup_creation_tournament_create_row">Nieuw toernooi maken</string>
+    <string name="lineup_creation_tournament_create_named_row">“%1$s” maken</string>
     <string name="lineup_creation_tournament_selected_pill">Geselecteerd</string>
     <string name="lineup_creation_roster_search_placeholder">Speler zoeken…</string>
     <string name="lineup_creation_roster_clear_all">Alles wissen</string>

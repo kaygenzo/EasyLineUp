@@ -72,6 +72,7 @@
     <string name="lineup_creation_tournament_sheet_title">대회 선택</string>
     <string name="lineup_creation_tournament_search_placeholder">대회 검색…</string>
     <string name="lineup_creation_tournament_create_row">새 대회 만들기</string>
+    <string name="lineup_creation_tournament_create_named_row">“%1$s” 만들기</string>
     <string name="lineup_creation_tournament_selected_pill">선택됨</string>
     <string name="lineup_creation_roster_search_placeholder">선수 검색…</string>
     <string name="lineup_creation_roster_clear_all">모두 해제</string>
