@@ -22,7 +22,7 @@ import com.telen.easylineup.domain.usecases.GetTeam
 import com.telen.easylineup.domain.usecases.HasUnsavedLineupChanges
 import com.telen.easylineup.domain.usecases.ObserveTournaments
 import com.telen.easylineup.domain.usecases.ResolveLineupEventTime
-import com.telen.easylineup.domain.usecases.SaveTournament
+import com.telen.easylineup.domain.usecases.CheckNewTournament
 import com.telen.easylineup.domain.usecases.ToggleRosterPlayer
 import com.telen.easylineup.domain.usecases.exceptions.AlreadyExistingTournamentException
 import com.telen.easylineup.domain.usecases.exceptions.LineupIncompleteException
@@ -49,7 +49,10 @@ import org.mockito.Mock
 import org.mockito.Mockito
 import org.mockito.junit.MockitoJUnitRunner
 import org.mockito.kotlin.any
+import org.mockito.kotlin.anyOrNull
 import org.mockito.kotlin.argumentCaptor
+import org.mockito.kotlin.eq
+import org.mockito.kotlin.isNull
 
 /**
  * Unit tests for [LineupCreationViewModel]. Every use case is mocked directly (each already has
@@ -62,7 +65,7 @@ internal class LineupCreationViewModelTest {
     @Mock lateinit var getTeam: GetTeam
     @Mock lateinit var getRoster: GetRoster
     @Mock lateinit var createLineup: CreateLineup
-    @Mock lateinit var saveTournament: SaveTournament
+    @Mock lateinit var checkNewTournament: CheckNewTournament
     @Mock lateinit var toggleRosterPlayerUseCase: ToggleRosterPlayer
     @Mock lateinit var toggleWholeRosterUseCase: ToggleWholeRoster
     @Mock lateinit var resolveLineupEventTimeUseCase: ResolveLineupEventTime
@@ -104,7 +107,7 @@ internal class LineupCreationViewModelTest {
             getTeam,
             getRoster,
             createLineup,
-            saveTournament,
+            checkNewTournament,
             toggleRosterPlayerUseCase,
             toggleWholeRosterUseCase,
             resolveLineupEventTimeUseCase,
@@ -137,7 +140,7 @@ internal class LineupCreationViewModelTest {
             getTeam,
             getRoster,
             createLineup,
-            saveTournament,
+            checkNewTournament,
             toggleRosterPlayerUseCase,
             toggleWholeRosterUseCase,
             resolveLineupEventTimeUseCase,
@@ -199,24 +202,113 @@ internal class LineupCreationViewModelTest {
     }
 
     @Test
-    fun shouldSaveAndSelectNewTournament() = runTest {
+    fun shouldSelectTheNewTournamentWithoutSavingIt() = runTest {
         viewModel.onNewTournamentNameChanged("Cup")
-        val saved = Tournament(id = 7L, name = "Cup", createdAt = 1L, startTime = 0L, endTime = 0L)
-        runBlocking { Mockito.`when`(saveTournament(any())).thenReturn(Result.success(saved)) }
+        val checked = Tournament(name = "Cup", createdAt = 0L, startTime = 0L, endTime = 0L)
+        runBlocking {
+            Mockito.`when`(checkNewTournament(any())).thenReturn(Result.success(checked))
+        }
         Mockito.`when`(resolveLineupEventTimeUseCase(any(), any())).thenReturn(5L)
 
         viewModel.onAddNewTournament()
         advanceUntilIdle()
 
         val state = viewModel.uiState.value
-        assertEquals("Cup", state.selectedTournament?.name)
-        // Regression check: the ViewModel must use the SAVED tournament (real DB id) as
-        // selectedTournament, not the pre-insert local one (which would silently default
-        // tournamentId to 0 when the lineup is saved afterward).
-        assertEquals(7L, state.selectedTournament?.id)
+        // not saved yet: it is created along with the lineup, see CreateLineup
+        assertEquals(checked, state.selectedTournament)
+        assertEquals(checked, state.newTournament)
+        assertEquals(checked, state.pickerTournaments.first())
         assertFalse(state.tournamentError)
         assertFalse(state.showNewTournamentSheet)
         assertEquals(5L, state.eventTimeInMillis)
+    }
+
+    @Test
+    fun shouldCreateTheNewTournamentAlongWithTheLineup() = runTest {
+        val checked = Tournament(name = "Cup", createdAt = 0L, startTime = 0L, endTime = 0L)
+        runBlocking {
+            Mockito.`when`(checkNewTournament(any())).thenReturn(Result.success(checked))
+            Mockito.`when`(createLineup(any(), any(), anyOrNull()))
+                .thenReturn(Result.success(Lineup(id = 3L)))
+        }
+        Mockito.`when`(resolveLineupEventTimeUseCase(any(), any())).thenReturn(5L)
+        viewModel.onAddNewTournament()
+        advanceUntilIdle()
+
+        viewModel.onSaveClick()
+        advanceUntilIdle()
+
+        runBlocking { Mockito.verify(createLineup)(any(), any(), eq(checked)) }
+    }
+
+    @Test
+    fun shouldKeepTheNewTournamentInThePickerOnceAnotherIsSelected() = runTest {
+        val checked = Tournament(name = "Cup", createdAt = 0L, startTime = 0L, endTime = 0L)
+        val existing =
+            Tournament(id = 7L, name = "Open", createdAt = 1L, startTime = 0L, endTime = 0L)
+        runBlocking {
+            Mockito.`when`(checkNewTournament(any())).thenReturn(Result.success(checked))
+            Mockito.`when`(createLineup(any(), any(), anyOrNull()))
+                .thenReturn(Result.success(Lineup(id = 3L)))
+        }
+        Mockito.`when`(resolveLineupEventTimeUseCase(any(), any())).thenReturn(5L)
+        viewModel.onAddNewTournament()
+        advanceUntilIdle()
+
+        viewModel.onTournamentSelected(existing)
+        viewModel.onSaveClick()
+        advanceUntilIdle()
+
+        assertEquals(checked, viewModel.uiState.value.pickerTournaments.first())
+        runBlocking { Mockito.verify(createLineup)(any(), any(), isNull()) }
+    }
+
+    @Test
+    fun shouldReopenTheNewTournamentSheetWhenItsNameIsTakenOnSave() = runTest {
+        val checked = Tournament(
+            name = "Cup",
+            createdAt = 0L,
+            startTime = 1L,
+            endTime = 2L,
+            address = "Stadium"
+        )
+        runBlocking {
+            Mockito.`when`(checkNewTournament(any())).thenReturn(Result.success(checked))
+            Mockito.`when`(createLineup(any(), any(), anyOrNull()))
+                .thenReturn(Result.failure(AlreadyExistingTournamentException()))
+        }
+        Mockito.`when`(resolveLineupEventTimeUseCase(any(), any())).thenReturn(5L)
+        viewModel.onAddNewTournament()
+        advanceUntilIdle()
+
+        viewModel.onSaveClick()
+        advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertTrue(state.showNewTournamentSheet)
+        assertEquals("Cup", state.newTournamentName)
+        assertEquals("Stadium", state.newTournamentAddress)
+        assertEquals(1L, state.newTournamentStartTime)
+        assertEquals(NewTournamentError.NameTaken, state.newTournamentError)
+    }
+
+    @Test
+    fun shouldRestoreTheNewTournamentAfterTheProcessWasKilled() = runTest {
+        val handle = SavedStateHandle()
+        val roster = TeamRosterSummary(Constants.STATUS_ALL, listOf(player(1L)))
+        runBlocking { Mockito.`when`(getRoster()).thenReturn(Result.success(roster)) }
+        val checked = Tournament(name = "Cup", createdAt = 0L, startTime = 0L, endTime = 0L)
+        runBlocking {
+            Mockito.`when`(checkNewTournament(any())).thenReturn(Result.success(checked))
+        }
+        Mockito.`when`(resolveLineupEventTimeUseCase(any(), any())).thenReturn(5L)
+        viewModelWith(handle).onAddNewTournament()
+        advanceUntilIdle()
+
+        val state = viewModelWith(handle).uiState.value
+
+        assertEquals(checked, state.selectedTournament)
+        assertEquals(checked, state.pickerTournaments.first())
     }
 
     @Test
@@ -241,7 +333,7 @@ internal class LineupCreationViewModelTest {
     fun shouldSendLineupSavedEventOnSaveSuccess() = runTest {
         viewModel.onNameChanged("My lineup")
         runBlocking {
-            Mockito.`when`(createLineup(any(), any()))
+            Mockito.`when`(createLineup(any(), any(), anyOrNull()))
                 .thenReturn(Result.success(Lineup(id = 42L)))
         }
 
@@ -258,7 +350,7 @@ internal class LineupCreationViewModelTest {
     @Test
     fun shouldFlagNameErrorWhenLineupNameIsEmpty() = runTest {
         runBlocking {
-            Mockito.`when`(createLineup(any(), any()))
+            Mockito.`when`(createLineup(any(), any(), anyOrNull()))
                 .thenReturn(
                     Result.failure(
                         LineupIncompleteException(nameMissing = true, tournamentMissing = false)
@@ -277,7 +369,7 @@ internal class LineupCreationViewModelTest {
     fun shouldFlagTournamentErrorWhenTournamentIsMissing() = runTest {
         viewModel.onNameChanged("My lineup")
         runBlocking {
-            Mockito.`when`(createLineup(any(), any()))
+            Mockito.`when`(createLineup(any(), any(), anyOrNull()))
                 .thenReturn(
                     Result.failure(
                         LineupIncompleteException(nameMissing = false, tournamentMissing = true)
@@ -437,7 +529,7 @@ internal class LineupCreationViewModelTest {
         getTeam,
         getRoster,
         createLineup,
-        saveTournament,
+        checkNewTournament,
         toggleRosterPlayerUseCase,
         toggleWholeRosterUseCase,
         resolveLineupEventTimeUseCase,
@@ -470,7 +562,7 @@ internal class LineupCreationViewModelTest {
     fun shouldSaveANewTournamentWithItsAddress() = runTest {
         val captor = argumentCaptor<Tournament>()
         val saved = Tournament(id = 7L, name = "Cup", createdAt = 1L, startTime = 0L, endTime = 0L)
-        runBlocking { Mockito.`when`(saveTournament(any())).thenReturn(Result.success(saved)) }
+        runBlocking { Mockito.`when`(checkNewTournament(any())).thenReturn(Result.success(saved)) }
         Mockito.`when`(resolveLineupEventTimeUseCase(any(), any())).thenReturn(5L)
         viewModel.onNewTournamentNameChanged("Cup")
         viewModel.onNewTournamentAddressChanged("Stadium")
@@ -478,7 +570,7 @@ internal class LineupCreationViewModelTest {
         viewModel.onAddNewTournament()
         advanceUntilIdle()
 
-        runBlocking { Mockito.verify(saveTournament)(captor.capture()) }
+        runBlocking { Mockito.verify(checkNewTournament)(captor.capture()) }
         assertEquals("Stadium", captor.firstValue.address)
     }
 
@@ -486,21 +578,21 @@ internal class LineupCreationViewModelTest {
     fun shouldSaveABlankAddressAsNoAddress() = runTest {
         val captor = argumentCaptor<Tournament>()
         val saved = Tournament(id = 7L, name = "Cup", createdAt = 1L, startTime = 0L, endTime = 0L)
-        runBlocking { Mockito.`when`(saveTournament(any())).thenReturn(Result.success(saved)) }
+        runBlocking { Mockito.`when`(checkNewTournament(any())).thenReturn(Result.success(saved)) }
         Mockito.`when`(resolveLineupEventTimeUseCase(any(), any())).thenReturn(5L)
         viewModel.onNewTournamentAddressChanged("   ")
 
         viewModel.onAddNewTournament()
         advanceUntilIdle()
 
-        runBlocking { Mockito.verify(saveTournament)(captor.capture()) }
+        runBlocking { Mockito.verify(checkNewTournament)(captor.capture()) }
         assertNull(captor.firstValue.address)
     }
 
     @Test
     fun shouldKeepTheSheetOpenWhenSavingANewTournamentFails() = runTest {
         runBlocking {
-            Mockito.`when`(saveTournament(any())).thenReturn(Result.failure(Exception("boom")))
+            Mockito.`when`(checkNewTournament(any())).thenReturn(Result.failure(Exception("boom")))
         }
         viewModel.onNewTournamentSheetOpen()
         viewModel.onNewTournamentNameChanged("Cup")
@@ -521,7 +613,7 @@ internal class LineupCreationViewModelTest {
     @Test
     fun shouldShowAnEmptyNameErrorInTheNewTournamentSheet() = runTest {
         runBlocking {
-            Mockito.`when`(saveTournament(any()))
+            Mockito.`when`(checkNewTournament(any()))
                 .thenReturn(Result.failure(TournamentNameEmptyException()))
         }
         viewModel.onNewTournamentSheetOpen()
@@ -537,7 +629,7 @@ internal class LineupCreationViewModelTest {
     @Test
     fun shouldShowATakenNameErrorInTheNewTournamentSheet() = runTest {
         runBlocking {
-            Mockito.`when`(saveTournament(any()))
+            Mockito.`when`(checkNewTournament(any()))
                 .thenReturn(Result.failure(AlreadyExistingTournamentException()))
         }
         viewModel.onNewTournamentSheetOpen()
@@ -553,9 +645,9 @@ internal class LineupCreationViewModelTest {
 
     @Test
     fun shouldShowAnEndBeforeStartErrorUntilADateIsPickedAgain() = runTest {
-        // Refused by SaveTournament, it used to go to the log only: Add did nothing visible.
+        // Refused by CheckNewTournament, it used to go to the log only: Add did nothing visible.
         runBlocking {
-            Mockito.`when`(saveTournament(any()))
+            Mockito.`when`(checkNewTournament(any()))
                 .thenReturn(Result.failure(TournamentEndBeforeStartException()))
         }
         viewModel.onNewTournamentSheetOpen()
@@ -576,7 +668,7 @@ internal class LineupCreationViewModelTest {
     @Test
     fun shouldClearTheNewTournamentErrorOnceTheNameIsEdited() = runTest {
         runBlocking {
-            Mockito.`when`(saveTournament(any()))
+            Mockito.`when`(checkNewTournament(any()))
                 .thenReturn(Result.failure(AlreadyExistingTournamentException()))
         }
         viewModel.onNewTournamentSheetOpen()
@@ -592,7 +684,7 @@ internal class LineupCreationViewModelTest {
     @Test
     fun shouldNotCarryANewTournamentErrorIntoTheNextSheet() = runTest {
         runBlocking {
-            Mockito.`when`(saveTournament(any()))
+            Mockito.`when`(checkNewTournament(any()))
                 .thenReturn(Result.failure(TournamentNameEmptyException()))
         }
         viewModel.onNewTournamentSheetOpen()
@@ -621,7 +713,8 @@ internal class LineupCreationViewModelTest {
         val captor = argumentCaptor<Lineup>()
         Mockito.`when`(resolveLineupEventTimeUseCase(any(), any())).thenReturn(5L)
         runBlocking {
-            Mockito.`when`(createLineup(any(), any())).thenReturn(Result.success(Lineup(id = 3L)))
+            Mockito.`when`(createLineup(any(), any(), anyOrNull()))
+                .thenReturn(Result.success(Lineup(id = 3L)))
         }
         viewModel.onTournamentSelected(
             Tournament(id = 7L, name = "Cup", createdAt = 1L, startTime = 0L, endTime = 0L)
@@ -630,14 +723,14 @@ internal class LineupCreationViewModelTest {
         viewModel.onSaveClick()
         advanceUntilIdle()
 
-        runBlocking { Mockito.verify(createLineup)(captor.capture(), any()) }
+        runBlocking { Mockito.verify(createLineup)(captor.capture(), any(), anyOrNull()) }
         assertEquals(7L, captor.firstValue.tournamentId)
     }
 
     @Test
     fun shouldFlagNoFieldWhenSavingFailsForAnotherReason() = runTest {
         runBlocking {
-            Mockito.`when`(createLineup(any(), any()))
+            Mockito.`when`(createLineup(any(), any(), anyOrNull()))
                 .thenReturn(Result.failure(IllegalStateException("db error")))
         }
 
@@ -659,7 +752,7 @@ internal class LineupCreationViewModelTest {
         getTeam,
         getRoster,
         createLineup,
-        saveTournament,
+        checkNewTournament,
         ToggleRosterPlayer(),
         toggleWholeRosterUseCase,
         resolveLineupEventTimeUseCase,
@@ -714,20 +807,21 @@ internal class LineupCreationViewModelTest {
     @Test
     fun shouldCreateTheLineupOnceOnADoubleTap() = runTest {
         runBlocking {
-            Mockito.`when`(createLineup(any(), any())).thenReturn(Result.success(Lineup(id = 3L)))
+            Mockito.`when`(createLineup(any(), any(), anyOrNull()))
+                .thenReturn(Result.success(Lineup(id = 3L)))
         }
 
         viewModel.onSaveClick()
         viewModel.onSaveClick()
         advanceUntilIdle()
 
-        runBlocking { Mockito.verify(createLineup, Mockito.times(1))(any(), any()) }
+        runBlocking { Mockito.verify(createLineup, Mockito.times(1))(any(), any(), anyOrNull()) }
     }
 
     @Test
     fun shouldSaveAgainAfterAFailure() = runTest {
         runBlocking {
-            Mockito.`when`(createLineup(any(), any()))
+            Mockito.`when`(createLineup(any(), any(), anyOrNull()))
                 .thenReturn(
                     Result.failure(
                         LineupIncompleteException(nameMissing = true, tournamentMissing = false)
@@ -739,6 +833,6 @@ internal class LineupCreationViewModelTest {
         viewModel.onSaveClick()
         advanceUntilIdle()
 
-        runBlocking { Mockito.verify(createLineup, Mockito.times(2))(any(), any()) }
+        runBlocking { Mockito.verify(createLineup, Mockito.times(2))(any(), any(), anyOrNull()) }
     }
 }

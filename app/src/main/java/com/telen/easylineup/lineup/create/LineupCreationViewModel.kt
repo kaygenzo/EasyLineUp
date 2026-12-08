@@ -14,15 +14,15 @@ import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.Tournament
 import com.telen.easylineup.domain.ports.Clock
-import com.telen.easylineup.domain.usecases.ToggleWholeRoster
+import com.telen.easylineup.domain.usecases.CheckNewTournament
 import com.telen.easylineup.domain.usecases.CreateLineup
 import com.telen.easylineup.domain.usecases.GetRoster
 import com.telen.easylineup.domain.usecases.GetTeam
 import com.telen.easylineup.domain.usecases.HasUnsavedLineupChanges
 import com.telen.easylineup.domain.usecases.ObserveTournaments
 import com.telen.easylineup.domain.usecases.ResolveLineupEventTime
-import com.telen.easylineup.domain.usecases.SaveTournament
 import com.telen.easylineup.domain.usecases.ToggleRosterPlayer
+import com.telen.easylineup.domain.usecases.ToggleWholeRoster
 import com.telen.easylineup.domain.usecases.exceptions.AlreadyExistingTournamentException
 import com.telen.easylineup.domain.usecases.exceptions.LineupIncompleteException
 import com.telen.easylineup.domain.usecases.exceptions.TournamentEndBeforeStartException
@@ -53,7 +53,7 @@ data class LineupSaved(val lineupId: Long) : LineupCreationEvent()
 /** Writing the lineup failed for a reason the form can't point at: nothing was saved. */
 data object LineupSaveFailed : LineupCreationEvent()
 
-/** Writing the new tournament failed for a reason its sheet can't point at. */
+/** Checking the new tournament failed for a reason its sheet can't point at. */
 data object NewTournamentSaveFailed : LineupCreationEvent()
 
 /** Why the new tournament sheet refused its name - [LineupCreationRoute] resolves the text. */
@@ -73,6 +73,12 @@ data class LineupCreationUiState(
     val name: String = "",
     val nameError: Boolean = false,
     val tournaments: ImmutableList<Tournament> = persistentListOf(),
+
+    /**
+     * The tournament added from the new tournament sheet: not saved yet (its id is 0), it is
+     * created along with the lineup, so abandoning the form leaves no tournament behind.
+     */
+    val newTournament: Tournament? = null,
     val selectedTournament: Tournament? = null,
     val tournamentError: Boolean = false,
     val eventTimeInMillis: Long = 0L,
@@ -89,7 +95,11 @@ data class LineupCreationUiState(
     val newTournamentAddress: String = "",
     val newTournamentError: NewTournamentError? = null,
     val openDatePicker: LineupDatePicker? = null
-)
+) {
+    /** The picker's choices: the new tournament, while there is one, first. */
+    val pickerTournaments: ImmutableList<Tournament>
+        get() = (listOfNotNull(newTournament) + tournaments).toImmutableList()
+}
 
 /**
  * The choices a user may have made, kept in [SavedStateHandle] so they survive Android killing
@@ -111,7 +121,7 @@ class LineupCreationViewModel(
     private val getTeam: GetTeam,
     private val getRoster: GetRoster,
     private val createLineup: CreateLineup,
-    private val saveTournament: SaveTournament,
+    private val checkNewTournament: CheckNewTournament,
     private val toggleRosterPlayerUseCase: ToggleRosterPlayer,
     private val toggleWholeRosterUseCase: ToggleWholeRoster,
     private val resolveLineupEventTimeUseCase: ResolveLineupEventTime,
@@ -136,6 +146,7 @@ class LineupCreationViewModel(
             _uiState.update {
                 it.copy(
                     name = draft.name,
+                    newTournament = draft.tournament?.takeIf { t -> t.id == 0L },
                     selectedTournament = draft.tournament,
                     eventTimeInMillis = draft.eventTimeInMillis,
                     extraHitters = draft.extraHitters
@@ -296,7 +307,10 @@ class LineupCreationViewModel(
         _uiState.update { it.copy(newTournamentAddress = address) }
     }
 
-    /** Ignored while one is being added: the second would be refused, its name just taken. */
+    /**
+     * Checks the new tournament and selects it, without saving it: [onSaveClick] creates it along
+     * with the lineup. Ignored while one is being checked. A tournament added again replaces it.
+     */
     fun onAddNewTournament() {
         if (addTournamentJob?.isActive == true) {
             return
@@ -311,14 +325,15 @@ class LineupCreationViewModel(
             address = current.newTournamentAddress.takeIf { it.isNotBlank() }
         )
         addTournamentJob = viewModelScope.launch {
-            saveTournament(tournament)
-                .onSuccess { savedTournament ->
+            checkNewTournament(tournament)
+                .onSuccess { checked ->
                     _uiState.update {
                         it.copy(
-                            selectedTournament = savedTournament,
+                            newTournament = checked,
+                            selectedTournament = checked,
                             tournamentError = false,
                             eventTimeInMillis = resolveLineupEventTimeUseCase(
-                                savedTournament,
+                                checked,
                                 it.eventTimeInMillis
                             ),
                             showNewTournamentSheet = false
@@ -326,27 +341,38 @@ class LineupCreationViewModel(
                     }
                 }
                 .onFailure { throwable ->
-                    when (throwable) {
-                        is TournamentNameEmptyException -> showNewTournamentError(
-                            NewTournamentError.NameEmpty
-                        )
-                        is AlreadyExistingTournamentException -> showNewTournamentError(
-                            NewTournamentError.NameTaken
-                        )
-                        is TournamentEndBeforeStartException -> showNewTournamentError(
-                            NewTournamentError.EndBeforeStart
-                        )
-                        else -> {
-                            Timber.e(throwable)
-                            _events.send(NewTournamentSaveFailed)
-                        }
+                    newTournamentError(throwable)?.let { showNewTournamentError(it) } ?: run {
+                        Timber.e(throwable)
+                        _events.send(NewTournamentSaveFailed)
                     }
                 }
         }
     }
 
+    private fun newTournamentError(throwable: Throwable): NewTournamentError? =
+        when (throwable) {
+            is TournamentNameEmptyException -> NewTournamentError.NameEmpty
+            is AlreadyExistingTournamentException -> NewTournamentError.NameTaken
+            is TournamentEndBeforeStartException -> NewTournamentError.EndBeforeStart
+            else -> null
+        }
+
     private fun showNewTournamentError(error: NewTournamentError) {
         _uiState.update { it.copy(newTournamentError = error) }
+    }
+
+    /** The new tournament was refused when saved: its sheet opens again, saying why. */
+    private fun reopenNewTournamentSheet(tournament: Tournament, error: NewTournamentError) {
+        _uiState.update {
+            it.copy(
+                showNewTournamentSheet = true,
+                newTournamentName = tournament.name,
+                newTournamentStartTime = tournament.startTime,
+                newTournamentEndTime = tournament.endTime,
+                newTournamentAddress = tournament.address.orEmpty(),
+                newTournamentError = error
+            )
+        }
     }
 
     /** Returns whether it is safe to leave immediately (no unsaved changes to discard). */
@@ -371,6 +397,7 @@ class LineupCreationViewModel(
         }
         saveStarted = true
         val current = _uiState.value
+        val newTournament = current.selectedTournament?.takeIf { it.id == 0L }
         val lineup = Lineup(
             name = current.name,
             tournamentId = current.selectedTournament?.id ?: 0,
@@ -379,12 +406,15 @@ class LineupCreationViewModel(
             eventTimeInMillis = current.eventTimeInMillis
         )
         viewModelScope.launch {
-            createLineup(lineup, current.roster.players)
+            createLineup(lineup, current.roster.players, newTournament)
                 .onSuccess { _events.send(LineupSaved(it.id)) }
                 .onFailure {
                     saveStarted = false
-                    when (it) {
-                        is LineupIncompleteException -> _uiState.update { state ->
+                    val tournamentError = newTournamentError(it)
+                    when {
+                        newTournament != null && tournamentError != null ->
+                            reopenNewTournamentSheet(newTournament, tournamentError)
+                        it is LineupIncompleteException -> _uiState.update { state ->
                             state.copy(
                                 nameError = it.nameMissing,
                                 tournamentError = it.tournamentMissing

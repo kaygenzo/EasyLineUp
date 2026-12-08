@@ -84,7 +84,7 @@ fun LineupCreationRoute(navController: NavController) {
 
     if (uiState.showTournamentSheet) {
         TournamentPickerSheet(
-            tournaments = uiState.tournaments,
+            tournaments = uiState.pickerTournaments,
             selectedTournamentId = uiState.selectedTournament?.id,
             onDismiss = viewModel::onTournamentSheetDismiss,
             onTournamentSelected = viewModel::onTournamentSelected,

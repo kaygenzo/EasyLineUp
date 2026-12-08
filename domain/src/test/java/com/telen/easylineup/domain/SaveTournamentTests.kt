@@ -12,6 +12,7 @@ import com.telen.easylineup.domain.model.Team
 import com.telen.easylineup.domain.model.Tournament
 import com.telen.easylineup.domain.ports.repository.TeamRepository
 import com.telen.easylineup.domain.ports.repository.TournamentRepository
+import com.telen.easylineup.domain.usecases.CheckNewTournament
 import com.telen.easylineup.domain.usecases.GetTeam
 import com.telen.easylineup.domain.usecases.SaveTournament
 import com.telen.easylineup.domain.usecases.exceptions.AlreadyExistingTournamentException
@@ -39,7 +40,11 @@ internal class SaveTournamentTests {
     fun init() {
         saveTournament = SaveTournament(
             repository,
-            GetTeam(teams, testDispatcherProvider()),
+            CheckNewTournament(
+                repository,
+                GetTeam(teams, testDispatcherProvider()),
+                testDispatcherProvider()
+            ),
             fixedClock(),
             testDispatcherProvider()
         )

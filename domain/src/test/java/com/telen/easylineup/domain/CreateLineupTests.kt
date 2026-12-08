@@ -6,6 +6,7 @@ package com.telen.easylineup.domain
 
 import org.mockito.kotlin.any
 import org.mockito.kotlin.check
+import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
 import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.Player
@@ -14,7 +15,12 @@ import com.telen.easylineup.domain.model.Team
 import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.ports.repository.LineupRepository
 import com.telen.easylineup.domain.ports.repository.TeamRepository
+import com.telen.easylineup.domain.model.Tournament
+import com.telen.easylineup.domain.ports.repository.TournamentRepository
+import com.telen.easylineup.domain.usecases.CheckNewTournament
 import com.telen.easylineup.domain.usecases.CreateLineup
+import com.telen.easylineup.domain.usecases.SaveTournament
+import com.telen.easylineup.domain.usecases.exceptions.AlreadyExistingTournamentException
 import com.telen.easylineup.domain.usecases.GetTeam
 import com.telen.easylineup.domain.usecases.exceptions.LineupIncompleteException
 import kotlinx.coroutines.runBlocking
@@ -100,14 +106,25 @@ internal abstract class CreateLineupTests {
     private lateinit var lineupDao: LineupRepository
     @Mock
     private lateinit var teamDao: TeamRepository
+    @Mock
+    private lateinit var tournamentDao: TournamentRepository
+    private val transactionRunner = TestTransactionRunner()
     private lateinit var createLineup: CreateLineup
     private lateinit var roster: MutableList<RosterPlayerStatus>
 
     @Before
     open fun init() {
+        val getTeam = GetTeam(teamDao, testDispatcherProvider())
         createLineup = CreateLineup(
             lineupDao,
-            GetTeam(teamDao, testDispatcherProvider()),
+            getTeam,
+            SaveTournament(
+                tournamentDao,
+                CheckNewTournament(tournamentDao, getTeam, testDispatcherProvider()),
+                fixedClock(),
+                testDispatcherProvider()
+            ),
+            transactionRunner,
             fixedClock(),
             testDispatcherProvider()
         )
@@ -192,5 +209,67 @@ internal abstract class CreateLineupTests {
         val error = createLineup(lineup, roster).exceptionOrNull() as LineupIncompleteException
         assertTrue(error.nameMissing)
         assertTrue(error.tournamentMissing)
+    }
+
+    private val newTournament =
+        Tournament(name = " Cup ", createdAt = 0L, startTime = 0L, endTime = 0L)
+
+    @Test
+    fun shouldCreateTheNewTournamentAlongWithTheLineupInOneTransaction() = runTest {
+        Mockito.`when`(tournamentDao.getTeamTournaments(1L)).thenReturn(emptyList())
+        Mockito.`when`(tournamentDao.insertTournament(any())).thenAnswer {
+            assertTrue(transactionRunner.isInTransaction)
+            9L
+        }
+        Mockito.`when`(lineupDao.insertLineup(any())).thenAnswer {
+            assertTrue(transactionRunner.isInTransaction)
+            1L
+        }
+
+        val result = createLineup(lineup.copy(tournamentId = 0), roster, newTournament)
+
+        Assert.assertEquals(9L, result.getOrThrow().tournamentId)
+        Assert.assertEquals(1, transactionRunner.transactions)
+        verify(tournamentDao).insertTournament(check {
+            Assert.assertEquals("Cup", it.name)
+            Assert.assertEquals(1L, it.teamId)
+            Assert.assertEquals(TEST_NOW, it.createdAt)
+        })
+        verify(lineupDao).insertLineup(check { Assert.assertEquals(9L, it.tournamentId) })
+    }
+
+    @Test
+    fun shouldCreateNeitherWhenTheNewTournamentNameIsTaken() = runTest {
+        Mockito.`when`(tournamentDao.getTeamTournaments(1L)).thenReturn(
+            listOf(newTournament.copy(id = 4L, name = "cup", teamId = 1L))
+        )
+
+        val result = createLineup(lineup.copy(tournamentId = 0), roster, newTournament)
+
+        assertTrue(result.exceptionOrNull() is AlreadyExistingTournamentException)
+        verify(tournamentDao, never()).insertTournament(any())
+        verify(lineupDao, never()).insertLineup(any())
+    }
+
+    @Test
+    fun shouldRollTheNewTournamentBackWhenTheLineupFails() = runTest {
+        Mockito.`when`(tournamentDao.getTeamTournaments(1L)).thenReturn(emptyList())
+        Mockito.`when`(tournamentDao.insertTournament(any())).thenReturn(9L)
+        Mockito.`when`(lineupDao.insertLineup(any())).thenThrow(IllegalStateException("db"))
+
+        val result = createLineup(lineup.copy(tournamentId = 0), roster, newTournament)
+
+        assertTrue(result.isFailure)
+        Assert.assertEquals(1, transactionRunner.rollbacks)
+    }
+
+    @Test
+    fun shouldNotReportTheTournamentMissingWithANewOne() = runTest {
+        val error = createLineup(lineup.copy(name = "", tournamentId = 0), roster, newTournament)
+            .exceptionOrNull() as LineupIncompleteException
+
+        assertTrue(error.nameMissing)
+        assertFalse(error.tournamentMissing)
+        verify(tournamentDao, never()).insertTournament(any())
     }
 }

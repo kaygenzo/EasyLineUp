@@ -7,6 +7,7 @@ package com.telen.easylineup.domain
 import com.telen.easylineup.domain.usecases.ApplyRosterToLineup
 import com.telen.easylineup.domain.usecases.AssignPlayerFieldPosition
 import com.telen.easylineup.domain.usecases.CheckHashData
+import com.telen.easylineup.domain.usecases.CheckNewTournament
 import com.telen.easylineup.domain.usecases.CheckTeam
 import com.telen.easylineup.domain.usecases.ToggleWholeRoster
 import com.telen.easylineup.domain.usecases.CopyGalleryImages
@@ -95,7 +96,7 @@ object DomainModule {
         single { GetDashboardTiles(get(), get(), get(), get(), get(), get(), get()) }
         single { ObserveDashboardTiles(get(), get(), get(), get()) }
         single { CreateDashboardTiles(get(), get()) }
-        single { CreateLineup(get(), get(), get(), get()) }
+        single { CreateLineup(get(), get(), get(), get(), get(), get()) }
         single { ObserveAllTournamentsWithLineups(get(), get(), get()) }
         single { DeleteTournamentLineups(get(), get(), get(), get(), get()) }
         single { GetPlayer(get(), get()) }
@@ -143,6 +144,7 @@ object DomainModule {
         single { SaveLineupChanges(get(), get(), get(), get(), get()) }
         single { SaveLineupDraft(get(), get(), get(), get()) }
         single { UpdatePlayersWithBatters(get()) }
+        single { CheckNewTournament(get(), get(), get()) }
         single { SaveTournament(get(), get(), get(), get()) }
         single { GetTournamentMapLink(get(), get()) }
         single { ObserveTournaments(get(), get()) }
