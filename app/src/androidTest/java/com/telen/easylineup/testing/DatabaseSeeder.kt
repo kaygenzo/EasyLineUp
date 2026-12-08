@@ -60,7 +60,8 @@ class DatabaseSeeder {
         val teamId = teamRepository.insertTeam(TestFixtures.team(teamType))
         val playerIds = TestFixtures.players(teamId, strategy)
             .map { playerRepository.insertPlayer(it) }
-        val tournamentId = tournamentRepository.insertTournament(TestFixtures.tournament())
+        val tournamentId = tournamentRepository
+            .insertTournament(TestFixtures.tournament().copy(teamId = teamId))
         val lineupId = lineupRepository.insertLineup(
             TestFixtures.lineup(teamId, tournamentId, strategy, extraHitters)
         )

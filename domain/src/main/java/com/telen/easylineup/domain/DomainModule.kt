@@ -143,9 +143,9 @@ object DomainModule {
         single { SaveLineupChanges(get(), get(), get(), get(), get()) }
         single { SaveLineupDraft(get(), get(), get(), get()) }
         single { UpdatePlayersWithBatters(get()) }
-        single { SaveTournament(get(), get(), get()) }
+        single { SaveTournament(get(), get(), get(), get()) }
         single { GetTournamentMapLink(get(), get()) }
-        single { ObserveTournaments(get()) }
+        single { ObserveTournaments(get(), get()) }
         single { ObserveLineupById(get()) }
         single { GetLineupById(get(), get()) }
         single { ObserveTeamPlayersAndMaybePositionsForLineup(get()) }

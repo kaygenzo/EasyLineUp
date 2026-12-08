@@ -177,7 +177,7 @@ internal class GetDashboardTilesTests {
                 eventTimeInMillis = 1_000L
             )
         )
-        Mockito.`when`(tournamentDao.getTournaments()).thenReturn(
+        Mockito.`when`(tournamentDao.getTeamTournaments(team.id)).thenReturn(
             listOf(tournament(8L, "Other"), tournament(9L, "Fall Classic"))
         )
 
@@ -200,7 +200,7 @@ internal class GetDashboardTilesTests {
         val data = singleTileData(TileType.LAST_LINEUP)
 
         assertFalse(data.orEmpty().containsKey(KEY_LINEUP_TOURNAMENT_NAME))
-        Mockito.verify(tournamentDao, Mockito.never()).getTournaments()
+        Mockito.verify(tournamentDao, Mockito.never()).getTeamTournaments(any())
     }
 
     @Test
@@ -208,7 +208,7 @@ internal class GetDashboardTilesTests {
         Mockito.`when`(lineupDao.getLastLineup(team.id)).thenReturn(
             Lineup(id = 5L, name = "Game 1", teamId = 1L, tournamentId = 9L)
         )
-        Mockito.`when`(tournamentDao.getTournaments()).thenReturn(emptyList())
+        Mockito.`when`(tournamentDao.getTeamTournaments(team.id)).thenReturn(emptyList())
 
         val data = singleTileData(TileType.LAST_LINEUP)
 

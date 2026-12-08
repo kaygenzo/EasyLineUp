@@ -50,8 +50,10 @@ class LineupDaoTest {
     private suspend fun insertTeam(name: String): Long =
         db.teamDao().insertTeam(RoomTeam(name = name))
 
-    private suspend fun insertTournament(name: String, createdAt: Long): Long =
-        db.tournamentDao().insertTournament(RoomTournament(name = name, createdAt = createdAt))
+    private suspend fun insertTournament(name: String, createdAt: Long, teamId: Long): Long =
+        db.tournamentDao().insertTournament(
+            RoomTournament(name = name, createdAt = createdAt, teamId = teamId)
+        )
 
     private suspend fun insertLineup(
         name: String,
@@ -65,8 +67,8 @@ class LineupDaoTest {
     fun observeAllTournamentsWithLineupsOnlyReturnsTheRequestedTeam() = runBlocking {
         val teamAId = insertTeam("Riverside Hawks")
         val teamBId = insertTeam("Lakeside Tigers")
-        val tournamentAId = insertTournament("Fall Classic", createdAt = 1_000L)
-        val tournamentBId = insertTournament("Spring Cup", createdAt = 2_000L)
+        val tournamentAId = insertTournament("Fall Classic", createdAt = 1_000L, teamAId)
+        val tournamentBId = insertTournament("Spring Cup", createdAt = 2_000L, teamBId)
         insertLineup("Hawks Opener", teamAId, tournamentAId)
         insertLineup("Tigers Opener", teamBId, tournamentBId)
 
@@ -80,8 +82,8 @@ class LineupDaoTest {
     @Test
     fun observeAllTournamentsWithLineupsOrdersByTournamentCreatedAtDescending() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
-        val olderTournamentId = insertTournament("Early Spring", createdAt = 1_000L)
-        val newerTournamentId = insertTournament("Late Fall", createdAt = 5_000L)
+        val olderTournamentId = insertTournament("Early Spring", createdAt = 1_000L, teamId)
+        val newerTournamentId = insertTournament("Late Fall", createdAt = 5_000L, teamId)
         insertLineup("Lineup A", teamId, olderTournamentId)
         insertLineup("Lineup B", teamId, newerTournamentId)
 
@@ -93,7 +95,7 @@ class LineupDaoTest {
     @Test
     fun observeAllTournamentsWithLineupsIncludesATournamentWithNoLineupYet() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
-        val tournamentId = insertTournament("Empty Tournament", createdAt = 1_000L)
+        val tournamentId = insertTournament("Empty Tournament", createdAt = 1_000L, teamId)
 
         val rows = lineupDao.observeAllTournamentsWithLineups(teamId = teamId).first()
 
@@ -102,36 +104,26 @@ class LineupDaoTest {
     }
 
     @Test
-    fun observeAllTournamentsWithLineupsLeavesOutATournamentOnlyAnotherTeamPlaysIn() =
-        runBlocking {
-            val teamAId = insertTeam("Riverside Hawks")
-            val teamBId = insertTeam("Lakeside Tigers")
-            val sharedId = insertTournament("Fall Classic", createdAt = 1_000L)
-            insertLineup("Hawks Opener", teamAId, sharedId)
-            insertLineup("Tigers Opener", teamBId, sharedId)
-            val tigersOnlyId = insertTournament("Spring Cup", createdAt = 2_000L)
-            insertLineup("Tigers Final", teamBId, tigersOnlyId)
+    fun observeAllTournamentsWithLineupsLeavesOutAnotherTeamsTournaments() = runBlocking {
+        val teamAId = insertTeam("Riverside Hawks")
+        val teamBId = insertTeam("Lakeside Tigers")
+        val hawksId = insertTournament("Fall Classic", createdAt = 1_000L, teamAId)
+        insertLineup("Hawks Opener", teamAId, hawksId)
+        // the same name in another team is another tournament, empty ones included
+        val tigersId = insertTournament("Fall Classic", createdAt = 1_000L, teamBId)
+        insertLineup("Tigers Opener", teamBId, tigersId)
+        insertTournament("Spring Cup", createdAt = 2_000L, teamBId)
 
-            val rows = lineupDao.observeAllTournamentsWithLineups(teamAId).first()
+        val rows = lineupDao.observeAllTournamentsWithLineups(teamAId).first()
 
-            assertEquals(listOf("Hawks Opener"), rows.map { it.lineupName })
-        }
-
-    @Test
-    fun hasLineupsForTournamentCountsEveryTeam() = runBlocking {
-        val teamId = insertTeam("Lakeside Tigers")
-        val playedId = insertTournament("Fall Classic", createdAt = 1_000L)
-        insertLineup("Tigers Opener", teamId, playedId)
-        val emptyId = insertTournament("Spring Cup", createdAt = 2_000L)
-
-        assertTrue(lineupDao.hasLineupsForTournament(playedId))
-        assertFalse(lineupDao.hasLineupsForTournament(emptyId))
+        assertEquals(listOf("Hawks Opener"), rows.map { it.lineupName })
+        assertEquals(listOf(teamAId), rows.map { it.teamId })
     }
 
     @Test
     fun getAllPlayerPositionsForTournamentJoinsPlayerNamesForAssignedPositions() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
-        val tournamentId = insertTournament("Fall Classic", createdAt = 1_000L)
+        val tournamentId = insertTournament("Fall Classic", createdAt = 1_000L, teamId)
         val lineupId = insertLineup("Opening Day", teamId, tournamentId)
         val playerId = db.playerDao().insertPlayer(RoomPlayer(teamId = teamId, name = "Jonas"))
         db.playerFieldPositionsDao().insertPlayerFieldPositions(
@@ -148,7 +140,7 @@ class LineupDaoTest {
     @Test
     fun getAllPlayerPositionsForTournamentKeepsALineupWithNoPositionsAssignedYet() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
-        val tournamentId = insertTournament("Fall Classic", createdAt = 1_000L)
+        val tournamentId = insertTournament("Fall Classic", createdAt = 1_000L, teamId)
         insertLineup("Empty Lineup", teamId, tournamentId)
 
         // LEFT JOIN: a lineup with zero playerFieldPosition rows must still come back (as the
@@ -165,8 +157,8 @@ class LineupDaoTest {
     @Test
     fun getAllPlayerPositionsForTournamentExcludesOtherTournaments() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
-        val tournamentAId = insertTournament("Fall Classic", createdAt = 1_000L)
-        val tournamentBId = insertTournament("Spring Cup", createdAt = 2_000L)
+        val tournamentAId = insertTournament("Fall Classic", createdAt = 1_000L, teamId)
+        val tournamentBId = insertTournament("Spring Cup", createdAt = 2_000L, teamId)
         insertLineup("Fall Lineup", teamId, tournamentAId)
         insertLineup("Spring Lineup", teamId, tournamentBId)
 
@@ -179,7 +171,7 @@ class LineupDaoTest {
     @Test
     fun getLastLineupReturnsTheMostRecentlyEditedLineupOfTheTeam() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
-        val tournamentId = insertTournament("Fall Classic", createdAt = 1_000L)
+        val tournamentId = insertTournament("Fall Classic", createdAt = 1_000L, teamId)
         lineupDao.insertLineup(editedLineup("Older", teamId, tournamentId, editedAt = 1_000L))
         lineupDao.insertLineup(editedLineup("Latest", teamId, tournamentId, editedAt = 3_000L))
         lineupDao.insertLineup(editedLineup("Middle", teamId, tournamentId, editedAt = 2_000L))
@@ -191,7 +183,7 @@ class LineupDaoTest {
     fun getLastLineupIgnoresAMoreRecentLineupFromAnotherTeam() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
         val otherTeamId = insertTeam("Lakeside Bears")
-        val tournamentId = insertTournament("Fall Classic", createdAt = 1_000L)
+        val tournamentId = insertTournament("Fall Classic", createdAt = 1_000L, teamId)
         lineupDao.insertLineup(editedLineup("Mine", teamId, tournamentId, editedAt = 1_000L))
         lineupDao.insertLineup(editedLineup("Theirs", otherTeamId, tournamentId, editedAt = 2_000L))
 
@@ -227,7 +219,7 @@ class LineupDaoTest {
     @Test
     fun aLineupsRosterIsSavedThenReplaced() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
-        val tournamentId = insertTournament("Fall Classic", createdAt = 1_000L)
+        val tournamentId = insertTournament("Fall Classic", createdAt = 1_000L, teamId)
         val (a, b, c) = List(3) { insertPlayer(teamId) }
         val lineup = RoomLineup(teamId = teamId, tournamentId = tournamentId, hasRoster = true)
 
@@ -244,7 +236,7 @@ class LineupDaoTest {
     @Test
     fun aPlayerDeletedLeavesTheRostersAndAreNotPickedAgain() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
-        val tournamentId = insertTournament("Fall Classic", createdAt = 1_000L)
+        val tournamentId = insertTournament("Fall Classic", createdAt = 1_000L, teamId)
         val (kept, deleted) = List(2) { insertPlayer(teamId) }
         val lineup = RoomLineup(teamId = teamId, tournamentId = tournamentId, hasRoster = true)
         val id = lineupDao.insertLineup(lineup, setOf(kept, deleted))
@@ -260,7 +252,7 @@ class LineupDaoTest {
     @Test
     fun observingALineupFollowsItsRoster() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
-        val tournamentId = insertTournament("Fall Classic", createdAt = 1_000L)
+        val tournamentId = insertTournament("Fall Classic", createdAt = 1_000L, teamId)
         val player = insertPlayer(teamId)
         val lineup = RoomLineup(teamId = teamId, tournamentId = tournamentId, hasRoster = true)
         val id = lineupDao.insertLineup(lineup, setOf(player))

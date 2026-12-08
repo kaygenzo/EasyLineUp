@@ -47,8 +47,8 @@ class PlayerDaoTest {
     private suspend fun insertTeam(name: String): Long =
         db.teamDao().insertTeam(RoomTeam(name = name))
 
-    private suspend fun insertTournament(): Long =
-        db.tournamentDao().insertTournament(RoomTournament(name = "Fall Classic"))
+    private suspend fun insertTournament(teamId: Long): Long =
+        db.tournamentDao().insertTournament(RoomTournament(teamId = teamId, name = "Fall Classic"))
 
     private suspend fun insertPlayer(teamId: Long, name: String, shirtNumber: Int = 0): Long =
         dao.insertPlayer(RoomPlayer(teamId = teamId, name = name, shirtNumber = shirtNumber))
@@ -79,7 +79,7 @@ class PlayerDaoTest {
     @Test
     fun teamPlayersQueryReturnsAssignedAndUnassignedPlayersSortedById() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
-        val lineupId = insertLineup(teamId, insertTournament(), "Game 1")
+        val lineupId = insertLineup(teamId, insertTournament(teamId), "Game 1")
         val assignedId = insertPlayer(teamId, "Assigned")
         val benchId = insertPlayer(teamId, "Bench")
         assignPosition(assignedId, lineupId, position = 4)
@@ -96,7 +96,7 @@ class PlayerDaoTest {
     fun teamPlayersQueryExcludesPlayersFromAnotherTeam() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
         val otherTeamId = insertTeam("Lakeside Bears")
-        val lineupId = insertLineup(teamId, insertTournament(), "Game 1")
+        val lineupId = insertLineup(teamId, insertTournament(teamId), "Game 1")
         insertPlayer(teamId, "Mine")
         insertPlayer(otherTeamId, "Theirs")
 
@@ -108,7 +108,7 @@ class PlayerDaoTest {
     @Test
     fun teamPlayersQueryDoesNotLeakAPositionFromAnotherLineup() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
-        val tournamentId = insertTournament()
+        val tournamentId = insertTournament(teamId)
         val lineupId = insertLineup(teamId, tournamentId, "Game 1")
         val otherLineupId = insertLineup(teamId, tournamentId, "Game 2")
         val playerId = insertPlayer(teamId, "Player")
@@ -123,7 +123,7 @@ class PlayerDaoTest {
     @Test
     fun teamPlayersQueryEmitsAgainWhenAPositionIsAssigned() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
-        val lineupId = insertLineup(teamId, insertTournament(), "Game 1")
+        val lineupId = insertLineup(teamId, insertTournament(teamId), "Game 1")
         val playerId = insertPlayer(teamId, "Player")
         val flow = dao.getTeamPlayersAndMaybePositions(lineupId)
         assertEquals(0L, flow.first().single().fieldPositionId)
@@ -136,7 +136,7 @@ class PlayerDaoTest {
     @Test
     fun numberHistoryFromPlayersListsEveryLineupOfTheWearer() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
-        val tournamentId = insertTournament()
+        val tournamentId = insertTournament(teamId)
         val firstLineupId = insertLineup(teamId, tournamentId, "Game 1")
         val secondLineupId = insertLineup(teamId, tournamentId, "Game 2")
         val playerId = insertPlayer(teamId, "Wearer", shirtNumber = 7)
@@ -162,7 +162,7 @@ class PlayerDaoTest {
     fun numberHistoryFromPlayersIgnoresOtherNumbersAndOtherTeams() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
         val otherTeamId = insertTeam("Lakeside Bears")
-        val tournamentId = insertTournament()
+        val tournamentId = insertTournament(teamId)
         val lineupId = insertLineup(teamId, tournamentId, "Game 1")
         val otherLineupId = insertLineup(otherTeamId, tournamentId, "Game 2")
         assignPosition(insertPlayer(teamId, "Other Number", shirtNumber = 8), lineupId)
@@ -174,7 +174,7 @@ class PlayerDaoTest {
     @Test
     fun numberHistoryFromOverlaysReturnsTheOverriddenNumberAndItsLineup() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
-        val lineupId = insertLineup(teamId, insertTournament(), "Game 1")
+        val lineupId = insertLineup(teamId, insertTournament(teamId), "Game 1")
         val playerId = insertPlayer(teamId, "Wearer", shirtNumber = 7)
         overrideNumber(playerId, lineupId, number = 42)
 
@@ -189,7 +189,7 @@ class PlayerDaoTest {
     @Test
     fun numberHistoryFromOverlaysIgnoresThePlayersOwnShirtNumber() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
-        val lineupId = insertLineup(teamId, insertTournament(), "Game 1")
+        val lineupId = insertLineup(teamId, insertTournament(teamId), "Game 1")
         val playerId = insertPlayer(teamId, "Wearer", shirtNumber = 7)
         overrideNumber(playerId, lineupId, number = 42)
 
@@ -200,7 +200,7 @@ class PlayerDaoTest {
     fun numberHistoryFromOverlaysIgnoresOtherTeams() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
         val otherTeamId = insertTeam("Lakeside Bears")
-        val otherLineupId = insertLineup(otherTeamId, insertTournament(), "Game 1")
+        val otherLineupId = insertLineup(otherTeamId, insertTournament(otherTeamId), "Game 1")
         overrideNumber(insertPlayer(otherTeamId, "Other Team"), otherLineupId, number = 42)
 
         assertTrue(dao.getShirtNumberHistoryFromOverlays(teamId, 42).isEmpty())

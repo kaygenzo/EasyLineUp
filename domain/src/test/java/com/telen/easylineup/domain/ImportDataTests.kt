@@ -78,7 +78,7 @@ internal class ImportDataTests {
         )
         // No team on the device unless a test says otherwise: the import then picks a current one.
         Mockito.lenient().`when`(teamDao.getTeams()).thenReturn(emptyList())
-        Mockito.lenient().`when`(tournamentDao.getTournaments()).thenReturn(emptyList())
+        Mockito.lenient().`when`(tournamentDao.getTeamTournaments(any())).thenReturn(emptyList())
         Mockito.lenient()
             .`when`(playerFieldPositionsDao.getAllPlayerFieldPositionsForLineup(any()))
             .thenReturn(emptyList())
@@ -156,7 +156,7 @@ internal class ImportDataTests {
     private suspend fun mockAllNotFound() {
         Mockito.`when`(teamDao.getTeamByHash(teamHash)).thenReturn(null)
         Mockito.`when`(playerDao.getPlayerByHash(playerHash)).thenReturn(null)
-        Mockito.`when`(tournamentDao.getTournamentByHash(tournamentHash)).thenReturn(null)
+        Mockito.`when`(tournamentDao.getTournamentByHash(1L, tournamentHash)).thenReturn(null)
         Mockito.`when`(lineupDao.getLineupByHash(lineupHash)).thenReturn(null)
         Mockito.`when`(playerFieldPositionsDao.getPlayerFieldPositionByHash(positionHash))
             .thenReturn(null)
@@ -191,7 +191,7 @@ internal class ImportDataTests {
                     )
                 
             )
-        Mockito.`when`(tournamentDao.getTournamentByHash(tournamentHash))
+        Mockito.`when`(tournamentDao.getTournamentByHash(1L, tournamentHash))
             .thenReturn(
                 
                     Tournament(
@@ -342,7 +342,7 @@ internal class ImportDataTests {
             endTime = 0L,
             hash = "local-hash"
         )
-        Mockito.`when`(tournamentDao.getTournaments()).thenReturn(listOf(local))
+        Mockito.`when`(tournamentDao.getTeamTournaments(1L)).thenReturn(listOf(local))
 
         importData(exportBase, updateIfExists = false)
 
@@ -350,6 +350,33 @@ internal class ImportDataTests {
         val captor = argumentCaptor<Lineup>()
         Mockito.verify(lineupDao).insertLineup(captor.capture())
         assertEquals(9L, captor.firstValue.tournamentId)
+    }
+
+    @Test
+    fun aTournamentListedUnderTwoTeamsGivesEachTeamItsOwnCopy() = runTest {
+        // as files exported before tournaments became a team's own list a shared one
+        val teamExport = exportBase.teams.first()
+        val otherTeam = teamExport.copy(
+            id = "other-team-hash",
+            main = false,
+            players = emptyList(),
+            tournaments = listOf(teamExport.tournaments.single().copy(lineups = emptyList()))
+        )
+        Mockito.`when`(teamDao.getTeamByHash(any())).thenReturn(null)
+        Mockito.`when`(playerDao.getPlayerByHash(playerHash)).thenReturn(null)
+        Mockito.`when`(tournamentDao.getTournamentByHash(any(), any())).thenReturn(null)
+        Mockito.`when`(lineupDao.getLineupByHash(any())).thenReturn(null)
+        Mockito.`when`(playerFieldPositionsDao.getPlayerFieldPositionByHash(any())).thenReturn(null)
+        Mockito.`when`(playerNumberOverlayDao.getPlayerNumberOverlayByHash(any())).thenReturn(null)
+        mockAllInsertsSucceed()
+        Mockito.`when`(teamDao.insertTeam(any())).thenReturn(1L, 7L)
+
+        importData(ExportBase(listOf(teamExport, otherTeam)), updateIfExists = false)
+
+        val captor = argumentCaptor<Tournament>()
+        Mockito.verify(tournamentDao, Mockito.times(2)).insertTournament(captor.capture())
+        assertEquals(listOf(1L, 7L), captor.allValues.map { it.teamId })
+        assertEquals(listOf(tournamentHash, tournamentHash), captor.allValues.map { it.hash })
     }
 
     @Test
@@ -364,10 +391,10 @@ internal class ImportDataTests {
             endTime = 0L,
             hash = "other-hash"
         )
-        Mockito.`when`(tournamentDao.getTournamentByHash(tournamentHash)).thenReturn(
+        Mockito.`when`(tournamentDao.getTournamentByHash(1L, tournamentHash)).thenReturn(
             other.copy(id = 3L, name = "local name", hash = tournamentHash)
         )
-        Mockito.`when`(tournamentDao.getTournaments()).thenReturn(listOf(other))
+        Mockito.`when`(tournamentDao.getTeamTournaments(1L)).thenReturn(listOf(other))
 
         importData(exportBase, updateIfExists = true)
 
@@ -412,7 +439,7 @@ internal class ImportDataTests {
 
         Mockito.`when`(teamDao.getTeamByHash(teamHash)).thenReturn(null)
         Mockito.`when`(playerDao.getPlayerByHash(playerHash)).thenReturn(null)
-        Mockito.`when`(tournamentDao.getTournamentByHash(any())).thenReturn(null)
+        Mockito.`when`(tournamentDao.getTournamentByHash(any(), any())).thenReturn(null)
         Mockito.`when`(lineupDao.getLineupByHash(any())).thenReturn(null)
         Mockito.`when`(playerFieldPositionsDao.getPlayerFieldPositionByHash(any())).thenReturn(null)
         Mockito.`when`(playerNumberOverlayDao.getPlayerNumberOverlayByHash(any())).thenReturn(null)
@@ -436,7 +463,7 @@ internal class ImportDataTests {
 
         Mockito.`when`(teamDao.getTeamByHash(teamHash)).thenReturn(null)
         Mockito.`when`(playerDao.getPlayerByHash(playerHash)).thenReturn(null)
-        Mockito.`when`(tournamentDao.getTournamentByHash(any())).thenReturn(null)
+        Mockito.`when`(tournamentDao.getTournamentByHash(any(), any())).thenReturn(null)
         Mockito.`when`(lineupDao.getLineupByHash(any())).thenReturn(null)
         Mockito.`when`(playerFieldPositionsDao.getPlayerFieldPositionByHash(any())).thenReturn(null)
         Mockito.`when`(playerNumberOverlayDao.getPlayerNumberOverlayByHash(any())).thenReturn(null)

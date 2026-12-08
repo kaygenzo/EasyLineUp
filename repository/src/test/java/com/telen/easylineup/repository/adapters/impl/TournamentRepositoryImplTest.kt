@@ -53,30 +53,41 @@ internal class TournamentRepositoryImplTest {
     }
 
     @Test
-    fun shouldObserveTournamentsMappedToDomain() = runTest {
-        val rooms = listOf(RoomTournament(id = 1L, name = "A"))
-        Mockito.`when`(tournamentDao.observeTournaments()).thenReturn(flowOf(rooms))
+    fun shouldObserveATeamsTournamentsMappedToDomain() = runTest {
+        val rooms = listOf(RoomTournament(id = 1L, teamId = 3L, name = "A"))
+        Mockito.`when`(tournamentDao.observeTeamTournaments(3L)).thenReturn(flowOf(rooms))
 
-        val result = repository.observeTournaments().toList()
+        val result = repository.observeTeamTournaments(3L).toList()
 
         assertEquals(listOf("A"), result.first().map { it.name })
+        assertEquals(listOf(3L), result.first().map { it.teamId })
+    }
+
+    @Test
+    fun shouldGetATeamsTournamentsMappedToDomain() = runTest {
+        val rooms = listOf(RoomTournament(id = 1L, teamId = 3L, name = "A"))
+        Mockito.`when`(tournamentDao.getTeamTournaments(3L)).thenReturn(rooms)
+
+        val result = repository.getTeamTournaments(3L)
+
+        assertEquals(listOf(3L), result.map { it.teamId })
     }
 
     @Test
     fun shouldGetTournamentByHashMappedToDomain() = runTest {
         val room = RoomTournament(id = 1L, name = "Champs", hash = "h1")
-        Mockito.`when`(tournamentDao.getTournamentByHash("h1")).thenReturn(room)
+        Mockito.`when`(tournamentDao.getTournamentByHash(3L, "h1")).thenReturn(room)
 
-        val result = repository.getTournamentByHash("h1")
+        val result = repository.getTournamentByHash(3L, "h1")
 
         assertEquals("Champs", result?.name)
     }
 
     @Test
     fun shouldReturnNullWhenTournamentHashNotFound() = runTest {
-        Mockito.`when`(tournamentDao.getTournamentByHash("missing")).thenReturn(null)
+        Mockito.`when`(tournamentDao.getTournamentByHash(3L, "missing")).thenReturn(null)
 
-        val result = repository.getTournamentByHash("missing")
+        val result = repository.getTournamentByHash(3L, "missing")
 
         assertNull(result)
     }

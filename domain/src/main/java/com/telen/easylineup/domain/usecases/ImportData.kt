@@ -107,6 +107,7 @@ class ImportData(
                     teamExport.tournaments.forEach { tournamentExport ->
                         val tournament = processTournament(
                             tournamentExport,
+                            team.id,
                             result.tournaments,
                             updateIfExists
                         )
@@ -229,27 +230,33 @@ class ImportData(
         }
     }
 
+    /**
+     * A tournament is its team's own: it is looked up in [teamId]'s tournaments only, so a file
+     * listing the same tournament under two teams (as older versions shared them) gives each
+     * team its own copy.
+     */
     private suspend fun processTournament(
         export: TournamentExport,
+        teamId: Long,
         counts: ImportCounts,
         updateIfExists: Boolean
     ): Tournament {
         val t = Tournament(
             0L, export.name, export.createdAt, export.startTime, export.endTime,
-            export.address, export.id
+            export.address, export.id, teamId
         )
 
-        // Tournament names are unique and shared by every team: one exported from another
-        // device under a name already used here is the same tournament, not a second one.
-        val sameName = tournamentDao.getTournaments().withName(export.name)
-        val tournamentDb = tournamentDao.getTournamentByHash(export.id) ?: sameName
+        // Tournament names are unique within a team: one exported from another device under a
+        // name this team already uses here is the same tournament, not a second one.
+        val sameName = tournamentDao.getTeamTournaments(teamId).withName(export.name)
+        val tournamentDb = tournamentDao.getTournamentByHash(teamId, export.id) ?: sameName
         return if (tournamentDb == null) {
             counts.recordInsert()
             t.copy(id = tournamentDao.insertTournament(t))
         } else if (updateIfExists) {
             counts.recordUpdate()
-            // A rename in the file to a name another tournament already has here keeps the
-            // local name instead: renaming would break the uniqueness of tournament names.
+            // A rename in the file to a name another tournament of the team already has here
+            // keeps the local name instead: renaming would break the uniqueness of the names.
             val nameTaken = sameName != null && sameName.id != tournamentDb.id
             val updated = t.copy(
                 id = tournamentDb.id,

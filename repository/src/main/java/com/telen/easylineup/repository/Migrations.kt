@@ -42,7 +42,8 @@ internal object Migrations {
             migration21To22(),
             migration22To23(),
             migration23To24(),
-            migration24To25()
+            migration24To25(),
+            migration25To26()
         )
 
     private fun migration1To2(): Migration {
@@ -580,6 +581,98 @@ internal object Migrations {
                     "CREATE UNIQUE INDEX IF NOT EXISTS `index_lineups_hash` ON `lineups` (`hash`)"
                 )
             }
+        }
+    }
+
+    /**
+     * Tournaments become a team's own, as its players and lineups are: a `teamID` column, and
+     * names and hashes unique within a team only. A tournament some teams' lineups shared is
+     * duplicated, one copy per team, and each team's lineups move to its copy; the team with the
+     * lowest id keeps the original row. A copy keeps the hash, so an import of an older file,
+     * which lists the shared tournament under each team, finds each team's copy. A tournament
+     * no lineup used was listed by every team, so every team gets a copy of it. The table is
+     * rebuilt as the players' was (see [migration19To20]); originals go in first, at their own
+     * ids, so no copy can take one of them.
+     */
+    fun migration25To26(): Migration {
+        return object : Migration(25, 26) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                val teams = database.longs("SELECT id FROM teams ORDER BY id")
+                val tournaments = database.longs("SELECT id FROM tournaments ORDER BY id")
+                val teamsByTournament = database
+                    .query("SELECT DISTINCT tournamentID, teamID FROM lineups ORDER BY teamID")
+                    .use { cursor ->
+                        buildMap<Long, MutableList<Long>> {
+                            while (cursor.moveToNext()) {
+                                getOrPut(cursor.getLong(0)) { mutableListOf() }
+                                    .add(cursor.getLong(1))
+                            }
+                        }
+                    }
+                val owners = tournaments.associateWith { teamsByTournament[it] ?: teams }
+                    .filterValues { it.isNotEmpty() }
+
+                database.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `tournaments_new` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `teamID` INTEGER NOT NULL,
+                        `name` TEXT NOT NULL,
+                        `createdAt` INTEGER NOT NULL,
+                        `startTime` INTEGER NOT NULL,
+                        `endTime` INTEGER NOT NULL,
+                        `address` TEXT,
+                        `hash` TEXT,
+                        FOREIGN KEY(`teamID`) REFERENCES `teams`(`id`)
+                            ON UPDATE NO ACTION ON DELETE CASCADE
+                    )
+                    """
+                )
+                val columns = "name, createdAt, startTime, endTime, address, hash"
+                owners.forEach { (tournament, teamIds) ->
+                    database.execSQL(
+                        "INSERT INTO tournaments_new (id, teamID, $columns) " +
+                            "SELECT id, ?, $columns FROM tournaments WHERE id = ?",
+                        arrayOf<Any>(teamIds.first(), tournament)
+                    )
+                }
+                owners.forEach { (tournament, teamIds) ->
+                    teamIds.drop(1).forEach { team ->
+                        database.execSQL(
+                            "INSERT INTO tournaments_new (teamID, $columns) " +
+                                "SELECT ?, $columns FROM tournaments WHERE id = ?",
+                            arrayOf<Any>(team, tournament)
+                        )
+                        val copy = database.longs("SELECT last_insert_rowid()").single()
+                        database.execSQL(
+                            "UPDATE lineups SET tournamentID = ? " +
+                                "WHERE tournamentID = ? AND teamID = ?",
+                            arrayOf<Any>(copy, tournament, team)
+                        )
+                    }
+                }
+                database.execSQL("DROP TABLE `tournaments`")
+                database.execSQL("ALTER TABLE `tournaments_new` RENAME TO `tournaments`")
+                database.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_tournaments_teamID` " +
+                        "ON `tournaments` (`teamID`)"
+                )
+                listOf("name", "hash").forEach { column ->
+                    database.execSQL(
+                        "CREATE UNIQUE INDEX IF NOT EXISTS `index_tournaments_teamID_$column` " +
+                            "ON `tournaments` (`teamID`, `$column`)"
+                    )
+                }
+            }
+
+            private fun SupportSQLiteDatabase.longs(sql: String): List<Long> =
+                query(sql).use { cursor ->
+                    buildList {
+                        while (cursor.moveToNext()) {
+                            add(cursor.getLong(0))
+                        }
+                    }
+                }
         }
     }
 }

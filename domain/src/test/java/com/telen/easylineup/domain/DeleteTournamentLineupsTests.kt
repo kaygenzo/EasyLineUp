@@ -35,7 +35,8 @@ internal class DeleteTournamentLineupsTests {
     @Mock lateinit var teamDao: TeamRepository
     private val transactionRunner = TestTransactionRunner()
     private lateinit var deleteTournament: DeleteTournamentLineups
-    private val tournament = Tournament(id = 1L, name = "toto", createdAt = 1L, 2L, 3L, null)
+    private val tournament =
+        Tournament(id = 1L, name = "toto", createdAt = 1L, 2L, 3L, null, teamId = 1L)
     private val team = Team(id = 1L, name = "toto", main = true)
 
     private fun lineup(id: Long) = Lineup(
@@ -64,9 +65,7 @@ internal class DeleteTournamentLineupsTests {
     }
 
     @Test
-    fun shouldDeleteOnlyLineupOfSpecificTournamentAndTeam() = runTest {
-        Mockito.`when`(lineupsDao.hasLineupsForTournament(tournament.id)).thenReturn(true)
-
+    fun deletesTheTournamentAndItsLineups() = runTest {
         val result = deleteTournament(tournament)
 
         assertTrue(result.isSuccess)
@@ -75,24 +74,16 @@ internal class DeleteTournamentLineupsTests {
                 assertEquals(listOf(1L, 2L), it.map { lineup -> lineup.id })
             }
         )
-    }
-
-    @Test
-    fun shouldDeleteTheTournamentOnceNoTeamHasALineupLeftInIt() = runTest {
-        Mockito.`when`(lineupsDao.hasLineupsForTournament(tournament.id)).thenReturn(false)
-
-        deleteTournament(tournament)
-
         verify(tournamentDao).deleteTournament(tournament)
         assertEquals(1, transactionRunner.transactions)
     }
 
     @Test
-    fun shouldKeepTheTournamentWhileAnotherTeamStillPlaysInIt() = runTest {
-        Mockito.`when`(lineupsDao.hasLineupsForTournament(tournament.id)).thenReturn(true)
+    fun refusesAnotherTeamsTournament() = runTest {
+        val result = deleteTournament(tournament.copy(teamId = 2L))
 
-        deleteTournament(tournament)
-
+        assertTrue(result.isFailure)
+        verify(lineupsDao, never()).deleteLineups(any())
         verify(tournamentDao, never()).deleteTournament(any())
     }
 }

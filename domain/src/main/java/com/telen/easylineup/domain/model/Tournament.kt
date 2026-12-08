@@ -17,6 +17,8 @@ import java.util.UUID
  * @property endTime
  * @property address
  * @property hash
+ * @property teamId the team that created it: a tournament belongs to that team only, as its
+ * lineups and players do, and no other team sees it
  */
 data class Tournament(
     val id: Long = 0,
@@ -25,7 +27,8 @@ data class Tournament(
     val startTime: Long,
     val endTime: Long,
     val address: String? = null,
-    val hash: String? = UUID.randomUUID().toString()
+    val hash: String? = UUID.randomUUID().toString(),
+    val teamId: Long = 0
 ) : Serializable {
     override fun equals(other: Any?): Boolean {
         if (this === other) {
@@ -55,6 +58,9 @@ data class Tournament(
         if (address != other.address) {
             return false
         }
+        if (teamId != other.teamId) {
+            return false
+        }
 
         return true
     }
@@ -66,6 +72,7 @@ data class Tournament(
         result = 31 * result + startTime.hashCode()
         result = 31 * result + endTime.hashCode()
         result = 31 * result + (address?.hashCode() ?: 0)
+        result = 31 * result + teamId.hashCode()
         return result
     }
 }
@@ -88,8 +95,9 @@ fun Tournament.toTournamentExport(lineups: List<LineupExport>): TournamentExport
 }
 
 /**
- * The tournament named [name], if any. Tournament names are unique across teams whatever their
- * case: "Cup" and "cup" are the same tournament.
+ * The tournament named [name], if any. Tournament names are unique within a team whatever their
+ * case: "Cup" and "cup" are the same tournament. Pass one team's tournaments only: another
+ * team's tournament of the same name is a different one.
  */
 fun List<Tournament>.withName(name: String): Tournament? =
     firstOrNull { it.name.trim().equals(name.trim(), ignoreCase = true) }

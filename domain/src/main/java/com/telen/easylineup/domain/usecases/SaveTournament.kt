@@ -22,6 +22,7 @@ import kotlinx.coroutines.withContext
  */
 class SaveTournament(
     private val repository: TournamentRepository,
+    private val getTeam: GetTeam,
     private val clock: Clock,
     private val dispatcherProvider: DispatcherProvider
 ) {
@@ -38,13 +39,16 @@ class SaveTournament(
                 throw TournamentEndBeforeStartException()
             }
 
-            if (repository.getTournaments().withName(name) != null) {
+            // the current team's: another team's tournament of the same name is another one
+            val team = getTeam().getOrThrow()
+            if (repository.getTeamTournaments(team.id).withName(name) != null) {
                 throw AlreadyExistingTournamentException()
             }
 
             val withCreatedAt = tournament.copy(
                 name = name,
-                createdAt = clock.nowMillis()
+                createdAt = clock.nowMillis(),
+                teamId = team.id
             )
             withCreatedAt.copy(id = repository.insertTournament(withCreatedAt))
         }

@@ -48,11 +48,13 @@ class SimpleDaoQueriesTest {
         teamId = db.teamDao().insertTeam(RoomTeam(name = "Team"))
         otherTeamId = db.teamDao().insertTeam(RoomTeam(name = "Other Team"))
         tournamentId = db.tournamentDao().insertTournament(
-            RoomTournament(name = "Tournament", createdAt = 1_000L)
+            RoomTournament(teamId = teamId, name = "Tournament", createdAt = 1_000L)
         )
         lineupId = db.lineupDao().insertLineup(
             RoomLineup(name = "Lineup", teamId = teamId, tournamentId = tournamentId)
         )
+        // as a database migrated from shared tournaments may still hold: another team's lineup
+        // in this team's tournament
         otherLineupId = db.lineupDao().insertLineup(
             RoomLineup(name = "Other Lineup", teamId = otherTeamId, tournamentId = tournamentId)
         )
@@ -82,16 +84,28 @@ class SimpleDaoQueriesTest {
 
     @Test
     fun tournamentsComeBackMostRecentFirst() = runBlocking {
-        db.tournamentDao().insertTournament(RoomTournament(name = "Newer", createdAt = 2_000L))
-        db.tournamentDao().insertTournament(RoomTournament(name = "Older", createdAt = 500L))
+        val tournaments = db.tournamentDao()
+        tournaments.insertTournament(
+            RoomTournament(teamId = teamId, name = "Newer", createdAt = 2_000L)
+        )
+        tournaments.insertTournament(
+            RoomTournament(teamId = teamId, name = "Older", createdAt = 500L)
+        )
+        tournaments.insertTournament(
+            RoomTournament(teamId = otherTeamId, name = "Other team's", createdAt = 1_500L)
+        )
 
         assertEquals(
-            listOf("Newer", "Tournament", "Older"),
-            db.tournamentDao().getTournaments().map { it.name }
+            listOf("Newer", "Other team's", "Tournament", "Older"),
+            tournaments.getTournaments().map { it.name }
         )
         assertEquals(
             listOf("Newer", "Tournament", "Older"),
-            db.tournamentDao().observeTournaments().first().map { it.name }
+            tournaments.getTeamTournaments(teamId).map { it.name }
+        )
+        assertEquals(
+            listOf("Newer", "Tournament", "Older"),
+            tournaments.observeTeamTournaments(teamId).first().map { it.name }
         )
     }
 

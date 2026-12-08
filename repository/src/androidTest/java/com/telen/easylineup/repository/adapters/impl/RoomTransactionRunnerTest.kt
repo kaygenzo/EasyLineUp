@@ -46,8 +46,9 @@ class RoomTransactionRunnerTest {
     @Test
     fun keepsEveryWriteWhenTheBlockSucceeds() = runBlocking {
         runner.inTransaction {
-            db.teamDao().insertTeam(RoomTeam(name = "Riverside Hawks"))
-            db.tournamentDao().insertTournament(RoomTournament(name = "Fall Classic"))
+            val teamId = db.teamDao().insertTeam(RoomTeam(name = "Riverside Hawks"))
+            db.tournamentDao()
+                .insertTournament(RoomTournament(teamId = teamId, name = "Fall Classic"))
         }
 
         assertEquals(1, db.teamDao().getTeams().size)
@@ -58,8 +59,9 @@ class RoomTransactionRunnerTest {
     fun rollsEveryWriteBackWhenTheBlockThrows() = runBlocking {
         try {
             runner.inTransaction {
-                db.teamDao().insertTeam(RoomTeam(name = "Riverside Hawks"))
-                db.tournamentDao().insertTournament(RoomTournament(name = "Fall Classic"))
+                val teamId = db.teamDao().insertTeam(RoomTeam(name = "Riverside Hawks"))
+                db.tournamentDao()
+                    .insertTournament(RoomTournament(teamId = teamId, name = "Fall Classic"))
                 throw IllegalStateException("write failed halfway")
             }
             fail("The block's exception should reach the caller")
@@ -76,10 +78,11 @@ class RoomTransactionRunnerTest {
         try {
             runner.inTransaction {
                 withContext(Dispatchers.IO) {
-                    db.teamDao().insertTeam(RoomTeam(name = "Riverside Hawks"))
+                    val teamId = db.teamDao().insertTeam(RoomTeam(name = "Riverside Hawks"))
                     runner.inTransaction {
                         withContext(Dispatchers.IO) {
-                            db.tournamentDao().insertTournament(RoomTournament(name = "Cup"))
+                            db.tournamentDao()
+                                .insertTournament(RoomTournament(teamId = teamId, name = "Cup"))
                             throw IllegalStateException("nested write failed")
                         }
                     }

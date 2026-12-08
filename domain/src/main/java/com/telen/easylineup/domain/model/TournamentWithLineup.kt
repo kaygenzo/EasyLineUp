@@ -52,7 +52,8 @@ fun TournamentWithLineup.toTournament(): Tournament {
         createdAt = tournamentCreatedAt,
         startTime = tournamentStartTime,
         endTime = tournamentEndTime,
-        address = tournamentAddress
+        address = tournamentAddress,
+        teamId = teamId
     )
 }
 

@@ -6,6 +6,7 @@ package com.telen.easylineup.repository.model
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity
+import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 import com.telen.easylineup.domain.model.Tournament
@@ -19,13 +20,25 @@ import java.io.Serializable
  * @property endTime
  * @property address
  * @property hash
+ * @property teamId the team it belongs to; its names and hashes are unique within that team only
  */
 @Entity(
     tableName = "tournaments",
-    indices = [Index(value = ["name"], unique = true), Index(value = ["hash"], unique = true)]
+    indices = [
+        Index(value = ["teamID"]),
+        Index(value = ["teamID", "name"], unique = true),
+        Index(value = ["teamID", "hash"], unique = true)
+    ],
+    foreignKeys = [
+        ForeignKey(
+            entity = RoomTeam::class, parentColumns = ["id"], childColumns = ["teamID"],
+            onDelete = ForeignKey.CASCADE
+        )
+    ]
 )
 internal data class RoomTournament(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    @ColumnInfo(name = "teamID") val teamId: Long = 0,
     @ColumnInfo(name = "name") val name: String = "",
     @ColumnInfo(name = "createdAt") val createdAt: Long = 0L,
     @ColumnInfo(name = "startTime") val startTime: Long = 0L,
@@ -61,6 +74,9 @@ internal data class RoomTournament(
         if (address != other.address) {
             return false
         }
+        if (teamId != other.teamId) {
+            return false
+        }
 
         return true
     }
@@ -72,6 +88,7 @@ internal data class RoomTournament(
         result = 31 * result + startTime.hashCode()
         result = 31 * result + endTime.hashCode()
         result = 31 * result + (address?.hashCode() ?: 0)
+        result = 31 * result + teamId.hashCode()
         return result
     }
 }
@@ -84,7 +101,8 @@ internal fun Tournament.toRoom(): RoomTournament {
         startTime = startTime,
         endTime = endTime,
         address = address,
-        hash = hash
+        hash = hash,
+        teamId = teamId
     )
 }
 
@@ -96,6 +114,7 @@ internal fun RoomTournament.toDomain(): Tournament {
         startTime = startTime,
         endTime = endTime,
         address = address,
-        hash = hash
+        hash = hash,
+        teamId = teamId
     )
 }

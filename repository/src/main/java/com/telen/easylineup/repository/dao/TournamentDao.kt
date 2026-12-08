@@ -20,13 +20,16 @@ internal interface TournamentDao {
     @Query("SELECT * from tournaments ORDER BY createdAt DESC")
     suspend fun getTournaments(): List<RoomTournament>
 
-    @Query("SELECT * from tournaments ORDER BY createdAt DESC")
-    fun observeTournaments(): Flow<List<RoomTournament>>
+    @Query("SELECT * from tournaments WHERE teamID = :teamId ORDER BY createdAt DESC")
+    suspend fun getTeamTournaments(teamId: Long): List<RoomTournament>
 
-    @Query("SELECT * from tournaments where hash = :hash")
-    suspend fun getTournamentByHash(hash: String): RoomTournament?
+    @Query("SELECT * from tournaments WHERE teamID = :teamId ORDER BY createdAt DESC")
+    fun observeTeamTournaments(teamId: Long): Flow<List<RoomTournament>>
 
-    // Not REPLACE: with the unique name index, REPLACE would delete the tournament already
+    @Query("SELECT * from tournaments WHERE teamID = :teamId AND hash = :hash")
+    suspend fun getTournamentByHash(teamId: Long, hash: String): RoomTournament?
+
+    // Not REPLACE: with the unique name index, REPLACE would delete the team's tournament already
     // using that name, and every lineup in it through the cascade, instead of failing.
     @Insert
     suspend fun insertTournament(tournament: RoomTournament): Long

@@ -12,10 +12,8 @@ import com.telen.easylineup.domain.ports.repository.TournamentRepository
 import kotlinx.coroutines.withContext
 
 /**
- * Deletes the current team's lineups in [Tournament], then the tournament itself once no team
- * has a lineup left in it. Tournaments are shared by every team, so one another team still
- * plays in stays; but one left empty would otherwise stay listed, now that the tournament list
- * shows tournaments without lineups too.
+ * Deletes [Tournament] and its lineups. A tournament belongs to the team that created it, so this
+ * touches the current team's data only: another team's tournament is refused, never deleted.
  */
 class DeleteTournamentLineups(
     private val lineupDao: LineupRepository,
@@ -28,11 +26,9 @@ class DeleteTournamentLineups(
         withContext(dispatcherProvider.io()) {
             val team = getTeam().getOrThrow()
             transactionRunner.inTransaction {
-                val lineups = lineupDao.getLineupsForTournament(tournament.id, team.id)
-                lineupDao.deleteLineups(lineups)
-                if (!lineupDao.hasLineupsForTournament(tournament.id)) {
-                    tournamentDao.deleteTournament(tournament)
-                }
+                require(tournament.teamId == team.id) { "Not a tournament of the current team" }
+                lineupDao.deleteLineups(lineupDao.getLineupsForTournament(tournament.id, team.id))
+                tournamentDao.deleteTournament(tournament)
             }
         }
     }

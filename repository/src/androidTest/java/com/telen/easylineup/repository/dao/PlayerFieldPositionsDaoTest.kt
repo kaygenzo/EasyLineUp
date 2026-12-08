@@ -46,8 +46,8 @@ class PlayerFieldPositionsDaoTest {
     private suspend fun insertTeam(name: String): Long =
         db.teamDao().insertTeam(RoomTeam(name = name))
 
-    private suspend fun insertTournament(name: String): Long =
-        db.tournamentDao().insertTournament(RoomTournament(name = name))
+    private suspend fun insertTournament(name: String, teamId: Long): Long =
+        db.tournamentDao().insertTournament(RoomTournament(teamId = teamId, name = name))
 
     private suspend fun insertPlayer(teamId: Long, name: String): Long =
         db.playerDao().insertPlayer(RoomPlayer(teamId = teamId, name = name))
@@ -77,7 +77,7 @@ class PlayerFieldPositionsDaoTest {
     @Test
     fun teamPositionsCarryTheBattingOrderOfEveryLineup() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
-        val tournamentId = insertTournament("Fall Classic")
+        val tournamentId = insertTournament("Fall Classic", teamId)
         val playerId = insertPlayer(teamId, "Starter")
         playGames(playerId, teamId, tournamentId, count = 3)
 
@@ -91,11 +91,10 @@ class PlayerFieldPositionsDaoTest {
     fun teamPositionsExcludePlayersFromAnotherTeam() = runBlocking {
         val teamAId = insertTeam("Riverside Hawks")
         val teamBId = insertTeam("Lakeside Tigers")
-        val tournamentId = insertTournament("Fall Classic")
         val teamAPlayerId = insertPlayer(teamAId, "Hawks Starter")
         val teamBPlayerId = insertPlayer(teamBId, "Tigers Starter")
-        playGames(teamAPlayerId, teamAId, tournamentId, count = 1)
-        playGames(teamBPlayerId, teamBId, tournamentId, count = 5)
+        playGames(teamAPlayerId, teamAId, insertTournament("Fall Classic", teamAId), count = 1)
+        playGames(teamBPlayerId, teamBId, insertTournament("Fall Classic", teamBId), count = 5)
 
         val rows = db.lineupDao().getAllPlayerPositionsForTeam(teamAId)
 
@@ -105,7 +104,7 @@ class PlayerFieldPositionsDaoTest {
     @Test
     fun getAllPlayersWithPositionsForLineupJoinsPlayersAndSortsByBattingOrder() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
-        val tournamentId = insertTournament("Fall Classic")
+        val tournamentId = insertTournament("Fall Classic", teamId)
         val lineupId = insertLineup(teamId, tournamentId, "Game 1")
         val secondBatter = insertPlayer(teamId, "Second Batter")
         val firstBatter = insertPlayer(teamId, "First Batter")
@@ -136,7 +135,7 @@ class PlayerFieldPositionsDaoTest {
     @Test
     fun bothPlayerWithPositionQueriesCarryThePositionHash() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
-        val tournamentId = insertTournament("Fall Classic")
+        val tournamentId = insertTournament("Fall Classic", teamId)
         val lineupId = insertLineup(teamId, tournamentId, "Game 1")
         val playerId = insertPlayer(teamId, "Player")
         dao.insertPlayerFieldPositions(
@@ -160,7 +159,7 @@ class PlayerFieldPositionsDaoTest {
     @Test
     fun getAllPlayersWithPositionsForLineupExcludesOtherLineups() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
-        val tournamentId = insertTournament("Fall Classic")
+        val tournamentId = insertTournament("Fall Classic", teamId)
         val lineupId = insertLineup(teamId, tournamentId, "Game 1")
         val otherLineupId = insertLineup(teamId, tournamentId, "Game 2")
         val playerId = insertPlayer(teamId, "Player")
@@ -174,7 +173,7 @@ class PlayerFieldPositionsDaoTest {
     @Test
     fun getAllPositionsForPlayerJoinsNamesAndSortsByMostRecentlyEditedLineup() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
-        val tournamentId = insertTournament("Fall Classic")
+        val tournamentId = insertTournament("Fall Classic", teamId)
         val playerId = insertPlayer(teamId, "Player")
         val olderLineupId = db.lineupDao().insertLineup(
             RoomLineup(
@@ -220,7 +219,7 @@ class PlayerFieldPositionsDaoTest {
     @Test
     fun getAllPositionsForPlayerExcludesOtherPlayers() = runBlocking {
         val teamId = insertTeam("Riverside Hawks")
-        val tournamentId = insertTournament("Fall Classic")
+        val tournamentId = insertTournament("Fall Classic", teamId)
         val lineupId = insertLineup(teamId, tournamentId, "Game 1")
         val playerId = insertPlayer(teamId, "Player")
         val otherPlayerId = insertPlayer(teamId, "Other Player")

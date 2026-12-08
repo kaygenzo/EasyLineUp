@@ -25,12 +25,17 @@ internal class TournamentRepositoryImpl(
         return tournamentDao.getTournaments().map { it.toDomain() }
     }
 
-    override fun observeTournaments(): Flow<List<Tournament>> {
-        return tournamentDao.observeTournaments().map { list -> list.map { it.toDomain() } }
+    override suspend fun getTeamTournaments(teamId: Long): List<Tournament> {
+        return tournamentDao.getTeamTournaments(teamId).map { it.toDomain() }
     }
 
-    override suspend fun getTournamentByHash(hash: String): Tournament? {
-        return tournamentDao.getTournamentByHash(hash)?.toDomain()
+    override fun observeTeamTournaments(teamId: Long): Flow<List<Tournament>> {
+        return tournamentDao.observeTeamTournaments(teamId)
+            .map { list -> list.map { it.toDomain() } }
+    }
+
+    override suspend fun getTournamentByHash(teamId: Long, hash: String): Tournament? {
+        return tournamentDao.getTournamentByHash(teamId, hash)?.toDomain()
     }
 
     override suspend fun insertTournament(tournament: Tournament): Long {

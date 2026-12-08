@@ -73,13 +73,16 @@ class ExportImportRoundTripTest {
         val allLineups = lineups.getLineups()
         val lineupHashes = allLineups.associate { it.id to it.hash }
         val tournamentHashes = tournaments.getTournaments().associate { it.id to it.hash }
+        val teamHashes = teams.getTeams().associate { it.id to it.hash }
         return Snapshot(
             teams = teams.getTeams().map { listOf(it.hash, it.name, it.type) }.toSet(),
             players = players.getPlayers().map {
                 listOf(it.hash, it.name, it.shirtNumber, it.licenseNumber, it.positions, it.sex)
             }.toSet(),
             tournaments = tournaments.getTournaments().map {
-                listOf(it.hash, it.name, it.startTime, it.endTime, it.address)
+                listOf(
+                    teamHashes[it.teamId], it.hash, it.name, it.startTime, it.endTime, it.address
+                )
             }.toSet(),
             lineups = allLineups.map {
                 listOf(

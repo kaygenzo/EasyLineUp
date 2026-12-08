@@ -86,7 +86,7 @@ class GetDashboardTiles(
         val lineup = lineupDao.getLastLineup(team.id) ?: return null
         val strategy = TeamStrategy.getStrategyById(lineup.strategy)
         val tournamentName = lineup.tournamentId.takeIf { it > 0 }?.let { tournamentId ->
-            tournamentDao.getTournaments().firstOrNull { it.id == tournamentId }?.name
+            tournamentDao.getTeamTournaments(team.id).firstOrNull { it.id == tournamentId }?.name
         }
         return LastLineupData(
             lineup.id,

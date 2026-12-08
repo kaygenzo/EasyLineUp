@@ -41,7 +41,7 @@ class CascadeDeleteTest {
 
         team = RoomTeam(name = "Riverside Hawks")
             .let { it.copy(id = db.teamDao().insertTeam(it)) }
-        tournament = RoomTournament(name = "Fall Classic")
+        tournament = RoomTournament(teamId = team.id, name = "Fall Classic")
             .let { it.copy(id = db.tournamentDao().insertTournament(it)) }
         player = RoomPlayer(teamId = team.id, name = "Player")
             .let { it.copy(id = db.playerDao().insertPlayer(it)) }
@@ -66,13 +66,36 @@ class CascadeDeleteTest {
     }
 
     @Test
-    fun deletingATeamDeletesItsPlayersAndLineupsButNotTheTournament() = runBlocking {
+    fun deletingATeamDeletesItsPlayersLineupsAndTournaments() = runBlocking {
+        val otherTeam = RoomTeam(name = "Lakeside Tigers")
+            .let { it.copy(id = db.teamDao().insertTeam(it)) }
+        db.tournamentDao().insertTournament(
+            RoomTournament(teamId = otherTeam.id, name = "Fall Classic")
+        )
+
         db.teamDao().deleteTeam(team)
 
         assertTrue(db.playerDao().getPlayers().isEmpty())
         assertTrue(db.lineupDao().getLineups().isEmpty())
         assertPositionsAndOverlaysAreGone()
-        assertEquals(1, db.tournamentDao().getTournaments().size)
+        // the other team's tournament of the same name is its own, and stays
+        assertEquals(listOf(otherTeam.id), db.tournamentDao().getTournaments().map { it.teamId })
+    }
+
+    @Test
+    fun deletingATournamentLeavesAnotherTeamsLineupsAlone() = runBlocking {
+        val otherTeam = RoomTeam(name = "Lakeside Tigers")
+            .let { it.copy(id = db.teamDao().insertTeam(it)) }
+        val otherTournament = db.tournamentDao().insertTournament(
+            RoomTournament(teamId = otherTeam.id, name = "Fall Classic")
+        )
+        db.lineupDao().insertLineup(
+            RoomLineup(name = "Game 1", teamId = otherTeam.id, tournamentId = otherTournament)
+        )
+
+        db.tournamentDao().deleteTournament(tournament)
+
+        assertEquals(listOf(otherTeam.id), db.lineupDao().getLineups().map { it.lineup.teamId })
     }
 
     @Test

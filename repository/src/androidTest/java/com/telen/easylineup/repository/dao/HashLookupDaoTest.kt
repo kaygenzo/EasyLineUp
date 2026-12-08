@@ -30,6 +30,7 @@ import org.junit.runner.RunWith
 class HashLookupDaoTest {
     private lateinit var db: AppDatabase
     private var teamId = 0L
+    private var otherTeamId = 0L
     private var tournamentId = 0L
     private var playerId = 0L
     private var lineupId = 0L
@@ -40,11 +41,17 @@ class HashLookupDaoTest {
         db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).build()
 
         teamId = db.teamDao().insertTeam(RoomTeam(name = "Team", hash = HASH))
-        db.teamDao().insertTeam(RoomTeam(name = "Decoy", hash = DECOY_HASH))
+        otherTeamId = db.teamDao().insertTeam(RoomTeam(name = "Decoy", hash = DECOY_HASH))
         tournamentId = db.tournamentDao().insertTournament(
-            RoomTournament(name = "Tournament", hash = HASH)
+            RoomTournament(teamId = teamId, name = "Tournament", hash = HASH)
         )
-        db.tournamentDao().insertTournament(RoomTournament(name = "Decoy", hash = DECOY_HASH))
+        db.tournamentDao().insertTournament(
+            RoomTournament(teamId = teamId, name = "Decoy", hash = DECOY_HASH)
+        )
+        // another team's tournament may share the hash: a hash is unique within a team only
+        db.tournamentDao().insertTournament(
+            RoomTournament(teamId = otherTeamId, name = "Other team's", hash = HASH)
+        )
         playerId = db.playerDao().insertPlayer(
             RoomPlayer(teamId = teamId, name = "Player", hash = HASH)
         )
@@ -75,8 +82,10 @@ class HashLookupDaoTest {
 
     @Test
     fun tournamentIsFoundByHash() = runBlocking {
-        assertEquals("Tournament", db.tournamentDao().getTournamentByHash(HASH)?.name)
-        assertNull(db.tournamentDao().getTournamentByHash(UNKNOWN_HASH))
+        val tournaments = db.tournamentDao()
+        assertEquals("Tournament", tournaments.getTournamentByHash(teamId, HASH)?.name)
+        assertEquals("Other team's", tournaments.getTournamentByHash(otherTeamId, HASH)?.name)
+        assertNull(tournaments.getTournamentByHash(teamId, UNKNOWN_HASH))
     }
 
     @Test

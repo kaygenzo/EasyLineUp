@@ -419,6 +419,91 @@ class MigrationTest {
     }
 
     @Test
+    fun migrate25To26_givesEachTeamItsOwnCopyOfTheTournamentsItUsed() {
+        helper.createDatabase(TEST_DB_NAME, 25).apply {
+            (1..3).forEach { team ->
+                execSQL(
+                    "INSERT INTO teams (id, name, type, main, createdAt) " +
+                        "VALUES ($team, 'T$team', 1, ${if (team == 1) 1 else 0}, 0)"
+                )
+            }
+            // Shared: teams 1 and 2 have lineups in it. Mine: team 3 only. Empty: no lineup.
+            listOf(1 to "Shared", 2 to "Mine", 3 to "Empty").forEach { (id, name) ->
+                execSQL(
+                    "INSERT INTO tournaments (id, name, createdAt, startTime, endTime, " +
+                        "address, hash) VALUES ($id, '$name', $id, 10, 20, 'Paris', 'h$id')"
+                )
+            }
+            listOf("1, 1, 1", "2, 2, 1", "3, 2, 1", "4, 3, 2").forEach { idTeamTournament ->
+                execSQL(
+                    "INSERT INTO lineups (id, teamID, tournamentID, name, mode, strategy, " +
+                        "extraHitters, eventTime, createdAt, editedAt, hasRoster) VALUES " +
+                        "($idTeamTournament, 'L', 0, 0, 0, 0, 0, 0, 0)"
+                )
+            }
+            close()
+        }
+
+        val db = helper.runMigrationsAndValidate(
+            TEST_DB_NAME,
+            26,
+            true,
+            Migrations.migration25To26()
+        )
+
+        fun rows(sql: String) = db.query(sql).use { cursor ->
+            generateSequence {
+                if (cursor.moveToNext()) {
+                    (0 until cursor.columnCount).joinToString("|") { cursor.getString(it) }
+                } else {
+                    null
+                }
+            }.toList()
+        }
+        // the originals keep their id, for the team with the lowest id using them
+        assertEquals(
+            listOf("1|1|Shared", "2|3|Mine", "3|1|Empty"),
+            rows("SELECT id, teamID, name FROM tournaments WHERE id <= 3 ORDER BY id")
+        )
+        // one copy per other team, every field and the hash kept
+        assertEquals(
+            listOf(
+                "2|Shared|1|10|20|Paris|h1",
+                "2|Empty|3|10|20|Paris|h3",
+                "3|Empty|3|10|20|Paris|h3"
+            ),
+            rows(
+                "SELECT teamID, name, createdAt, startTime, endTime, address, hash " +
+                    "FROM tournaments WHERE id > 3 ORDER BY name DESC, teamID"
+            )
+        )
+        // each team's lineups now in its own team's tournament
+        assertEquals(
+            listOf("1|1|Shared", "2|2|Shared", "3|2|Shared", "4|3|Mine"),
+            rows(
+                "SELECT lineups.id, tournaments.teamID, tournaments.name FROM lineups " +
+                    "JOIN tournaments ON tournaments.id = lineups.tournamentID ORDER BY lineups.id"
+            )
+        )
+        assertEquals(
+            listOf("0"),
+            rows(
+                "SELECT COUNT(*) FROM lineups JOIN tournaments " +
+                    "ON tournaments.id = lineups.tournamentID " +
+                    "WHERE tournaments.teamID != lineups.teamID"
+            )
+        )
+        // deleting a team now takes its tournaments along, and leaves the other teams' alone
+        db.execSQL("PRAGMA foreign_keys = ON")
+        db.execSQL("DELETE FROM teams WHERE id = 2")
+        assertEquals(
+            listOf("1", "1", "3", "3"),
+            rows("SELECT teamID FROM tournaments ORDER BY teamID")
+        )
+        assertEquals(listOf("1", "4"), rows("SELECT id FROM lineups ORDER BY id"))
+    }
+
+    @Test
     fun migrate16ToLatest_keepsEveryRowAndStaysReadableThroughTheDaos() {
         helper.createDatabase(TEST_DB_NAME, 16).apply {
             insertVersion16Rows()
@@ -427,7 +512,7 @@ class MigrationTest {
 
         helper.runMigrationsAndValidate(
             TEST_DB_NAME,
-            25,
+            26,
             true,
             Migrations.migration16To17(),
             Migrations.migration17To18(),
@@ -437,7 +522,8 @@ class MigrationTest {
             Migrations.migration21To22(),
             Migrations.migration22To23(),
             Migrations.migration23To24(),
-            Migrations.migration24To25()
+            Migrations.migration24To25(),
+            Migrations.migration25To26()
         ).close()
 
         val context = InstrumentationRegistry.getInstrumentation().targetContext
@@ -451,6 +537,7 @@ class MigrationTest {
 
                 val tournament = database.tournamentDao().getTournaments().single()
                 assertEquals("Tournament", tournament.name)
+                assertEquals(1L, tournament.teamId)
                 assertEquals(1_000L, tournament.createdAt)
                 assertEquals(0L, tournament.startTime)
                 assertEquals(0L, tournament.endTime)
