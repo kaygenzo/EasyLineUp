@@ -24,6 +24,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -71,8 +72,10 @@ fun TournamentPickerSheet(
         tournaments.filter { it.name.matchesSearch(query) }
     }
 
+    // Opened whole, never half: the list must not start cut off under the screen's edge.
     DugoutBottomSheet(
         onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         containerColor = MaterialTheme.colorScheme.surface
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
@@ -92,6 +95,15 @@ fun TournamentPickerSheet(
                 modifier = Modifier.padding(horizontal = 18.dp)
             )
             Spacer(modifier = Modifier.height(12.dp))
+            // Above the list rather than its last row: reachable without a scroll, however many
+            // tournaments the team has.
+            if (onCreateTournamentClick != null) {
+                CreateTournamentRow(onClick = onCreateTournamentClick)
+                HorizontalDivider(
+                    modifier = Modifier.padding(horizontal = 18.dp),
+                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
+                )
+            }
             LazyColumn(modifier = Modifier.heightIn(max = 400.dp)) {
                 items(items = filtered, key = { it.id }) { tournament ->
                     TournamentPickerRow(
@@ -103,11 +115,6 @@ fun TournamentPickerSheet(
                         modifier = Modifier.padding(horizontal = 18.dp),
                         color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
                     )
-                }
-                if (onCreateTournamentClick != null) {
-                    item {
-                        CreateTournamentRow(onClick = onCreateTournamentClick)
-                    }
                 }
             }
             Spacer(modifier = Modifier.height(12.dp))
