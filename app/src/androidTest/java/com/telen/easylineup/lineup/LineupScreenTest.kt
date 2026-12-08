@@ -29,7 +29,6 @@ import com.telen.easylineup.testing.SeedDatabaseRule
 import com.telen.easylineup.testing.TestFixtures
 import com.telen.easylineup.testing.UI_TIMEOUT_MILLIS
 import com.telen.easylineup.testing.inject
-import com.telen.easylineup.testing.pluralString
 import com.telen.easylineup.testing.pressBack
 import com.telen.easylineup.testing.scrollToAndClick
 import com.telen.easylineup.testing.showOffense
@@ -339,12 +338,10 @@ class LineupScreenTest {
         composeTestRule.onNodeWithText(string(R.string.action_delete)).scrollToAndClick()
 
         // Back on Tournaments, and the list already reflects the deletion: the fixture's
-        // tournament had only this lineup, and stays listed with none left.
+        // tournament had only this lineup, and a tournament with no lineup is not listed.
         composeTestRule.waitForText(string(R.string.tournaments_list_header_title))
-        composeTestRule.waitForText(
-            pluralString(R.plurals.tournaments_list_lineups_count, 0, 0)
-        )
-        composeTestRule.onNodeWithText(TestFixtures.TOURNAMENT_NAME).assertIsDisplayed()
+        composeTestRule.waitForText(string(R.string.tournaments_list_empty_title))
+        composeTestRule.onNodeWithText(TestFixtures.TOURNAMENT_NAME).assertDoesNotExist()
     }
 
     @Test

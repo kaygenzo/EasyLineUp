@@ -589,8 +589,9 @@ internal object Migrations {
      * names and hashes unique within a team only. A tournament some teams' lineups shared is
      * duplicated, one copy per team, and each team's lineups move to its copy; the team with the
      * lowest id keeps the original row. A copy keeps the hash, so an import of an older file,
-     * which lists the shared tournament under each team, finds each team's copy. A tournament
-     * no lineup used was listed by every team, so every team gets a copy of it. The table is
+     * which lists the shared tournament under each team, finds each team's copy. A team gets no
+     * copy of a tournament none of its lineups used: a tournament no lineup used at all goes to
+     * the team with the lowest id, and is dropped only if there is no team. The table is
      * rebuilt as the players' was (see [migration19To20]); originals go in first, at their own
      * ids, so no copy can take one of them.
      */
@@ -609,7 +610,7 @@ internal object Migrations {
                             }
                         }
                     }
-                val owners = tournaments.associateWith { teamsByTournament[it] ?: teams }
+                val owners = tournaments.associateWith { teamsByTournament[it] ?: teams.take(1) }
                     .filterValues { it.isNotEmpty() }
 
                 database.execSQL(

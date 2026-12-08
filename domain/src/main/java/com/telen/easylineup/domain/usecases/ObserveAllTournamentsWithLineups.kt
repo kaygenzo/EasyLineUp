@@ -20,8 +20,9 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 
 /**
- * The current team's tournaments, each with its lineups (most recent first), matching
- * [filter] on the tournament or lineup name. Re-emits whenever a lineup, tournament or field
+ * The current team's tournaments that hold at least one lineup, each with its lineups (most
+ * recent first), matching [filter] on the tournament or lineup name. A tournament with no
+ * lineup left is not listed: it stays in the lineup forms' tournament picker only. Re-emits whenever a lineup, tournament or field
  * position is written, so a list built on it never needs to be told to reload: a lineup
  * created, edited or deleted from any screen shows up on its own.
  */
@@ -73,7 +74,7 @@ class ObserveAllTournamentsWithLineups(
             }
         }
 
-        return result.map { (tournament, tournamentLineups) ->
+        return result.filterValues { it.isNotEmpty() }.map { (tournament, tournamentLineups) ->
             val sortedLineups = tournamentLineups.sortedByDescending {
                 it.eventTimeInMillis.takeIf { it > 0L } ?: it.createdTimeInMillis
             }

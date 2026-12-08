@@ -96,11 +96,10 @@ internal class ObserveAllTournamentsWithLineupsTests {
     }
 
     @Test
-    fun shouldKeepATournamentWhoseRowHasNoLineup() = runTest {
-        val result = resultFor(row(1L, 0L))
+    fun shouldHideATournamentWithNoLineup() = runTest {
+        val result = resultFor(row(1L, 0L), row(2L, 5L))
 
-        assertEquals(1L, result.single().first.id)
-        assertTrue(result.single().second.isEmpty())
+        assertEquals(listOf(2L), result.map { it.first.id })
     }
 
     @Test
@@ -209,19 +208,5 @@ internal class ObserveAllTournamentsWithLineupsTests {
 
         assertEquals(listOf("100% effort"), lineupNamesFor("100%", *rows))
         assertEquals(listOf("U_12 final"), lineupNamesFor("U_1", *rows))
-    }
-
-    @Test
-    fun shouldFilterATournamentWithoutLineupByItsName() = runTest {
-        val empty = TournamentWithLineup(
-            tournamentId = 1L,
-            tournamentName = "Empty Tournament",
-            lineupName = null
-        )
-        Mockito.`when`(lineupDao.observeAllTournamentsWithLineups(team.id))
-            .thenReturn(flowOf(listOf(empty)))
-
-        assertEquals(1, observeAllTournamentsWithLineups("empty").first().size)
-        assertTrue(observeAllTournamentsWithLineups("fall").first().isEmpty())
     }
 }

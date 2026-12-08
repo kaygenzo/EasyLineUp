@@ -465,13 +465,9 @@ class MigrationTest {
             listOf("1|1|Shared", "2|3|Mine", "3|1|Empty"),
             rows("SELECT id, teamID, name FROM tournaments WHERE id <= 3 ORDER BY id")
         )
-        // one copy per other team, every field and the hash kept
+        // one copy per other team using it, every field and the hash kept: none of Empty
         assertEquals(
-            listOf(
-                "2|Shared|1|10|20|Paris|h1",
-                "2|Empty|3|10|20|Paris|h3",
-                "3|Empty|3|10|20|Paris|h3"
-            ),
+            listOf("2|Shared|1|10|20|Paris|h1"),
             rows(
                 "SELECT teamID, name, createdAt, startTime, endTime, address, hash " +
                     "FROM tournaments WHERE id > 3 ORDER BY name DESC, teamID"
@@ -497,7 +493,7 @@ class MigrationTest {
         db.execSQL("PRAGMA foreign_keys = ON")
         db.execSQL("DELETE FROM teams WHERE id = 2")
         assertEquals(
-            listOf("1", "1", "3", "3"),
+            listOf("1", "1", "3"),
             rows("SELECT teamID FROM tournaments ORDER BY teamID")
         )
         assertEquals(listOf("1", "4"), rows("SELECT id FROM lineups ORDER BY id"))
