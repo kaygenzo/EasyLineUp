@@ -98,7 +98,7 @@ class DashboardScreenTest {
             .performClick()
 
         composeTestRule
-            .onNodeWithText(string(R.string.shirt_number_history_title, "02"))
+            .onNodeWithText(string(R.string.shirt_number_history_title, "#02"))
             .assertIsDisplayed()
     }
 

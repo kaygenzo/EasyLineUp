@@ -302,6 +302,13 @@ class LineupScreenTest {
         composeTestRule.onNodeWithText(string(R.string.action_edit)).scrollToAndClick()
         composeTestRule.waitForText(string(R.string.action_save_lineup))
 
+        // The sheet asks only once something changed: leaving an untouched edit just leaves.
+        composeTestRule.waitForTag(FieldPosition.PITCHER.markerTag)
+        composeTestRule.onNodeWithTag(FieldPosition.PITCHER.markerTag).scrollToAndClick()
+        composeTestRule.waitForText(string(R.string.defense_select_player_sheet_title))
+        composeTestRule.onNodeWithText("Substitute 1").scrollToAndClick()
+        composeTestRule.waitForAbsence(string(R.string.defense_select_player_sheet_title))
+
         pressBack()
 
         composeTestRule.waitForText(string(R.string.action_keep_editing))
@@ -309,6 +316,17 @@ class LineupScreenTest {
 
         composeTestRule.waitForText(string(R.string.new_lineup_tab_field_defense))
         composeTestRule.onNodeWithText(string(R.string.action_save_lineup)).assertDoesNotExist()
+    }
+
+    @Test
+    fun cancelInEditModeWithNothingChangedLeavesWithoutAsking() {
+        composeTestRule.onNodeWithText(string(R.string.action_edit)).scrollToAndClick()
+        composeTestRule.waitForText(string(R.string.action_save_lineup))
+
+        pressBack()
+
+        composeTestRule.waitForAbsence(string(R.string.action_save_lineup))
+        composeTestRule.onNodeWithText(string(R.string.action_keep_editing)).assertDoesNotExist()
     }
 
     @Test
