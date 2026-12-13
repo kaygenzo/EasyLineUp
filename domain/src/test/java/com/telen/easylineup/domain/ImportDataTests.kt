@@ -4,20 +4,27 @@
 
 package com.telen.easylineup.domain
 
+import com.telen.easylineup.domain.model.DefenseStrategy
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.Lineup
+import com.telen.easylineup.domain.model.MatchType
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerNumberOverlay
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.Team
+import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.Tournament
 import com.telen.easylineup.domain.model.export.ExportBase
 import com.telen.easylineup.domain.model.export.LineupExport
 import com.telen.easylineup.domain.model.export.PlayerExport
 import com.telen.easylineup.domain.model.export.PlayerNumberOverlayExport
 import com.telen.easylineup.domain.model.export.PlayerPositionExport
+import com.telen.easylineup.domain.model.export.StrategyExport
+import com.telen.easylineup.domain.model.export.StrategyPositionExport
 import com.telen.easylineup.domain.model.export.TeamExport
 import com.telen.easylineup.domain.model.export.TournamentExport
+import com.telen.easylineup.domain.model.toDefenseStrategy
 import com.telen.easylineup.domain.ports.repository.LineupRepository
 import com.telen.easylineup.domain.ports.repository.PlayerFieldPositionRepository
 import com.telen.easylineup.domain.ports.repository.PlayerNumberOverlayRepository
@@ -62,6 +69,7 @@ internal class ImportDataTests {
     private lateinit var exportBase: ExportBase
 
     private val transactionRunner = TestTransactionRunner()
+    private val strategies = FakeStrategyRepository()
 
     @Before
     fun init() {
@@ -73,6 +81,7 @@ internal class ImportDataTests {
             tournamentDao = tournamentDao,
             lineupDao = lineupDao,
             playerFieldPositionsDao = playerFieldPositionsDao,
+            strategyRepository = strategies,
             transactionRunner = transactionRunner,
             dispatcherProvider = testDispatcherProvider()
         )
@@ -123,6 +132,7 @@ internal class ImportDataTests {
             editedAt = 1000L,
             mode = 0,
             strategy = 0,
+            strategyHash = null,
             extraHitters = 0,
             roster = listOf(playerHash),
             playerPositions = listOf(positionExport),
@@ -290,6 +300,319 @@ internal class ImportDataTests {
         Mockito.verify(playerDao).insertPlayer(captor.capture())
         assertEquals("toto@mail.com", captor.firstValue.email)
         assertEquals("0102030405", captor.firstValue.phone)
+    }
+
+    @Test
+    fun aFileWithoutStrategyHashMapsItsOldStrategyValue() = runTest {
+        assertEquals(PresetStrategies.FIVE_MAN.id, importedStrategyId(legacy = 3, hash = null))
+        assertEquals(PresetStrategies.SLOWPITCH.id, importedStrategyId(legacy = 1, hash = null))
+        assertEquals(
+            PresetStrategies.BASEBALL_5.id,
+            importedStrategyId(legacy = 2, hash = null, teamType = TeamType.BASEBALL_5)
+        )
+        assertEquals(PresetStrategies.CLASSIC.id, importedStrategyId(legacy = 0, hash = null))
+    }
+
+    @Test
+    fun aStrategyTheTeamCannotUseFallsBackOnItsTypeDefault() = runTest {
+        // a Baseball5 strategy for a softball team, by old value or by hash
+        assertEquals(
+            PresetStrategies.CLASSIC.id,
+            importedStrategyId(legacy = 2, hash = null, teamType = TeamType.SOFTBALL)
+        )
+        assertEquals(
+            PresetStrategies.CLASSIC.id,
+            importedStrategyId(
+                legacy = 2,
+                hash = PresetStrategies.BASEBALL_5.hash,
+                teamType = TeamType.BASEBALL
+            )
+        )
+        // classic, five-man or slowpitch strategies for a Baseball5 team
+        listOf(0, 1, 3, 7).forEach { legacy ->
+            assertEquals(
+                PresetStrategies.BASEBALL_5.id,
+                importedStrategyId(legacy = legacy, hash = null, teamType = TeamType.BASEBALL_5)
+            )
+        }
+        assertEquals(
+            PresetStrategies.BASEBALL_5.id,
+            importedStrategyId(
+                legacy = 3,
+                hash = PresetStrategies.FIVE_MAN.hash,
+                teamType = TeamType.BASEBALL_5
+            )
+        )
+    }
+
+    /** The device has the file's team as a softball one, with three lineups (another team's). */
+    private suspend fun importTeamAsBaseball5(updateIfExists: Boolean) {
+        val local = Team(id = 5L, name = "team", type = TeamType.SOFTBALL.id, hash = teamHash)
+        Mockito.`when`(teamDao.getTeamByHash(teamHash)).thenReturn(local)
+        Mockito.lenient().`when`(lineupDao.getLineups()).thenReturn(
+            listOf(
+                Lineup(id = 1L, teamId = 5L, strategyId = PresetStrategies.CLASSIC_ID),
+                Lineup(id = 2L, teamId = 5L, strategyId = PresetStrategies.SLOWPITCH_ID),
+                Lineup(id = 3L, teamId = 6L, strategyId = PresetStrategies.CLASSIC_ID)
+            )
+        )
+        val team = exportBase.teams.single().copy(
+            type = TeamType.BASEBALL_5.id,
+            players = emptyList(),
+            tournaments = emptyList()
+        )
+
+        importData(ExportBase(listOf(team)), updateIfExists = updateIfExists)
+    }
+
+    @Test
+    fun anOverwriteChangingATeamsTypeMovesItsLineupsToAStrategyItCanUse() = runTest {
+        importTeamAsBaseball5(updateIfExists = true)
+
+        val captor = argumentCaptor<List<Lineup>>()
+        Mockito.verify(lineupDao).updateLineupsWithRowCount(captor.capture())
+        assertEquals(
+            listOf(1L, 2L).map { it to PresetStrategies.BASEBALL_5_ID },
+            captor.firstValue.map { it.id to it.strategyId }
+        )
+    }
+
+    @Test
+    fun withoutOverwritingTheTeamKeepsItsTypeAndItsLineups() = runTest {
+        importTeamAsBaseball5(updateIfExists = false)
+
+        // only made the current team, since the device had none
+        val captor = argumentCaptor<Team>()
+        Mockito.verify(teamDao).updateTeam(captor.capture())
+        assertEquals(TeamType.SOFTBALL.id, captor.firstValue.type)
+        Mockito.verify(lineupDao, Mockito.never()).updateLineupsWithRowCount(any())
+    }
+
+    @Test
+    fun aHashTheTeamCannotUseFallsBackOnTheOldValueFirst() = runTest {
+        // another team's own strategy: the old value, always written too, stands for it
+        val otherTeams = DefenseStrategy(
+            id = 1001L,
+            hash = "other-team-strategy",
+            teamId = 99L,
+            matchType = MatchType.CLASSIC,
+            preset = null,
+            name = "Other",
+            archived = false,
+            strategyPositions = PresetStrategies.FIVE_MAN.strategyPositions
+        )
+        strategies.strategies.value = PresetStrategies.all + otherTeams
+        assertEquals(
+            PresetStrategies.FIVE_MAN.id,
+            importedStrategyId(legacy = 3, hash = otherTeams.hash, teamType = TeamType.SOFTBALL)
+        )
+    }
+
+    @Test
+    fun theStrategyHashWinsOverTheOldStrategyValue() = runTest {
+        val hash = PresetStrategies.FIVE_MAN.hash
+        assertEquals(PresetStrategies.FIVE_MAN.id, importedStrategyId(legacy = 0, hash = hash))
+    }
+
+    @Test
+    fun anUnknownStrategyHashFallsBackOnTheOldStrategyValue() = runTest {
+        assertEquals(
+            PresetStrategies.SLOWPITCH.id,
+            importedStrategyId(legacy = 1, hash = "a-strategy-of-another-device")
+        )
+    }
+
+    private val shift = StrategyExport(
+        id = "shift",
+        name = "Shift",
+        matchType = MatchType.CLASSIC.id,
+        archived = false,
+        positions = PresetStrategies.FIVE_MAN.strategyPositions.map {
+            StrategyPositionExport(it.position.id, it.coordinate.x, it.coordinate.y)
+        }
+    )
+
+    /** Imports [exportBase] with [strategies] for its team and its lineup on [strategyHash]. */
+    private suspend fun importWithStrategies(
+        strategies: List<StrategyExport>,
+        strategyHash: String?,
+        legacy: Int = 0,
+        teamType: TeamType = TeamType.BASEBALL,
+        updateIfExists: Boolean = false
+    ): Lineup {
+        mockAllNotFound()
+        mockAllInsertsSucceed()
+        val team = exportBase.teams.single()
+        val tournament = team.tournaments.single()
+        val lineup = tournament.lineups.single()
+            .copy(strategy = legacy, strategyHash = strategyHash)
+        val file = ExportBase(
+            teams = listOf(
+                team.copy(
+                    type = teamType.id,
+                    strategies = strategies,
+                    tournaments = listOf(tournament.copy(lineups = listOf(lineup)))
+                )
+            )
+        )
+
+        lastResult = importData(file, updateIfExists = updateIfExists).getOrThrow()
+
+        val captor = argumentCaptor<Lineup>()
+        Mockito.verify(lineupDao).insertLineup(captor.capture())
+        return captor.firstValue
+    }
+
+    private var lastResult: ImportResult? = null
+
+    private fun strategyCounts() = requireNotNull(lastResult).strategies
+        .let { it.inserted to it.updated }
+
+    @Test
+    fun aTeamsOwnStrategyFromTheFileIsAddedAndItsLineupsUseIt() = runTest {
+        val lineup = importWithStrategies(listOf(shift), strategyHash = "shift")
+
+        val added = requireNotNull(strategies.strategies.value.singleOrNull { it.hash == "shift" })
+        assertEquals(1L, added.teamId)
+        assertEquals("Shift", added.name)
+        assertEquals(PresetStrategies.FIVE_MAN.strategyPositions, added.strategyPositions)
+        assertTrue(added.id > PresetStrategies.FIRST_CUSTOM_ID)
+        assertEquals(added.id, lineup.strategyId)
+        assertEquals(1 to 0, strategyCounts())
+        assertEquals(0, requireNotNull(lastResult).strategies.skipped)
+    }
+
+    @Test
+    fun aStrategyTheTeamCannotUseIsLeftOutAndItsLineupFallsBack() = runTest {
+        val baseball5 = shift.copy(matchType = MatchType.BASEBALL_5.id)
+
+        val lineup = importWithStrategies(listOf(baseball5), strategyHash = "shift", legacy = 3)
+
+        assertTrue(strategies.strategies.value.none { it.hash == "shift" })
+        assertEquals(0 to 0, strategyCounts())
+        assertEquals(1, requireNotNull(lastResult).strategies.skipped)
+        assertEquals(PresetStrategies.FIVE_MAN_ID, lineup.strategyId)
+    }
+
+    @Test
+    fun aStrategyThisVersionCannotDrawIsLeftOut() = runTest {
+        listOf(
+            shift.copy(matchType = 42),
+            shift.copy(positions = emptyList()),
+            shift.copy(positions = shift.positions + StrategyPositionExport(999, 1f, 1f)),
+            shift.copy(positions = shift.positions + shift.positions.first())
+        ).forEach { broken ->
+            importWithStrategies(listOf(broken), strategyHash = "shift")
+            assertTrue(strategies.strategies.value.none { it.hash == "shift" })
+            assertEquals(1, requireNotNull(lastResult).strategies.skipped)
+            Mockito.clearInvocations(lineupDao)
+        }
+    }
+
+    @Test
+    fun overwritingBringsBackTheFilesVersionOfAStrategy() = runTest {
+        val local = requireNotNull(shift.toDefenseStrategy(1L)).copy(name = "Renamed")
+        strategies.insertStrategy(local)
+
+        importWithStrategies(listOf(shift), strategyHash = "shift", updateIfExists = true)
+
+        assertEquals("Shift", strategies.strategies.value.single { it.hash == "shift" }.name)
+        assertEquals(0 to 1, strategyCounts())
+    }
+
+    @Test
+    fun withoutOverwritingTheLocalStrategyStays() = runTest {
+        val local = requireNotNull(shift.toDefenseStrategy(1L)).copy(name = "Renamed")
+        strategies.insertStrategy(local)
+
+        importWithStrategies(listOf(shift), strategyHash = "shift")
+
+        assertEquals("Renamed", strategies.strategies.value.single { it.hash == "shift" }.name)
+        assertEquals(0 to 0, strategyCounts())
+    }
+
+    @Test
+    fun anotherTeamsStrategyOfTheSameHashIsNeverTouched() = runTest {
+        val otherTeams = requireNotNull(shift.toDefenseStrategy(99L)).copy(name = "Theirs")
+        strategies.insertStrategy(otherTeams)
+
+        val lineup = importWithStrategies(
+            listOf(shift),
+            strategyHash = "shift",
+            legacy = 3,
+            updateIfExists = true
+        )
+
+        assertEquals("Theirs", strategies.strategies.value.single { it.hash == "shift" }.name)
+        assertEquals(PresetStrategies.FIVE_MAN_ID, lineup.strategyId)
+        assertEquals(0 to 0, strategyCounts())
+        assertEquals(1, requireNotNull(lastResult).strategies.skipped)
+    }
+
+    @Test
+    fun aPredefinedStrategysHashIsLeftOut() = runTest {
+        importWithStrategies(
+            listOf(shift.copy(id = PresetStrategies.FIVE_MAN.hash)),
+            strategyHash = null,
+            updateIfExists = true
+        )
+
+        assertEquals(PresetStrategies.all, strategies.strategies.value)
+        assertEquals(1, requireNotNull(lastResult).strategies.skipped)
+    }
+
+    @Test
+    fun anArchivedStrategyNoLineupEndsUpOnIsNeitherKeptNorCounted() = runTest {
+        importWithStrategies(listOf(shift.copy(archived = true)), strategyHash = null)
+
+        assertTrue(strategies.strategies.value.none { it.hash == "shift" })
+        assertEquals(0 to 0, strategyCounts())
+        assertEquals(0, requireNotNull(lastResult).strategies.skipped)
+    }
+
+    @Test
+    fun anArchivedStrategyALineupUsesIsAddedAndCounted() = runTest {
+        // the id the fake gives the first strategy it adds
+        strategies.usedStrategyIds = setOf(PresetStrategies.FIRST_CUSTOM_ID + 1)
+
+        importWithStrategies(listOf(shift.copy(archived = true)), strategyHash = "shift")
+
+        assertTrue(strategies.strategies.value.any { it.hash == "shift" })
+        assertEquals(1 to 0, strategyCounts())
+    }
+
+    @Test
+    fun theImportCleansUpOrphanStrategies() = runTest {
+        mockAllNotFound()
+        mockAllInsertsSucceed()
+
+        importData(exportBase, updateIfExists = false)
+
+        assertEquals(1, strategies.deleteOrphanCalls)
+    }
+
+    private suspend fun importedStrategyId(
+        legacy: Int,
+        hash: String?,
+        teamType: TeamType = TeamType.BASEBALL
+    ): Long {
+        mockAllNotFound()
+        mockAllInsertsSucceed()
+        val team = exportBase.teams.single().copy(type = teamType.id)
+        val tournament = team.tournaments.single()
+        val lineup = tournament.lineups.single().copy(strategy = legacy, strategyHash = hash)
+        val file = ExportBase(
+            teams = listOf(
+                team.copy(tournaments = listOf(tournament.copy(lineups = listOf(lineup))))
+            )
+        )
+
+        importData(file, updateIfExists = false)
+
+        val captor = argumentCaptor<Lineup>()
+        Mockito.verify(lineupDao).insertLineup(captor.capture())
+        Mockito.clearInvocations(lineupDao)
+        return captor.firstValue.strategyId
     }
 
     @Test

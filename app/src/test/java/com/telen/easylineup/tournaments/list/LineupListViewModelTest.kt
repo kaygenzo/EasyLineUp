@@ -4,6 +4,7 @@
 
 package com.telen.easylineup.tournaments.list
 
+import com.telen.easylineup.FakeStrategyRepository
 import com.telen.easylineup.domain.model.GeoLocation
 import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.Team
@@ -13,6 +14,7 @@ import com.telen.easylineup.domain.usecases.DeleteTournamentLineups
 import com.telen.easylineup.domain.usecases.ObserveCurrentTeam
 import com.telen.easylineup.domain.usecases.GetTournamentMapLink
 import com.telen.easylineup.domain.usecases.ObserveAllTournamentsWithLineups
+import com.telen.easylineup.domain.usecases.ObserveStrategies
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -81,7 +83,8 @@ internal class LineupListViewModelTest {
             observeCurrentTeam,
             observeAllTournamentsWithLineups,
             getTournamentMapLink,
-            deleteTournamentLineups
+            deleteTournamentLineups,
+            ObserveStrategies(FakeStrategyRepository())
         )
     }
 
@@ -103,7 +106,8 @@ internal class LineupListViewModelTest {
             observeCurrentTeam,
             observeAllTournamentsWithLineups,
             getTournamentMapLink,
-            deleteTournamentLineups
+            deleteTournamentLineups,
+            ObserveStrategies(FakeStrategyRepository())
         )
         advanceUntilIdle()
 
@@ -124,7 +128,8 @@ internal class LineupListViewModelTest {
             observeCurrentTeam,
             observeAllTournamentsWithLineups,
             getTournamentMapLink,
-            deleteTournamentLineups
+            deleteTournamentLineups,
+            ObserveStrategies(FakeStrategyRepository())
         )
         advanceUntilIdle()
 
@@ -144,7 +149,8 @@ internal class LineupListViewModelTest {
             observeCurrentTeam,
             observeAllTournamentsWithLineups,
             getTournamentMapLink,
-            deleteTournamentLineups
+            deleteTournamentLineups,
+            ObserveStrategies(FakeStrategyRepository())
         )
         advanceUntilIdle()
 
@@ -166,7 +172,8 @@ internal class LineupListViewModelTest {
             observeCurrentTeam,
             observeAllTournamentsWithLineups,
             getTournamentMapLink,
-            deleteTournamentLineups
+            deleteTournamentLineups,
+            ObserveStrategies(FakeStrategyRepository())
         )
         advanceUntilIdle()
 
@@ -196,7 +203,8 @@ internal class LineupListViewModelTest {
             observeCurrentTeam,
             observeAllTournamentsWithLineups,
             getTournamentMapLink,
-            deleteTournamentLineups
+            deleteTournamentLineups,
+            ObserveStrategies(FakeStrategyRepository())
         )
         advanceUntilIdle()
         assertEquals(0, viewModel.uiState.value.tournamentItems.size)
@@ -222,7 +230,8 @@ internal class LineupListViewModelTest {
             observeCurrentTeam,
             observeAllTournamentsWithLineups,
             getTournamentMapLink,
-            deleteTournamentLineups
+            deleteTournamentLineups,
+            ObserveStrategies(FakeStrategyRepository())
         )
         advanceUntilIdle()
 
@@ -246,7 +255,8 @@ internal class LineupListViewModelTest {
             observeCurrentTeam,
             observeAllTournamentsWithLineups,
             getTournamentMapLink,
-            deleteTournamentLineups
+            deleteTournamentLineups,
+            ObserveStrategies(FakeStrategyRepository())
         )
         advanceUntilIdle()
 

@@ -12,5 +12,7 @@ data class TeamExport(
     val main: Boolean,
     val createdAt: Long = 0L,
     val players: List<PlayerExport>,
-    val tournaments: List<TournamentExport>
+    val tournaments: List<TournamentExport>,
+    /** The team's own strategies, presets left out: see [StrategyExport]. */
+    val strategies: List<StrategyExport> = emptyList()
 )

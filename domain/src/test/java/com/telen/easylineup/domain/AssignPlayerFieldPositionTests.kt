@@ -4,6 +4,7 @@
 
 package com.telen.easylineup.domain
 
+import com.telen.easylineup.domain.model.DefenseStrategy
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.MODE_DISABLED
@@ -11,8 +12,8 @@ import com.telen.easylineup.domain.model.MODE_ENABLED
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.Team
-import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.getDesignatedPlayerOrder
 import com.telen.easylineup.domain.model.isPitcher
@@ -33,56 +34,56 @@ import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
 internal class SavePlayerFieldPositionBaseballStandardTests :
-    AssignPlayerFieldPositionTests(TeamType.BASEBALL, TeamStrategy.STANDARD, 0)
+    AssignPlayerFieldPositionTests(TeamType.BASEBALL, PresetStrategies.CLASSIC, 0)
 
 @RunWith(MockitoJUnitRunner::class)
 internal class SavePlayerFieldPositionBaseball5ManTests :
-    AssignPlayerFieldPositionTests(TeamType.BASEBALL, TeamStrategy.FIVE_MAN_STANDARD, 0)
+    AssignPlayerFieldPositionTests(TeamType.BASEBALL, PresetStrategies.FIVE_MAN, 0)
 
 @RunWith(MockitoJUnitRunner::class)
 internal class SavePlayerFieldPositionSoftballStandardTests :
-    AssignPlayerFieldPositionTests(TeamType.SOFTBALL, TeamStrategy.STANDARD, 0)
+    AssignPlayerFieldPositionTests(TeamType.SOFTBALL, PresetStrategies.CLASSIC, 0)
 
 @RunWith(MockitoJUnitRunner::class)
 internal class SavePlayerFieldPositionSoftball5ManTests :
-    AssignPlayerFieldPositionTests(TeamType.SOFTBALL, TeamStrategy.FIVE_MAN_STANDARD, 0)
+    AssignPlayerFieldPositionTests(TeamType.SOFTBALL, PresetStrategies.FIVE_MAN, 0)
 
 @RunWith(MockitoJUnitRunner::class)
 internal class SavePlayerFieldPositionSoftballSlowpitchTests :
-    AssignPlayerFieldPositionTests(TeamType.SOFTBALL, TeamStrategy.SLOWPITCH, 0)
+    AssignPlayerFieldPositionTests(TeamType.SOFTBALL, PresetStrategies.SLOWPITCH, 0)
 
 ////////////// CUSTOM HITTER SIZE //////////////
 
 @RunWith(MockitoJUnitRunner::class)
 internal class SavePlayerFieldPositionBaseballCustomStandardTests :
-    AssignPlayerFieldPositionTests(TeamType.BASEBALL, TeamStrategy.STANDARD, 3)
+    AssignPlayerFieldPositionTests(TeamType.BASEBALL, PresetStrategies.CLASSIC, 3)
 
 @RunWith(MockitoJUnitRunner::class)
 internal class SavePlayerFieldPositionBaseballCustom5ManTests :
-    AssignPlayerFieldPositionTests(TeamType.BASEBALL, TeamStrategy.FIVE_MAN_STANDARD, 3)
+    AssignPlayerFieldPositionTests(TeamType.BASEBALL, PresetStrategies.FIVE_MAN, 3)
 
 @RunWith(MockitoJUnitRunner::class)
 internal class SavePlayerFieldPositionSoftballCustomStandardTests :
-    AssignPlayerFieldPositionTests(TeamType.SOFTBALL, TeamStrategy.STANDARD, 3)
+    AssignPlayerFieldPositionTests(TeamType.SOFTBALL, PresetStrategies.CLASSIC, 3)
 
 @RunWith(MockitoJUnitRunner::class)
 internal class SavePlayerFieldPositionSoftballCustom5ManTests :
-    AssignPlayerFieldPositionTests(TeamType.SOFTBALL, TeamStrategy.FIVE_MAN_STANDARD, 3)
+    AssignPlayerFieldPositionTests(TeamType.SOFTBALL, PresetStrategies.FIVE_MAN, 3)
 
 @RunWith(MockitoJUnitRunner::class)
 internal class SavePlayerFieldPositionSoftballCustomSlowpitchTests :
-    AssignPlayerFieldPositionTests(TeamType.SOFTBALL, TeamStrategy.SLOWPITCH, 3)
+    AssignPlayerFieldPositionTests(TeamType.SOFTBALL, PresetStrategies.SLOWPITCH, 3)
 
 @RunWith(MockitoJUnitRunner::class)
 internal abstract class AssignPlayerFieldPositionTests(
     private val teamType: TeamType,
-    private val strategy: TeamStrategy,
+    private val strategy: DefenseStrategy,
     private val extraHitterSize: Int
 ) : BaseUseCaseTests() {
     @Mock
     lateinit var teamDao: TeamRepository
     private val newPlayer = Player(2_000, 1, "k2000", 2_000, "2000", null, 0x07)
-    private var lineup = Lineup(strategy = this.strategy.id, extraHitters = extraHitterSize)
+    private var lineup = Lineup(strategyId = this.strategy.id, extraHitters = extraHitterSize)
     private lateinit var savePlayerFieldPosition: AssignPlayerFieldPosition
     private lateinit var players: MutableList<PlayerWithPosition>
 
@@ -133,7 +134,7 @@ internal abstract class AssignPlayerFieldPositionTests(
             .thenReturn(listOf(Team(id = 1L, type = teamType.id, main = true)))
         val playersSize = players.size
         val original = players.toList()
-        val result = savePlayerFieldPosition(player, position, lineup, players)
+        val result = savePlayerFieldPosition(player, position, lineup, strategy, players)
         exception?.let {
             Assert.assertTrue(result.isFailure)
             Assert.assertEquals(it, result.exceptionOrNull()?.javaClass)

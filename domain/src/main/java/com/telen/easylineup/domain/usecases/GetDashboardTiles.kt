@@ -5,8 +5,8 @@
 package com.telen.easylineup.domain.usecases
 
 import com.telen.easylineup.domain.model.DashboardTile
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.Team
-import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.playedTheGame
 import com.telen.easylineup.domain.model.tiles.LastLineupData
 import com.telen.easylineup.domain.model.tiles.LastPlayerNumberResearchData
@@ -17,6 +17,7 @@ import com.telen.easylineup.domain.model.tiles.TileType
 import com.telen.easylineup.domain.ports.DispatcherProvider
 import com.telen.easylineup.domain.ports.repository.LineupRepository
 import com.telen.easylineup.domain.ports.repository.PlayerRepository
+import com.telen.easylineup.domain.ports.repository.StrategyRepository
 import com.telen.easylineup.domain.ports.repository.TilesRepository
 import com.telen.easylineup.domain.ports.repository.TournamentRepository
 import kotlinx.coroutines.withContext
@@ -30,6 +31,7 @@ class GetDashboardTiles(
     private val lineupDao: LineupRepository,
     private val tilesRepo: TilesRepository,
     private val tournamentDao: TournamentRepository,
+    private val strategyRepository: StrategyRepository,
     private val getTeam: GetTeam,
     private val createDashboardTiles: CreateDashboardTiles,
     private val dispatcherProvider: DispatcherProvider
@@ -84,7 +86,8 @@ class GetDashboardTiles(
 
     private suspend fun getLastLineup(team: Team): TileData? {
         val lineup = lineupDao.getLastLineup(team.id) ?: return null
-        val strategy = TeamStrategy.getStrategyById(lineup.strategy)
+        val strategy = strategyRepository.getStrategyById(lineup.strategyId)
+            ?: PresetStrategies.CLASSIC
         val tournamentName = lineup.tournamentId.takeIf { it > 0 }?.let { tournamentId ->
             tournamentDao.getTeamTournaments(team.id).firstOrNull { it.id == tournamentId }?.name
         }

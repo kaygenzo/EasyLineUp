@@ -4,13 +4,14 @@
 
 package com.telen.easylineup.domain
 
+import com.telen.easylineup.domain.model.DefenseStrategy
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.MODE_DISABLED
 import com.telen.easylineup.domain.model.MODE_ENABLED
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.isBattingSubstitute
 import com.telen.easylineup.domain.model.isDpDh
@@ -31,27 +32,27 @@ import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
 internal class DeletePlayerFieldPositionBaseballStandardTests : DeletePlayerFieldPositionTests(
-    TeamType.BASEBALL, TeamStrategy.STANDARD, 0
+    TeamType.BASEBALL, PresetStrategies.CLASSIC, 0
 )
 
 @RunWith(MockitoJUnitRunner::class)
 internal class DeletePlayerFieldPositionSoftballStandardTests : DeletePlayerFieldPositionTests(
-    TeamType.SOFTBALL, TeamStrategy.STANDARD, 0
+    TeamType.SOFTBALL, PresetStrategies.CLASSIC, 0
 )
 
 @RunWith(MockitoJUnitRunner::class)
 internal class DeletePlayerFieldPositionBaseball5ManTests : DeletePlayerFieldPositionTests(
-    TeamType.BASEBALL, TeamStrategy.FIVE_MAN_STANDARD, 0
+    TeamType.BASEBALL, PresetStrategies.FIVE_MAN, 0
 )
 
 @RunWith(MockitoJUnitRunner::class)
 internal class DeletePlayerFieldPositionSoftballSlowpitchTests : DeletePlayerFieldPositionTests(
-    TeamType.SOFTBALL, TeamStrategy.SLOWPITCH, 0
+    TeamType.SOFTBALL, PresetStrategies.SLOWPITCH, 0
 )
 
 @RunWith(MockitoJUnitRunner::class)
 internal class DeletePlayerFieldPositionSoftball5ManTests : DeletePlayerFieldPositionTests(
-    TeamType.SOFTBALL, TeamStrategy.FIVE_MAN_STANDARD, 0
+    TeamType.SOFTBALL, PresetStrategies.FIVE_MAN, 0
 )
 
 ////////////// CUSTOM HITTER SIZE //////////////
@@ -59,35 +60,35 @@ internal class DeletePlayerFieldPositionSoftball5ManTests : DeletePlayerFieldPos
 @RunWith(MockitoJUnitRunner::class)
 internal class DeletePlayerFieldPositionBaseballCustomStandardTests :
     DeletePlayerFieldPositionTests(
-    TeamType.BASEBALL, TeamStrategy.STANDARD, 3
+    TeamType.BASEBALL, PresetStrategies.CLASSIC, 3
 )
 
 @RunWith(MockitoJUnitRunner::class)
 internal class DeletePlayerFieldPositionSoftballCustomStandardTests :
     DeletePlayerFieldPositionTests(
-    TeamType.SOFTBALL, TeamStrategy.STANDARD, 3
+    TeamType.SOFTBALL, PresetStrategies.CLASSIC, 3
 )
 
 @RunWith(MockitoJUnitRunner::class)
 internal class DeletePlayerFieldPositionBaseballCustom5ManTests : DeletePlayerFieldPositionTests(
-    TeamType.BASEBALL, TeamStrategy.FIVE_MAN_STANDARD, 3
+    TeamType.BASEBALL, PresetStrategies.FIVE_MAN, 3
 )
 
 @RunWith(MockitoJUnitRunner::class)
 internal class DeletePlayerFieldPositionSoftballCustomSlowpitchTests :
     DeletePlayerFieldPositionTests(
-    TeamType.SOFTBALL, TeamStrategy.SLOWPITCH, 3
+    TeamType.SOFTBALL, PresetStrategies.SLOWPITCH, 3
 )
 
 @RunWith(MockitoJUnitRunner::class)
 internal class DeletePlayerFieldPositionSoftballCustom5ManTests : DeletePlayerFieldPositionTests(
-    TeamType.SOFTBALL, TeamStrategy.FIVE_MAN_STANDARD, 3
+    TeamType.SOFTBALL, PresetStrategies.FIVE_MAN, 3
 )
 
 @RunWith(MockitoJUnitRunner::class)
 internal abstract class DeletePlayerFieldPositionTests(
     private val teamType: TeamType,
-    private val strategy: TeamStrategy,
+    private val strategy: DefenseStrategy,
     private val extraHitterSize: Int
 ) : BaseUseCaseTests() {
     private val lineupMode = MODE_ENABLED

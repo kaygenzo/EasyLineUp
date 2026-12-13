@@ -45,7 +45,6 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -64,32 +63,35 @@ import com.telen.easylineup.compose.dateDay
 import com.telen.easylineup.compose.dateMonth
 import com.telen.easylineup.compose.emptyStateTitle
 import com.telen.easylineup.compose.isWide
+import com.telen.easylineup.compose.label
 import com.telen.easylineup.compose.message
 import com.telen.easylineup.compose.rowSubtitle
 import com.telen.easylineup.compose.rowTitle
 import com.telen.easylineup.compose.sheetSubtitle
 import com.telen.easylineup.compose.sheetTitle
 import com.telen.easylineup.compose.uppercaseLocalized
+import com.telen.easylineup.domain.model.DefenseStrategy
 import com.telen.easylineup.domain.model.GeoLocation
 import com.telen.easylineup.domain.model.Lineup
-import com.telen.easylineup.domain.model.TeamStrategy
-import com.telen.easylineup.domain.model.TeamType
+import com.telen.easylineup.domain.model.MatchType
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.Tournament
-import com.telen.easylineup.domain.model.getStrategies
 import com.telen.easylineup.domain.usecases.IsExtraHittersUnlimited
 import com.telen.easylineup.utils.DATE_SKELETON_DAY
 import com.telen.easylineup.utils.DATE_SKELETON_DAY_MONTH
 import com.telen.easylineup.utils.DATE_SKELETON_MONTH
 import com.telen.easylineup.utils.formatLocalizedDate
-import com.telen.easylineup.utils.getStrategiesDisplayName
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
+import kotlinx.collections.immutable.toImmutableMap
 
 data class TournamentListState(
     val teamName: String,
-    val teamType: TeamType,
+
+    /** Every strategy the team's lineups point at, by id, for their badges. */
+    val strategies: ImmutableMap<Long, DefenseStrategy>,
     val items: ImmutableList<TournamentItem>,
     val mapsByTournamentId: ImmutableMap<Long, GeoLocation>,
     val searchQuery: String
@@ -163,7 +165,7 @@ fun TournamentListScreen(
                                     item = item,
                                     revealLineupId = revealLineupId,
                                     onLineupRevealed = onLineupRevealed,
-                                    teamType = state.teamType,
+                                    strategies = state.strategies,
                                     mapLocation = state.mapsByTournamentId[item.tournament.id],
                                     onLineupClick = onLineupClick,
                                     onEditLineupClick = onEditLineupClick,
@@ -206,7 +208,7 @@ fun TournamentListScreen(
                 Box(modifier = Modifier.weight(0.95f)) { list() }
                 TournamentLineupsPane(
                     item = shown,
-                    teamType = state.teamType,
+                    strategies = state.strategies,
                     onLineupClick = onLineupClick,
                     onEditLineupClick = onEditLineupClick,
                     modifier = Modifier
@@ -227,7 +229,7 @@ fun TournamentListScreen(
 @Composable
 private fun TournamentLineupsPane(
     item: TournamentItem,
-    teamType: TeamType,
+    strategies: ImmutableMap<Long, DefenseStrategy>,
     onLineupClick: (Lineup) -> Unit,
     onEditLineupClick: (Lineup) -> Unit,
     modifier: Modifier = Modifier
@@ -257,7 +259,7 @@ private fun TournamentLineupsPane(
                 }
                 LineupRow(
                     lineup = lineup,
-                    teamType = teamType,
+                    strategy = strategies[lineup.strategyId],
                     onClick = { onLineupClick(lineup) },
                     onEditClick = { onEditLineupClick(lineup) }
                 )
@@ -313,7 +315,7 @@ private fun TournamentsEmptyStatePreview() {
 @Composable
 private fun TournamentTicketCard(
     item: TournamentItem,
-    teamType: TeamType,
+    strategies: ImmutableMap<Long, DefenseStrategy>,
     mapLocation: GeoLocation?,
     onLineupClick: (Lineup) -> Unit,
     onEditLineupClick: (Lineup) -> Unit,
@@ -442,7 +444,7 @@ private fun TournamentTicketCard(
             visibleLineups.forEachIndexed { index, lineup ->
                 LineupRow(
                     lineup = lineup,
-                    teamType = teamType,
+                    strategy = strategies[lineup.strategyId],
                     onClick = { onLineupClick(lineup) },
                     onEditClick = { onEditLineupClick(lineup) }
                 )
@@ -503,7 +505,7 @@ private fun TournamentTicketCardPreview() {
                     )
                 )
             ),
-            teamType = TeamType.BASEBALL,
+            strategies = PREVIEW_STRATEGIES,
             mapLocation = GeoLocation(41.0, -74.0),
             onLineupClick = {},
             onEditLineupClick = {},
@@ -521,7 +523,7 @@ private fun TournamentTicketCardSelectedPreview() {
     DugoutTheme {
         TournamentTicketCard(
             item = PREVIEW_TOURNAMENT_ITEM,
-            teamType = TeamType.BASEBALL,
+            strategies = PREVIEW_STRATEGIES,
             mapLocation = null,
             onLineupClick = {},
             onEditLineupClick = {},
@@ -540,7 +542,7 @@ private fun TournamentLineupsPanePreview() {
     DugoutTheme {
         TournamentLineupsPane(
             item = PREVIEW_TOURNAMENT_ITEM,
-            teamType = TeamType.BASEBALL,
+            strategies = PREVIEW_STRATEGIES,
             onLineupClick = {},
             onEditLineupClick = {}
         )
@@ -578,7 +580,7 @@ private fun TournamentTicketCardEmptyPreview() {
                 ),
                 lineups = persistentListOf()
             ),
-            teamType = TeamType.BASEBALL,
+            strategies = PREVIEW_STRATEGIES,
             mapLocation = null,
             onLineupClick = {},
             onEditLineupClick = {},
@@ -658,7 +660,7 @@ private fun TicketDateChipPreview() {
 @Composable
 private fun LineupRow(
     lineup: Lineup,
-    teamType: TeamType,
+    strategy: DefenseStrategy?,
     onClick: () -> Unit,
     onEditClick: () -> Unit,
     isExtraHittersUnlimited: IsExtraHittersUnlimited = IsExtraHittersUnlimited()
@@ -688,13 +690,11 @@ private fun LineupRow(
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                     style = MaterialTheme.typography.rowSubtitle
                 )
-                val context = LocalContext.current
-                val strategyLabel = teamType.getStrategiesDisplayName(context)?.let { array ->
-                    val strategies = teamType.getStrategies()
-                    val strategy = TeamStrategy.getStrategyById(lineup.strategy)
-                    strategies.indexOf(strategy).takeIf { it != -1 }?.let { array[it] }
+                // Baseball5 has a single match type and strategy: nothing to tell apart
+                strategy?.takeIf { it.matchType != MatchType.BASEBALL_5 }?.let {
+                    LineupBadge(text = it.matchType.label())
+                    LineupBadge(text = it.label())
                 }
-                strategyLabel?.let { LineupBadge(text = it) }
                 lineup.extraHitters.takeIf { it > 0 }?.let { extraHitters ->
                     val value = if (isExtraHittersUnlimited(extraHitters)) {
                         stringResource(R.string.generic_infinite)
@@ -722,10 +722,10 @@ private fun LineupRowPreview() {
                 id = 1L,
                 name = "Game 3 — Starters",
                 eventTimeInMillis = 1760000000000L,
-                strategy = TeamStrategy.FIVE_MAN_STANDARD.id,
+                strategyId = PresetStrategies.FIVE_MAN_ID,
                 extraHitters = 2
             ),
-            teamType = TeamType.BASEBALL,
+            strategy = PresetStrategies.FIVE_MAN,
             onClick = {},
             onEditClick = {}
         )
@@ -763,7 +763,7 @@ private fun TournamentListScreenPreview() {
         TournamentListScreen(
             state = TournamentListState(
                 teamName = "Riverside Hawks",
-                teamType = TeamType.BASEBALL,
+                strategies = PREVIEW_STRATEGIES,
                 items = persistentListOf(
                     TournamentItem(
                         tournament = Tournament(
@@ -785,7 +785,7 @@ private fun TournamentListScreenPreview() {
                                 id = 2L,
                                 name = "Game 2 — Bench heavy",
                                 eventTimeInMillis = 1759000000000L,
-                                strategy = TeamStrategy.FIVE_MAN_STANDARD.id,
+                                strategyId = PresetStrategies.FIVE_MAN_ID,
                                 extraHitters = 99
                             )
                         )
@@ -824,7 +824,7 @@ private fun TournamentListScreenEmptyPreview() {
         TournamentListScreen(
             state = TournamentListState(
                 teamName = "Riverside Hawks",
-                teamType = TeamType.BASEBALL,
+                strategies = PREVIEW_STRATEGIES,
                 items = persistentListOf(),
                 mapsByTournamentId = persistentMapOf(),
                 searchQuery = ""
@@ -840,3 +840,6 @@ private fun TournamentListScreenEmptyPreview() {
         )
     }
 }
+
+private val PREVIEW_STRATEGIES: ImmutableMap<Long, DefenseStrategy> =
+    PresetStrategies.all.associateBy { it.id }.toImmutableMap()

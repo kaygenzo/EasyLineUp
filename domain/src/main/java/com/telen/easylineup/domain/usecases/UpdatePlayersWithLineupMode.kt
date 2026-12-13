@@ -4,12 +4,12 @@
 
 package com.telen.easylineup.domain.usecases
 
+import com.telen.easylineup.domain.model.DefenseStrategy
 import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.MODE_DISABLED
 import com.telen.easylineup.domain.model.MODE_ENABLED
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
-import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.batIfExtraHitterSlotFree
 import com.telen.easylineup.domain.model.closeBattingSlot
@@ -27,6 +27,7 @@ class UpdatePlayersWithLineupMode(private val dispatcherProvider: DispatcherProv
     suspend operator fun invoke(
         players: List<PlayerWithPosition>,
         lineup: Lineup,
+        strategy: DefenseStrategy,
         teamType: Int
     ): Result<List<PlayerWithPosition>> = runCatchingCancellable {
         withContext(dispatcherProvider.io()) {
@@ -41,9 +42,6 @@ class UpdatePlayersWithLineupMode(private val dispatcherProvider: DispatcherProv
                         // find the pitcher if exists and set him at position 10 in lineup
                         val pitcher = draft.indexOfFirst { it.isPitcher() }
                         if (pitcher >= 0) {
-                            // here we use directly the standard strategy because we only have
-                            // one strategy in baseball
-                            val strategy = TeamStrategy.getStrategyById(lineup.strategy)
                             draft.update(pitcher) {
                                 it.copy(
                                     order = strategy.getDesignatedPlayerOrder(lineup.extraHitters),
@@ -68,7 +66,7 @@ class UpdatePlayersWithLineupMode(private val dispatcherProvider: DispatcherProv
                     draft.closeBattingSlot(dpOrder)
                     draft.batIfExtraHitterSlotFree(
                         dpIndex,
-                        TeamStrategy.getStrategyById(lineup.strategy).batterSize,
+                        strategy.batterSize,
                         lineup.extraHitters
                     )
                 }

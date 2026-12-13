@@ -93,9 +93,9 @@
     <string name="action_keep_editing">Pokračovat v úpravách</string>
     <string name="action_discard">Zahodit</string>
     <string name="edit_lineup_title">Upravit sestavu</string>
-    <string name="edit_lineup_footnote">Datum, strategie a pálkaři navíc jsou po vytvoření sestavy
-        uzamčeny — jejich změna po přidělení pozic by zneplatnila pořadí na pálce i plánek
-        hřiště.</string>
+    <string name="edit_lineup_footnote">Datum, typ zápasu, strategie a pálkaři navíc jsou
+        po vytvoření sestavy uzamčeny — jejich změna po přidělení pozic by zneplatnila
+        pořadí na pálce i plánek hřiště.</string>
     <string name="edit_lineup_event_time_moved">Datum sestavy se posune z %1$s na %2$s, první den
         tohoto turnaje</string>
     <string name="edit_lineup_save_changes">Uložit změny</string>
@@ -270,6 +270,11 @@
         znovu.</string>
     <string name="form_lineup_creation_extra_hitters_label">Pálkaři navíc</string>
     <string name="form_lineup_creation_strategy_label">Strategie</string>
+    <string name="form_lineup_creation_match_type_label">Typ zápasu</string>
+    <string name="match_type_classic">Klasický</string>
+    <string name="match_type_slowpitch">Slowpitch</string>
+    <string name="strategy_classic">Klasická</string>
+    <string name="strategy_five_man">5. muž</string>
     <string name="roster_sort_by_name">Podle jména</string>
     <string name="roster_sort_by_number">Podle čísla</string>
     <string name="roster_empty_title">Zatím žádní hráči</string>

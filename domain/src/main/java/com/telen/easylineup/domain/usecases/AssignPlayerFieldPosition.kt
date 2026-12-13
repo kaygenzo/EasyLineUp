@@ -4,19 +4,19 @@
 
 package com.telen.easylineup.domain.usecases
 
+import com.telen.easylineup.domain.model.DefenseStrategy
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.MODE_ENABLED
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
-import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.batIfExtraHitterSlotFree
 import com.telen.easylineup.domain.model.closeBattingSlot
+import com.telen.easylineup.domain.model.coordinateOf
 import com.telen.easylineup.domain.model.getDesignatedPlayerOrder
 import com.telen.easylineup.domain.model.getNextAvailableOrder
-import com.telen.easylineup.domain.model.getPositionPercentage
 import com.telen.easylineup.domain.model.isBattingSubstitute
 import com.telen.easylineup.domain.model.isSubstitute
 import com.telen.easylineup.domain.model.reset
@@ -33,12 +33,12 @@ class AssignPlayerFieldPosition(
         player: Player,
         position: FieldPosition,
         lineup: Lineup,
+        strategy: DefenseStrategy,
         players: List<PlayerWithPosition>
     ): Result<List<PlayerWithPosition>> = runCatchingCancellable {
         withContext(dispatcherProvider.io()) {
             val team = getTeam().getOrThrow()
             val lineupMode = lineup.mode
-            val strategy = TeamStrategy.getStrategyById(lineup.strategy)
             val batterSize = strategy.batterSize
             val extraHittersSize = lineup.extraHitters
             val teamType = team.type
@@ -105,7 +105,7 @@ class AssignPlayerFieldPosition(
                 draft.update(index) { it.copy(order = order) }
             }
 
-            val coordinate = position.getPositionPercentage(strategy)
+            val coordinate = strategy.coordinateOf(position)
             draft.update(index) { it.copy(x = coordinate.x, y = coordinate.y) }
 
             // remove values from the old player

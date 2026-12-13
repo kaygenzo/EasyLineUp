@@ -22,7 +22,8 @@ internal data class JsonTeamExport(
     @SerialName("main") val main: Boolean = false,
     @SerialName("createdAt") val createdAt: Long = 0L,
     @SerialName("players") val players: List<JsonPlayerExport>? = null,
-    @SerialName("tournaments") val tournaments: List<JsonTournamentExport>? = null
+    @SerialName("tournaments") val tournaments: List<JsonTournamentExport>? = null,
+    @SerialName("strategies") val strategies: List<JsonStrategyExport>? = null
 )
 
 internal fun TeamExport.toJson(): JsonTeamExport {
@@ -34,7 +35,8 @@ internal fun TeamExport.toJson(): JsonTeamExport {
         main = main,
         createdAt = createdAt,
         players = players.map { it.toJson() },
-        tournaments = tournaments.map { it.toJson() }
+        tournaments = tournaments.map { it.toJson() },
+        strategies = strategies.map { it.toJson() }
     )
 }
 
@@ -47,6 +49,7 @@ internal fun JsonTeamExport.toDomain(): TeamExport {
         main = main,
         createdAt = createdAt,
         players = players.orEmpty().map { it.toDomain() },
-        tournaments = tournaments.orEmpty().map { it.toDomain() }
+        tournaments = tournaments.orEmpty().map { it.toDomain() },
+        strategies = strategies.orEmpty().map { it.toDomain() }
     )
 }

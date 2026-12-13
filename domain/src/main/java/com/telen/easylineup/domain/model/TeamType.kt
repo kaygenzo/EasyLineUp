@@ -7,17 +7,12 @@ package com.telen.easylineup.domain.model
 /**
  * @property id
  * @property position
- * @property defaultStrategy
  */
-enum class TeamType(
-    val id: Int,
-    val position: Int,
-    val defaultStrategy: TeamStrategy
-) {
-    UNKNOWN(0, -1, TeamStrategy.STANDARD),
-    BASEBALL(1, 0, TeamStrategy.STANDARD),
-    SOFTBALL(2, 1, TeamStrategy.STANDARD),
-    BASEBALL_5(3, 2, TeamStrategy.B5_DEFAULT),
+enum class TeamType(val id: Int, val position: Int) {
+    UNKNOWN(0, -1),
+    BASEBALL(1, 0),
+    SOFTBALL(2, 1),
+    BASEBALL_5(3, 2),
     ;
 
     companion object {
@@ -29,18 +24,5 @@ enum class TeamType(
             }
             return UNKNOWN
         }
-    }
-}
-
-fun TeamType.getStrategies(): Array<TeamStrategy> {
-    return when (this) {
-        TeamType.SOFTBALL -> arrayOf(
-            TeamStrategy.STANDARD,
-            TeamStrategy.FIVE_MAN_STANDARD,
-            TeamStrategy.SLOWPITCH
-        )
-
-        TeamType.BASEBALL_5 -> arrayOf(TeamStrategy.B5_DEFAULT)
-        else -> arrayOf(TeamStrategy.STANDARD, TeamStrategy.FIVE_MAN_STANDARD)
     }
 }

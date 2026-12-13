@@ -4,6 +4,7 @@
 
 package com.telen.easylineup.domain.usecases
 
+import com.telen.easylineup.domain.model.DefenseStrategy
 import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.LineupDraft
 import com.telen.easylineup.domain.model.MODE_DISABLED
@@ -21,13 +22,15 @@ class SetLineupMode(
     suspend operator fun invoke(
         isEnabled: Boolean,
         lineup: Lineup,
+        strategy: DefenseStrategy,
         players: List<PlayerWithPosition>
     ): Result<LineupDraft> = runCatchingCancellable {
         withContext(dispatcherProvider.io()) {
             val updatedLineup = lineup.copy(mode = if (isEnabled) MODE_ENABLED else MODE_DISABLED)
             val team = getTeam().getOrThrow()
             val updatedPlayers =
-                updatePlayersWithLineupMode(players, updatedLineup, team.type).getOrThrow()
+                updatePlayersWithLineupMode(players, updatedLineup, strategy, team.type)
+                    .getOrThrow()
             LineupDraft(updatedLineup, updatedPlayers)
         }
     }

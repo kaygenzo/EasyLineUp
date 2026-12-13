@@ -5,7 +5,7 @@
 package com.telen.easylineup.repository.model
 
 import androidx.room.ColumnInfo
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.TournamentWithLineup
 
 /**
@@ -19,7 +19,7 @@ import com.telen.easylineup.domain.model.TournamentWithLineup
  * @property lineupName
  * @property lineupId
  * @property lineupMode
- * @property lineupStrategy
+ * @property lineupStrategyId
  * @property lineupExtraHittersSize
  * @property x
  * @property y
@@ -39,7 +39,8 @@ internal data class RoomTournamentWithLineup(
     @ColumnInfo(name = "lineupName") val lineupName: String? = "",
     @ColumnInfo(name = "lineupID") val lineupId: Long = 0,
     @ColumnInfo(name = "lineupMode") val lineupMode: Int = 0,
-    @ColumnInfo(name = "lineupStrategy") val lineupStrategy: Int = TeamStrategy.STANDARD.id,
+    @ColumnInfo(name = "lineupStrategyID")
+    val lineupStrategyId: Long = PresetStrategies.CLASSIC_ID,
     @ColumnInfo(name = "lineupExtraHittersSize") val lineupExtraHittersSize: Int = 0,
     @ColumnInfo(name = "x") val x: Float = 0f,
     @ColumnInfo(name = "y") val y: Float = 0f,
@@ -61,7 +62,7 @@ internal fun RoomTournamentWithLineup.toDomain(): TournamentWithLineup {
         lineupName = lineupName,
         lineupId = lineupId,
         lineupMode = lineupMode,
-        lineupStrategy = lineupStrategy,
+        lineupStrategyId = lineupStrategyId,
         lineupExtraHittersSize = lineupExtraHittersSize,
         x = x, y = y,
         position = position,

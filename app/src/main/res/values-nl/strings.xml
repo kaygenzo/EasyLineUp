@@ -94,9 +94,9 @@
     <string name="action_keep_editing">Verder bewerken</string>
     <string name="action_discard">Weggooien</string>
     <string name="edit_lineup_title">Opstelling bewerken</string>
-    <string name="edit_lineup_footnote">Datum, strategie en extra slagmensen liggen vast zodra de
-        opstelling bestaat — ze wijzigen nadat posities zijn toegewezen zou de slagvolgorde en het
-        veldschema ongeldig maken.</string>
+    <string name="edit_lineup_footnote">Datum, wedstrijdtype, strategie en extra slagmensen
+        liggen vast zodra de opstelling bestaat — ze wijzigen nadat posities zijn
+        toegewezen zou de slagvolgorde en het veldschema ongeldig maken.</string>
     <string name="edit_lineup_event_time_moved">De datum van de opstelling verschuift van %1$s naar
         %2$s, de eerste dag van dit toernooi</string>
     <string name="edit_lineup_save_changes">Wijzigingen opslaan</string>
@@ -274,6 +274,11 @@
         opnieuw.</string>
     <string name="form_lineup_creation_extra_hitters_label">Extra slagmensen</string>
     <string name="form_lineup_creation_strategy_label">Strategie</string>
+    <string name="form_lineup_creation_match_type_label">Wedstrijdtype</string>
+    <string name="match_type_classic">Klassiek</string>
+    <string name="match_type_slowpitch">Slowpitch</string>
+    <string name="strategy_classic">Klassiek</string>
+    <string name="strategy_five_man">5e man</string>
     <string name="roster_sort_by_name">Op naam</string>
     <string name="roster_sort_by_number">Op nummer</string>
     <string name="roster_empty_title">Nog geen spelers</string>

@@ -14,7 +14,7 @@ import com.telen.easylineup.HomeActivity
 import com.telen.easylineup.R
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.PlayerFieldPosition
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.ports.repository.PlayerFieldPositionRepository
 import com.telen.easylineup.lineup.defense.DefenseTestTags
@@ -42,7 +42,7 @@ class SoftballDpFlexLinkTest {
     val seedRule = SeedDatabaseRule(
         SeedDatabaseRule.Mode.LINEUP_VARIANT,
         TeamType.SOFTBALL,
-        TeamStrategy.STANDARD
+        PresetStrategies.CLASSIC
     )
 
     @get:Rule(order = 1)

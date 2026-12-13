@@ -7,6 +7,7 @@ package com.telen.easylineup.repository.adapters.impl
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.telen.easylineup.repository.PresetStrategySync
 import com.telen.easylineup.repository.dao.AppDatabase
 import com.telen.easylineup.repository.model.RoomTeam
 import com.telen.easylineup.repository.model.RoomTournament
@@ -34,7 +35,9 @@ class RoomTransactionRunnerTest {
     @Before
     fun createDatabase() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).build()
+        db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
+            .addCallback(PresetStrategySync)
+            .build()
         runner = RoomTransactionRunner(db)
     }
 

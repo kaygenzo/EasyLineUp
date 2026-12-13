@@ -26,7 +26,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.integerArrayResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
@@ -44,19 +43,21 @@ import com.telen.easylineup.compose.fieldPlaceholder
 import com.telen.easylineup.compose.fieldSupport
 import com.telen.easylineup.compose.fieldText
 import com.telen.easylineup.compose.isWide
+import com.telen.easylineup.compose.label
 import com.telen.easylineup.domain.Constants
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.RosterPlayerStatus
 import com.telen.easylineup.domain.model.TeamRosterSummary
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.DefenseStrategy
+import com.telen.easylineup.domain.model.MatchType
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.Tournament
-import com.telen.easylineup.domain.model.getStrategies
 import com.telen.easylineup.domain.model.hasDateWindow
 import com.telen.easylineup.utils.DATE_SKELETON_WEEKDAY_DAY_MONTH
 import com.telen.easylineup.utils.formatLocalizedDate
-import com.telen.easylineup.utils.getStrategiesDisplayName
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
 
 /** Preview data shared by the lineup creation flow's files: its screen and its sheets. */
 internal val LineupCreationPreviewTournament = Tournament(
@@ -84,13 +85,12 @@ fun LineupCreationScreen(
     onTournamentClick: () -> Unit,
     onDateClick: () -> Unit,
     onRosterClick: () -> Unit,
-    onStrategySelected: (TeamStrategy) -> Unit,
+    onMatchTypeSelected: (MatchType) -> Unit,
+    onStrategySelected: (DefenseStrategy) -> Unit,
     onExtraHittersSelected: (Int) -> Unit,
     onCancelClick: () -> Unit,
     onSaveClick: () -> Unit
 ) {
-    val context = LocalContext.current
-    val strategyNames = state.teamType.getStrategiesDisplayName(context)
     val nameErrorText = if (state.nameError) {
         stringResource(R.string.lineup_creation_error_name_empty)
     } else {
@@ -102,8 +102,8 @@ fun LineupCreationScreen(
         null
     }
 
-    // The game (name, tournament, date), then the team for it (roster, strategy, extra
-    // hitters): one scrolling column when tall, one group per pane when wide.
+    // The game (name, tournament, date), then the team for it (roster, match type, strategy,
+    // extra hitters): one scrolling column when tall, one group per pane when wide.
     val gameFields: @Composable ColumnScope.() -> Unit = {
         FormLabel(stringResource(R.string.dialog_create_lineup_name), required = true)
         Spacer(modifier = Modifier.height(6.dp))
@@ -179,12 +179,24 @@ fun LineupCreationScreen(
         )
         Spacer(modifier = Modifier.height(20.dp))
 
-        if (strategyNames != null) {
-            val strategies = state.teamType.getStrategies()
+        val matchTypes = state.matchTypes
+        if (matchTypes.size > 1) {
+            SegmentedRow(
+                label = stringResource(R.string.form_lineup_creation_match_type_label),
+                options = matchTypes.map { it.label() },
+                selectedIndex = matchTypes.indexOf(state.matchType).coerceAtLeast(0),
+                onSelect = { index -> onMatchTypeSelected(matchTypes[index]) }
+            )
+            Spacer(modifier = Modifier.height(20.dp))
+        }
+
+        val strategies = state.availableStrategies
+        if (strategies.size > 1) {
             SegmentedRow(
                 label = stringResource(R.string.form_lineup_creation_strategy_label),
-                options = strategyNames.toList(),
-                selectedIndex = strategies.indexOf(state.strategy).coerceAtLeast(0),
+                options = strategies.map { it.label() },
+                selectedIndex = strategies.indexOfFirst { it.id == state.strategy.id }
+                    .coerceAtLeast(0),
                 onSelect = { index -> onStrategySelected(strategies[index]) }
             )
             Spacer(modifier = Modifier.height(20.dp))
@@ -309,7 +321,8 @@ private fun LineupCreationScreenPreview() {
                         )
                     )
                 ),
-                strategy = TeamStrategy.STANDARD,
+                strategies = PresetStrategies.all.toImmutableList(),
+                strategy = PresetStrategies.FIVE_MAN,
                 extraHitters = 1
             ),
             onBackClick = {},
@@ -317,6 +330,7 @@ private fun LineupCreationScreenPreview() {
             onTournamentClick = {},
             onDateClick = {},
             onRosterClick = {},
+            onMatchTypeSelected = {},
             onStrategySelected = {},
             onExtraHittersSelected = {},
             onCancelClick = {},
@@ -337,7 +351,8 @@ private fun LineupCreationScreenEmptyPreview() {
                 selectedTournament = null,
                 eventTimeInMillis = 1760000000000L,
                 roster = TeamRosterSummary(Constants.STATUS_ALL, emptyList()),
-                strategy = TeamStrategy.STANDARD,
+                strategies = PresetStrategies.all.toImmutableList(),
+                strategy = PresetStrategies.CLASSIC,
                 extraHitters = 0
             ),
             onBackClick = {},
@@ -345,6 +360,7 @@ private fun LineupCreationScreenEmptyPreview() {
             onTournamentClick = {},
             onDateClick = {},
             onRosterClick = {},
+            onMatchTypeSelected = {},
             onStrategySelected = {},
             onExtraHittersSelected = {},
             onCancelClick = {},

@@ -109,7 +109,7 @@ internal interface LineupDao {
         lineups.eventTime as lineupEventTime,
         lineups.createdAt as lineupCreatedTime,
         lineups.mode as lineupMode,
-        lineups.strategy as lineupStrategy,
+        lineups.strategyID as lineupStrategyID,
         lineups.extraHitters as lineupExtraHittersSize,
         x, y, position
         FROM tournaments

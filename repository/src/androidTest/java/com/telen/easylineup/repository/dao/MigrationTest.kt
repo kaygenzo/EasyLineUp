@@ -10,9 +10,10 @@ import androidx.room.testing.MigrationTestHelper
 import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.repository.Migrations
+import com.telen.easylineup.repository.PresetStrategySync
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -103,12 +104,12 @@ class MigrationTest {
             execSQL(
                 "INSERT INTO lineups (id, name, teamID, tournamentID, mode, strategy, " +
                     "extraHitters, eventTime, createdAt, editedAt) VALUES " +
-                    "(1, 'B5 Lineup', 1, 1, 0, ${TeamStrategy.STANDARD.id}, 0, 0, 1000, 1000)"
+                    "(1, 'B5 Lineup', 1, 1, 0, $LEGACY_STANDARD, 0, 0, 1000, 1000)"
             )
             execSQL(
                 "INSERT INTO lineups (id, name, teamID, tournamentID, mode, strategy, " +
                     "extraHitters, eventTime, createdAt, editedAt) VALUES " +
-                    "(2, 'Baseball Lineup', 2, 1, 0, ${TeamStrategy.STANDARD.id}, 0, 0, " +
+                    "(2, 'Baseball Lineup', 2, 1, 0, $LEGACY_STANDARD, 0, 0, " +
                     "1000, 1000)"
             )
             close()
@@ -123,11 +124,11 @@ class MigrationTest {
 
         db.query("SELECT strategy FROM lineups WHERE id = 1").use { cursor ->
             assertTrue(cursor.moveToFirst())
-            assertEquals(TeamStrategy.B5_DEFAULT.id.toLong(), cursor.getLong(0))
+            assertEquals(LEGACY_B5_DEFAULT.toLong(), cursor.getLong(0))
         }
         db.query("SELECT strategy FROM lineups WHERE id = 2").use { cursor ->
             assertTrue(cursor.moveToFirst())
-            assertEquals(TeamStrategy.STANDARD.id.toLong(), cursor.getLong(0))
+            assertEquals(LEGACY_STANDARD.toLong(), cursor.getLong(0))
         }
     }
 
@@ -500,6 +501,169 @@ class MigrationTest {
     }
 
     @Test
+    fun migrate26To27_pointsEveryLineupAtThePresetDrawnLikeItsOldStrategy() {
+        helper.createDatabase(TEST_DB_NAME, 26).apply {
+            insertVersion26TeamAndTournament(TeamType.SOFTBALL)
+            // old strategy values: 0 standard, 1 slowpitch, 2 B5, 3 five man, 7 unknown
+            listOf(0, 1, 2, 3, 7).forEachIndexed { index, legacy ->
+                execSQL(
+                    "INSERT INTO lineups (id, teamID, tournamentID, name, mode, strategy, " +
+                        "extraHitters, eventTime, createdAt, editedAt, hasRoster, hash) VALUES " +
+                        "(${index + 1}, 1, 1, 'L$legacy', 1, $legacy, 2, 5, 6, 7, 1, 'h$legacy')"
+                )
+            }
+            close()
+        }
+
+        val db = helper.runMigrationsAndValidate(
+            TEST_DB_NAME,
+            27,
+            true,
+            Migrations.migration26To27()
+        )
+
+        assertEquals(
+            listOf(
+                "1|L0|${PresetStrategies.CLASSIC_ID}",
+                "2|L1|${PresetStrategies.SLOWPITCH_ID}",
+                // a Baseball5 strategy a softball team can't use
+                "3|L2|${PresetStrategies.CLASSIC_ID}",
+                "4|L3|${PresetStrategies.FIVE_MAN_ID}",
+                "5|L7|${PresetStrategies.CLASSIC_ID}"
+            ),
+            db.rows("SELECT id, name, strategyID FROM lineups ORDER BY id")
+        )
+        // every other column kept as it was
+        assertEquals(
+            listOf("1|1|1|2|5|6|7|1|h0"),
+            db.rows(
+                "SELECT teamID, tournamentID, mode, extraHitters, eventTime, createdAt, " +
+                    "editedAt, hasRoster, hash FROM lineups WHERE id = 1"
+            )
+        )
+    }
+
+    @Test
+    fun migrate26To27_givesEveryLineupOfABaseball5TeamTheBaseball5Strategy() {
+        helper.createDatabase(TEST_DB_NAME, 26).apply {
+            insertVersion26TeamAndTournament(TeamType.BASEBALL_5)
+            listOf(0, 1, 2, 3, 7).forEachIndexed { index, legacy ->
+                execSQL(
+                    "INSERT INTO lineups (id, teamID, tournamentID, name, mode, strategy, " +
+                        "extraHitters, eventTime, createdAt, editedAt, hasRoster, hash) VALUES " +
+                        "(${index + 1}, 1, 1, 'L$legacy', 0, $legacy, 0, 5, 6, 7, 0, 'h$legacy')"
+                )
+            }
+            close()
+        }
+
+        val db = helper.runMigrationsAndValidate(
+            TEST_DB_NAME,
+            27,
+            true,
+            Migrations.migration26To27()
+        )
+
+        assertEquals(
+            List(5) { PresetStrategies.BASEBALL_5_ID.toString() },
+            db.rows("SELECT strategyID FROM lineups ORDER BY id")
+        )
+    }
+
+    @Test
+    fun migrate26To27_createsThePresetsTheirPositionsComingWithTheSyncAtOpening() {
+        helper.createDatabase(TEST_DB_NAME, 26).close()
+
+        val db = helper.runMigrationsAndValidate(
+            TEST_DB_NAME,
+            27,
+            true,
+            Migrations.migration26To27()
+        )
+
+        assertEquals(
+            PresetStrategies.all.map {
+                "${it.id}|${it.hash}|${it.matchType.id}|${it.preset?.key}|0"
+            },
+            db.rows(
+                "SELECT id, hash, matchType, presetKey, archived FROM strategies " +
+                    "WHERE teamID IS NULL ORDER BY id"
+            )
+        )
+        // the positions are the sync's, at every opening: none frozen in the migration
+        assertEquals(listOf("0"), db.rows("SELECT COUNT(*) FROM strategyPositions"))
+        PresetStrategySync.sync(db)
+        PresetStrategies.all.forEach { strategy ->
+            val positions = db.query(
+                "SELECT position, x, y FROM strategyPositions " +
+                    "WHERE strategyID = ${strategy.id} ORDER BY sortOrder"
+            ).use { cursor ->
+                generateSequence {
+                    if (cursor.moveToNext()) {
+                        Triple(cursor.getInt(0), cursor.getFloat(1), cursor.getFloat(2))
+                    } else {
+                        null
+                    }
+                }.toList()
+            }
+            assertEquals(
+                strategy.strategyPositions.map {
+                    Triple(it.position.id, it.coordinate.x, it.coordinate.y)
+                },
+                positions
+            )
+        }
+    }
+
+    @Test
+    fun migrate26To27_deletingATeamStillTakesItsLineupsAlong() {
+        helper.createDatabase(TEST_DB_NAME, 26).apply {
+            insertVersion26TeamAndTournament()
+            execSQL(
+                "INSERT INTO lineups (id, teamID, tournamentID, name, mode, strategy, " +
+                    "extraHitters, eventTime, createdAt, editedAt, hasRoster, hash) VALUES " +
+                    "(1, 1, 1, 'L', 0, 3, 0, 0, 0, 0, 0, 'h')"
+            )
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(
+            TEST_DB_NAME,
+            27,
+            true,
+            Migrations.migration26To27()
+        )
+        db.execSQL("PRAGMA foreign_keys = ON")
+
+        db.execSQL("DELETE FROM teams WHERE id = 1")
+
+        assertEquals(listOf("0"), db.rows("SELECT COUNT(*) FROM lineups"))
+        // a preset belongs to no team: it stays
+        assertEquals(listOf("4"), db.rows("SELECT COUNT(*) FROM strategies"))
+    }
+
+    @Test(expected = SQLiteConstraintException::class)
+    fun migrate26To27_aStrategyStillUsedByALineupCannotBeDeleted() {
+        helper.createDatabase(TEST_DB_NAME, 26).apply {
+            insertVersion26TeamAndTournament()
+            execSQL(
+                "INSERT INTO lineups (id, teamID, tournamentID, name, mode, strategy, " +
+                    "extraHitters, eventTime, createdAt, editedAt, hasRoster, hash) VALUES " +
+                    "(1, 1, 1, 'L', 0, 3, 0, 0, 0, 0, 0, 'h')"
+            )
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(
+            TEST_DB_NAME,
+            27,
+            true,
+            Migrations.migration26To27()
+        )
+        db.execSQL("PRAGMA foreign_keys = ON")
+
+        db.execSQL("DELETE FROM strategies WHERE id = ${PresetStrategies.FIVE_MAN_ID}")
+    }
+
+    @Test
     fun migrate16ToLatest_keepsEveryRowAndStaysReadableThroughTheDaos() {
         helper.createDatabase(TEST_DB_NAME, 16).apply {
             insertVersion16Rows()
@@ -508,7 +672,7 @@ class MigrationTest {
 
         helper.runMigrationsAndValidate(
             TEST_DB_NAME,
-            26,
+            27,
             true,
             Migrations.migration16To17(),
             Migrations.migration17To18(),
@@ -519,11 +683,14 @@ class MigrationTest {
             Migrations.migration22To23(),
             Migrations.migration23To24(),
             Migrations.migration24To25(),
-            Migrations.migration25To26()
+            Migrations.migration25To26(),
+            Migrations.migration26To27()
         ).close()
 
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val database = Room.databaseBuilder(context, AppDatabase::class.java, TEST_DB_NAME).build()
+        val database = Room.databaseBuilder(context, AppDatabase::class.java, TEST_DB_NAME)
+            .addCallback(PresetStrategySync)
+            .build()
         try {
             runBlocking {
                 val team = database.teamDao().getTeamById(1L)
@@ -542,7 +709,7 @@ class MigrationTest {
                 val saved = database.lineupDao().getLineupById(1L)
                 val lineup = saved.lineup
                 assertEquals("B5 Lineup", lineup.name)
-                assertEquals(TeamStrategy.B5_DEFAULT.id, lineup.strategy)
+                assertEquals(PresetStrategies.BASEBALL_5.id, lineup.strategyId)
                 assertTrue(lineup.hasRoster)
                 assertEquals(listOf(1L), saved.pickedIds)
 
@@ -570,6 +737,29 @@ class MigrationTest {
         }
     }
 
+    private fun SupportSQLiteDatabase.insertVersion26TeamAndTournament(
+        type: TeamType = TeamType.SOFTBALL
+    ) {
+        execSQL(
+            "INSERT INTO teams (id, name, type, main, createdAt, hash) " +
+                "VALUES (1, 'T', ${type.id}, 1, 0, 'team-hash')"
+        )
+        execSQL(
+            "INSERT INTO tournaments (id, teamID, name, createdAt, startTime, endTime, hash) " +
+                "VALUES (1, 1, 'Tournament', 0, 0, 0, 'tournament-hash')"
+        )
+    }
+
+    private fun SupportSQLiteDatabase.rows(sql: String): List<String> = query(sql).use { cursor ->
+        generateSequence {
+            if (cursor.moveToNext()) {
+                (0 until cursor.columnCount).joinToString("|") { cursor.getString(it) }
+            } else {
+                null
+            }
+        }.toList()
+    }
+
     private fun SupportSQLiteDatabase.insertVersion16Rows() {
         execSQL(
             "INSERT INTO teams (id, name, type, main, hash) " +
@@ -587,7 +777,7 @@ class MigrationTest {
         execSQL(
             "INSERT INTO lineups (id, name, teamID, tournamentID, mode, strategy, extraHitters, " +
                 "eventTime, createdAt, editedAt, roaster, hash) VALUES " +
-                "(1, 'B5 Lineup', 1, 1, 0, ${TeamStrategy.STANDARD.id}, 0, 0, 1000, 1000, " +
+                "(1, 'B5 Lineup', 1, 1, 0, $LEGACY_STANDARD, 0, 0, 1000, 1000, " +
                 "'1;404', 'lineup-hash')"
         )
         execSQL(
@@ -603,5 +793,9 @@ class MigrationTest {
 
     companion object {
         private const val TEST_DB_NAME = "migration-test"
+
+        // The `strategy` values lineups had before version 27, frozen as old schemas know them.
+        private const val LEGACY_STANDARD = 0
+        private const val LEGACY_B5_DEFAULT = 2
     }
 }

@@ -4,6 +4,7 @@
 
 package com.telen.easylineup.domain.usecases
 
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.export.ExportBase
 import com.telen.easylineup.domain.model.export.LineupExport
 import com.telen.easylineup.domain.model.export.PlayerExport
@@ -16,14 +17,17 @@ import com.telen.easylineup.domain.model.toPlayerExport
 import com.telen.easylineup.domain.model.toPlayerFieldPositionsExport
 import com.telen.easylineup.domain.model.toPlayerNumberOverlayExport
 import com.telen.easylineup.domain.model.toTeamExport
+import com.telen.easylineup.domain.model.toStrategyExport
 import com.telen.easylineup.domain.model.toTournamentExport
 import com.telen.easylineup.domain.ports.DispatcherProvider
 import com.telen.easylineup.domain.ports.repository.LineupRepository
 import com.telen.easylineup.domain.ports.repository.PlayerFieldPositionRepository
 import com.telen.easylineup.domain.ports.repository.PlayerNumberOverlayRepository
 import com.telen.easylineup.domain.ports.repository.PlayerRepository
+import com.telen.easylineup.domain.ports.repository.StrategyRepository
 import com.telen.easylineup.domain.ports.repository.TeamRepository
 import com.telen.easylineup.domain.ports.repository.TournamentRepository
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
 /**
@@ -39,6 +43,7 @@ class ExportData(
     private val tournamentDao: TournamentRepository,
     private val lineupDao: LineupRepository,
     private val playerFieldPositionsDao: PlayerFieldPositionRepository,
+    private val strategyRepository: StrategyRepository,
     private val dispatcherProvider: DispatcherProvider
 ) {
     suspend operator fun invoke(): Result<ExportBase> = runCatchingCancellable {
@@ -53,8 +58,17 @@ class ExportData(
             allTeams.forEach { team ->
                 val tournamentsExport: MutableList<TournamentExport> = mutableListOf()
                 val playersExport: MutableList<PlayerExport> = mutableListOf()
+                // the team's own strategies in full, the presets every device has left out
+                val strategiesExport = strategyRepository.observeStrategies(team.id).first()
+                    .filter { !it.isPreset && it.teamId == team.id }
+                    .map { it.toStrategyExport() }
                 val teamExport = team.toTeamExport(playersExport, tournamentsExport)
-                    .let { it.copy(image = it.image?.takeIf(String::isNotBlank)) }
+                    .let {
+                        it.copy(
+                            image = it.image?.takeIf(String::isNotBlank),
+                            strategies = strategiesExport
+                        )
+                    }
                 teams.add(teamExport)
 
                 val playersUuidMap: MutableMap<Long, String?> = mutableMapOf()
@@ -80,7 +94,10 @@ class ExportData(
                         val playerNumberOverlays: MutableList<PlayerNumberOverlayExport> =
                             mutableListOf()
                         val roster = lineup.roster?.mapNotNull { playersUuidMap[it] }
+                        val strategy = strategyRepository.getStrategyById(lineup.strategyId)
+                            ?: PresetStrategies.CLASSIC
                         val lineupExport = lineup.toLineupExport(
+                            strategy,
                             positionsExport,
                             playerNumberOverlays,
                             roster

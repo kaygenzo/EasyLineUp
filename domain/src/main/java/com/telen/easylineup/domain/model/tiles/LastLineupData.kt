@@ -4,7 +4,7 @@
 
 package com.telen.easylineup.domain.model.tiles
 
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.DefenseStrategy
 
 const val KEY_LINEUP_ID = 0
 const val KEY_LINEUP_NAME = 1
@@ -24,7 +24,7 @@ const val KEY_LINEUP_TOURNAMENT_NAME = 6
 data class LastLineupData(
     val lineupId: Long,
     val name: String,
-    val strategy: TeamStrategy,
+    val strategy: DefenseStrategy,
     val extraHitters: Int,
     val eventTimeInMillis: Long,
     val tournamentName: String?

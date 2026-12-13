@@ -7,7 +7,7 @@ package com.telen.easylineup.domain
 import com.telen.easylineup.domain.model.BatterState
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.isDefensePlayer
 import com.telen.easylineup.domain.ports.StringResourcesProvider
@@ -24,7 +24,6 @@ internal class GetBattersStateEdgeCasesTests {
         object : StringResourcesProvider {
             override fun positionShortNames(teamType: Int) = Array(20) { "P$it" }
             override fun unknownPlayerName() = ""
-            override fun strategyDisplayNames(teamType: Int): Array<String>? = null
         },
         testDispatcherProvider()
     )
@@ -59,7 +58,7 @@ internal class GetBattersStateEdgeCasesTests {
     @Test
     fun aFielderBattingAfterEveryExtraHitterKeepsANumberedMovableSlot() = runTest {
         // Eight fielders, the three extra hitters (9th to 11th), then a fielder batting 12th.
-        val fielders = TeamStrategy.STANDARD.positions
+        val fielders = PresetStrategies.CLASSIC.positions
             .filter { it.isDefensePlayer() && it != FieldPosition.SHORT_STOP }
             .mapIndexed { index, position -> player(position.id, order = index + 1) }
         val extraHitters = (9..11).map { player(FieldPosition.SUBSTITUTE.id, order = it) }

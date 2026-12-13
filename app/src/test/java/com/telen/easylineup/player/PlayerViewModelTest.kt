@@ -6,14 +6,15 @@ package com.telen.easylineup.player
 
 import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
+import com.telen.easylineup.FakeStrategyRepository
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerPositionsSummary
 import com.telen.easylineup.domain.model.PlayerSide
 import com.telen.easylineup.domain.model.PlayerSideSelection
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.Sex
 import com.telen.easylineup.domain.model.Team
-import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.usecases.DecodePlayerSideFlag
 import com.telen.easylineup.domain.usecases.DeletePlayer
@@ -21,6 +22,7 @@ import com.telen.easylineup.domain.usecases.EncodePlayerSideFlag
 import com.telen.easylineup.domain.usecases.GetPositionsSummaryForPlayer
 import com.telen.easylineup.domain.usecases.GetTeam
 import com.telen.easylineup.domain.usecases.ObservePlayer
+import com.telen.easylineup.domain.usecases.ObserveStrategies
 import com.telen.easylineup.domain.usecases.SavePlayer
 import com.telen.easylineup.domain.usecases.StorePickedImage
 import com.telen.easylineup.domain.usecases.ToggleFavoritePosition
@@ -128,7 +130,8 @@ internal class PlayerViewModelTest {
             encodePlayerSideFlagUseCase,
             decodePlayerSideFlagUseCase,
             toggleFavoritePositionUseCase,
-            storePickedImage
+            storePickedImage,
+            ObserveStrategies(FakeStrategyRepository())
         )
     }
 
@@ -352,9 +355,9 @@ internal class PlayerViewModelTest {
 
     @Test
     fun shouldUpdateStrategy() {
-        viewModel.onStrategySelected(TeamStrategy.B5_DEFAULT)
+        viewModel.onStrategySelected(PresetStrategies.BASEBALL_5)
 
-        assertEquals(TeamStrategy.B5_DEFAULT, viewModel.uiState.value.strategy)
+        assertEquals(PresetStrategies.BASEBALL_5, viewModel.uiState.value.strategy)
     }
 
     @Test
@@ -485,7 +488,8 @@ internal class PlayerViewModelTest {
         encodePlayerSideFlagUseCase,
         decodePlayerSideFlagUseCase,
         toggleFavoritePositionUseCase,
-        storePickedImage
+        storePickedImage,
+        ObserveStrategies(FakeStrategyRepository())
     )
 
     @Test
@@ -499,7 +503,7 @@ internal class PlayerViewModelTest {
         val state = buildViewModel().uiState.value
 
         assertEquals(TeamType.BASEBALL_5, state.teamType)
-        assertEquals(TeamStrategy.B5_DEFAULT, state.strategy)
+        assertEquals(PresetStrategies.BASEBALL_5, state.strategy)
     }
 
     @Test
@@ -508,7 +512,7 @@ internal class PlayerViewModelTest {
             Mockito.`when`(getTeamUseCase()).thenReturn(Result.failure(Exception("boom")))
         }
 
-        assertEquals(TeamStrategy.STANDARD, buildViewModel().uiState.value.strategy)
+        assertEquals(PresetStrategies.CLASSIC, buildViewModel().uiState.value.strategy)
     }
 
     @Test
@@ -619,7 +623,8 @@ internal class PlayerViewModelTest {
         encodePlayerSideFlagUseCase,
         decodePlayerSideFlagUseCase,
         toggleFavoritePositionUseCase,
-        storePickedImage
+        storePickedImage,
+        ObserveStrategies(FakeStrategyRepository())
     )
 
     @Test

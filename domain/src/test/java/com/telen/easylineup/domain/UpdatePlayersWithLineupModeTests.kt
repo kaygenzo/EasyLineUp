@@ -10,7 +10,7 @@ import com.telen.easylineup.domain.model.MODE_DISABLED
 import com.telen.easylineup.domain.model.MODE_ENABLED
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.getDesignatedPlayerOrder
 import com.telen.easylineup.domain.model.isDpDhOrFlex
@@ -27,8 +27,8 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 internal class UpdatePlayersWithLineupModeTests {
     private val extraHitters = 0
-    private val strategy = TeamStrategy.STANDARD
-    private var lineup = Lineup(strategy = this.strategy.id, extraHitters = extraHitters)
+    private val strategy = PresetStrategies.CLASSIC
+    private var lineup = Lineup(strategyId = this.strategy.id, extraHitters = extraHitters)
     lateinit var updatePlayersWithLineupMode: UpdatePlayersWithLineupMode
     lateinit var players: MutableList<PlayerWithPosition>
 
@@ -93,6 +93,7 @@ internal class UpdatePlayersWithLineupModeTests {
         val result = updatePlayersWithLineupMode(
             players,
             lineup,
+            strategy,
             teamType?.id ?: 1_000
         )
         exception?.let {
@@ -158,7 +159,7 @@ internal class UpdatePlayersWithLineupModeTests {
         players.edit(0) { copy(position = FieldPosition.PITCHER.id) }
         startUseCase(TeamType.BASEBALL, lineupMode = true)
         val pitcher = players.first { it.isPitcher() }
-        val expectedOrder = TeamStrategy.STANDARD.getDesignatedPlayerOrder(extraHitters)
+        val expectedOrder = PresetStrategies.CLASSIC.getDesignatedPlayerOrder(extraHitters)
         Assert.assertEquals(expectedOrder, pitcher.order)
         Assert.assertEquals(PlayerFieldPosition.FLAG_FLEX, pitcher.flags)
     }

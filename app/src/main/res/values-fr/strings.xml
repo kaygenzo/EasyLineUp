@@ -100,7 +100,7 @@
     <string name="action_discard">Abandonner</string>
 
     <string name="edit_lineup_title">Modifier le lineup</string>
-    <string name="edit_lineup_footnote">La date, la stratégie et les frappeurs
+    <string name="edit_lineup_footnote">La date, le type de match, la stratégie et les frappeurs
         supplémentaires sont verrouillés une fois le lineup créé — les modifier après
         que les positions ont été assignées invaliderait l\'ordre de batte et le schéma
         de terrain.</string>
@@ -299,6 +299,11 @@
 
     <string name="form_lineup_creation_extra_hitters_label">Frappeurs supplémentaires</string>
     <string name="form_lineup_creation_strategy_label">Stratégie</string>
+    <string name="form_lineup_creation_match_type_label">Type de match</string>
+    <string name="match_type_classic">Classique</string>
+    <string name="match_type_slowpitch">Slowpitch</string>
+    <string name="strategy_classic">Classique</string>
+    <string name="strategy_five_man">5e homme</string>
 
 
     <string name="roster_sort_by_name">Par nom</string>

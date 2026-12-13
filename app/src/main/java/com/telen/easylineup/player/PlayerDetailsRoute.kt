@@ -25,7 +25,6 @@ import androidx.lifecycle.flowWithLifecycle
 import androidx.navigation.NavController
 import com.telen.easylineup.R
 import com.telen.easylineup.compose.ConfirmSheet
-import com.telen.easylineup.domain.model.getStrategies
 import com.telen.easylineup.navigation.Routes
 import com.telen.easylineup.team.TeamViewModel
 import com.telen.easylineup.utils.AnalyticsTracker
@@ -188,13 +187,12 @@ internal fun PlayerProfilePage(
             positionsData = state.positionsData,
             gamesPlayed = state.gamesPlayed,
             teamType = state.teamType,
-            strategy = state.strategy,
-            selectedStrategyIndex = state.teamType.getStrategies().indexOf(state.strategy)
-                .coerceAtLeast(0)
+            strategies = state.strategies,
+            strategy = state.strategy
         ),
         onStrategySelected = { index ->
             analytics.onClick("click_player_details_strategy_selected")
-            viewModel.onStrategySelected(state.teamType.getStrategies()[index])
+            state.strategies.getOrNull(index)?.let(viewModel::onStrategySelected)
         },
         onBackClick = onBackClick,
         onEditClick = { onEditRequested(playerId) },

@@ -17,6 +17,7 @@ import com.telen.easylineup.domain.usecases.DecodePlayerSideFlag
 import com.telen.easylineup.domain.usecases.DeleteAllData
 import com.telen.easylineup.domain.usecases.DeleteLineup
 import com.telen.easylineup.domain.usecases.DeleteOrphanImages
+import com.telen.easylineup.domain.usecases.DeleteOrphanStrategies
 import com.telen.easylineup.domain.usecases.DeletePlayer
 import com.telen.easylineup.domain.usecases.DeletePlayerFieldPosition
 import com.telen.easylineup.domain.usecases.DeleteTeam
@@ -27,6 +28,8 @@ import com.telen.easylineup.domain.usecases.GenerateExportFileName
 import com.telen.easylineup.domain.usecases.GetAllTeams
 import com.telen.easylineup.domain.usecases.GetBattersState
 import com.telen.easylineup.domain.usecases.GetDashboardTiles
+import com.telen.easylineup.domain.usecases.GetLineupStrategy
+import com.telen.easylineup.domain.usecases.IsTeamTypeChangeAffectingLineups
 import com.telen.easylineup.domain.usecases.GetDpAndFlexFromPlayersInField
 import com.telen.easylineup.domain.usecases.GetLineupById
 import com.telen.easylineup.domain.usecases.GetListAvailablePlayersForSelection
@@ -51,7 +54,6 @@ import com.telen.easylineup.domain.usecases.SeedDemoData
 import com.telen.easylineup.domain.usecases.IsEmailValid
 import com.telen.easylineup.domain.usecases.IsExtraHittersUnlimited
 import com.telen.easylineup.domain.usecases.IsPlayingTimeUnderused
-import com.telen.easylineup.domain.usecases.IsTeamTypeChangeAffectingLineups
 import com.telen.easylineup.domain.usecases.IsValidPhoneNumber
 import com.telen.easylineup.domain.usecases.ObserveAllTournamentsWithLineups
 import com.telen.easylineup.domain.usecases.ObserveCurrentTeam
@@ -62,6 +64,7 @@ import com.telen.easylineup.domain.usecases.ObservePlayerNumberOverlays
 import com.telen.easylineup.domain.usecases.ObservePlayers
 import com.telen.easylineup.domain.usecases.ObserveTeamPlayersAndMaybePositionsForLineup
 import com.telen.easylineup.domain.usecases.ObserveTournaments
+import com.telen.easylineup.domain.usecases.ObserveStrategies
 import com.telen.easylineup.domain.usecases.OverrideRosterPlayerNumber
 import com.telen.easylineup.domain.usecases.ResolveLineupEventTime
 import com.telen.easylineup.domain.usecases.SaveBattingOrderAndPositions
@@ -93,12 +96,12 @@ object DomainModule {
         single { GetTeam(get(), get()) }
         single { GetAllTeams(get(), get()) }
         single { SaveCurrentTeam(get(), get()) }
-        single { GetDashboardTiles(get(), get(), get(), get(), get(), get(), get()) }
+        single { GetDashboardTiles(get(), get(), get(), get(), get(), get(), get(), get()) }
         single { ObserveDashboardTiles(get(), get(), get(), get()) }
         single { CreateDashboardTiles(get(), get()) }
-        single { CreateLineup(get(), get(), get(), get(), get(), get()) }
+        single { CreateLineup(get(), get(), get(), get(), get(), get(), get()) }
         single { ObserveAllTournamentsWithLineups(get(), get(), get()) }
-        single { DeleteTournamentLineups(get(), get(), get(), get(), get()) }
+        single { DeleteTournamentLineups(get(), get(), get(), get(), get(), get()) }
         single { GetPlayer(get(), get()) }
         single { DeletePlayer(get(), get(), get()) }
         single { SavePlayer(get(), get(), get(), get(), get()) }
@@ -108,14 +111,17 @@ object DomainModule {
         single { ObservePlayers(get()) }
         single { ObservePlayerNumberOverlays(get()) }
         single { SaveTeam(get(), get(), get(), get(), get(), get()) }
-        single { IsTeamTypeChangeAffectingLineups(get(), get()) }
         single { CheckTeam(get()) }
         single { ObserveCurrentTeam(get()) }
         single { AssignPlayerFieldPosition(get(), get()) }
         single { DeletePlayerFieldPosition(get()) }
         single { GetListAvailablePlayersForSelection(get()) }
         single { SaveBattingOrderAndPositions(get(), get(), get(), get(), get()) }
-        single { DeleteLineup(get(), get()) }
+        single { IsTeamTypeChangeAffectingLineups(get(), get()) }
+        single { DeleteLineup(get(), get(), get()) }
+        single { DeleteOrphanStrategies(get(), get()) }
+        single { GetLineupStrategy(get(), get()) }
+        single { ObserveStrategies(get()) }
         single { SetLineupMode(get(), get(), get()) }
         single { UpdatePlayersWithLineupMode(get()) }
         single { GetRoster(get(), get(), get(), get(), get()) }
@@ -129,8 +135,8 @@ object DomainModule {
         single { StorePickedImage(get(), get()) }
         single { GetTournamentPlayerStats(get(), get(), get(), get()) }
         single { CheckHashData(get(), get(), get(), get(), get(), get(), get()) }
-        single { ExportData(get(), get(), get(), get(), get(), get(), get(), get()) }
-        single { ImportData(get(), get(), get(), get(), get(), get(), get(), get()) }
+        single { ExportData(get(), get(), get(), get(), get(), get(), get(), get(), get()) }
+        single { ImportData(get(), get(), get(), get(), get(), get(), get(), get(), get()) }
         single { SeedDemoData(get(), get(), get(), get(), get()) }
         single { GetOnlyPlayersInField(get()) }
         single { GetDpAndFlexFromPlayersInField(get(), get()) }

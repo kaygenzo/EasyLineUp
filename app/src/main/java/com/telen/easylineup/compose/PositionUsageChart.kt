@@ -25,8 +25,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.telen.easylineup.R
 import com.telen.easylineup.domain.model.FieldPosition
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.TeamType
-import com.telen.easylineup.domain.model.getStrategies
 import com.telen.easylineup.utils.StringResourcesProviderImpl
 
 /**
@@ -119,7 +119,7 @@ private fun PositionUsageChartPreview() {
                 FieldPosition.SECOND_BASE to 6,
                 FieldPosition.THIRD_BASE to 3
             ),
-            positions = TeamType.BASEBALL.getStrategies()[0].positions.toList(),
+            positions = PresetStrategies.CLASSIC.positions,
             teamType = TeamType.BASEBALL
         )
     }

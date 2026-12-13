@@ -94,9 +94,9 @@
     <string name="action_keep_editing">Continuar editando</string>
     <string name="action_discard">Descartar</string>
     <string name="edit_lineup_title">Editar escalação</string>
-    <string name="edit_lineup_footnote">Data, estratégia e rebatedores extras ficam travados depois
-        que a escalação existe — mudá-los com as posições já atribuídas invalidaria a ordem de
-        rebatida e o diagrama do campo.</string>
+    <string name="edit_lineup_footnote">Data, tipo de jogo, estratégia e rebatedores extras
+        ficam travados depois que a escalação existe — mudá-los com as posições já
+        atribuídas invalidaria a ordem de rebatida e o diagrama do campo.</string>
     <string name="edit_lineup_event_time_moved">A data da escalação passará de %1$s para %2$s,
         primeiro dia deste torneio</string>
     <string name="edit_lineup_save_changes">Salvar alterações</string>
@@ -274,6 +274,11 @@
         novamente.</string>
     <string name="form_lineup_creation_extra_hitters_label">Rebatedores extras</string>
     <string name="form_lineup_creation_strategy_label">Estratégia</string>
+    <string name="form_lineup_creation_match_type_label">Tipo de jogo</string>
+    <string name="match_type_classic">Clássico</string>
+    <string name="match_type_slowpitch">Slowpitch</string>
+    <string name="strategy_classic">Clássica</string>
+    <string name="strategy_five_man">5º homem</string>
     <string name="roster_sort_by_name">Por nome</string>
     <string name="roster_sort_by_number">Por número</string>
     <string name="roster_empty_title">Nenhum jogador ainda</string>

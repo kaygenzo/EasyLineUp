@@ -88,7 +88,7 @@
     <string name="action_keep_editing">แก้ไขต่อ</string>
     <string name="action_discard">ทิ้ง</string>
     <string name="edit_lineup_title">แก้ไขไลน์อัป</string>
-    <string name="edit_lineup_footnote">เมื่อสร้างไลน์อัปแล้ว วันที่ กลยุทธ์
+    <string name="edit_lineup_footnote">เมื่อสร้างไลน์อัปแล้ว วันที่ ประเภทการแข่งขัน กลยุทธ์
         และผู้ตีเพิ่มเติมจะถูกล็อก — หากเปลี่ยนหลังจากกำหนดตำแหน่งแล้ว
         ลำดับการตีและแผนผังสนามจะใช้ไม่ได้</string>
     <string name="edit_lineup_event_time_moved">วันที่ของไลน์อัปจะเปลี่ยนจาก %1$s เป็น %2$s
@@ -246,6 +246,11 @@
         โปรดลองอีกครั้ง</string>
     <string name="form_lineup_creation_extra_hitters_label">ผู้ตีเพิ่มเติม</string>
     <string name="form_lineup_creation_strategy_label">กลยุทธ์</string>
+    <string name="form_lineup_creation_match_type_label">ประเภทการแข่งขัน</string>
+    <string name="match_type_classic">คลาสสิก</string>
+    <string name="match_type_slowpitch">สโลว์พิตช์</string>
+    <string name="strategy_classic">คลาสสิก</string>
+    <string name="strategy_five_man">ผู้เล่นคนที่ 5</string>
     <string name="roster_sort_by_name">ตามชื่อ</string>
     <string name="roster_sort_by_number">ตามหมายเลข</string>
     <string name="roster_empty_title">ยังไม่มีผู้เล่น</string>

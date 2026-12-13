@@ -84,7 +84,7 @@
     <string name="action_keep_editing">編集を続ける</string>
     <string name="action_discard">破棄</string>
     <string name="edit_lineup_title">オーダーを編集</string>
-    <string name="edit_lineup_footnote">オーダー作成後は、日付・戦術・エキストラヒッターは変更できません。守備位置を決めた後に変えると、打順と守備図が無効になるためです。</string>
+    <string name="edit_lineup_footnote">オーダー作成後は、日付・試合形式・戦術・エキストラヒッターは変更できません。守備位置を決めた後に変えると、打順と守備図が無効になるためです。</string>
     <string name="edit_lineup_event_time_moved">オーダーの日付は%1$sから大会初日の%2$sに変わります</string>
     <string name="edit_lineup_save_changes">変更を保存</string>
     <string name="lineup_creation_new_tournament_title">新しい大会</string>
@@ -228,6 +228,11 @@
     <string name="error_shirt_number_search_failed">この背番号を検索できませんでした。もう一度お試しください。</string>
     <string name="form_lineup_creation_extra_hitters_label">エキストラヒッター</string>
     <string name="form_lineup_creation_strategy_label">戦術</string>
+    <string name="form_lineup_creation_match_type_label">試合形式</string>
+    <string name="match_type_classic">クラシック</string>
+    <string name="match_type_slowpitch">スローピッチ</string>
+    <string name="strategy_classic">クラシック</string>
+    <string name="strategy_five_man">5人内野</string>
     <string name="roster_sort_by_name">名前順</string>
     <string name="roster_sort_by_number">背番号順</string>
     <string name="roster_empty_title">まだ選手がいません</string>

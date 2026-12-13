@@ -5,7 +5,7 @@
 package com.telen.easylineup.domain
 
 import com.telen.easylineup.domain.model.Team
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.TournamentWithLineup
 import com.telen.easylineup.domain.ports.repository.LineupRepository
 import com.telen.easylineup.domain.ports.repository.TeamRepository
@@ -121,7 +121,7 @@ internal class ObserveAllTournamentsWithLineupsTests {
             tournamentEndTime = 7L,
             tournamentAddress = "Stadium",
             lineupMode = 1,
-            lineupStrategy = TeamStrategy.SLOWPITCH.id,
+            lineupStrategyId = PresetStrategies.SLOWPITCH.id,
             lineupExtraHittersSize = 2
         )
 
@@ -137,7 +137,7 @@ internal class ObserveAllTournamentsWithLineupsTests {
         assertEquals(1L, lineup.tournamentId)
         assertEquals(team.id, lineup.teamId)
         assertEquals(1, lineup.mode)
-        assertEquals(TeamStrategy.SLOWPITCH.id, lineup.strategy)
+        assertEquals(PresetStrategies.SLOWPITCH.id, lineup.strategyId)
         assertEquals(2, lineup.extraHitters)
         assertEquals(1_000L, lineup.eventTimeInMillis)
     }

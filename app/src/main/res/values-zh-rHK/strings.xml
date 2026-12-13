@@ -84,7 +84,7 @@
     <string name="action_keep_editing">繼續編輯</string>
     <string name="action_discard">捨棄</string>
     <string name="edit_lineup_title">編輯陣容</string>
-    <string name="edit_lineup_footnote">陣容建立後,日期、戰術和額外打者就會鎖定——在分配守備位置後再變更,會使棒次和守備圖失效。</string>
+    <string name="edit_lineup_footnote">陣容建立後,日期、比賽類型、戰術和額外打者就會鎖定——在分配守備位置後再變更,會使棒次和守備圖失效。</string>
     <string name="edit_lineup_event_time_moved">陣容日期將由%1$s改為本賽事的第一天%2$s</string>
     <string name="edit_lineup_save_changes">儲存變更</string>
     <string name="lineup_creation_new_tournament_title">新賽事</string>
@@ -228,6 +228,11 @@
     <string name="error_shirt_number_search_failed">無法搜尋此號碼，請再試一次。</string>
     <string name="form_lineup_creation_extra_hitters_label">額外打者</string>
     <string name="form_lineup_creation_strategy_label">戰術</string>
+    <string name="form_lineup_creation_match_type_label">比賽類型</string>
+    <string name="match_type_classic">經典</string>
+    <string name="match_type_slowpitch">慢速壘球</string>
+    <string name="strategy_classic">經典</string>
+    <string name="strategy_five_man">第五人</string>
     <string name="roster_sort_by_name">依姓名</string>
     <string name="roster_sort_by_number">依背號</string>
     <string name="roster_empty_title">還沒有球員</string>

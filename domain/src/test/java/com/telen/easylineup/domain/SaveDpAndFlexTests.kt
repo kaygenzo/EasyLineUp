@@ -9,7 +9,7 @@ import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.getDesignatedPlayerOrder
 import com.telen.easylineup.domain.model.isDpDh
 import com.telen.easylineup.domain.model.isFlex
@@ -26,9 +26,9 @@ import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
 internal class SaveDpAndFlexTests : BaseUseCaseTests() {
-    private val strategy = TeamStrategy.STANDARD
+    private val strategy = PresetStrategies.CLASSIC
     private val extraHitters = 0
-    private val lineup = Lineup(strategy = strategy.id, extraHitters = extraHitters)
+    private val lineup = Lineup(strategyId = strategy.id, extraHitters = extraHitters)
     private lateinit var useCase: SaveDpAndFlex
     lateinit var players: MutableList<PlayerWithPosition>
 
@@ -55,7 +55,7 @@ internal class SaveDpAndFlexTests : BaseUseCaseTests() {
     ) {
         val playersSize = players.size
         val original = players.toList()
-        val result = useCase(lineup, dp, flex, players)
+        val result = useCase(lineup, strategy, dp, flex, players)
         exception?.let {
             assertTrue(exception.isInstance(result.exceptionOrNull()))
         } ?: let {
@@ -99,7 +99,7 @@ internal class SaveDpAndFlexTests : BaseUseCaseTests() {
         val newFlex = players.first { it.playerId == flex.playerId }
         Assert.assertEquals(PlayerFieldPosition.FLAG_FLEX, newFlex.flags)
         Assert.assertEquals(
-            TeamStrategy.STANDARD.getDesignatedPlayerOrder(extraHitters),
+            PresetStrategies.CLASSIC.getDesignatedPlayerOrder(extraHitters),
             newFlex.order
         )
     }
@@ -116,7 +116,7 @@ internal class SaveDpAndFlexTests : BaseUseCaseTests() {
         Assert.assertEquals(1, players.count { it.isFlex() })
         Assert.assertEquals(flex.playerId, players.firstOrNull { it.isFlex() }?.playerId)
         Assert.assertEquals(
-            TeamStrategy.STANDARD.getDesignatedPlayerOrder(extraHitters),
+            PresetStrategies.CLASSIC.getDesignatedPlayerOrder(extraHitters),
             players.first { it.playerId == flex.playerId }.order
         )
 
@@ -174,7 +174,7 @@ internal class SaveDpAndFlexTests : BaseUseCaseTests() {
     fun aBattingSubstituteMadeTheDpLeavesNoHoleInTheBattingOrder() = runTest {
         // The pitcher, batting 1st, becomes the flex and the substitute batting 11th the DP:
         // the DP takes the 1st, and the substitute batting 12th moves up to the 11th.
-        val unlimited = Lineup(strategy = strategy.id, extraHitters = UNLIMITED)
+        val unlimited = Lineup(strategyId = strategy.id, extraHitters = UNLIMITED)
         val noFlag = PlayerFieldPosition.FLAG_NONE
         val draft = generateFullLineup(unlimited, strategy, withDpDh = false) + listOf(
             generate(20L, FieldPosition.SUBSTITUTE, noFlag, 10),
@@ -183,8 +183,9 @@ internal class SaveDpAndFlexTests : BaseUseCaseTests() {
         )
         val pitcher = draft.first { it.position == FieldPosition.PITCHER.id }
 
-        val updated = useCase(unlimited, draft[draft.size - 2].toPlayer(), pitcher.toPlayer(),
-            draft).getOrThrow()
+        val updated = useCase(
+            unlimited, strategy, draft[draft.size - 2].toPlayer(), pitcher.toPlayer(), draft
+        ).getOrThrow()
 
         Assert.assertEquals(pitcher.order, updated.first { it.isDpDh() }.order)
         val battingOrder = updated.filter { it.order > 0 && !it.isFlex() }
@@ -196,7 +197,7 @@ internal class SaveDpAndFlexTests : BaseUseCaseTests() {
     @Test
     fun everyBatterAfterTheFreedSlotMovesUp() = runTest {
         // The 12th is a fielder's: the fielder moves up to the 11th, the substitute to the 12th.
-        val unlimited = Lineup(strategy = strategy.id, extraHitters = UNLIMITED)
+        val unlimited = Lineup(strategyId = strategy.id, extraHitters = UNLIMITED)
         val noFlag = PlayerFieldPosition.FLAG_NONE
         val draft = listOf(
             generate(1L, FieldPosition.PITCHER, noFlag, 1),
@@ -205,7 +206,7 @@ internal class SaveDpAndFlexTests : BaseUseCaseTests() {
             generate(21L, FieldPosition.SUBSTITUTE, noFlag, 13)
         )
 
-        val updated = useCase(unlimited, draft[2].toPlayer(), draft[0].toPlayer(), draft)
+        val updated = useCase(unlimited, strategy, draft[2].toPlayer(), draft[0].toPlayer(), draft)
             .getOrThrow()
 
         Assert.assertEquals(11, updated.first { it.playerId == 2L }.order)
@@ -217,7 +218,7 @@ internal class SaveDpAndFlexTests : BaseUseCaseTests() {
         // The substitute batting 11th becomes the DP and the catcher, batting 13th, the flex:
         // the DP takes the catcher's place, the 11th closes, so the DP ends up 12th and the
         // substitute batting 12th moves up to the 11th.
-        val unlimited = Lineup(strategy = strategy.id, extraHitters = UNLIMITED)
+        val unlimited = Lineup(strategyId = strategy.id, extraHitters = UNLIMITED)
         val noFlag = PlayerFieldPosition.FLAG_NONE
         val draft = listOf(
             generate(1L, FieldPosition.PITCHER, noFlag, 1),
@@ -227,7 +228,7 @@ internal class SaveDpAndFlexTests : BaseUseCaseTests() {
             generate(22L, FieldPosition.SUBSTITUTE, noFlag, 14)
         )
 
-        val updated = useCase(unlimited, draft[2].toPlayer(), draft[1].toPlayer(), draft)
+        val updated = useCase(unlimited, strategy, draft[2].toPlayer(), draft[1].toPlayer(), draft)
             .getOrThrow()
 
         Assert.assertEquals(11, updated.first { it.playerId == 21L }.order)
@@ -239,13 +240,14 @@ internal class SaveDpAndFlexTests : BaseUseCaseTests() {
     fun confirmingTheSameDpAndFlexAgainLeavesTheBenchAsItWas() = runTest {
         // A substitute on the bench only, with unlimited extra hitters (as an imported lineup can
         // have): confirming the same DP and flex again frees no slot, so nobody joins the order.
-        val unlimited = Lineup(strategy = strategy.id, extraHitters = UNLIMITED)
+        val unlimited = Lineup(strategyId = strategy.id, extraHitters = UNLIMITED)
         val draft = generateFullLineup(unlimited, strategy, withDpDh = true) +
             generate(20L, FieldPosition.SUBSTITUTE, PlayerFieldPosition.FLAG_NONE, 0)
         val dp = draft.first { it.isDpDh() }
         val flex = draft.first { it.isFlex() }
 
-        val updated = useCase(unlimited, dp.toPlayer(), flex.toPlayer(), draft).getOrThrow()
+        val updated = useCase(unlimited, strategy, dp.toPlayer(), flex.toPlayer(), draft)
+            .getOrThrow()
 
         Assert.assertEquals(0, updated.first { it.playerId == 20L }.order)
         Assert.assertEquals(dp.order, updated.first { it.isDpDh() }.order)
@@ -253,13 +255,14 @@ internal class SaveDpAndFlexTests : BaseUseCaseTests() {
 
     @Test
     fun changingTheFlexLeavesTheBenchAsItWas() = runTest {
-        val unlimited = Lineup(strategy = strategy.id, extraHitters = UNLIMITED)
+        val unlimited = Lineup(strategyId = strategy.id, extraHitters = UNLIMITED)
         val draft = generateFullLineup(unlimited, strategy, withDpDh = true) +
             generate(20L, FieldPosition.SUBSTITUTE, PlayerFieldPosition.FLAG_NONE, 0)
         val dp = draft.first { it.isDpDh() }
         val catcher = draft.first { it.position == FieldPosition.CATCHER.id }
 
-        val updated = useCase(unlimited, dp.toPlayer(), catcher.toPlayer(), draft).getOrThrow()
+        val updated = useCase(unlimited, strategy, dp.toPlayer(), catcher.toPlayer(), draft)
+            .getOrThrow()
 
         Assert.assertEquals(0, updated.first { it.playerId == 20L }.order)
     }
@@ -268,7 +271,7 @@ internal class SaveDpAndFlexTests : BaseUseCaseTests() {
     fun aBattingSubstituteMadeTheDpLetsTheFirstOnTheBenchBat() = runTest {
         // Two extra hitters, batting 10th and 11th, and one more on the bench: the one batting
         // 10th becomes the DP, the 11th moves up, and the one on the bench takes the 11th.
-        val limited = Lineup(strategy = strategy.id, extraHitters = 2)
+        val limited = Lineup(strategyId = strategy.id, extraHitters = 2)
         val noFlag = PlayerFieldPosition.FLAG_NONE
         val draft = generateFullLineup(limited, strategy, withDpDh = false) + listOf(
             generate(20L, FieldPosition.SUBSTITUTE, noFlag, 10),
@@ -277,7 +280,7 @@ internal class SaveDpAndFlexTests : BaseUseCaseTests() {
         )
         val pitcher = draft.first { it.position == FieldPosition.PITCHER.id }
 
-        val updated = useCase(limited, draft.first { it.playerId == 20L }.toPlayer(),
+        val updated = useCase(limited, strategy, draft.first { it.playerId == 20L }.toPlayer(),
             pitcher.toPlayer(), draft).getOrThrow()
 
         Assert.assertEquals(10, updated.first { it.playerId == 21L }.order)

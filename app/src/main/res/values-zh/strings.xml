@@ -84,7 +84,7 @@
     <string name="action_keep_editing">继续编辑</string>
     <string name="action_discard">放弃</string>
     <string name="edit_lineup_title">编辑阵容</string>
-    <string name="edit_lineup_footnote">阵容创建后,日期、战术和额外打者即被锁定——在分配守备位置后再更改,会使棒次和守备图失效。</string>
+    <string name="edit_lineup_footnote">阵容创建后,日期、比赛类型、战术和额外打者即被锁定——在分配守备位置后再更改,会使棒次和守备图失效。</string>
     <string name="edit_lineup_event_time_moved">阵容日期将从%1$s改为本赛事的第一天%2$s</string>
     <string name="edit_lineup_save_changes">保存更改</string>
     <string name="lineup_creation_new_tournament_title">新赛事</string>
@@ -228,6 +228,11 @@
     <string name="error_shirt_number_search_failed">无法搜索此号码，请重试。</string>
     <string name="form_lineup_creation_extra_hitters_label">额外打者</string>
     <string name="form_lineup_creation_strategy_label">战术</string>
+    <string name="form_lineup_creation_match_type_label">比赛类型</string>
+    <string name="match_type_classic">经典</string>
+    <string name="match_type_slowpitch">慢投</string>
+    <string name="strategy_classic">经典</string>
+    <string name="strategy_five_man">第五人</string>
     <string name="roster_sort_by_name">按姓名</string>
     <string name="roster_sort_by_number">按号码</string>
     <string name="roster_empty_title">还没有球员</string>

@@ -8,7 +8,9 @@ import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerNumberOverlay
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.Team
+import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.Tournament
 import com.telen.easylineup.domain.model.clashesWith
 import com.telen.easylineup.domain.model.currentTeam
@@ -17,11 +19,15 @@ import com.telen.easylineup.domain.model.export.LineupExport
 import com.telen.easylineup.domain.model.export.PlayerExport
 import com.telen.easylineup.domain.model.export.PlayerNumberOverlayExport
 import com.telen.easylineup.domain.model.export.PlayerPositionExport
+import com.telen.easylineup.domain.model.export.StrategyExport
 import com.telen.easylineup.domain.model.export.TeamExport
 import com.telen.easylineup.domain.model.export.TournamentExport
+import com.telen.easylineup.domain.model.matchTypes
 import com.telen.easylineup.domain.model.normalizeLicenseNumber
 import com.telen.easylineup.domain.model.onTheBenchIfUnknown
 import com.telen.easylineup.domain.model.sharesBattingSlotWith
+import com.telen.easylineup.domain.model.toDefenseStrategy
+import com.telen.easylineup.domain.model.usableStrategyFor
 import com.telen.easylineup.domain.model.withName
 import com.telen.easylineup.domain.model.withoutLegacyBenchOrder
 import com.telen.easylineup.domain.ports.DispatcherProvider
@@ -30,18 +36,22 @@ import com.telen.easylineup.domain.ports.repository.LineupRepository
 import com.telen.easylineup.domain.ports.repository.PlayerFieldPositionRepository
 import com.telen.easylineup.domain.ports.repository.PlayerNumberOverlayRepository
 import com.telen.easylineup.domain.ports.repository.PlayerRepository
+import com.telen.easylineup.domain.ports.repository.StrategyRepository
 import com.telen.easylineup.domain.ports.repository.TeamRepository
 import com.telen.easylineup.domain.ports.repository.TournamentRepository
 import java.util.UUID
 import kotlinx.coroutines.withContext
 
 /**
- * How many rows of one entity type were inserted vs. updated by an import.
+ * How many rows of one entity type were inserted vs. updated by an import, and how many of the
+ * file's were left out (only strategies can be: see [ImportData]).
  */
 class ImportCounts {
     var inserted: Int = 0
         private set
     var updated: Int = 0
+        private set
+    var skipped: Int = 0
         private set
 
     fun recordInsert() {
@@ -50,6 +60,10 @@ class ImportCounts {
 
     fun recordUpdate() {
         updated++
+    }
+
+    fun recordSkip() {
+        skipped++
     }
 }
 
@@ -60,6 +74,7 @@ class ImportCounts {
  * @property lineups
  * @property playerPositions
  * @property playerNumberOverlays
+ * @property strategies a team's own strategies; the predefined ones are never in a file
  */
 class ImportResult(
     val teams: ImportCounts = ImportCounts(),
@@ -67,7 +82,8 @@ class ImportResult(
     val tournaments: ImportCounts = ImportCounts(),
     val lineups: ImportCounts = ImportCounts(),
     val playerPositions: ImportCounts = ImportCounts(),
-    val playerNumberOverlays: ImportCounts = ImportCounts()
+    val playerNumberOverlays: ImportCounts = ImportCounts(),
+    val strategies: ImportCounts = ImportCounts()
 )
 
 class ImportData(
@@ -77,6 +93,7 @@ class ImportData(
     private val tournamentDao: TournamentRepository,
     private val lineupDao: LineupRepository,
     private val playerFieldPositionsDao: PlayerFieldPositionRepository,
+    private val strategyRepository: StrategyRepository,
     private val transactionRunner: TransactionRunner,
     private val dispatcherProvider: DispatcherProvider
 ) {
@@ -88,9 +105,13 @@ class ImportData(
             transactionRunner.inTransaction {
                 val result = ImportResult()
                 val importedTeams = mutableListOf<Pair<Team, Boolean>>()
+                val retypedTeams = mutableListOf<Team>()
+                val writtenStrategies = mutableListOf<WrittenStrategy>()
 
                 exportBase.teams.forEach { teamExport ->
-                    val team = processTeam(teamExport, result.teams, updateIfExists)
+                    val team = processTeam(teamExport, result.teams, updateIfExists) {
+                        retypedTeams += it
+                    }
                     importedTeams += team to teamExport.main
 
                     val playerIdMap: MutableMap<String, Long> = mutableMapOf()
@@ -104,6 +125,16 @@ class ImportData(
                         playerIdMap[player.hash ?: UUID.randomUUID().toString()] = player.id
                     }
 
+                    // before the lineups, which point at them by hash
+                    teamExport.strategies.forEach { strategyExport ->
+                        processStrategy(
+                            strategyExport,
+                            team,
+                            result.strategies,
+                            updateIfExists
+                        )?.let { writtenStrategies += it }
+                    }
+
                     teamExport.tournaments.forEach { tournamentExport ->
                         val tournament = processTournament(
                             tournamentExport,
@@ -115,7 +146,7 @@ class ImportData(
                         tournamentExport.lineups.forEach { lineupExport ->
                             val lineup = processLineup(
                                 lineupExport,
-                                team.id,
+                                team,
                                 tournament.id,
                                 playerIdMap,
                                 result.lineups,
@@ -141,7 +172,21 @@ class ImportData(
                     }
                 }
 
+                // after its lineups from the file, which already took a strategy it can use
+                retypedTeams.forEach { fitLineupStrategiesTo(it) }
                 keepOneCurrentTeam(importedTeams)
+                // an overwritten or refitted lineup may have left an archived strategy unused
+                strategyRepository.deleteOrphanStrategies()
+                // counted only now: an archived one no lineup ended up on was just deleted
+                writtenStrategies
+                    .filter { strategyRepository.getStrategyById(it.id) != null }
+                    .forEach {
+                        if (it.inserted) {
+                            result.strategies.recordInsert()
+                        } else {
+                            result.strategies.recordUpdate()
+                        }
+                    }
                 result
             }
         }
@@ -163,10 +208,15 @@ class ImportData(
         teamDao.updateTeam(team.copy(main = true))
     }
 
+    /**
+     * Inserts the file's team, or overwrites the one it has when asked. The app never changes
+     * a team's type itself, but an overwrite can: [onRetyped] then receives it.
+     */
     private suspend fun processTeam(
         teamExport: TeamExport,
         counts: ImportCounts,
-        updateIfExists: Boolean
+        updateIfExists: Boolean,
+        onRetyped: (Team) -> Unit
     ): Team {
         val t = Team(
             id = 0L,
@@ -186,9 +236,30 @@ class ImportData(
             counts.recordUpdate()
             val updated = t.copy(id = teamDb.id, main = teamDb.main)
             teamDao.updateTeam(updated)
+            if (updated.type != teamDb.type) {
+                onRetyped(updated)
+            }
             updated
         } else {
             teamDb
+        }
+    }
+
+    /**
+     * A team whose type changed keeps its lineups, but each one drawn with a strategy the new
+     * type can't use moves to that type's default (see [usableStrategyFor]).
+     */
+    private suspend fun fitLineupStrategiesTo(team: Team) {
+        val teamType = TeamType.getTypeById(team.type)
+        val refitted = lineupDao.getLineups()
+            .filter { it.teamId == team.id }
+            .mapNotNull { lineup ->
+                val current = strategyRepository.getStrategyById(lineup.strategyId)
+                val usable = usableStrategyFor(teamType, team.id, current)
+                lineup.takeIf { usable.id != lineup.strategyId }?.copy(strategyId = usable.id)
+            }
+        if (refitted.isNotEmpty()) {
+            lineupDao.updateLineupsWithRowCount(refitted)
         }
     }
 
@@ -271,7 +342,7 @@ class ImportData(
 
     private suspend fun processLineup(
         lineup: LineupExport,
-        teamId: Long,
+        team: Team,
         tournamentId: Long,
         players: Map<String, Long>,
         counts: ImportCounts,
@@ -280,10 +351,10 @@ class ImportData(
         val newLineup = Lineup(
             0L,
             lineup.name,
-            teamId,
+            team.id,
             tournamentId,
             lineup.mode,
-            lineup.strategy,
+            resolveStrategyId(lineup, team),
             lineup.extraHitters,
             lineup.eventTime,
             lineup.createdAt,
@@ -304,6 +375,60 @@ class ImportData(
         } else {
             lineupDb
         }
+    }
+
+    /** A strategy [processStrategy] wrote, counted once the import has cleaned up. */
+    private class WrittenStrategy(val id: Long, val inserted: Boolean)
+
+    /**
+     * Adds a team's own strategy this device doesn't have, or, overwriting, brings back the
+     * file's version of one it has, and returns it. Left out, and counted as such (the lineups
+     * pointing at it then fall back as for an unknown hash, see [resolveStrategyId]): one the
+     * team can't use (another match type than its type allows), one this version can't draw
+     * (see [toDefenseStrategy]), and one whose hash is a predefined strategy's or another
+     * team's - never touched.
+     */
+    private suspend fun processStrategy(
+        strategyExport: StrategyExport,
+        team: Team,
+        counts: ImportCounts,
+        updateIfExists: Boolean
+    ): WrittenStrategy? {
+        val strategy = strategyExport.toDefenseStrategy(team.id)
+            ?.takeIf { it.matchType in TeamType.getTypeById(team.type).matchTypes() }
+        val existing = strategy?.let { strategyRepository.getStrategyByHash(it.hash) }
+        return when {
+            strategy == null ||
+                existing != null && (existing.isPreset || existing.teamId != team.id) -> {
+                counts.recordSkip()
+                null
+            }
+            existing == null ->
+                WrittenStrategy(strategyRepository.insertStrategy(strategy), inserted = true)
+            updateIfExists -> {
+                strategyRepository.updateStrategy(strategy.copy(id = existing.id))
+                WrittenStrategy(existing.id, inserted = false)
+            }
+            else -> null
+        }
+    }
+
+    /**
+     * The strategy a file's lineup points at, by hash. A file from before strategies were split
+     * from match types has no hash, only the old `strategy` value; so does a lineup whose
+     * strategy this device doesn't know - the old value, always written too, then stands for it.
+     * Either one has to be usable by [team] (see [usableStrategyFor]): a hand-edited or
+     * inconsistent file falls back to the team type's default rather than drawing the wrong
+     * field.
+     */
+    private suspend fun resolveStrategyId(lineup: LineupExport, team: Team): Long {
+        val byHash = lineup.strategyHash?.let { strategyRepository.getStrategyByHash(it) }
+        return usableStrategyFor(
+            TeamType.getTypeById(team.type),
+            team.id,
+            byHash,
+            PresetStrategies.fromLegacy(lineup.strategy)
+        ).id
     }
 
     /**

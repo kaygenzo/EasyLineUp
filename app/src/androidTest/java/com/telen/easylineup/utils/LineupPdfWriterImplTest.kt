@@ -13,7 +13,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.telen.easylineup.domain.model.BatterState
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.testing.inject
 import org.junit.Assert.assertEquals
@@ -71,7 +71,7 @@ class LineupPdfWriterImplTest {
         lineupName = "Game 1",
         eventTimeInMillis = 1_000L,
         teamType = TeamType.BASEBALL,
-        strategy = TeamStrategy.STANDARD,
+        strategy = PresetStrategies.CLASSIC,
         battingOrder = battingOrder,
         defensePlayers = defensePlayers
     )

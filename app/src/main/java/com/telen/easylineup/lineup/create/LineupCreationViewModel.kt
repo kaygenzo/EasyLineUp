@@ -8,17 +8,24 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.telen.easylineup.domain.Constants
+import com.telen.easylineup.domain.model.DefenseStrategy
 import com.telen.easylineup.domain.model.Lineup
+import com.telen.easylineup.domain.model.MatchType
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.TeamRosterSummary
-import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.Tournament
+import com.telen.easylineup.domain.model.availableFor
+import com.telen.easylineup.domain.model.defaultMatchType
+import com.telen.easylineup.domain.model.matchTypes
+import com.telen.easylineup.domain.model.strategyFor
 import com.telen.easylineup.domain.ports.Clock
 import com.telen.easylineup.domain.usecases.CheckNewTournament
 import com.telen.easylineup.domain.usecases.CreateLineup
 import com.telen.easylineup.domain.usecases.GetRoster
 import com.telen.easylineup.domain.usecases.GetTeam
 import com.telen.easylineup.domain.usecases.HasUnsavedLineupChanges
+import com.telen.easylineup.domain.usecases.ObserveStrategies
 import com.telen.easylineup.domain.usecases.ObserveTournaments
 import com.telen.easylineup.domain.usecases.ResolveLineupEventTime
 import com.telen.easylineup.domain.usecases.ToggleRosterPlayer
@@ -83,7 +90,11 @@ data class LineupCreationUiState(
     val tournamentError: Boolean = false,
     val eventTimeInMillis: Long = 0L,
     val roster: TeamRosterSummary = TeamRosterSummary(Constants.STATUS_ALL, emptyList()),
-    val strategy: TeamStrategy = TeamStrategy.STANDARD,
+    val matchType: MatchType = MatchType.CLASSIC,
+
+    /** Every strategy the team's lineups can point at, archived ones included. */
+    val strategies: ImmutableList<DefenseStrategy> = persistentListOf(),
+    val strategy: DefenseStrategy = PresetStrategies.CLASSIC,
     val extraHitters: Int = 0,
     val showTournamentSheet: Boolean = false,
     val showRosterSheet: Boolean = false,
@@ -96,6 +107,14 @@ data class LineupCreationUiState(
     val newTournamentError: NewTournamentError? = null,
     val openDatePicker: LineupDatePicker? = null
 ) {
+    /** The match types to pick from: a choice only when there is more than one. */
+    val matchTypes: List<MatchType>
+        get() = teamType.matchTypes()
+
+    /** The strategies to pick from for [matchType]: a choice only when there is more than one. */
+    val availableStrategies: List<DefenseStrategy>
+        get() = strategies.availableFor(matchType)
+
     /** The picker's choices: the new tournament, while there is one, first. */
     val pickerTournaments: ImmutableList<Tournament>
         get() = (listOfNotNull(newTournament) + tournaments).toImmutableList()
@@ -110,7 +129,8 @@ private data class LineupCreationDraft(
     val name: String,
     val tournament: Tournament?,
     val eventTimeInMillis: Long,
-    val strategy: Int,
+    val matchType: Int,
+    val strategyId: Long,
     val extraHitters: Int,
     val playersLeftOut: List<Long>
 ) : Serializable
@@ -126,6 +146,7 @@ class LineupCreationViewModel(
     private val toggleWholeRosterUseCase: ToggleWholeRoster,
     private val resolveLineupEventTimeUseCase: ResolveLineupEventTime,
     private val hasUnsavedLineupChanges: HasUnsavedLineupChanges,
+    private val observeStrategies: ObserveStrategies,
     private val clock: Clock
 ) : ViewModel() {
     private val _uiState =
@@ -169,14 +190,35 @@ class LineupCreationViewModel(
             getTeam()
                 .onSuccess { team ->
                     val resolvedType = TeamType.getTypeById(team.type)
-                    // The strategy picker is only shown for team types with more than one valid
-                    // strategy (getStrategiesDisplayName() returns null otherwise, e.g.
-                    // BASEBALL_5) - for those, this default is never offered to the user to
-                    // confirm or change, so it must already be correct for the team's type.
-                    val strategy = restoredDraft
-                        ?.let { draft -> TeamStrategy.getStrategyById(draft.strategy) }
-                        ?: resolvedType.defaultStrategy
-                    _uiState.update { it.copy(teamType = resolvedType, strategy = strategy) }
+                    // The pickers only show when there is a choice (never for Baseball5): the
+                    // defaults below must already be right for the team's type.
+                    val matchType = restoredDraft
+                        ?.let { MatchType.getById(it.matchType) }
+                        ?.takeIf { it in resolvedType.matchTypes() }
+                        ?: resolvedType.defaultMatchType
+                    val draftStrategy = restoredDraft
+                        ?.let { PresetStrategies.getById(it.strategyId) }
+                    _uiState.update {
+                        it.copy(
+                            teamType = resolvedType,
+                            matchType = matchType,
+                            strategy = draftStrategy ?: PresetStrategies.defaultFor(matchType)
+                        )
+                    }
+                    observeStrategies(team.id).catch { Timber.e(it) }
+                        .onEach { strategies ->
+                            _uiState.update { state ->
+                                val kept = strategies.firstOrNull {
+                                    it.id == restoredDraft?.strategyId
+                                } ?: state.strategy
+                                state.copy(
+                                    strategies = strategies.toImmutableList(),
+                                    strategy = strategies.strategyFor(state.matchType, kept)
+                                        ?: state.strategy
+                                )
+                            }
+                        }
+                        .launchIn(viewModelScope)
                 }
                 .onFailure { Timber.e(it) }
         }
@@ -272,7 +314,18 @@ class LineupCreationViewModel(
         _uiState.update { it.copy(roster = toggleWholeRosterUseCase(it.roster)) }
     }
 
-    fun onStrategySelected(strategy: TeamStrategy) {
+    /** A strategy picked that doesn't fit [matchType] gives way to the classic one. */
+    fun onMatchTypeSelected(matchType: MatchType) {
+        _uiState.update {
+            it.copy(
+                matchType = matchType,
+                strategy = it.strategies.strategyFor(matchType, it.strategy)
+                    ?: PresetStrategies.defaultFor(matchType)
+            )
+        }
+    }
+
+    fun onStrategySelected(strategy: DefenseStrategy) {
         _uiState.update { it.copy(strategy = strategy) }
     }
 
@@ -402,7 +455,7 @@ class LineupCreationViewModel(
         val lineup = Lineup(
             name = current.name,
             tournamentId = current.selectedTournament?.id ?: 0,
-            strategy = current.strategy.id,
+            strategyId = current.strategy.id,
             extraHitters = current.extraHitters,
             eventTimeInMillis = current.eventTimeInMillis
         )
@@ -443,7 +496,8 @@ class LineupCreationViewModel(
         name = name,
         tournament = selectedTournament,
         eventTimeInMillis = eventTimeInMillis,
-        strategy = strategy.id,
+        matchType = matchType.id,
+        strategyId = strategy.id,
         extraHitters = extraHitters,
         playersLeftOut = roster.players.filterNot { it.status }.map { it.player.id }
     )

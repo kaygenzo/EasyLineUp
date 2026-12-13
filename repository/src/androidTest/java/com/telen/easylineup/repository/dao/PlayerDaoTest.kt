@@ -7,6 +7,7 @@ package com.telen.easylineup.repository.dao
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.telen.easylineup.repository.PresetStrategySync
 import com.telen.easylineup.repository.model.RoomLineup
 import com.telen.easylineup.repository.model.RoomPlayer
 import com.telen.easylineup.repository.model.RoomPlayerFieldPosition
@@ -35,7 +36,9 @@ class PlayerDaoTest {
     @Before
     fun createDatabase() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).build()
+        db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
+            .addCallback(PresetStrategySync)
+            .build()
         dao = db.playerDao()
     }
 

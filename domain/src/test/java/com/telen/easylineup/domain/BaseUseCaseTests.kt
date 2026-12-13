@@ -4,6 +4,7 @@
 
 package com.telen.easylineup.domain
 
+import com.telen.easylineup.domain.model.DefenseStrategy
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.Player
@@ -11,7 +12,6 @@ import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerNumberOverlay
 import com.telen.easylineup.domain.model.PlayerWithPosition
 import com.telen.easylineup.domain.model.RosterPlayerStatus
-import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.getDesignatedPlayerOrder
 import com.telen.easylineup.domain.model.isDefensePlayer
 import com.telen.easylineup.domain.model.isPitcher
@@ -76,7 +76,7 @@ open class BaseUseCaseTests {
 
     fun generateFullLineup(
         lineup: Lineup,
-        strategy: TeamStrategy,
+        strategy: DefenseStrategy,
         withDpDh: Boolean
     ): List<PlayerWithPosition> {
         val players: MutableList<PlayerWithPosition> = mutableListOf()

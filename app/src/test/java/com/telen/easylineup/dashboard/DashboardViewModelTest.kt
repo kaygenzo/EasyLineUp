@@ -4,6 +4,7 @@
 
 package com.telen.easylineup.dashboard
 
+import com.telen.easylineup.FakeStrategyRepository
 import com.telen.easylineup.domain.model.DashboardTile
 import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.Player
@@ -107,6 +108,7 @@ internal class DashboardViewModelTest {
                     lineupRepository,
                     tilesRepository,
                     tournamentRepository,
+                    FakeStrategyRepository(),
                     getTeam,
                     CreateDashboardTiles(tilesRepository, dispatcherProvider),
                     dispatcherProvider

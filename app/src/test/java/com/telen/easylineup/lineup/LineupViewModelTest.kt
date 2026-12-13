@@ -6,6 +6,7 @@ package com.telen.easylineup.lineup
 
 import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
+import com.telen.easylineup.FakeStrategyRepository
 import com.telen.easylineup.domain.model.DpAndFlexConfiguration
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.Lineup
@@ -15,12 +16,13 @@ import com.telen.easylineup.domain.model.PlayerNumberOverlay
 import com.telen.easylineup.domain.model.PlayerWithPosition
 import com.telen.easylineup.domain.model.Team
 import com.telen.easylineup.domain.model.TeamRosterSummary
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.isAssigned
 import com.telen.easylineup.domain.model.reset
 import com.telen.easylineup.domain.usecases.ApplyRosterToLineup
 import com.telen.easylineup.domain.usecases.AssignPlayerFieldPosition
+import com.telen.easylineup.domain.usecases.GetLineupStrategy
 import com.telen.easylineup.domain.usecases.ToggleWholeRoster
 import com.telen.easylineup.domain.usecases.DeleteLineup
 import com.telen.easylineup.domain.usecases.DeletePlayerFieldPosition
@@ -187,6 +189,7 @@ internal class LineupViewModelTest {
             OverrideRosterPlayerNumber()
         ),
         lineupPdfWriter,
+        GetLineupStrategy(FakeStrategyRepository(), testDispatcherProvider()),
         testDispatcherProvider()
     )
 
@@ -282,7 +285,7 @@ internal class LineupViewModelTest {
             name = "Test Lineup",
             teamId = 1L,
             tournamentId = 1L,
-            strategy = TeamStrategy.STANDARD.id,
+            strategyId = PresetStrategies.CLASSIC.id,
             extraHitters = 1
         )
         loadLineup(lineup, listOf(player(1L)))
@@ -290,7 +293,7 @@ internal class LineupViewModelTest {
 
         val state = viewModel.uiState.value
         assertEquals("Test Lineup", state.lineupName)
-        assertEquals(TeamStrategy.STANDARD, state.defenseStrategy)
+        assertEquals(PresetStrategies.CLASSIC, state.defenseStrategy)
         assertEquals(1, state.extraHitters)
         assertEquals(TeamType.BASEBALL, state.teamType)
         assertFalse(state.isLoading)
@@ -418,9 +421,9 @@ internal class LineupViewModelTest {
         advanceUntilIdle()
         val updatedLineup = lineup.copy(mode = 1)
         runBlocking {
-            Mockito.`when`(setLineupModeUseCase(eq(true), eq(lineup), any())).thenAnswer {
-                LineupDraft(updatedLineup, it.getArgument(2))
-            }
+            Mockito.`when`(
+                setLineupModeUseCase(eq(true), eq(lineup), eq(PresetStrategies.CLASSIC), any())
+            ).thenAnswer { LineupDraft(updatedLineup, it.getArgument(3)) }
         }
 
         viewModel.onLineupModeChanged(true)
@@ -461,8 +464,10 @@ internal class LineupViewModelTest {
         loadLineup(lineup, listOf(player(2L)))
         advanceUntilIdle()
         runBlocking {
-            Mockito.`when`(assignPlayerFieldPositionUseCase(any(), any(), eq(lineup), any()))
-                .thenAnswer(returnsPlayersArgument(3))
+            Mockito.`when`(
+                assignPlayerFieldPositionUseCase(any(), any(), eq(lineup), eq(PresetStrategies.CLASSIC), any())
+            )
+                .thenAnswer(returnsPlayersArgument(4))
         }
 
         viewModel.onPlayerSelected(
@@ -567,7 +572,9 @@ internal class LineupViewModelTest {
         advanceUntilIdle()
         runBlocking {
             Mockito.`when`(
-                switchPlayersPositionUseCase(any(), any(), any(), eq(lineup))
+                switchPlayersPositionUseCase(
+                    any(), any(), any(), eq(lineup), eq(PresetStrategies.CLASSIC)
+                )
             ).thenAnswer(returnsPlayersArgument(0))
         }
 
@@ -578,7 +585,9 @@ internal class LineupViewModelTest {
         advanceUntilIdle()
 
         runBlocking {
-            Mockito.verify(switchPlayersPositionUseCase)(any(), any(), any(), eq(lineup))
+            Mockito.verify(switchPlayersPositionUseCase)(
+                any(), any(), any(), eq(lineup), eq(PresetStrategies.CLASSIC)
+            )
         }
     }
 
@@ -682,8 +691,10 @@ internal class LineupViewModelTest {
         advanceUntilIdle()
         val dp = Player(id = 1L, teamId = 1L, name = "dp", shirtNumber = 1, licenseNumber = "1")
         runBlocking {
-            Mockito.`when`(saveDpAndFlexUseCase(eq(lineup), eq(dp), eq(null), any()))
-                .thenAnswer(returnsPlayersArgument(3))
+            Mockito.`when`(
+                saveDpAndFlexUseCase(eq(lineup), eq(PresetStrategies.CLASSIC), eq(dp), eq(null), any())
+            )
+                .thenAnswer(returnsPlayersArgument(4))
         }
 
         viewModel.onDpFlexLinked(dp, null)
@@ -698,7 +709,9 @@ internal class LineupViewModelTest {
         loadLineup(lineup)
         advanceUntilIdle()
         runBlocking {
-            Mockito.`when`(saveDpAndFlexUseCase(eq(lineup), eq(null), eq(null), any()))
+            Mockito.`when`(
+                saveDpAndFlexUseCase(eq(lineup), eq(PresetStrategies.CLASSIC), eq(null), eq(null), any())
+            )
                 .thenReturn(Result.failure(NeedAssignBothPlayersException()))
         }
 
@@ -825,7 +838,7 @@ internal class LineupViewModelTest {
         val lineup = Lineup(id = 1L, name = "L", teamId = 1L, tournamentId = 1L)
         val first = player(1L, position = FieldPosition.PITCHER.id)
         val second = player(2L, position = FieldPosition.CATCHER.id)
-        Mockito.`when`(switchPlayersPositionUseCase(any(), any(), any(), any()))
+        Mockito.`when`(switchPlayersPositionUseCase(any(), any(), any(), any(), any()))
             .thenAnswer(returnsPlayersArgument(0))
         loadLineup(lineup, listOf(first, second))
 
@@ -836,7 +849,8 @@ internal class LineupViewModelTest {
             any(),
             eq(FieldPosition.PITCHER),
             eq(FieldPosition.CATCHER),
-            eq(lineup)
+            eq(lineup),
+            eq(PresetStrategies.CLASSIC)
         )
     }
 
@@ -844,7 +858,7 @@ internal class LineupViewModelTest {
     fun shouldSwitchAPlayerToAnEmptyPosition() = runTest {
         val lineup = Lineup(id = 1L, name = "L", teamId = 1L, tournamentId = 1L)
         val first = player(1L, position = FieldPosition.PITCHER.id)
-        Mockito.`when`(switchPlayersPositionUseCase(any(), any(), any(), any()))
+        Mockito.`when`(switchPlayersPositionUseCase(any(), any(), any(), any(), any()))
             .thenAnswer(returnsPlayersArgument(0))
         loadLineup(lineup, listOf(first))
 
@@ -855,7 +869,8 @@ internal class LineupViewModelTest {
             any(),
             eq(FieldPosition.PITCHER),
             eq(FieldPosition.LEFT_FIELD),
-            eq(lineup)
+            eq(lineup),
+            eq(PresetStrategies.CLASSIC)
         )
     }
 
@@ -1005,7 +1020,7 @@ internal class LineupViewModelTest {
     fun shouldKeepTheLineupModeWhenChangingItFails() = runTest {
         loadLineup(loadedLineup)
         advanceUntilIdle()
-        Mockito.`when`(setLineupModeUseCase(any(), any(), any()))
+        Mockito.`when`(setLineupModeUseCase(any(), any(), any(), any()))
             .thenReturn(Result.failure(Exception("boom")))
 
         viewModel.onLineupModeChanged(true)
@@ -1029,7 +1044,7 @@ internal class LineupViewModelTest {
 
     @Test
     fun shouldFallBackToFirstBaseForAPlayerWithoutAValidPosition() = runTest {
-        Mockito.`when`(switchPlayersPositionUseCase(any(), any(), any(), any()))
+        Mockito.`when`(switchPlayersPositionUseCase(any(), any(), any(), any(), any()))
             .thenAnswer(returnsPlayersArgument(0))
         loadLineup(loadedLineup)
         advanceUntilIdle()
@@ -1042,19 +1057,21 @@ internal class LineupViewModelTest {
             any(),
             eq(FieldPosition.FIRST_BASE),
             eq(FieldPosition.FIRST_BASE),
-            eq(loadedLineup)
+            eq(loadedLineup),
+            eq(PresetStrategies.CLASSIC)
         )
         Mockito.verify(switchPlayersPositionUseCase)(
             any(),
             eq(FieldPosition.FIRST_BASE),
             eq(FieldPosition.PITCHER),
-            eq(loadedLineup)
+            eq(loadedLineup),
+            eq(PresetStrategies.CLASSIC)
         )
     }
 
     @Test
     fun shouldNotRecomputeWhenSwitchingPlayersFails() = runTest {
-        Mockito.`when`(switchPlayersPositionUseCase(any(), any(), any(), any()))
+        Mockito.`when`(switchPlayersPositionUseCase(any(), any(), any(), any(), any()))
             .thenReturn(Result.failure(Exception("boom")))
         loadLineup(loadedLineup)
         advanceUntilIdle()
@@ -1081,7 +1098,7 @@ internal class LineupViewModelTest {
 
     @Test
     fun shouldSayWhenAChangeOfTheDraftFails() = runTest {
-        Mockito.`when`(switchPlayersPositionUseCase(any(), any(), any(), any()))
+        Mockito.`when`(switchPlayersPositionUseCase(any(), any(), any(), any(), any()))
             .thenReturn(Result.failure(Exception("boom")))
         loadLineup(loadedLineup)
         advanceUntilIdle()
@@ -1107,7 +1124,7 @@ internal class LineupViewModelTest {
         loadLineup(loadedLineup)
         advanceUntilIdle()
         Mockito.clearInvocations(getBattersStateUseCase)
-        Mockito.`when`(assignPlayerFieldPositionUseCase(any(), any(), any(), any()))
+        Mockito.`when`(assignPlayerFieldPositionUseCase(any(), any(), any(), any(), any()))
             .thenReturn(Result.failure(Exception("boom")))
 
         viewModel.onPlayerSelected(aPlayer, FieldPosition.PITCHER)
@@ -1180,7 +1197,7 @@ internal class LineupViewModelTest {
     fun shouldShowOnlyTheGenericFailureWhenLinkingFailsForAnotherReason() = runTest {
         loadLineup(loadedLineup)
         advanceUntilIdle()
-        Mockito.`when`(saveDpAndFlexUseCase(any(), any(), any(), any()))
+        Mockito.`when`(saveDpAndFlexUseCase(any(), any(), any(), any(), any()))
             .thenReturn(Result.failure(IllegalStateException("boom")))
 
         val events = collectEvents(viewModel.events)

@@ -19,7 +19,8 @@ const val MODE_ENABLED = 1
  * @property teamId
  * @property tournamentId
  * @property mode
- * @property strategy
+ * @property strategyId the [DefenseStrategy] it defends with, which also decides its
+ *   [MatchType]
  * @property extraHitters
  * @property eventTimeInMillis
  * @property createdTimeInMillis
@@ -34,7 +35,7 @@ data class Lineup(
     val teamId: Long = 0,
     val tournamentId: Long = 0,
     val mode: Int = 0,
-    val strategy: Int = TeamStrategy.STANDARD.id,
+    val strategyId: Long = PresetStrategies.CLASSIC_ID,
     val extraHitters: Int = 0,
     val eventTimeInMillis: Long = 0L,
     val createdTimeInMillis: Long = 0L,
@@ -67,7 +68,7 @@ data class Lineup(
         if (mode != other.mode) {
             return false
         }
-        if (strategy != other.strategy) {
+        if (strategyId != other.strategyId) {
             return false
         }
         if (extraHitters != other.extraHitters) {
@@ -89,7 +90,7 @@ data class Lineup(
         result = 31 * result + teamId.hashCode()
         result = 31 * result + tournamentId.hashCode()
         result = 31 * result + mode
-        result = 31 * result + strategy
+        result = 31 * result + strategyId.hashCode()
         result = 31 * result + extraHitters
         result = 31 * result + eventTimeInMillis.hashCode()
         result = 31 * result + createdTimeInMillis.hashCode()
@@ -101,6 +102,7 @@ data class Lineup(
 }
 
 fun Lineup.toLineupExport(
+    strategy: DefenseStrategy,
     playerPositions: MutableList<PlayerPositionExport>,
     playerNumberOverlays: List<PlayerNumberOverlayExport>,
     rosterUuid: List<String>?
@@ -112,7 +114,8 @@ fun Lineup.toLineupExport(
         createdTimeInMillis,
         editedTimeInMillis,
         mode,
-        strategy,
+        PresetStrategies.toLegacy(strategy),
+        strategy.hash,
         extraHitters,
         rosterUuid,
         playerPositions,

@@ -6,9 +6,10 @@ package com.telen.easylineup.domain
 
 import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.MODE_DISABLED
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.ports.repository.LineupRepository
 import com.telen.easylineup.domain.usecases.DeleteLineup
+import com.telen.easylineup.domain.usecases.DeleteOrphanStrategies
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertTrue
@@ -25,15 +26,21 @@ internal class DeleteLineupTests {
     @Mock
     lateinit var dao: LineupRepository
     lateinit var deleteLineup: DeleteLineup
+    private val strategies = FakeStrategyRepository()
     lateinit var lineup1: Lineup
 
     @Before
     fun init() {
         runBlocking {
-        deleteLineup = DeleteLineup(dao, testDispatcherProvider())
+        deleteLineup = DeleteLineup(
+            dao,
+            DeleteOrphanStrategies(strategies, testDispatcherProvider()),
+            testDispatcherProvider()
+        )
 
-        lineup1 =
-                Lineup(1, "test1", 1, 1, MODE_DISABLED, TeamStrategy.STANDARD.id, extraHitters, 3L)
+        lineup1 = Lineup(
+            1, "test1", 1, 1, MODE_DISABLED, PresetStrategies.CLASSIC.id, extraHitters, 3L
+        )
 
         Mockito.`when`(dao.getLineupById(1)).thenReturn(lineup1)
         Mockito.`when`(dao.getLineupById(2)).thenAnswer { throw Exception() }

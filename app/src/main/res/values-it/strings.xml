@@ -97,9 +97,9 @@
     <string name="action_keep_editing">Continua a modificare</string>
     <string name="action_discard">Scarta</string>
     <string name="edit_lineup_title">Modifica formazione</string>
-    <string name="edit_lineup_footnote">Data, strategia e battitori extra sono bloccati una volta
-        creata la formazione: cambiarli dopo aver assegnato i ruoli invaliderebbe l\'ordine di
-        battuta e lo schema del campo.</string>
+    <string name="edit_lineup_footnote">Data, tipo di partita, strategia e battitori extra
+        sono bloccati una volta creata la formazione: cambiarli dopo aver assegnato i ruoli
+        invaliderebbe l\'ordine di battuta e lo schema del campo.</string>
     <string name="edit_lineup_event_time_moved">La data della formazione passerà dal %1$s al %2$s,
         primo giorno di questo torneo</string>
     <string name="edit_lineup_save_changes">Salva modifiche</string>
@@ -274,6 +274,11 @@
         Riprova.</string>
     <string name="form_lineup_creation_extra_hitters_label">Battitori extra</string>
     <string name="form_lineup_creation_strategy_label">Strategia</string>
+    <string name="form_lineup_creation_match_type_label">Tipo di partita</string>
+    <string name="match_type_classic">Classica</string>
+    <string name="match_type_slowpitch">Slowpitch</string>
+    <string name="strategy_classic">Classica</string>
+    <string name="strategy_five_man">5° uomo</string>
     <string name="roster_sort_by_name">Per nome</string>
     <string name="roster_sort_by_number">Per numero</string>
     <string name="roster_empty_title">Ancora nessun giocatore</string>

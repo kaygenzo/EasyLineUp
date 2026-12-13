@@ -98,7 +98,7 @@ fun TournamentListRoute(navController: NavController, savedState: SavedStateHand
     TournamentListScreen(
         state = TournamentListState(
             teamName = teamUiState.teamName,
-            teamType = uiState.teamType,
+            strategies = uiState.strategies,
             items = uiState.tournamentItems,
             mapsByTournamentId = uiState.mapsByTournamentId,
             searchQuery = uiState.searchQuery

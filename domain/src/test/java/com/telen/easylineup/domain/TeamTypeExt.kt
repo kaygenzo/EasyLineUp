@@ -4,11 +4,12 @@
 
 package com.telen.easylineup.domain
 
+import com.telen.easylineup.domain.model.DefenseStrategy
 import com.telen.easylineup.domain.model.FieldPosition
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.TeamType
 
-fun TeamType.getValidPositions(strategy: TeamStrategy): List<FieldPosition> {
+fun TeamType.getValidPositions(strategy: DefenseStrategy): List<FieldPosition> {
     val default = listOf(
         FieldPosition.PITCHER,
         FieldPosition.CATCHER,
@@ -22,14 +23,14 @@ fun TeamType.getValidPositions(strategy: TeamStrategy): List<FieldPosition> {
     )
     return when (this) {
         TeamType.UNKNOWN, TeamType.BASEBALL -> when (strategy) {
-            TeamStrategy.FIVE_MAN_STANDARD ->
+            PresetStrategies.FIVE_MAN ->
                 default - FieldPosition.CENTER_FIELD + FieldPosition.MID_FIELDER
 
             else -> default
         }
 
         TeamType.SOFTBALL -> when (strategy) {
-            TeamStrategy.SLOWPITCH -> listOf(
+            PresetStrategies.SLOWPITCH -> listOf(
                 FieldPosition.PITCHER,
                 FieldPosition.CATCHER,
                 FieldPosition.FIRST_BASE,
@@ -42,7 +43,7 @@ fun TeamType.getValidPositions(strategy: TeamStrategy): List<FieldPosition> {
                 FieldPosition.SLOWPITCH_RF
             )
 
-            TeamStrategy.FIVE_MAN_STANDARD ->
+            PresetStrategies.FIVE_MAN ->
                 default - FieldPosition.CENTER_FIELD + FieldPosition.MID_FIELDER
 
             else -> default

@@ -20,6 +20,7 @@ class DeleteTournamentLineups(
     private val tournamentDao: TournamentRepository,
     private val getTeam: GetTeam,
     private val transactionRunner: TransactionRunner,
+    private val deleteOrphanStrategies: DeleteOrphanStrategies,
     private val dispatcherProvider: DispatcherProvider
 ) {
     suspend operator fun invoke(tournament: Tournament): Result<Unit> = runCatchingCancellable {
@@ -29,6 +30,7 @@ class DeleteTournamentLineups(
                 require(tournament.teamId == team.id) { "Not a tournament of the current team" }
                 lineupDao.deleteLineups(lineupDao.getLineupsForTournament(tournament.id, team.id))
                 tournamentDao.deleteTournament(tournament)
+                deleteOrphanStrategies().getOrThrow()
             }
         }
     }

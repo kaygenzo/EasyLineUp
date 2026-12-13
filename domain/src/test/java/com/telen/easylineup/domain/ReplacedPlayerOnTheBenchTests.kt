@@ -10,8 +10,8 @@ import com.telen.easylineup.domain.model.MODE_DISABLED
 import com.telen.easylineup.domain.model.MODE_ENABLED
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.Team
-import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.isFlex
 import com.telen.easylineup.domain.model.isPitcher
@@ -39,11 +39,11 @@ import org.mockito.kotlin.whenever
 @RunWith(MockitoJUnitRunner::class)
 internal class ReplacedPlayerOnTheBenchTests : BaseUseCaseTests() {
     @Mock lateinit var teams: TeamRepository
-    private val strategy = TeamStrategy.STANDARD
+    private val strategy = PresetStrategies.CLASSIC
     private val none = PlayerFieldPosition.FLAG_NONE
 
     private fun lineup(extraHitters: Int) =
-        Lineup(strategy = strategy.id, extraHitters = extraHitters, mode = MODE_ENABLED)
+        Lineup(strategyId = strategy.id, extraHitters = extraHitters, mode = MODE_ENABLED)
 
     private suspend fun replaceShortStop(extraHitters: Int): List<PlayerWithPosition> {
         whenever(teams.getTeams())
@@ -54,7 +54,7 @@ internal class ReplacedPlayerOnTheBenchTests : BaseUseCaseTests() {
         val assign = AssignPlayerFieldPosition(GetTeam(teams, testDispatcherProvider()),
             testDispatcherProvider())
         return assign(players.first { it.playerId == 30L }.toPlayer(), FieldPosition.SHORT_STOP,
-            lineup, players).getOrThrow()
+            lineup, strategy, players).getOrThrow()
     }
 
     @Test
@@ -87,7 +87,7 @@ internal class ReplacedPlayerOnTheBenchTests : BaseUseCaseTests() {
         )
         val pitcher = players.first { it.isPitcher() }
 
-        val updated = SaveDpAndFlex(testDispatcherProvider())(lineup,
+        val updated = SaveDpAndFlex(testDispatcherProvider())(lineup, strategy,
             players.first { it.playerId == 20L }.toPlayer(), pitcher.toPlayer(), players)
             .getOrThrow()
 
@@ -102,7 +102,7 @@ internal class ReplacedPlayerOnTheBenchTests : BaseUseCaseTests() {
             generate(20L, FieldPosition.SUBSTITUTE, none, 0)
         val flex = players.first { it.isFlex() }
 
-        val updated = SaveDpAndFlex(testDispatcherProvider())(lineup,
+        val updated = SaveDpAndFlex(testDispatcherProvider())(lineup, strategy,
             players.first { it.playerId == 20L }.toPlayer(), flex.toPlayer(), players)
             .getOrThrow()
 
@@ -143,7 +143,7 @@ internal class ReplacedPlayerOnTheBenchTests : BaseUseCaseTests() {
         val players = dpLineup(extraHitters = 1)
 
         val updated = UpdatePlayersWithLineupMode(testDispatcherProvider())(players,
-            lineup(1).copy(mode = MODE_DISABLED), TeamType.SOFTBALL.id).getOrThrow()
+            lineup(1).copy(mode = MODE_DISABLED), strategy, TeamType.SOFTBALL.id).getOrThrow()
 
         val flex = players.first { it.isFlex() }.playerId
         assertEquals(9, updated.first { it.playerId == 42L }.order)

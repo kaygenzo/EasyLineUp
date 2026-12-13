@@ -12,7 +12,8 @@ import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.RosterPlayerStatus
 import com.telen.easylineup.domain.model.Team
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.DefenseStrategy
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.ports.repository.LineupRepository
 import com.telen.easylineup.domain.ports.repository.TeamRepository
 import com.telen.easylineup.domain.model.Tournament
@@ -39,7 +40,7 @@ import org.mockito.junit.MockitoJUnitRunner
 internal class CreateLineupBaseballStandardTests : CreateLineupTests() {
     @Before
     override fun init() {
-        strategy = TeamStrategy.STANDARD
+        strategy = PresetStrategies.CLASSIC
         extraHitters = 0
         super.init()
     }
@@ -49,7 +50,7 @@ internal class CreateLineupBaseballStandardTests : CreateLineupTests() {
 internal class CreateLineupSoftballStandardTests : CreateLineupTests() {
     @Before
     override fun init() {
-        strategy = TeamStrategy.STANDARD
+        strategy = PresetStrategies.CLASSIC
         extraHitters = 0
         super.init()
     }
@@ -59,7 +60,7 @@ internal class CreateLineupSoftballStandardTests : CreateLineupTests() {
 internal class CreateLineupSoftballSlowpitchTests : CreateLineupTests() {
     @Before
     override fun init() {
-        strategy = TeamStrategy.SLOWPITCH
+        strategy = PresetStrategies.SLOWPITCH
         extraHitters = 0
         super.init()
     }
@@ -71,7 +72,7 @@ internal class CreateLineupSoftballSlowpitchTests : CreateLineupTests() {
 internal class CreateLineupBaseballCustomStandardTests : CreateLineupTests() {
     @Before
     override fun init() {
-        strategy = TeamStrategy.STANDARD
+        strategy = PresetStrategies.CLASSIC
         extraHitters = 3
         super.init()
     }
@@ -81,7 +82,7 @@ internal class CreateLineupBaseballCustomStandardTests : CreateLineupTests() {
 internal class CreateLineupSoftballCustomStandardTests : CreateLineupTests() {
     @Before
     override fun init() {
-        strategy = TeamStrategy.STANDARD
+        strategy = PresetStrategies.CLASSIC
         extraHitters = 3
         super.init()
     }
@@ -91,14 +92,14 @@ internal class CreateLineupSoftballCustomStandardTests : CreateLineupTests() {
 internal class CreateLineupSoftballCustomSlowpitchTests : CreateLineupTests() {
     @Before
     override fun init() {
-        strategy = TeamStrategy.SLOWPITCH
+        strategy = PresetStrategies.SLOWPITCH
         extraHitters = 3
         super.init()
     }
 }
 
 internal abstract class CreateLineupTests {
-    var strategy: TeamStrategy = TeamStrategy.STANDARD
+    var strategy: DefenseStrategy = PresetStrategies.CLASSIC
     var extraHitters: Int = 0
     private lateinit var lineup: Lineup
 
@@ -117,6 +118,7 @@ internal abstract class CreateLineupTests {
         val getTeam = GetTeam(teamDao, testDispatcherProvider())
         createLineup = CreateLineup(
             lineupDao,
+            FakeStrategyRepository(),
             getTeam,
             SaveTournament(
                 tournamentDao,
@@ -138,7 +140,7 @@ internal abstract class CreateLineupTests {
 
         lineup = Lineup(
             name = "title",
-            strategy = strategy.id,
+            strategyId = strategy.id,
             extraHitters = extraHitters,
             tournamentId = 1L
         )

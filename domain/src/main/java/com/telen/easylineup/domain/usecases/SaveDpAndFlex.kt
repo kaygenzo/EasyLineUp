@@ -4,12 +4,12 @@
 
 package com.telen.easylineup.domain.usecases
 
+import com.telen.easylineup.domain.model.DefenseStrategy
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
-import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.batIfExtraHitterSlotFree
 import com.telen.easylineup.domain.model.closeBattingSlot
 import com.telen.easylineup.domain.model.getDesignatedPlayerOrder
@@ -29,6 +29,7 @@ class SaveDpAndFlex(private val dispatcherProvider: DispatcherProvider) {
     /** Returns [players] with [dp] and [flex] linked; [players] itself is untouched. */
     suspend operator fun invoke(
         lineup: Lineup,
+        strategy: DefenseStrategy,
         dp: Player?,
         flex: Player?,
         players: List<PlayerWithPosition>
@@ -36,7 +37,6 @@ class SaveDpAndFlex(private val dispatcherProvider: DispatcherProvider) {
         withContext(dispatcherProvider.io()) {
             val theDp = dp ?: throw NeedAssignBothPlayersException()
             val theFlex = flex ?: throw NeedAssignBothPlayersException()
-            val strategy = TeamStrategy.getStrategyById(lineup.strategy)
             val draft = players.toMutableList()
             val battingSubstitutesBefore = players.count { it.isBattingSubstitute() }
 

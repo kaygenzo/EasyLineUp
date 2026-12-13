@@ -71,18 +71,20 @@ import com.telen.easylineup.compose.chipLabel
 import com.telen.easylineup.compose.footnote
 import com.telen.easylineup.compose.rowSubtitle
 import com.telen.easylineup.compose.rowTitle
+import com.telen.easylineup.domain.model.DefenseStrategy
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.FieldPositionCoordinate
 import com.telen.easylineup.domain.model.MODE_DISABLED
 import com.telen.easylineup.domain.model.MODE_ENABLED
+import com.telen.easylineup.domain.model.MatchType
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.Sex
 import com.telen.easylineup.domain.model.SubstituteBattingSlots
-import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
-import com.telen.easylineup.domain.model.getPositionPercentage
+import com.telen.easylineup.domain.model.coordinateOf
 import com.telen.easylineup.domain.model.isBattingSubstitute
 import com.telen.easylineup.domain.model.isDefensePlayer
 import com.telen.easylineup.domain.model.isDpDh
@@ -148,7 +150,7 @@ object DefenseTestTags {
  */
 @Composable
 fun DefenseScreen(
-    strategy: TeamStrategy,
+    strategy: DefenseStrategy,
     players: List<PlayerWithPosition>,
     lineupMode: Int,
     teamType: TeamType,
@@ -249,7 +251,7 @@ fun DefenseScreen(
  */
 @Composable
 fun DhToggle(
-    strategy: TeamStrategy,
+    strategy: DefenseStrategy,
     players: List<PlayerWithPosition>,
     teamType: TeamType,
     lineupMode: Int,
@@ -523,7 +525,7 @@ private fun SubstituteSlotsHint(
 
 @Composable
 private fun DefenseField(
-    strategy: TeamStrategy,
+    strategy: DefenseStrategy,
     players: List<PlayerWithPosition>,
     lineupMode: Int,
     teamType: TeamType,
@@ -535,7 +537,7 @@ private fun DefenseField(
     onPlayerReassigned: (PlayerWithPosition, FieldPosition) -> Unit,
     onPlayerSentToTrash: (Player, FieldPosition) -> Unit
 ) {
-    val fieldRes = if (strategy == TeamStrategy.B5_DEFAULT) {
+    val fieldRes = if (strategy.matchType == MatchType.BASEBALL_5) {
         R.drawable.baseball5_field
     } else {
         R.drawable.baseball_field
@@ -563,7 +565,7 @@ private fun DefenseField(
     val targets = remember(markerSpecs, containerSizePx, iconSizePx) {
         markerSpecs.map {
             it.position to percentToPx(
-                it.position.getPositionPercentage(strategy),
+                strategy.coordinateOf(it.position),
                 containerSizePx,
                 iconSizePx
             )
@@ -733,7 +735,7 @@ private fun SubstitutesRow(
 }
 
 private fun buildMarkerSpecs(
-    strategy: TeamStrategy,
+    strategy: DefenseStrategy,
     players: List<PlayerWithPosition>,
     lineupMode: Int,
     editable: Boolean,
@@ -841,7 +843,7 @@ private fun resolveDrop(
 private fun DefenseScreenEditablePreview() {
     DugoutTheme {
         DefenseScreen(
-            strategy = TeamStrategy.STANDARD,
+            strategy = PresetStrategies.CLASSIC,
             players = emptyList(),
             lineupMode = MODE_ENABLED,
             teamType = TeamType.BASEBALL,
@@ -863,7 +865,7 @@ private fun DefenseScreenEditablePreview() {
 private fun DefenseScreenFixedPreview() {
     DugoutTheme {
         DefenseScreen(
-            strategy = TeamStrategy.STANDARD,
+            strategy = PresetStrategies.CLASSIC,
             players = emptyList(),
             lineupMode = MODE_ENABLED,
             teamType = TeamType.BASEBALL,
@@ -923,7 +925,7 @@ private fun DhToggleRowPreview() {
 private fun DhToggleCompactPreview() {
     DugoutTheme {
         DhToggle(
-            strategy = TeamStrategy.STANDARD,
+            strategy = PresetStrategies.CLASSIC,
             players = DefensePreviewPlayers,
             teamType = TeamType.SOFTBALL,
             lineupMode = MODE_ENABLED,
@@ -993,7 +995,7 @@ private fun SubstituteSlotsHintPreview() {
 private fun DefenseFieldPreview() {
     DugoutTheme {
         DefenseField(
-            strategy = TeamStrategy.STANDARD,
+            strategy = PresetStrategies.CLASSIC,
             players = DefensePreviewPlayers,
             lineupMode = MODE_ENABLED,
             teamType = TeamType.BASEBALL,

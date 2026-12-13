@@ -15,7 +15,7 @@ package com.telen.easylineup.domain.model
  * @property lineupName
  * @property lineupId
  * @property lineupMode
- * @property lineupStrategy
+ * @property lineupStrategyId
  * @property lineupExtraHittersSize
  * @property x
  * @property y
@@ -35,7 +35,7 @@ data class TournamentWithLineup(
     val lineupName: String? = "",
     val lineupId: Long = 0,
     val lineupMode: Int = 0,
-    val lineupStrategy: Int = TeamStrategy.STANDARD.id,
+    val lineupStrategyId: Long = PresetStrategies.CLASSIC_ID,
     val lineupExtraHittersSize: Int = 0,
     val x: Float = 0f,
     val y: Float = 0f,
@@ -67,7 +67,7 @@ fun TournamentWithLineup.toLineup(): Lineup {
         teamId = teamId,
         mode = lineupMode,
         createdTimeInMillis = lineupCreatedTime,
-        strategy = lineupStrategy,
+        strategyId = lineupStrategyId,
         extraHitters = lineupExtraHittersSize
     )
 }

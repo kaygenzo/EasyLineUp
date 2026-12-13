@@ -9,6 +9,8 @@ import com.telen.easylineup.domain.model.export.LineupExport
 import com.telen.easylineup.domain.model.export.PlayerExport
 import com.telen.easylineup.domain.model.export.PlayerNumberOverlayExport
 import com.telen.easylineup.domain.model.export.PlayerPositionExport
+import com.telen.easylineup.domain.model.export.StrategyExport
+import com.telen.easylineup.domain.model.export.StrategyPositionExport
 import com.telen.easylineup.domain.model.export.TeamExport
 import com.telen.easylineup.domain.model.export.TournamentExport
 import java.io.StringReader
@@ -104,7 +106,19 @@ class JsonExportBaseTests {
                         samplePlayer(playerId),
                         samplePlayerWithNullableFieldsNull("player-2")
                     ),
-                    tournaments = listOf(sampleTournament("tournament-1", playerId))
+                    tournaments = listOf(sampleTournament("tournament-1", playerId)),
+                    strategies = listOf(
+                        StrategyExport(
+                            id = "strategy-1",
+                            name = "Shift",
+                            matchType = 0,
+                            archived = true,
+                            positions = listOf(
+                                StrategyPositionExport(position = 1, x = 50f, y = 66.5f),
+                                StrategyPositionExport(position = 6, x = 41f, y = 30f)
+                            )
+                        )
+                    )
                 )
             )
         )
@@ -230,6 +244,38 @@ class JsonExportBaseTests {
         """.trimIndent()
 
     @Test
+    fun writesATeamsOwnStrategyUnderFixedKeys() {
+        val written = StringBuilder().also { writeExportFile(sampleExportBase(), it) }.toString()
+
+        listOf(
+            """"strategies":[{"id":"strategy-1","name":"Shift","matchType":0,"archived":true,""",
+            """"positions":[{"position":1,"x":50.0,"y":66.5},{"position":6,"x":41.0,"y":30.0}]"""
+        ).forEach { assertTrue(it, written.replace(" ", "").contains(it)) }
+    }
+
+    @Test
+    fun readsATeamsOwnStrategy() {
+        val file = """
+            {"teams": [{"id": "team-1", "name": "Hawks", "type": 2, "main": true,
+              "strategies": [{"id": "s-1", "name": "Wide", "matchType": 1,
+                "positions": [{"position": 2, "x": 50, "y": 95}]}]}]}
+        """.trimIndent()
+
+        assertEquals(
+            listOf(
+                StrategyExport(
+                    id = "s-1",
+                    name = "Wide",
+                    matchType = 1,
+                    archived = false,
+                    positions = listOf(StrategyPositionExport(2, 50f, 95f))
+                )
+            ),
+            parseExportFile(StringReader(file)).teams.single().strategies
+        )
+    }
+
+    @Test
     fun treatsListsMissingFromAnOlderFileAsEmpty() {
         val domain = parseExportFile(StringReader(minimalFile()))
 
@@ -237,6 +283,7 @@ class JsonExportBaseTests {
         val lineup = team.tournaments.single().lineups.single()
         assertEquals(emptyList<Any>(), lineup.playerPositions)
         assertEquals(emptyList<Any>(), lineup.playerNumberOverlays)
+        assertEquals(emptyList<Any>(), team.strategies)
         assertEquals("", team.players.single().licenseNumber)
     }
 

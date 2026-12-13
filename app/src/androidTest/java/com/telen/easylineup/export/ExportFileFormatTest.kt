@@ -80,7 +80,7 @@ class ExportFileFormatTest {
         assertKeys(
             lineup,
             "id", "name", "eventTime", "createdAt", "editedAt", "mode", "strategy",
-            "extraHitters", "playerPositions", "playerNumberOverlays"
+            "strategyHash", "extraHitters", "playerPositions", "playerNumberOverlays"
         )
         assertKeys(
             lineup.getJSONArray("playerPositions").getJSONObject(0),

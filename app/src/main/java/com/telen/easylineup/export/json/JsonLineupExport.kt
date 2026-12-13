@@ -21,7 +21,10 @@ internal data class JsonLineupExport(
     @SerialName("createdAt") val createdAt: Long = 0L,
     @SerialName("editedAt") val editedAt: Long = 0L,
     @SerialName("mode") val mode: Int = 0,
+    /** As an older version of the app reads it: kept written for those. */
     @SerialName("strategy") val strategy: Int = 0,
+    /** The strategy's hash, absent from files written before strategies had one. */
+    @SerialName("strategyHash") val strategyHash: String? = null,
     @SerialName("extraHitters") val extraHitters: Int = 0,
     @SerialName("roster") val roster: List<String>? = null,
     @SerialName("playerPositions") val playerPositions: List<JsonPlayerPositionExport>? = null,
@@ -38,6 +41,7 @@ internal fun LineupExport.toJson(): JsonLineupExport {
         editedAt = editedAt,
         mode = mode,
         strategy = strategy,
+        strategyHash = strategyHash,
         extraHitters = extraHitters,
         roster = roster,
         playerPositions = playerPositions.map { it.toJson() },
@@ -54,6 +58,7 @@ internal fun JsonLineupExport.toDomain(): LineupExport {
         editedAt = editedAt,
         mode = mode,
         strategy = strategy,
+        strategyHash = strategyHash,
         extraHitters = extraHitters,
         roster = roster,
         playerPositions = playerPositions.orEmpty().map { it.toDomain() },

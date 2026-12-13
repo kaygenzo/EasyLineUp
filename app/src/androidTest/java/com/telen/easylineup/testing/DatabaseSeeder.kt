@@ -4,7 +4,8 @@
 
 package com.telen.easylineup.testing
 
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.DefenseStrategy
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.ports.repository.LineupRepository
 import com.telen.easylineup.domain.ports.repository.PlayerFieldPositionRepository
@@ -48,12 +49,12 @@ class DatabaseSeeder {
      * the defense diagram + batting order already assigned.
      */
     suspend fun seedCoreFixture(): SeededFixture =
-        seedLineup(TeamType.BASEBALL, TeamStrategy.STANDARD)
+        seedLineup(TeamType.BASEBALL, PresetStrategies.CLASSIC)
 
     /** [seedCoreFixture] for any team type and strategy, not just baseball's standard one. */
     suspend fun seedLineup(
         teamType: TeamType,
-        strategy: TeamStrategy,
+        strategy: DefenseStrategy,
         extraHitters: Int = 0
     ): SeededFixture {
         clear()

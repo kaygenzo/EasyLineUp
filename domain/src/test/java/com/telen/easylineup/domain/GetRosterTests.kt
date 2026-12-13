@@ -7,8 +7,8 @@ package com.telen.easylineup.domain
 import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerNumberOverlay
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.Team
-import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.ports.repository.LineupRepository
 import com.telen.easylineup.domain.ports.repository.PlayerNumberOverlayRepository
 import com.telen.easylineup.domain.ports.repository.PlayerRepository
@@ -31,7 +31,7 @@ internal class GetRosterTests {
     private val extraHitters = 0
     private val team = Team(id = 1L, name = "toto", main = true)
     private var lineup = Lineup(1L, "A", 1L, 1L,
-        1, TeamStrategy.STANDARD.id, extraHitters, 3L, 1L, 1L, null, "hash")
+        1, PresetStrategies.CLASSIC.id, extraHitters, 3L, 1L, 1L, null, "hash")
     private val player1 = Player(1L, 1L, "A", 1,
         "1", null, 1, 0, 0, "hash")
     private val player2 = Player(2L, 1L, "B", 2,

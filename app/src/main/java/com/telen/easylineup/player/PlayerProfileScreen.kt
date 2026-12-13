@@ -51,18 +51,18 @@ import com.telen.easylineup.compose.chipLabel
 import com.telen.easylineup.compose.heroSubtitle
 import com.telen.easylineup.compose.heroTitle
 import com.telen.easylineup.compose.isWide
+import com.telen.easylineup.compose.labelWithMatchType
 import com.telen.easylineup.compose.sectionLabel
 import com.telen.easylineup.compose.shortLabel
 import com.telen.easylineup.compose.uppercaseLocalized
+import com.telen.easylineup.domain.model.DefenseStrategy
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.PlayerSide
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.Sex
-import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
-import com.telen.easylineup.domain.model.getStrategies
 import com.telen.easylineup.domain.usecases.GetMostPlayedPosition
 import com.telen.easylineup.utils.StringResourcesProviderImpl
-import com.telen.easylineup.utils.getStrategiesDisplayName
 
 data class PlayerProfileState(
     val name: String,
@@ -77,9 +77,12 @@ data class PlayerProfileState(
     val positionsData: Map<FieldPosition, Int>,
     val gamesPlayed: Int = positionsData.values.sum(),
     val teamType: TeamType,
-    val strategy: TeamStrategy,
+    val strategies: List<DefenseStrategy>,
+    val strategy: DefenseStrategy
+) {
     val selectedStrategyIndex: Int
-)
+        get() = strategies.indexOfFirst { it.id == strategy.id }.coerceAtLeast(0)
+}
 
 /**
  * A player's profile. With no [onBackClick], it's the detail pane of the roster's list-detail
@@ -94,8 +97,7 @@ fun PlayerProfileScreen(
     onEditClick: () -> Unit,
     onDeleteClick: () -> Unit
 ) {
-    val context = LocalContext.current
-    val strategyOptions = state.teamType.getStrategiesDisplayName(context)?.toList() ?: emptyList()
+    val strategyOptions = state.strategies.map { it.labelWithMatchType() }
 
     val actions: @Composable RowScope.() -> Unit = {
         HeaderActionIconChip(
@@ -298,8 +300,8 @@ private fun ProfileHeaderPreview() {
                 phoneNumber = "(555) 019-2231",
                 positionsData = mapOf(FieldPosition.SHORT_STOP to 15),
                 teamType = TeamType.BASEBALL,
-                strategy = TeamType.BASEBALL.getStrategies()[0],
-                selectedStrategyIndex = 0
+                strategies = PREVIEW_STRATEGIES,
+                strategy = PresetStrategies.CLASSIC
             )
         )
     }
@@ -422,8 +424,8 @@ private fun PlayerProfileScreenPreview() {
                     FieldPosition.CENTER_FIELD to 1
                 ),
                 teamType = TeamType.BASEBALL,
-                strategy = TeamType.BASEBALL.getStrategies()[0],
-                selectedStrategyIndex = 0
+                strategies = PREVIEW_STRATEGIES,
+                strategy = PresetStrategies.CLASSIC
             ),
             onStrategySelected = {},
             onBackClick = {},
@@ -456,8 +458,8 @@ private fun PlayerProfileScreenInPanePreview() {
                     FieldPosition.CENTER_FIELD to 1
                 ),
                 teamType = TeamType.BASEBALL,
-                strategy = TeamType.BASEBALL.getStrategies()[0],
-                selectedStrategyIndex = 0
+                strategies = PREVIEW_STRATEGIES,
+                strategy = PresetStrategies.CLASSIC
             ),
             onStrategySelected = {},
             onBackClick = null,
@@ -484,8 +486,8 @@ private fun PlayerProfileScreenEmptyPreview() {
                 phoneNumber = "",
                 positionsData = emptyMap(),
                 teamType = TeamType.SOFTBALL,
-                strategy = TeamType.SOFTBALL.getStrategies()[0],
-                selectedStrategyIndex = 0
+                strategies = PREVIEW_STRATEGIES,
+                strategy = PresetStrategies.SLOWPITCH
             ),
             onStrategySelected = {},
             onBackClick = {},
@@ -494,3 +496,6 @@ private fun PlayerProfileScreenEmptyPreview() {
         )
     }
 }
+
+private val PREVIEW_STRATEGIES =
+    listOf(PresetStrategies.CLASSIC, PresetStrategies.FIVE_MAN, PresetStrategies.SLOWPITCH)

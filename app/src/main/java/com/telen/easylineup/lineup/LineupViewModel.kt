@@ -12,14 +12,15 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.telen.easylineup.domain.Constants
 import com.telen.easylineup.domain.model.BatterState
+import com.telen.easylineup.domain.model.DefenseStrategy
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.MODE_DISABLED
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerNumberOverlay
 import com.telen.easylineup.domain.model.PlayerWithPosition
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.TeamRosterSummary
-import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.hasEventDate
 import com.telen.easylineup.domain.ports.DispatcherProvider
@@ -28,6 +29,7 @@ import com.telen.easylineup.domain.usecases.DeleteLineup
 import com.telen.easylineup.domain.usecases.DeletePlayerFieldPosition
 import com.telen.easylineup.domain.usecases.GetBattersState
 import com.telen.easylineup.domain.usecases.GetDpAndFlexFromPlayersInField
+import com.telen.easylineup.domain.usecases.GetLineupStrategy
 import com.telen.easylineup.domain.usecases.GetListAvailablePlayersForSelection
 import com.telen.easylineup.domain.usecases.GetOnlyPlayersInField
 import com.telen.easylineup.domain.usecases.GetTeam
@@ -140,7 +142,7 @@ data class LineupUiState(
     val loadFailed: Boolean = false,
     val lineupName: String = "",
     val defensePlayers: ImmutableList<PlayerWithPosition> = persistentListOf(),
-    val defenseStrategy: TeamStrategy = TeamStrategy.STANDARD,
+    val defenseStrategy: DefenseStrategy = PresetStrategies.CLASSIC,
     val lineupMode: Int = MODE_DISABLED,
     val teamType: TeamType = TeamType.UNKNOWN,
     val extraHitters: Int = 0,
@@ -191,6 +193,7 @@ class LineupViewModel(
     private val updatePlayersWithBattersUseCase: UpdatePlayersWithBatters,
     private val rosterUseCases: LineupRosterUseCases,
     private val lineupPdfWriter: LineupPdfWriter,
+    private val getLineupStrategyUseCase: GetLineupStrategy,
     private val dispatcherProvider: DispatcherProvider
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(LineupUiState())
@@ -253,8 +256,12 @@ class LineupViewModel(
         lineup = edit.lineup
         draft = edit.players
         appliedRoster = edit.appliedRoster
-        _uiState.update { it.withLineup(edit.lineup) }
-        viewModelScope.launch { draftMutex.withLock { recomputeAndPublish() } }
+        viewModelScope.launch {
+            draftMutex.withLock {
+                _uiState.update { it.withLineup(edit.lineup, strategyOf(edit.lineup)) }
+                recomputeAndPublish()
+            }
+        }
     }
 
     private fun persistUnsavedEdit() {
@@ -320,12 +327,26 @@ class LineupViewModel(
         overlays: List<PlayerNumberOverlay>
     ) {
         lineup = loadedLineup
-        _uiState.update { it.withLineup(loadedLineup) }
+        val strategy = strategyOf(loadedLineup)
+        _uiState.update { it.withLineup(loadedLineup, strategy) }
         val numbers = overlays.associate { it.playerId to it.number }
         draft = positions.map { player ->
             numbers[player.playerId]?.let { player.copy(shirtNumber = it) } ?: player
         }
         recomputeAndPublish()
+    }
+
+    private fun currentStrategy(): DefenseStrategy = _uiState.value.defenseStrategy
+
+    /** [lineup]'s strategy: the one already shown when it didn't change, read otherwise. */
+    private suspend fun strategyOf(lineup: Lineup): DefenseStrategy {
+        val shown = _uiState.value.defenseStrategy
+        if (shown.id == lineup.strategyId) {
+            return shown
+        }
+        return getLineupStrategyUseCase(lineup)
+            .onFailure { Timber.e(it) }
+            .getOrElse { PresetStrategies.getById(lineup.strategyId) ?: PresetStrategies.CLASSIC }
     }
 
     /** Called synchronously, before the change is launched, by every action editing the draft. */
@@ -340,7 +361,7 @@ class LineupViewModel(
     private suspend fun recomputeAndPublish() {
         _uiState.update { it.copy(isLoading = false, defensePlayers = draft.toImmutableList()) }
         val currentLineup = lineup ?: return
-        val batterSize = TeamStrategy.getStrategyById(currentLineup.strategy).batterSize
+        val batterSize = _uiState.value.defenseStrategy.batterSize
         getBattersStateUseCase(
             players = draft,
             teamType = teamTypeId,
@@ -471,7 +492,7 @@ class LineupViewModel(
         var updatedLineup = currentLineup
         editDraft(
             change = { players ->
-                setLineupModeUseCase(isEnabled, currentLineup, players).map {
+                setLineupModeUseCase(isEnabled, currentLineup, currentStrategy(), players).map {
                     updatedLineup = it.lineup
                     it.players
                 }
@@ -525,12 +546,22 @@ class LineupViewModel(
 
     private fun switchPlayersPosition(position1: FieldPosition, position2: FieldPosition) {
         val currentLineup = lineup ?: return
-        editDraft({ switchPlayersPositionUseCase(it, position1, position2, currentLineup) })
+        editDraft({
+            switchPlayersPositionUseCase(it, position1, position2, currentLineup, currentStrategy())
+        })
     }
 
     fun onPlayerSelected(player: Player, position: FieldPosition) {
         lineup?.let { currentLineup ->
-            editDraft({ assignPlayerFieldPositionUseCase(player, position, currentLineup, it) })
+            editDraft({
+                assignPlayerFieldPositionUseCase(
+                    player,
+                    position,
+                    currentLineup,
+                    currentStrategy(),
+                    it
+                )
+            })
         }
         _uiState.update { it.copy(availablePlayersEvent = null) }
     }
@@ -652,14 +683,15 @@ class LineupViewModel(
         }
         editDraft(
             change = { players ->
-                saveDpAndFlexUseCase(currentLineup, dp, flex, players).onFailure { throwable ->
-                    if (throwable is NeedAssignBothPlayersException) {
-                        _uiState.update {
-                            it.copy(infoMessage = LineupInfoMessage.BothDpAndFlexRequired)
+                saveDpAndFlexUseCase(currentLineup, currentStrategy(), dp, flex, players)
+                    .onFailure { throwable ->
+                        if (throwable is NeedAssignBothPlayersException) {
+                            _uiState.update {
+                                it.copy(infoMessage = LineupInfoMessage.BothDpAndFlexRequired)
+                            }
+                            _events.send(LineupEvent.DpFlexIncomplete)
                         }
-                        _events.send(LineupEvent.DpFlexIncomplete)
                     }
-                }
             },
             onChanged = { _uiState.update { it.copy(dpFlexEvent = null) } },
             explainsFailure = { it is NeedAssignBothPlayersException }
@@ -777,9 +809,12 @@ class LineupViewModel(
     }
 }
 
-private fun LineupUiState.withLineup(lineup: Lineup): LineupUiState = copy(
+private fun LineupUiState.withLineup(
+    lineup: Lineup,
+    strategy: DefenseStrategy
+): LineupUiState = copy(
     lineupName = lineup.name,
-    defenseStrategy = TeamStrategy.getStrategyById(lineup.strategy),
+    defenseStrategy = strategy,
     lineupMode = lineup.mode,
     extraHitters = lineup.extraHitters
 )

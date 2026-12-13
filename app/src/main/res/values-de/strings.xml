@@ -96,9 +96,9 @@
     <string name="action_keep_editing">Weiter bearbeiten</string>
     <string name="action_discard">Verwerfen</string>
     <string name="edit_lineup_title">Aufstellung bearbeiten</string>
-    <string name="edit_lineup_footnote">Datum, Strategie und Extra-Hitter sind fest, sobald die
-        Aufstellung existiert — eine Änderung nach der Positionsvergabe würde Schlagreihenfolge und
-        Feldplan ungültig machen.</string>
+    <string name="edit_lineup_footnote">Datum, Spieltyp, Strategie und Extra-Hitter sind
+        fest, sobald die Aufstellung existiert — eine Änderung nach der Positionsvergabe
+        würde Schlagreihenfolge und Feldplan ungültig machen.</string>
     <string name="edit_lineup_event_time_moved">Das Datum der Aufstellung wird vom %1$s auf den %2$s
         verschoben, den ersten Tag dieses Turniers</string>
     <string name="edit_lineup_save_changes">Änderungen speichern</string>
@@ -276,6 +276,11 @@
         versuche es erneut.</string>
     <string name="form_lineup_creation_extra_hitters_label">Extra-Hitter</string>
     <string name="form_lineup_creation_strategy_label">Strategie</string>
+    <string name="form_lineup_creation_match_type_label">Spieltyp</string>
+    <string name="match_type_classic">Klassisch</string>
+    <string name="match_type_slowpitch">Slowpitch</string>
+    <string name="strategy_classic">Klassisch</string>
+    <string name="strategy_five_man">5. Mann</string>
     <string name="roster_sort_by_name">Nach Name</string>
     <string name="roster_sort_by_number">Nach Nummer</string>
     <string name="roster_empty_title">Noch keine Spieler</string>

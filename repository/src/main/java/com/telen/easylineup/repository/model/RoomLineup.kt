@@ -10,6 +10,7 @@ import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 import com.telen.easylineup.domain.model.Lineup
+import com.telen.easylineup.domain.model.PresetStrategies
 
 /**
  * @property id
@@ -17,7 +18,7 @@ import com.telen.easylineup.domain.model.Lineup
  * @property teamId
  * @property tournamentId
  * @property mode
- * @property strategy
+ * @property strategyId its [RoomStrategy]; that strategy can't be deleted while a lineup uses it
  * @property extraHitters
  * @property eventTimeInMillis
  * @property createdTimeInMillis
@@ -32,7 +33,8 @@ import com.telen.easylineup.domain.model.Lineup
         Index(value = ["name", "teamID", "tournamentID"]),
         Index(value = ["teamID"]),
         Index(value = ["tournamentID"]),
-        Index(value = ["hash"], unique = true)
+        Index(value = ["hash"], unique = true),
+        Index(value = ["strategyID"])
     ],
     foreignKeys = [
         ForeignKey(
@@ -42,6 +44,12 @@ import com.telen.easylineup.domain.model.Lineup
         ForeignKey(
             entity = RoomTournament::class, parentColumns = ["id"], childColumns = ["tournamentID"],
             onDelete = ForeignKey.CASCADE
+        ),
+        // NO_ACTION, not RESTRICT: checked at the end of the statement, so deleting a team
+        // deletes its lineups and its own strategies in one go instead of failing
+        ForeignKey(
+            entity = RoomStrategy::class, parentColumns = ["id"], childColumns = ["strategyID"],
+            onDelete = ForeignKey.NO_ACTION
         )
     ]
 )
@@ -51,7 +59,7 @@ internal data class RoomLineup(
     @ColumnInfo(name = "teamID") val teamId: Long = 0,
     @ColumnInfo(name = "tournamentID") val tournamentId: Long = 0,
     @ColumnInfo(name = "mode") val mode: Int = 0,
-    @ColumnInfo(name = "strategy") val strategy: Int = 0,
+    @ColumnInfo(name = "strategyID") val strategyId: Long = PresetStrategies.CLASSIC_ID,
     @ColumnInfo(name = "extraHitters") val extraHitters: Int = 0,
     @ColumnInfo(name = "eventTime") val eventTimeInMillis: Long = 0,
     @ColumnInfo(name = "createdAt")
@@ -74,7 +82,7 @@ internal fun Lineup.toRoom(): RoomLineup {
         editedTimeInMillis = editedTimeInMillis,
         hasRoster = roster != null,
         hash = hash,
-        strategy = strategy,
+        strategyId = strategyId,
         extraHitters = extraHitters
     )
 }
@@ -87,7 +95,7 @@ internal fun RoomLineup.toDomain(roster: Set<Long>?): Lineup {
         teamId = teamId,
         tournamentId = tournamentId,
         mode = mode,
-        strategy = strategy,
+        strategyId = strategyId,
         extraHitters = extraHitters,
         eventTimeInMillis = eventTimeInMillis,
         createdTimeInMillis = createdTimeInMillis,

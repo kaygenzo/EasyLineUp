@@ -45,11 +45,13 @@ import com.telen.easylineup.compose.headerActionLabel
 import com.telen.easylineup.compose.tabLabel
 import com.telen.easylineup.compose.uppercaseLocalized
 import com.telen.easylineup.domain.model.BatterState
+import com.telen.easylineup.domain.model.DefenseStrategy
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.MODE_ENABLED
+import com.telen.easylineup.domain.model.MatchType
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerWithPosition
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.lineup.attack.AttackScreen
 import com.telen.easylineup.lineup.defense.DefenseScreen
@@ -85,7 +87,7 @@ fun LineupScreen(
     onDeleteClick: () -> Unit,
     onEditClick: () -> Unit,
     onEditRosterClick: () -> Unit,
-    defenseStrategy: TeamStrategy,
+    defenseStrategy: DefenseStrategy,
     defensePlayers: List<PlayerWithPosition>,
     lineupMode: Int,
     teamType: TeamType,
@@ -124,7 +126,7 @@ fun LineupScreen(
             editable = editable,
             onReorder = onReorder,
             sideBySide = sideBySide,
-            legendAvailable = defenseStrategy != TeamStrategy.B5_DEFAULT,
+            legendAvailable = defenseStrategy.matchType != MatchType.BASEBALL_5,
             // Side by side, the DP/DH toggle sits above the batting order it changes.
             header = if (editable && sideBySide) {
                 {
@@ -489,7 +491,7 @@ private fun LineupScreenPreview() {
             onDeleteClick = {},
             onEditClick = {},
             onEditRosterClick = {},
-            defenseStrategy = TeamStrategy.STANDARD,
+            defenseStrategy = PresetStrategies.CLASSIC,
             defensePlayers = LineupScreenPreviewDefensePlayers,
             lineupMode = MODE_ENABLED,
             teamType = TeamType.BASEBALL,
@@ -523,7 +525,7 @@ private fun LineupScreenViewModePreview() {
             onDeleteClick = {},
             onEditClick = {},
             onEditRosterClick = {},
-            defenseStrategy = TeamStrategy.STANDARD,
+            defenseStrategy = PresetStrategies.CLASSIC,
             defensePlayers = LineupScreenPreviewDefensePlayers,
             lineupMode = MODE_ENABLED,
             teamType = TeamType.BASEBALL,

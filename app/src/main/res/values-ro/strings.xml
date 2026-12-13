@@ -92,9 +92,9 @@
     <string name="action_keep_editing">Continuă editarea</string>
     <string name="action_discard">Renunță</string>
     <string name="edit_lineup_title">Editează formația</string>
-    <string name="edit_lineup_footnote">Data, strategia și batătorii suplimentari sunt blocați după
-        crearea formației — schimbarea lor după atribuirea pozițiilor ar invalida ordinea la bătaie
-        și schema terenului.</string>
+    <string name="edit_lineup_footnote">Data, tipul de meci, strategia și batătorii
+        suplimentari sunt blocați după crearea formației — schimbarea lor după atribuirea
+        pozițiilor ar invalida ordinea la bătaie și schema terenului.</string>
     <string name="edit_lineup_event_time_moved">Data formației se va muta de pe %1$s pe %2$s, prima
         zi a acestui turneu</string>
     <string name="edit_lineup_save_changes">Salvează modificările</string>
@@ -272,6 +272,11 @@
         nou.</string>
     <string name="form_lineup_creation_extra_hitters_label">Batători suplimentari</string>
     <string name="form_lineup_creation_strategy_label">Strategie</string>
+    <string name="form_lineup_creation_match_type_label">Tip de meci</string>
+    <string name="match_type_classic">Clasic</string>
+    <string name="match_type_slowpitch">Slowpitch</string>
+    <string name="strategy_classic">Clasică</string>
+    <string name="strategy_five_man">Al 5-lea om</string>
     <string name="roster_sort_by_name">După nume</string>
     <string name="roster_sort_by_number">După număr</string>
     <string name="roster_empty_title">Încă niciun jucător</string>

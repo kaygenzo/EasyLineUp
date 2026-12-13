@@ -4,15 +4,16 @@
 
 package com.telen.easylineup.testing
 
+import com.telen.easylineup.domain.model.DefenseStrategy
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerFieldPosition
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.Team
-import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.Tournament
-import com.telen.easylineup.domain.model.getPositionPercentage
+import com.telen.easylineup.domain.model.coordinateOf
 
 /**
  * Plain Kotlin fixture data for instrumented tests - one team, a full STANDARD-strategy
@@ -28,7 +29,7 @@ object TestFixtures {
     const val TOURNAMENT_NAME = "Test Tournament"
     const val LINEUP_NAME = "Test Lineup"
 
-    private val STRATEGY = TeamStrategy.STANDARD
+    private val STRATEGY = PresetStrategies.CLASSIC
 
     fun team(): Team = Team(
         name = TEAM_NAME,
@@ -51,7 +52,7 @@ object TestFixtures {
     /**
      * One player per [strategy] position slot (by default 9 field starters + 1 DP) + 2 bench subs.
      */
-    fun players(teamId: Long, strategy: TeamStrategy = STRATEGY): List<Player> {
+    fun players(teamId: Long, strategy: DefenseStrategy = STRATEGY): List<Player> {
         val starters = strategy.positions.mapIndexed { index, _ ->
             Player(
                 teamId = teamId,
@@ -81,34 +82,34 @@ object TestFixtures {
     fun lineup(
         teamId: Long,
         tournamentId: Long,
-        strategy: TeamStrategy = STRATEGY,
+        strategy: DefenseStrategy = STRATEGY,
         extraHitters: Int = 0
     ): Lineup = Lineup(
         name = LINEUP_NAME,
         teamId = teamId,
         tournamentId = tournamentId,
-        strategy = strategy.id,
+        strategyId = strategy.id,
         extraHitters = extraHitters,
         eventTimeInMillis = System.currentTimeMillis()
     )
 
     /**
      * [playerIds] must be in the same order [players] returned them - the first
-     * [TeamStrategy.positions] entries become field starters, placed at their real canonical
-     * diamond coordinate (the same math [getPositionPercentage] uses in production), the rest
+     * [DefenseStrategy.positions] entries become field starters, placed at their real canonical
+     * diamond coordinate (the same [coordinateOf] production uses), the rest
      * become bench substitutes.
      */
     fun playerFieldPositions(
         lineupId: Long,
         playerIds: List<Long>,
-        strategy: TeamStrategy = STRATEGY
+        strategy: DefenseStrategy = STRATEGY
     ): List<PlayerFieldPosition> {
         val starterIds = playerIds.take(strategy.positions.size)
         val substituteIds = playerIds.drop(strategy.positions.size)
 
         val starterPositions = starterIds.mapIndexed { index, playerId ->
             val position = strategy.positions[index]
-            val coordinate = position.getPositionPercentage(strategy)
+            val coordinate = strategy.coordinateOf(position)
             PlayerFieldPosition(
                 playerId = playerId,
                 lineupId = lineupId,

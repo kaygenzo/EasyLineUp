@@ -6,8 +6,8 @@ package com.telen.easylineup.utils
 
 import android.net.Uri
 import com.telen.easylineup.domain.model.BatterState
+import com.telen.easylineup.domain.model.DefenseStrategy
 import com.telen.easylineup.domain.model.PlayerWithPosition
-import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
 
 /**
@@ -26,7 +26,7 @@ data class LineupExportData(
     val lineupName: String,
     val eventTimeInMillis: Long?,
     val teamType: TeamType,
-    val strategy: TeamStrategy,
+    val strategy: DefenseStrategy,
     val battingOrder: List<BatterState>,
     val defensePlayers: List<PlayerWithPosition>
 )

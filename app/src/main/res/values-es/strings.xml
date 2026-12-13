@@ -95,9 +95,9 @@
     <string name="action_keep_editing">Seguir editando</string>
     <string name="action_discard">Descartar</string>
     <string name="edit_lineup_title">Editar alineación</string>
-    <string name="edit_lineup_footnote">La fecha, la estrategia y los bateadores extra quedan
-        fijados una vez creada la alineación: cambiarlos con las posiciones ya asignadas invalidaría
-        el orden al bate y el diagrama del campo.</string>
+    <string name="edit_lineup_footnote">La fecha, el tipo de partido, la estrategia y los
+        bateadores extra quedan fijados una vez creada la alineación: cambiarlos con las
+        posiciones ya asignadas invalidaría el orden al bate y el diagrama del campo.</string>
     <string name="edit_lineup_event_time_moved">La fecha de la alineación pasará del %1$s al %2$s,
         primer día de este torneo</string>
     <string name="edit_lineup_save_changes">Guardar cambios</string>
@@ -274,6 +274,11 @@
         nuevo.</string>
     <string name="form_lineup_creation_extra_hitters_label">Bateadores extra</string>
     <string name="form_lineup_creation_strategy_label">Estrategia</string>
+    <string name="form_lineup_creation_match_type_label">Tipo de partido</string>
+    <string name="match_type_classic">Clásico</string>
+    <string name="match_type_slowpitch">Slowpitch</string>
+    <string name="strategy_classic">Clásica</string>
+    <string name="strategy_five_man">5.º hombre</string>
     <string name="roster_sort_by_name">Por nombre</string>
     <string name="roster_sort_by_number">Por número</string>
     <string name="roster_empty_title">Aún no hay jugadores</string>

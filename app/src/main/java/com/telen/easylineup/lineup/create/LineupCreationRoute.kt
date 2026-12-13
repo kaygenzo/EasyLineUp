@@ -76,6 +76,7 @@ fun LineupCreationRoute(navController: NavController) {
         onTournamentClick = viewModel::onTournamentSheetOpen,
         onDateClick = viewModel::onEventDateClick,
         onRosterClick = viewModel::onRosterSheetOpen,
+        onMatchTypeSelected = viewModel::onMatchTypeSelected,
         onStrategySelected = viewModel::onStrategySelected,
         onExtraHittersSelected = viewModel::onExtraHittersSelected,
         onCancelClick = { handleCancel() },

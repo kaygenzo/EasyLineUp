@@ -7,7 +7,6 @@ package com.telen.easylineup.repository
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.telen.easylineup.domain.model.Sex
-import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.tiles.TileType
 
@@ -43,7 +42,8 @@ internal object Migrations {
             migration22To23(),
             migration23To24(),
             migration24To25(),
-            migration25To26()
+            migration25To26(),
+            migration26To27()
         )
 
     private fun migration1To2(): Migration {
@@ -266,8 +266,8 @@ internal object Migrations {
         return object : Migration(14, 15) {
             override fun migrate(database: SupportSQLiteDatabase) {
                 database.execSQL(
-                    "ALTER TABLE lineups ADD COLUMN " +
-                            "strategy INTEGER NOT NULL DEFAULT ${TeamStrategy.STANDARD.id}"
+                    // 0 was TeamStrategy.STANDARD: frozen, the enum no longer exists
+                    "ALTER TABLE lineups ADD COLUMN strategy INTEGER NOT NULL DEFAULT 0"
                 )
                 database.execSQL(
                     "ALTER TABLE lineups ADD COLUMN extraHitters INTEGER NOT NULL DEFAULT 0"
@@ -312,18 +312,19 @@ internal object Migrations {
     }
 
     // Data-only fix: LineupCreationFragment used to hardcode its strategy default to
-    // TeamStrategy.STANDARD and never correct it for team types with no strategy picker
+    // STANDARD (0) and never correct it for team types with no strategy picker
     // (Baseball5 only ever has one valid strategy, so the picker never shows and the user
     // never gets a chance to fix the wrong default themselves). Re-derives the correct
     // strategy for every Baseball5 lineup that was created with the stale STANDARD default.
+    // The ids are frozen: 0 was STANDARD and 2 was B5_DEFAULT in the TeamStrategy of the time.
     fun migration18To19(): Migration {
         return object : Migration(18, 19) {
             override fun migrate(database: SupportSQLiteDatabase) {
                 database.execSQL(
                     """
                     update lineups
-                    set strategy = ${TeamStrategy.B5_DEFAULT.id}
-                    where strategy = ${TeamStrategy.STANDARD.id}
+                    set strategy = 2
+                    where strategy = 0
                     and teamID in (
                         select id from teams where type = ${TeamType.BASEBALL_5.id}
                     )
@@ -674,6 +675,129 @@ internal object Migrations {
                         }
                     }
                 }
+        }
+    }
+
+    /**
+     * Splits the lineups' `strategy` - which mixed the match type (slowpitch, Baseball5) with the
+     * actual strategy (five-man) - into a `strategies` table each lineup points at: a strategy
+     * now carries its match type and positions, so a team can have its own later. The 4 presets
+     * go in here with frozen values, only so the lineups' foreign key holds; their positions,
+     * and any later change to them, come from [PresetStrategySync] when the database opens.
+     * Each old value maps to the preset drawn exactly as before: 0 standard -> 1 classic,
+     * 1 slowpitch -> 3, 2 baseball5 -> 4, 3 five-man -> 2, anything else -> 1 - as long as the
+     * team can use it: every lineup of a Baseball5 team gets 4, and no lineup of another team
+     * does (1 instead), as `usableStrategyFor` has it for an import. SQLite can neither rename a
+     * column (before API 30) nor add a foreign key in place, so the lineups table is rebuilt, as
+     * the players' was (see [migration19To20]).
+     */
+    fun migration26To27(): Migration {
+        return object : Migration(26, 27) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `strategies` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `hash` TEXT NOT NULL,
+                        `teamID` INTEGER,
+                        `matchType` INTEGER NOT NULL,
+                        `presetKey` TEXT,
+                        `name` TEXT,
+                        `archived` INTEGER NOT NULL,
+                        FOREIGN KEY(`teamID`) REFERENCES `teams`(`id`)
+                            ON UPDATE NO ACTION ON DELETE CASCADE
+                    )
+                    """
+                )
+                database.execSQL(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS `index_strategies_hash` " +
+                        "ON `strategies` (`hash`)"
+                )
+                database.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_strategies_teamID` " +
+                        "ON `strategies` (`teamID`)"
+                )
+                database.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `strategyPositions` (
+                        `strategyID` INTEGER NOT NULL,
+                        `position` INTEGER NOT NULL,
+                        `sortOrder` INTEGER NOT NULL,
+                        `x` REAL NOT NULL,
+                        `y` REAL NOT NULL,
+                        PRIMARY KEY(`strategyID`, `position`),
+                        FOREIGN KEY(`strategyID`) REFERENCES `strategies`(`id`)
+                            ON UPDATE NO ACTION ON DELETE CASCADE
+                    )
+                    """
+                )
+                database.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_strategyPositions_strategyID` " +
+                        "ON `strategyPositions` (`strategyID`)"
+                )
+                database.execSQL(
+                    """
+                    INSERT INTO `strategies` (id, hash, teamID, matchType, presetKey, name,
+                        archived)
+                    VALUES (1, 'preset-classic-classic', NULL, 0, 'classic', NULL, 0),
+                        (2, 'preset-classic-five-man', NULL, 0, 'five_man', NULL, 0),
+                        (3, 'preset-slowpitch-classic', NULL, 1, 'classic', NULL, 0),
+                        (4, 'preset-baseball5-classic', NULL, 2, 'classic', NULL, 0)
+                    """
+                )
+                database.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `lineups_new` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `name` TEXT NOT NULL,
+                        `teamID` INTEGER NOT NULL,
+                        `tournamentID` INTEGER NOT NULL,
+                        `mode` INTEGER NOT NULL,
+                        `strategyID` INTEGER NOT NULL,
+                        `extraHitters` INTEGER NOT NULL,
+                        `eventTime` INTEGER NOT NULL,
+                        `createdAt` INTEGER NOT NULL,
+                        `editedAt` INTEGER NOT NULL,
+                        `hasRoster` INTEGER NOT NULL,
+                        `hash` TEXT,
+                        FOREIGN KEY(`teamID`) REFERENCES `teams`(`id`)
+                            ON UPDATE NO ACTION ON DELETE CASCADE,
+                        FOREIGN KEY(`tournamentID`) REFERENCES `tournaments`(`id`)
+                            ON UPDATE NO ACTION ON DELETE CASCADE,
+                        FOREIGN KEY(`strategyID`) REFERENCES `strategies`(`id`)
+                            ON UPDATE NO ACTION ON DELETE NO ACTION
+                    )
+                    """
+                )
+                database.execSQL(
+                    """
+                    INSERT INTO `lineups_new` (id, name, teamID, tournamentID, mode, strategyID,
+                        extraHitters, eventTime, createdAt, editedAt, hasRoster, hash)
+                    SELECT id, name, teamID, tournamentID, mode,
+                        CASE
+                            WHEN (SELECT type FROM teams WHERE teams.id = lineups.teamID) = 3
+                                THEN 4
+                            WHEN strategy = 1 THEN 3
+                            WHEN strategy = 3 THEN 2
+                            ELSE 1
+                        END,
+                        extraHitters, eventTime, createdAt, editedAt, hasRoster, hash
+                    FROM `lineups`
+                    """
+                )
+                database.execSQL("DROP TABLE `lineups`")
+                database.execSQL("ALTER TABLE `lineups_new` RENAME TO `lineups`")
+                listOf(
+                    "CREATE INDEX IF NOT EXISTS `index_lineups_name_teamID_tournamentID` " +
+                        "ON `lineups` (`name`, `teamID`, `tournamentID`)",
+                    "CREATE INDEX IF NOT EXISTS `index_lineups_teamID` ON `lineups` (`teamID`)",
+                    "CREATE INDEX IF NOT EXISTS `index_lineups_tournamentID` " +
+                        "ON `lineups` (`tournamentID`)",
+                    "CREATE UNIQUE INDEX IF NOT EXISTS `index_lineups_hash` ON `lineups` (`hash`)",
+                    "CREATE INDEX IF NOT EXISTS `index_lineups_strategyID` " +
+                        "ON `lineups` (`strategyID`)"
+                ).forEach { database.execSQL(it) }
+            }
         }
     }
 }

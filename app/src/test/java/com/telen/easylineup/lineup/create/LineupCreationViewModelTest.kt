@@ -5,16 +5,19 @@
 package com.telen.easylineup.lineup.create
 
 import androidx.lifecycle.SavedStateHandle
+import com.telen.easylineup.FakeStrategyRepository
 import com.telen.easylineup.domain.Constants
 import com.telen.easylineup.domain.model.Lineup
+import com.telen.easylineup.domain.model.MatchType
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.RosterPlayerStatus
 import com.telen.easylineup.domain.model.Team
 import com.telen.easylineup.domain.model.TeamRosterSummary
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.Tournament
 import com.telen.easylineup.domain.ports.Clock
+import com.telen.easylineup.domain.usecases.ObserveStrategies
 import com.telen.easylineup.domain.usecases.ToggleWholeRoster
 import com.telen.easylineup.domain.usecases.CreateLineup
 import com.telen.easylineup.domain.usecases.GetRoster
@@ -112,6 +115,7 @@ internal class LineupCreationViewModelTest {
             toggleWholeRosterUseCase,
             resolveLineupEventTimeUseCase,
             HasUnsavedLineupChanges(),
+            ObserveStrategies(FakeStrategyRepository()),
             clock
         )
     }
@@ -122,11 +126,12 @@ internal class LineupCreationViewModelTest {
     }
 
     @Test
-    fun shouldLoadTeamTypeAndDefaultStrategyOnInit() = runTest {
+    fun shouldLoadTeamTypeAndClassicMatchTypeAndStrategyOnInit() = runTest {
         advanceUntilIdle()
 
         assertEquals(TeamType.BASEBALL, viewModel.uiState.value.teamType)
-        assertEquals(TeamType.BASEBALL.defaultStrategy, viewModel.uiState.value.strategy)
+        assertEquals(MatchType.CLASSIC, viewModel.uiState.value.matchType)
+        assertEquals(PresetStrategies.CLASSIC, viewModel.uiState.value.strategy)
     }
 
     @Test
@@ -145,6 +150,7 @@ internal class LineupCreationViewModelTest {
             toggleWholeRosterUseCase,
             resolveLineupEventTimeUseCase,
             HasUnsavedLineupChanges(),
+            ObserveStrategies(FakeStrategyRepository()),
             clock
         )
         advanceUntilIdle()
@@ -486,9 +492,48 @@ internal class LineupCreationViewModelTest {
 
     @Test
     fun shouldUpdateStrategy() = runTest {
-        viewModel.onStrategySelected(TeamStrategy.FIVE_MAN_STANDARD)
+        viewModel.onStrategySelected(PresetStrategies.FIVE_MAN)
 
-        assertEquals(TeamStrategy.FIVE_MAN_STANDARD, viewModel.uiState.value.strategy)
+        assertEquals(PresetStrategies.FIVE_MAN, viewModel.uiState.value.strategy)
+    }
+
+    @Test
+    fun baseballOffersClassicAndSlowpitchMatchTypes() = runTest {
+        advanceUntilIdle()
+
+        assertEquals(
+            listOf(MatchType.CLASSIC, MatchType.SLOWPITCH),
+            viewModel.uiState.value.matchTypes
+        )
+        assertEquals(
+            listOf(PresetStrategies.CLASSIC, PresetStrategies.FIVE_MAN),
+            viewModel.uiState.value.availableStrategies
+        )
+    }
+
+    @Test
+    fun slowpitchOnlyOffersItsClassicStrategy() = runTest {
+        advanceUntilIdle()
+        viewModel.onStrategySelected(PresetStrategies.FIVE_MAN)
+
+        viewModel.onMatchTypeSelected(MatchType.SLOWPITCH)
+
+        assertEquals(PresetStrategies.SLOWPITCH, viewModel.uiState.value.strategy)
+        assertEquals(
+            listOf(PresetStrategies.SLOWPITCH),
+            viewModel.uiState.value.availableStrategies
+        )
+    }
+
+    @Test
+    fun backToClassicGivesTheClassicStrategy() = runTest {
+        advanceUntilIdle()
+        viewModel.onMatchTypeSelected(MatchType.SLOWPITCH)
+
+        viewModel.onMatchTypeSelected(MatchType.CLASSIC)
+
+        assertEquals(MatchType.CLASSIC, viewModel.uiState.value.matchType)
+        assertEquals(PresetStrategies.CLASSIC, viewModel.uiState.value.strategy)
     }
 
     @Test
@@ -542,6 +587,7 @@ internal class LineupCreationViewModelTest {
         toggleWholeRosterUseCase,
         resolveLineupEventTimeUseCase,
         HasUnsavedLineupChanges(),
+        ObserveStrategies(FakeStrategyRepository()),
         clock
     )
 
@@ -563,7 +609,7 @@ internal class LineupCreationViewModelTest {
             Mockito.`when`(getTeam()).thenReturn(Result.failure(Exception("boom")))
         }
 
-        assertEquals(TeamStrategy.STANDARD, buildViewModel().uiState.value.strategy)
+        assertEquals(PresetStrategies.CLASSIC, buildViewModel().uiState.value.strategy)
     }
 
     @Test
@@ -765,6 +811,7 @@ internal class LineupCreationViewModelTest {
         toggleWholeRosterUseCase,
         resolveLineupEventTimeUseCase,
         HasUnsavedLineupChanges(),
+        ObserveStrategies(FakeStrategyRepository()),
         clock
     )
 
@@ -779,7 +826,7 @@ internal class LineupCreationViewModelTest {
         viewModelWith(handle).apply {
             onNameChanged("Scrimmage")
             onTournamentSelected(tournament)
-            onStrategySelected(TeamStrategy.SLOWPITCH)
+            onMatchTypeSelected(MatchType.SLOWPITCH)
             onExtraHittersSelected(2)
             onRosterPlayerToggled(1, false)
         }
@@ -789,7 +836,8 @@ internal class LineupCreationViewModelTest {
         assertEquals("Scrimmage", state.name)
         assertEquals(7L, state.selectedTournament?.id)
         assertEquals(5L, state.eventTimeInMillis)
-        assertEquals(TeamStrategy.SLOWPITCH, state.strategy)
+        assertEquals(MatchType.SLOWPITCH, state.matchType)
+        assertEquals(PresetStrategies.SLOWPITCH, state.strategy)
         assertEquals(2, state.extraHitters)
         assertEquals(listOf(true, false), state.roster.players.map { it.status })
         assertEquals(Constants.STATUS_PARTIAL, state.roster.status)
@@ -803,7 +851,7 @@ internal class LineupCreationViewModelTest {
         }
 
         assertEquals(
-            TeamStrategy.B5_DEFAULT,
+            PresetStrategies.BASEBALL_5,
             viewModelWith(SavedStateHandle()).uiState.value.strategy
         )
     }

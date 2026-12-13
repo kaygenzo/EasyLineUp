@@ -17,8 +17,4 @@ class StringResourcesProviderImpl(private val context: Context) : StringResource
     override fun unknownPlayerName(): String {
         return context.getString(R.string.tournament_stats_unknown_player_name)
     }
-
-    override fun strategyDisplayNames(teamType: Int): Array<String>? {
-        return TeamType.getTypeById(teamType).getStrategiesDisplayName(context)
-    }
 }

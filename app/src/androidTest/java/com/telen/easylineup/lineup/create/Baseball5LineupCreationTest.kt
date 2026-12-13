@@ -12,7 +12,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.telen.easylineup.HomeActivity
 import com.telen.easylineup.R
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.ports.repository.LineupRepository
 import com.telen.easylineup.testing.OrientationTestUtils
@@ -38,7 +38,7 @@ class Baseball5LineupCreationTest {
     val seedRule = SeedDatabaseRule(
         SeedDatabaseRule.Mode.LINEUP_VARIANT,
         TeamType.BASEBALL_5,
-        TeamStrategy.B5_DEFAULT
+        PresetStrategies.BASEBALL_5
     )
 
     @get:Rule(order = 1)
@@ -72,6 +72,6 @@ class Baseball5LineupCreationTest {
         composeTestRule.waitForAbsence(string(R.string.lineup_creation_header_title))
 
         val created = runBlocking { lineups.getLineups() }.single { it.name == "Scrimmage" }
-        assertEquals(TeamStrategy.B5_DEFAULT.id, created.strategy)
+        assertEquals(PresetStrategies.BASEBALL_5.id, created.strategyId)
     }
 }

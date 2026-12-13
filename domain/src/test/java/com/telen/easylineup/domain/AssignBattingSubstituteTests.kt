@@ -10,8 +10,8 @@ import com.telen.easylineup.domain.model.MODE_DISABLED
 import com.telen.easylineup.domain.model.MODE_ENABLED
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.Team
-import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.getDesignatedPlayerOrder
 import com.telen.easylineup.domain.model.isPitcher
@@ -36,8 +36,8 @@ import org.mockito.kotlin.whenever
 @RunWith(MockitoJUnitRunner::class)
 internal class AssignBattingSubstituteTests : BaseUseCaseTests() {
     @Mock lateinit var teams: TeamRepository
-    private val strategy = TeamStrategy.STANDARD
-    private val lineup = Lineup(strategy = strategy.id, extraHitters = 3)
+    private val strategy = PresetStrategies.CLASSIC
+    private val lineup = Lineup(strategyId = strategy.id, extraHitters = 3)
     private lateinit var assign: AssignPlayerFieldPosition
     private lateinit var players: MutableList<PlayerWithPosition>
 
@@ -115,7 +115,7 @@ internal class AssignBattingSubstituteTests : BaseUseCaseTests() {
             .thenReturn(listOf(Team(id = 1, type = TeamType.SOFTBALL.id, main = true)))
 
         val updated = assign(draft.first { it.playerId == 21L }.toPlayer(),
-            FieldPosition.SHORT_STOP, limited, draft).getOrThrow()
+            FieldPosition.SHORT_STOP, limited, strategy, draft).getOrThrow()
 
         assertEquals(shortStopOrder, updated.first { it.playerId == 21L }.order)
         assertEquals(11, updated.first { it.playerId == 22L }.order)
@@ -141,7 +141,7 @@ internal class AssignBattingSubstituteTests : BaseUseCaseTests() {
             .thenReturn(listOf(Team(id = 1, type = TeamType.SOFTBALL.id, main = true)))
 
         val updated = assign(draft.first { it.playerId == 30L }.toPlayer(),
-            FieldPosition.SHORT_STOP, lineup, draft).getOrThrow()
+            FieldPosition.SHORT_STOP, lineup, strategy, draft).getOrThrow()
 
         assertEquals(12, updated.first { it.playerId == 30L }.order)
         assertEquals((1..12).toList(), battingOrder(updated))
@@ -154,7 +154,7 @@ internal class AssignBattingSubstituteTests : BaseUseCaseTests() {
     ): Result<List<PlayerWithPosition>> {
         whenever(teams.getTeams()).thenReturn(listOf(Team(id = 1, type = type.id, main = true)))
         val substitute = players.first { it.playerId == 21L }.toPlayer()
-        return assign(substitute, position, lineup.copy(mode = mode), players)
+        return assign(substitute, position, lineup.copy(mode = mode), strategy, players)
     }
 
     private fun battingOrder(players: List<PlayerWithPosition>) = players

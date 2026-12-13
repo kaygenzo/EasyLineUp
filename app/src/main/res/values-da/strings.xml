@@ -93,9 +93,9 @@
     <string name="action_keep_editing">Fortsæt redigering</string>
     <string name="action_discard">Kassér</string>
     <string name="edit_lineup_title">Rediger opstilling</string>
-    <string name="edit_lineup_footnote">Dato, strategi og ekstra slagmænd låses, når opstillingen er
-        oprettet — at ændre dem efter at positionerne er fordelt, ville gøre slagrækkefølgen og
-        banetegningen ugyldig.</string>
+    <string name="edit_lineup_footnote">Dato, kamptype, strategi og ekstra slagmænd låses,
+        når opstillingen er oprettet — at ændre dem efter at positionerne er fordelt, ville
+        gøre slagrækkefølgen og banetegningen ugyldig.</string>
     <string name="edit_lineup_event_time_moved">Holdopstillingens dato flyttes fra %1$s til %2$s,
         turneringens første dag</string>
     <string name="edit_lineup_save_changes">Gem ændringer</string>
@@ -261,6 +261,11 @@
     <string name="error_shirt_number_search_failed">Nummeret kunne ikke søges. Prøv igen.</string>
     <string name="form_lineup_creation_extra_hitters_label">Ekstra slagmænd</string>
     <string name="form_lineup_creation_strategy_label">Strategi</string>
+    <string name="form_lineup_creation_match_type_label">Kamptype</string>
+    <string name="match_type_classic">Klassisk</string>
+    <string name="match_type_slowpitch">Slowpitch</string>
+    <string name="strategy_classic">Klassisk</string>
+    <string name="strategy_five_man">5. mand</string>
     <string name="roster_sort_by_name">Efter navn</string>
     <string name="roster_sort_by_number">Efter nummer</string>
     <string name="roster_empty_title">Ingen spillere endnu</string>

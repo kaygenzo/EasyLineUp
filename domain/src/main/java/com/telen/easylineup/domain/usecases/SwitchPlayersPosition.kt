@@ -4,12 +4,12 @@
 
 package com.telen.easylineup.domain.usecases
 
+import com.telen.easylineup.domain.model.DefenseStrategy
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.MODE_ENABLED
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
-import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.getDesignatedPlayerOrder
 import com.telen.easylineup.domain.model.getNextAvailableOrder
@@ -30,14 +30,14 @@ class SwitchPlayersPosition(
         players: List<PlayerWithPosition>,
         position1: FieldPosition,
         position2: FieldPosition,
-        lineup: Lineup
+        lineup: Lineup,
+        strategy: DefenseStrategy
     ): Result<List<PlayerWithPosition>> = runCatchingCancellable {
         withContext(dispatcherProvider.io()) {
             val team = getTeam().getOrThrow()
             val draft = players.toMutableList()
             val extraHittersSize = lineup.extraHitters
             val lineupMode = lineup.mode
-            val strategy = TeamStrategy.getStrategyById(lineup.strategy)
             val teamType = team.type
 
             val index1 = draft.indexOfFirst { it.position == position1.id }

@@ -85,8 +85,8 @@
     <string name="action_keep_editing">계속 편집</string>
     <string name="action_discard">버리기</string>
     <string name="edit_lineup_title">라인업 편집</string>
-    <string name="edit_lineup_footnote">라인업을 만든 뒤에는 날짜, 전략, 추가 타자를 바꿀 수 없습니다. 수비 위치를 정한 뒤 바꾸면 타순과
-        수비도가 맞지 않게 됩니다.</string>
+    <string name="edit_lineup_footnote">라인업을 만든 뒤에는 날짜, 경기 유형, 전략, 추가 타자를 바꿀 수 없습니다. 수비 위치를
+        정한 뒤 바꾸면 타순과 수비도가 맞지 않게 됩니다.</string>
     <string name="edit_lineup_event_time_moved">라인업 날짜가 %1$s에서 이 대회의 첫날인 %2$s(으)로 바뀝니다</string>
     <string name="edit_lineup_save_changes">변경사항 저장</string>
     <string name="lineup_creation_new_tournament_title">새 대회</string>
@@ -233,6 +233,11 @@
     <string name="error_shirt_number_search_failed">이 번호를 검색하지 못했습니다. 다시 시도하세요.</string>
     <string name="form_lineup_creation_extra_hitters_label">추가 타자</string>
     <string name="form_lineup_creation_strategy_label">전략</string>
+    <string name="form_lineup_creation_match_type_label">경기 유형</string>
+    <string name="match_type_classic">클래식</string>
+    <string name="match_type_slowpitch">슬로피치</string>
+    <string name="strategy_classic">클래식</string>
+    <string name="strategy_five_man">5인 내야</string>
     <string name="roster_sort_by_name">이름순</string>
     <string name="roster_sort_by_number">번호순</string>
     <string name="roster_empty_title">아직 선수가 없습니다</string>

@@ -5,18 +5,21 @@
 package com.telen.easylineup.domain
 
 import org.mockito.kotlin.any
+import com.telen.easylineup.domain.model.DefenseStrategy
 import com.telen.easylineup.domain.model.Lineup
+import com.telen.easylineup.domain.model.MatchType
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerNumberOverlay
 import com.telen.easylineup.domain.model.Team
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.Tournament
 import com.telen.easylineup.domain.model.export.ExportBase
 import com.telen.easylineup.domain.model.toLineupExport
 import com.telen.easylineup.domain.model.toPlayerExport
 import com.telen.easylineup.domain.model.toPlayerFieldPositionsExport
 import com.telen.easylineup.domain.model.toPlayerNumberOverlayExport
+import com.telen.easylineup.domain.model.toStrategyExport
 import com.telen.easylineup.domain.model.toTeamExport
 import com.telen.easylineup.domain.model.toTournamentExport
 import com.telen.easylineup.domain.ports.repository.LineupRepository
@@ -47,6 +50,7 @@ internal class ExportDataTests {
     @Mock lateinit var lineupDao: LineupRepository
     @Mock lateinit var playerPositionsDao: PlayerFieldPositionRepository
     private lateinit var export: ExportData
+    private val strategies = FakeStrategyRepository()
 
     // team 1
     private lateinit var team1: Team
@@ -78,6 +82,7 @@ internal class ExportDataTests {
             tournamentDao = tournamentDao,
             lineupDao = lineupDao,
             playerFieldPositionsDao = playerPositionsDao,
+            strategyRepository = strategies,
             dispatcherProvider = testDispatcherProvider()
         )
 
@@ -90,7 +95,7 @@ internal class ExportDataTests {
             1L,
             1L,
             0,
-            TeamStrategy.STANDARD.id,
+            PresetStrategies.CLASSIC.id,
             extraHitters,
             3L,
             1L,
@@ -121,7 +126,7 @@ internal class ExportDataTests {
             2L,
             2L,
             0,
-            TeamStrategy.STANDARD.id,
+            PresetStrategies.FIVE_MAN.id,
             extraHitters,
             3L,
             1L,
@@ -192,6 +197,7 @@ internal class ExportDataTests {
                 listOf(tournament1).map { it.toTournamentExport(
                     listOf(lineup1).map {
                         it.toLineupExport(
+                            strategyOf(it),
                             listOf(playerPosition1)
                                 .map { it.toPlayerFieldPositionsExport(player1.hash) }
                                 .toMutableList(),
@@ -209,6 +215,7 @@ internal class ExportDataTests {
                 listOf(tournament2).map { it.toTournamentExport(
                     listOf(lineup2).map {
                         it.toLineupExport(
+                            strategyOf(it),
                             listOf(playerPosition2)
                                 .map { it.toPlayerFieldPositionsExport(player2.hash) }
                                 .toMutableList(),
@@ -238,6 +245,7 @@ internal class ExportDataTests {
                 listOf(tournament1).map { it.toTournamentExport(
                     listOf(lineup1).map {
                         it.toLineupExport(
+                            strategyOf(it),
                             listOf(playerPosition1)
                                 .map { it.toPlayerFieldPositionsExport(player1.hash) }
                                 .toMutableList(),
@@ -324,6 +332,7 @@ internal class ExportDataTests {
                 listOf(tournament1).map { it.toTournamentExport(
                     listOf(lineup1).map {
                         it.toLineupExport(
+                            strategyOf(it),
                             listOf(playerPosition1, playerPosition3, playerPosition4)
                                 .map {
                                     when (it.playerId) {
@@ -348,6 +357,7 @@ internal class ExportDataTests {
                 listOf(tournament2).map { it.toTournamentExport(
                     listOf(lineup2).map {
                         it.toLineupExport(
+                            strategyOf(it),
                             listOf(playerPosition2)
                                 .map { it.toPlayerFieldPositionsExport(player2.hash) }
                                 .toMutableList(),
@@ -370,4 +380,36 @@ internal class ExportDataTests {
         Assert.assertEquals(listOf("C"), teams[0].tournaments.map { it.id })
         Assert.assertEquals(listOf("D"), teams[1].tournaments.map { it.id })
     }
+
+    @Test
+    fun aTeamExportsItsOwnStrategiesInFullButNoPreset() = runTest {
+        val own = DefenseStrategy(
+            id = 1_001L,
+            hash = "shift",
+            matchType = MatchType.CLASSIC,
+            preset = null,
+            name = "Shift",
+            teamId = 1L,
+            archived = true,
+            strategyPositions = PresetStrategies.FIVE_MAN.strategyPositions
+        )
+        val otherTeams = own.copy(id = 1_002L, hash = "wide", name = "Wide", teamId = 2L)
+        strategies.strategies.value = PresetStrategies.all + own + otherTeams
+
+        val teams = export().getOrThrow().teams
+
+        Assert.assertEquals(listOf(own.toStrategyExport()), teams[0].strategies)
+        Assert.assertEquals(listOf("wide"), teams[1].strategies.map { it.id })
+        val positions = teams[0].strategies.single().positions
+        Assert.assertEquals(PresetStrategies.FIVE_MAN.positions.map { it.id }, positions.map {
+            it.position
+        })
+        Assert.assertEquals(
+            PresetStrategies.FIVE_MAN.strategyPositions.first().coordinate.x,
+            positions.first().x
+        )
+    }
+
+    private fun strategyOf(lineup: Lineup) =
+        requireNotNull(PresetStrategies.getById(lineup.strategyId))
 }

@@ -10,6 +10,7 @@ import kotlinx.coroutines.withContext
 
 class DeleteLineup(
     private val lineupDao: LineupRepository,
+    private val deleteOrphanStrategies: DeleteOrphanStrategies,
     private val dispatcherProvider: DispatcherProvider
 ) {
     suspend operator fun invoke(lineupId: Long?): Result<Unit> = runCatchingCancellable {
@@ -17,6 +18,7 @@ class DeleteLineup(
             val id = requireNotNull(lineupId) { "Lineup id is null" }
             val lineup = lineupDao.getLineupById(id)
             lineupDao.deleteLineup(lineup)
+            deleteOrphanStrategies().getOrThrow()
         }
     }
 }

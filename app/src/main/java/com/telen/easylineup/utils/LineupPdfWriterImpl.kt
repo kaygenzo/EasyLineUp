@@ -20,7 +20,7 @@ import com.telen.easylineup.domain.model.BatterState
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
 import com.telen.easylineup.domain.model.battingOnlyThenFlex
-import com.telen.easylineup.domain.model.getPositionPercentage
+import com.telen.easylineup.domain.model.coordinateOf
 import com.telen.easylineup.domain.model.isDpDh
 import com.telen.easylineup.domain.model.isExtraHitter
 import com.telen.easylineup.domain.model.isFlex
@@ -268,7 +268,7 @@ class LineupPdfWriterImpl(
             val halfWidth = lines.maxOf { labelPaint.measureText(it) } / 2f
             // Where the field screen puts the position, not the player's stored x/y: those
             // were never meant to be read back (imported lineups can carry anything there).
-            val spot = runCatching { position.getPositionPercentage(data.strategy) }
+            val spot = runCatching { data.strategy.coordinateOf(position) }
                 .getOrElse { return@forEach }
             val px = (DIAMOND_LEFT + spot.x / 100f * DIAMOND_SIZE)
                 .coerceIn(MARGIN + halfWidth, PAGE_WIDTH - MARGIN - halfWidth)

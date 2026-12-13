@@ -8,6 +8,7 @@ package com.telen.easylineup.tournaments.list
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.telen.easylineup.domain.model.DefenseStrategy
 import com.telen.easylineup.domain.model.GeoLocation
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.Tournament
@@ -15,6 +16,7 @@ import com.telen.easylineup.domain.usecases.DeleteTournamentLineups
 import com.telen.easylineup.domain.usecases.GetTournamentMapLink
 import com.telen.easylineup.domain.usecases.ObserveAllTournamentsWithLineups
 import com.telen.easylineup.domain.usecases.ObserveCurrentTeam
+import com.telen.easylineup.domain.usecases.ObserveStrategies
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentListOf
@@ -49,7 +51,10 @@ data class LineupListUiState(
     val tournamentItems: ImmutableList<TournamentItem> = persistentListOf(),
     val mapsByTournamentId: ImmutableMap<Long, GeoLocation> = persistentMapOf(),
     val searchQuery: String = "",
-    val teamType: TeamType = TeamType.UNKNOWN
+    val teamType: TeamType = TeamType.UNKNOWN,
+
+    /** Every strategy the team's lineups point at, by id, for their badges. */
+    val strategies: ImmutableMap<Long, DefenseStrategy> = persistentMapOf()
 )
 
 /** A tournament's lineups couldn't be deleted, for the Route's toast; the logs have the cause. */
@@ -59,7 +64,8 @@ class LineupListViewModel(
     private val observeCurrentTeam: ObserveCurrentTeam,
     private val observeAllTournamentsWithLineups: ObserveAllTournamentsWithLineups,
     private val getTournamentMapLink: GetTournamentMapLink,
-    private val deleteTournamentLineups: DeleteTournamentLineups
+    private val deleteTournamentLineups: DeleteTournamentLineups,
+    private val observeStrategies: ObserveStrategies
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(LineupListUiState())
     val uiState: StateFlow<LineupListUiState> = _uiState.asStateFlow()
@@ -104,6 +110,19 @@ class LineupListViewModel(
             .filterNotNull()
             .onEach { team ->
                 _uiState.update { it.copy(teamType = TeamType.getTypeById(team.type)) }
+            }
+            .catch { Timber.e(it) }
+            .launchIn(viewModelScope)
+
+        observeCurrentTeam()
+            .filterNotNull()
+            .map { it.id }
+            .distinctUntilChanged()
+            .flatMapLatest { observeStrategies(it) }
+            .onEach { strategies ->
+                _uiState.update {
+                    it.copy(strategies = strategies.associateBy { s -> s.id }.toImmutableMap())
+                }
             }
             .catch { Timber.e(it) }
             .launchIn(viewModelScope)

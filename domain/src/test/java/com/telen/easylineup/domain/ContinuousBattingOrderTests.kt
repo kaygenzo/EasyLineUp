@@ -10,7 +10,7 @@ import com.telen.easylineup.domain.model.MODE_DISABLED
 import com.telen.easylineup.domain.model.MODE_ENABLED
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.toPlayer
 import com.telen.easylineup.domain.usecases.DeletePlayerFieldPosition
@@ -26,11 +26,11 @@ import org.junit.Test
 internal class ContinuousBattingOrderTests : BaseUseCaseTests() {
     private val delete = DeletePlayerFieldPosition(testDispatcherProvider())
     private val updateMode = UpdatePlayersWithLineupMode(testDispatcherProvider())
-    private val strategy = TeamStrategy.STANDARD
+    private val strategy = PresetStrategies.CLASSIC
     private val none = PlayerFieldPosition.FLAG_NONE
 
     private fun fullDefense() =
-        generateFullLineup(Lineup(strategy = strategy.id), strategy, withDpDh = false)
+        generateFullLineup(Lineup(strategyId = strategy.id), strategy, withDpDh = false)
 
     private fun battingOrder(players: List<PlayerWithPosition>) = players
         .filter { it.order > 0 && it.flags and PlayerFieldPosition.FLAG_FLEX == 0 }
@@ -80,8 +80,8 @@ internal class ContinuousBattingOrderTests : BaseUseCaseTests() {
             if (it.position == FieldPosition.PITCHER.id) it.copy(order = 10, flags = 1) else it
         } + generate(40L, FieldPosition.DP_DH, none, 1)
 
-        val updated = updateMode(players, Lineup(strategy = strategy.id, mode = MODE_DISABLED),
-            TeamType.SOFTBALL.id).getOrThrow()
+        val updated = updateMode(players, Lineup(strategyId = strategy.id, mode = MODE_DISABLED),
+            strategy, TeamType.SOFTBALL.id).getOrThrow()
 
         assertEquals((1..8).toList(), battingOrder(updated))
     }

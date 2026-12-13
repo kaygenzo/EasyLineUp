@@ -10,7 +10,7 @@ import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.Team
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.Tournament
 import com.telen.easylineup.domain.ports.repository.LineupRepository
 import com.telen.easylineup.domain.ports.repository.PlayerFieldPositionRepository
@@ -76,7 +76,7 @@ internal class CheckHashDataTests {
                     1L,
                     1L,
                     0,
-                    TeamStrategy.STANDARD.id,
+                    PresetStrategies.CLASSIC.id,
                     extraHitters,
                     3L,
                     1L,
@@ -90,7 +90,7 @@ internal class CheckHashDataTests {
                     2L,
                     2L,
                     0,
-                    TeamStrategy.STANDARD.id,
+                    PresetStrategies.CLASSIC.id,
                     extraHitters,
                     3L,
                     1L,

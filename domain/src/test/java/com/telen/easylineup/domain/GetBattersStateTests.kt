@@ -9,7 +9,8 @@ import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.MODE_ENABLED
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.DefenseStrategy
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.usecases.GetBattersState
 import com.telen.easylineup.domain.ports.StringResourcesProvider
@@ -252,7 +253,7 @@ internal abstract class GetBattersStateEditableTests : GetBattersStateTests() {
 internal class GetBattersStateBaseballStandardEditableTests : GetBattersStateEditableTests() {
     override fun initParameters() {
         teamType = TeamType.BASEBALL
-        strategy = TeamStrategy.STANDARD
+        strategy = PresetStrategies.CLASSIC
         extraHittersSize = 0
     }
 }
@@ -261,7 +262,7 @@ internal class GetBattersStateBaseballStandardEditableTests : GetBattersStateEdi
 internal class GetBattersStateSoftballStandardEditableTests : GetBattersStateEditableTests() {
     override fun initParameters() {
         teamType = TeamType.SOFTBALL
-        strategy = TeamStrategy.STANDARD
+        strategy = PresetStrategies.CLASSIC
         extraHittersSize = 0
     }
 }
@@ -270,7 +271,7 @@ internal class GetBattersStateSoftballStandardEditableTests : GetBattersStateEdi
 internal class GetBattersStateBaseball5ManEditableTests : GetBattersStateEditableTests() {
     override fun initParameters() {
         teamType = TeamType.BASEBALL
-        strategy = TeamStrategy.FIVE_MAN_STANDARD
+        strategy = PresetStrategies.FIVE_MAN
         extraHittersSize = 0
     }
 }
@@ -279,7 +280,7 @@ internal class GetBattersStateBaseball5ManEditableTests : GetBattersStateEditabl
 internal class GetBattersStateSoftballSlowpitchEditableTests : GetBattersStateEditableTests() {
     override fun initParameters() {
         teamType = TeamType.SOFTBALL
-        strategy = TeamStrategy.SLOWPITCH
+        strategy = PresetStrategies.SLOWPITCH
         extraHittersSize = 0
     }
 }
@@ -288,7 +289,7 @@ internal class GetBattersStateSoftballSlowpitchEditableTests : GetBattersStateEd
 internal class GetBattersStateSoftball5ManEditableTests : GetBattersStateEditableTests() {
     override fun initParameters() {
         teamType = TeamType.SOFTBALL
-        strategy = TeamStrategy.FIVE_MAN_STANDARD
+        strategy = PresetStrategies.FIVE_MAN
         extraHittersSize = 0
     }
 }
@@ -299,7 +300,7 @@ internal class GetBattersStateSoftball5ManEditableTests : GetBattersStateEditabl
 internal class GetBattersStateBaseballCustomStandardEditableTests : GetBattersStateEditableTests() {
     override fun initParameters() {
         teamType = TeamType.BASEBALL
-        strategy = TeamStrategy.STANDARD
+        strategy = PresetStrategies.CLASSIC
         extraHittersSize = 3
     }
 }
@@ -308,7 +309,7 @@ internal class GetBattersStateBaseballCustomStandardEditableTests : GetBattersSt
 internal class GetBattersStateSoftballCustomStandardEditableTests : GetBattersStateEditableTests() {
     override fun initParameters() {
         teamType = TeamType.SOFTBALL
-        strategy = TeamStrategy.STANDARD
+        strategy = PresetStrategies.CLASSIC
         extraHittersSize = 3
     }
 }
@@ -317,7 +318,7 @@ internal class GetBattersStateSoftballCustomStandardEditableTests : GetBattersSt
 internal class GetBattersStateBaseballCustom5ManEditableTests : GetBattersStateEditableTests() {
     override fun initParameters() {
         teamType = TeamType.BASEBALL
-        strategy = TeamStrategy.FIVE_MAN_STANDARD
+        strategy = PresetStrategies.FIVE_MAN
         extraHittersSize = 3
     }
 }
@@ -327,7 +328,7 @@ internal class GetBattersStateSoftballCustomSlowpitchEditableTests :
     GetBattersStateEditableTests() {
     override fun initParameters() {
         teamType = TeamType.SOFTBALL
-        strategy = TeamStrategy.SLOWPITCH
+        strategy = PresetStrategies.SLOWPITCH
         extraHittersSize = 3
     }
 }
@@ -336,7 +337,7 @@ internal class GetBattersStateSoftballCustomSlowpitchEditableTests :
 internal class GetBattersStateSoftballCustom5ManEditableTests : GetBattersStateEditableTests() {
     override fun initParameters() {
         teamType = TeamType.SOFTBALL
-        strategy = TeamStrategy.FIVE_MAN_STANDARD
+        strategy = PresetStrategies.FIVE_MAN
         extraHittersSize = 3
     }
 }
@@ -571,7 +572,7 @@ internal abstract class GetBattersStateNotEditableTests : GetBattersStateTests()
 internal class GetBattersStateBaseballStandardNotEditableTests : GetBattersStateNotEditableTests() {
     override fun initParameters() {
         teamType = TeamType.BASEBALL
-        strategy = TeamStrategy.STANDARD
+        strategy = PresetStrategies.CLASSIC
         extraHittersSize = 0
     }
 }
@@ -580,7 +581,7 @@ internal class GetBattersStateBaseballStandardNotEditableTests : GetBattersState
 internal class GetBattersStateSoftballStandardNotEditableTests : GetBattersStateNotEditableTests() {
     override fun initParameters() {
         teamType = TeamType.SOFTBALL
-        strategy = TeamStrategy.STANDARD
+        strategy = PresetStrategies.CLASSIC
         extraHittersSize = 0
     }
 }
@@ -589,7 +590,7 @@ internal class GetBattersStateSoftballStandardNotEditableTests : GetBattersState
 internal class GetBattersStateBaseball5ManNotEditableTests : GetBattersStateNotEditableTests() {
     override fun initParameters() {
         teamType = TeamType.BASEBALL
-        strategy = TeamStrategy.FIVE_MAN_STANDARD
+        strategy = PresetStrategies.FIVE_MAN
         extraHittersSize = 0
     }
 }
@@ -599,7 +600,7 @@ internal class GetBattersStateSoftballSlowpitchNotEditableTests :
     GetBattersStateNotEditableTests() {
     override fun initParameters() {
         teamType = TeamType.SOFTBALL
-        strategy = TeamStrategy.SLOWPITCH
+        strategy = PresetStrategies.SLOWPITCH
         extraHittersSize = 0
     }
 }
@@ -608,7 +609,7 @@ internal class GetBattersStateSoftballSlowpitchNotEditableTests :
 internal class GetBattersStateSoftball5ManNotEditableTests : GetBattersStateNotEditableTests() {
     override fun initParameters() {
         teamType = TeamType.SOFTBALL
-        strategy = TeamStrategy.FIVE_MAN_STANDARD
+        strategy = PresetStrategies.FIVE_MAN
         extraHittersSize = 0
     }
 }
@@ -620,7 +621,7 @@ internal class GetBattersStateBaseballCustomStandardNotEditableTests :
     GetBattersStateNotEditableTests() {
     override fun initParameters() {
         teamType = TeamType.BASEBALL
-        strategy = TeamStrategy.STANDARD
+        strategy = PresetStrategies.CLASSIC
         extraHittersSize = 3
     }
 }
@@ -630,7 +631,7 @@ internal class GetBattersStateSoftballCustomStandardNotEditableTests :
     GetBattersStateNotEditableTests() {
     override fun initParameters() {
         teamType = TeamType.SOFTBALL
-        strategy = TeamStrategy.STANDARD
+        strategy = PresetStrategies.CLASSIC
         extraHittersSize = 3
     }
 }
@@ -640,7 +641,7 @@ internal class GetBattersStateBaseballCustom5ManNotEditableTests :
     GetBattersStateNotEditableTests() {
     override fun initParameters() {
         teamType = TeamType.BASEBALL
-        strategy = TeamStrategy.FIVE_MAN_STANDARD
+        strategy = PresetStrategies.FIVE_MAN
         extraHittersSize = 3
     }
 }
@@ -650,7 +651,7 @@ internal class GetBattersStateSoftballCustomSlowpitchNotEditableTests :
     GetBattersStateNotEditableTests() {
     override fun initParameters() {
         teamType = TeamType.SOFTBALL
-        strategy = TeamStrategy.SLOWPITCH
+        strategy = PresetStrategies.SLOWPITCH
         extraHittersSize = 3
     }
 }
@@ -660,7 +661,7 @@ internal class GetBattersStateSoftballCustom5ManNotEditableTests :
     GetBattersStateNotEditableTests() {
     override fun initParameters() {
         teamType = TeamType.SOFTBALL
-        strategy = TeamStrategy.FIVE_MAN_STANDARD
+        strategy = PresetStrategies.FIVE_MAN
         extraHittersSize = 3
     }
 }
@@ -679,7 +680,7 @@ internal class GetBattersStateSoftballCustom5ManNotEditableTests :
 internal abstract class GetBattersStateTests {
 
     protected lateinit var teamType: TeamType
-    protected lateinit var strategy: TeamStrategy
+    protected lateinit var strategy: DefenseStrategy
     protected var batterSize: Int = 0
     protected var extraHittersSize: Int = 0
     protected var isEditable: Boolean = false

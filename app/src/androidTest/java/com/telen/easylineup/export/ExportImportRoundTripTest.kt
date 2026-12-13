@@ -90,7 +90,7 @@ class ExportImportRoundTripTest {
                     it.name,
                     tournamentHashes[it.tournamentId],
                     it.mode,
-                    it.strategy,
+                    it.strategyId,
                     it.extraHitters,
                     it.eventTimeInMillis
                 )

@@ -13,8 +13,9 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import com.telen.easylineup.HomeActivity
 import com.telen.easylineup.R
+import com.telen.easylineup.domain.model.DefenseStrategy
 import com.telen.easylineup.domain.model.FieldPosition
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.lineup.attack.AttackTestTags
 import com.telen.easylineup.lineup.defense.DefenseTestTags
@@ -37,7 +38,7 @@ import org.junit.runners.Parameterized
  * size all depend on the strategy.
  */
 @RunWith(Parameterized::class)
-class LineupVariantsTest(private val teamType: TeamType, private val strategy: TeamStrategy) {
+class LineupVariantsTest(private val teamType: TeamType, private val strategy: DefenseStrategy) {
     @get:Rule(order = 0)
     val seedRule = SeedDatabaseRule(SeedDatabaseRule.Mode.LINEUP_VARIANT, teamType, strategy)
 
@@ -88,11 +89,11 @@ class LineupVariantsTest(private val teamType: TeamType, private val strategy: T
         @JvmStatic
         @Parameterized.Parameters(name = "{0}_{1}")
         fun variants(): List<Array<Any>> = listOf(
-            arrayOf(TeamType.BASEBALL, TeamStrategy.FIVE_MAN_STANDARD),
-            arrayOf(TeamType.SOFTBALL, TeamStrategy.STANDARD),
-            arrayOf(TeamType.SOFTBALL, TeamStrategy.SLOWPITCH),
-            arrayOf(TeamType.SOFTBALL, TeamStrategy.FIVE_MAN_STANDARD),
-            arrayOf(TeamType.BASEBALL_5, TeamStrategy.B5_DEFAULT)
+            arrayOf(TeamType.BASEBALL, PresetStrategies.FIVE_MAN),
+            arrayOf(TeamType.SOFTBALL, PresetStrategies.CLASSIC),
+            arrayOf(TeamType.SOFTBALL, PresetStrategies.SLOWPITCH),
+            arrayOf(TeamType.SOFTBALL, PresetStrategies.FIVE_MAN),
+            arrayOf(TeamType.BASEBALL_5, PresetStrategies.BASEBALL_5)
         )
     }
 }

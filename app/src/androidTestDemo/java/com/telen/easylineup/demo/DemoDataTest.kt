@@ -9,9 +9,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.telen.easylineup.HomeActivity
 import com.telen.easylineup.domain.Constants
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.Sex
 import com.telen.easylineup.domain.model.TeamType
-import com.telen.easylineup.domain.model.getStrategies
 import com.telen.easylineup.domain.ports.repository.LineupRepository
 import com.telen.easylineup.domain.ports.repository.PlayerRepository
 import com.telen.easylineup.domain.ports.repository.TeamRepository
@@ -80,12 +80,13 @@ class DemoDataTest {
         val unlimited = Constants.MAX_EXTRA_HITTERS_BEFORE_UNLIMITED + 1
         allTeams.forEach { team ->
             val ofTeam = allLineups.filter { it.teamId == team.id }
-            val strategies = TeamType.getTypeById(team.type).getStrategies()
-            strategies.forEach { strategy ->
-                val extraHitters = ofTeam.filter { it.strategy == strategy.id }
+            val strategies = DEMO_STRATEGIES.getValue(TeamType.getTypeById(team.type))
+            assertEquals(team.name, strategies, ofTeam.map { it.strategyId }.toSet())
+            strategies.forEach { strategyId ->
+                val extraHitters = ofTeam.filter { it.strategyId == strategyId }
                     .map { it.extraHitters.coerceAtMost(unlimited) }.toSet()
                 assertEquals(
-                    "${team.name}, ${strategy.name}",
+                    "${team.name}, strategy $strategyId",
                     setOf(0, 3, unlimited),
                     extraHitters
                 )
@@ -126,5 +127,16 @@ class DemoDataTest {
 
     private companion object {
         const val DAY = 24 * 60 * 60 * 1000L
+
+        /** The strategies demo.elu has lineups for, team type by team type. */
+        val DEMO_STRATEGIES = mapOf(
+            TeamType.BASEBALL to setOf(PresetStrategies.CLASSIC_ID, PresetStrategies.FIVE_MAN_ID),
+            TeamType.SOFTBALL to setOf(
+                PresetStrategies.CLASSIC_ID,
+                PresetStrategies.FIVE_MAN_ID,
+                PresetStrategies.SLOWPITCH_ID
+            ),
+            TeamType.BASEBALL_5 to setOf(PresetStrategies.BASEBALL_5_ID)
+        )
     }
 }

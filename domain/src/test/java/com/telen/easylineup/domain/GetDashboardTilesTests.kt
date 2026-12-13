@@ -8,8 +8,8 @@ import com.telen.easylineup.domain.model.DashboardTile
 import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerInLineup
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.Team
-import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.Tournament
 import com.telen.easylineup.domain.model.tiles.KEY_DATA_MATCH_PLAYED
 import com.telen.easylineup.domain.model.tiles.KEY_DATA_NAME
@@ -62,6 +62,7 @@ internal class GetDashboardTilesTests {
             lineupDao,
             tilesRepo,
             tournamentDao,
+            FakeStrategyRepository(),
             GetTeam(teamDao, testDispatcherProvider()),
             CreateDashboardTiles(tilesRepo, testDispatcherProvider()),
             testDispatcherProvider()
@@ -172,7 +173,7 @@ internal class GetDashboardTilesTests {
                 name = "Game 1",
                 teamId = 1L,
                 tournamentId = 9L,
-                strategy = TeamStrategy.SLOWPITCH.id,
+                strategyId = PresetStrategies.SLOWPITCH.id,
                 extraHitters = 2,
                 eventTimeInMillis = 1_000L
             )
@@ -185,7 +186,7 @@ internal class GetDashboardTilesTests {
 
         assertEquals(5L, data?.get(KEY_LINEUP_ID))
         assertEquals("Game 1", data?.get(KEY_LINEUP_NAME))
-        assertEquals(TeamStrategy.SLOWPITCH, data?.get(KEY_LINEUP_STRATEGY))
+        assertEquals(PresetStrategies.SLOWPITCH, data?.get(KEY_LINEUP_STRATEGY))
         assertEquals(2, data?.get(KEY_LINEUP_EXTRA_HITTERS))
         assertEquals(1_000L, data?.get(KEY_LINEUP_EVENT_TIME))
         assertEquals("Fall Classic", data?.get(KEY_LINEUP_TOURNAMENT_NAME))

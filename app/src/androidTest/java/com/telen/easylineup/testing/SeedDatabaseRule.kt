@@ -4,7 +4,8 @@
 
 package com.telen.easylineup.testing
 
-import com.telen.easylineup.domain.model.TeamStrategy
+import com.telen.easylineup.domain.model.DefenseStrategy
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.TeamType
 import kotlinx.coroutines.runBlocking
 import org.junit.rules.TestWatcher
@@ -22,7 +23,7 @@ import org.junit.runner.Description
 class SeedDatabaseRule(
     private val mode: Mode = Mode.CORE_FIXTURE,
     private val teamType: TeamType = TeamType.BASEBALL,
-    private val strategy: TeamStrategy = TeamStrategy.STANDARD,
+    private val strategy: DefenseStrategy = PresetStrategies.CLASSIC,
     private val extraHitters: Int = 0
 ) : TestWatcher() {
     enum class Mode {

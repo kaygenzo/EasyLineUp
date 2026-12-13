@@ -10,8 +10,8 @@ import com.telen.easylineup.domain.model.MODE_DISABLED
 import com.telen.easylineup.domain.model.MODE_ENABLED
 import com.telen.easylineup.domain.model.PlayerFieldPosition
 import com.telen.easylineup.domain.model.PlayerWithPosition
+import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.Team
-import com.telen.easylineup.domain.model.TeamStrategy
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.getDesignatedPlayerOrder
 import com.telen.easylineup.domain.model.isDpDh
@@ -35,7 +35,7 @@ internal class SwitchPlayersPositionTests : BaseUseCaseTests() {
     @Mock
     lateinit var teamDao: TeamRepository
     private val players: MutableList<PlayerWithPosition> = mutableListOf()
-    private val strategy = TeamStrategy.STANDARD
+    private val strategy = PresetStrategies.CLASSIC
     private val extraHitters = 0
     lateinit var switchPlayersPosition: SwitchPlayersPosition
     private lateinit var player2bis: PlayerWithPosition
@@ -57,7 +57,7 @@ internal class SwitchPlayersPositionTests : BaseUseCaseTests() {
         players.add(generate(6L, FieldPosition.DP_DH, PlayerFieldPosition.FLAG_NONE, 8))
 
         player2bis = generate(2L, FieldPosition.CATCHER, PlayerFieldPosition.FLAG_NONE, 2)
-        lineup = Lineup(strategy = strategy.id, extraHitters = extraHitters)
+        lineup = Lineup(strategyId = strategy.id, extraHitters = extraHitters)
     }
 
     private suspend fun startUseCase(
@@ -73,7 +73,7 @@ internal class SwitchPlayersPositionTests : BaseUseCaseTests() {
             .thenReturn(listOf(Team(id = 1L, type = teamType.id, main = true)))
         val playersSize = players.size
         val originalPlayers = players.map { it.copy() }
-        val result = switchPlayersPosition(players, fromPosition, toPosition, lineup)
+        val result = switchPlayersPosition(players, fromPosition, toPosition, lineup, strategy)
         exception?.let {
             Assert.assertTrue(result.isFailure)
             Assert.assertEquals(it, result.exceptionOrNull()?.javaClass)
@@ -139,7 +139,7 @@ internal class SwitchPlayersPositionTests : BaseUseCaseTests() {
             6,
             FieldPosition.PITCHER.id,
             PlayerFieldPosition.FLAG_FLEX,
-            TeamStrategy.STANDARD.getDesignatedPlayerOrder(extraHitters)
+            PresetStrategies.CLASSIC.getDesignatedPlayerOrder(extraHitters)
         )
         assertVerification(1, 1, FieldPosition.DP_DH.id, PlayerFieldPosition.FLAG_NONE, 8)
     }
@@ -160,7 +160,7 @@ internal class SwitchPlayersPositionTests : BaseUseCaseTests() {
             4,
             FieldPosition.PITCHER.id,
             PlayerFieldPosition.FLAG_FLEX,
-            TeamStrategy.STANDARD.getDesignatedPlayerOrder(extraHitters)
+            PresetStrategies.CLASSIC.getDesignatedPlayerOrder(extraHitters)
         )
     }
 
@@ -217,7 +217,7 @@ internal class SwitchPlayersPositionTests : BaseUseCaseTests() {
         players.edit({ it.isCatcher() }) {
             copy(
                 flags = PlayerFieldPosition.FLAG_FLEX,
-                order = TeamStrategy.STANDARD.getDesignatedPlayerOrder(extraHitters)
+                order = PresetStrategies.CLASSIC.getDesignatedPlayerOrder(extraHitters)
             )
         }
 
@@ -227,7 +227,7 @@ internal class SwitchPlayersPositionTests : BaseUseCaseTests() {
             2,
             FieldPosition.CENTER_FIELD.id,
             PlayerFieldPosition.FLAG_FLEX,
-            TeamStrategy.STANDARD.getDesignatedPlayerOrder(extraHitters)
+            PresetStrategies.CLASSIC.getDesignatedPlayerOrder(extraHitters)
         )
         assertVerification(3, 3, FieldPosition.CATCHER.id, PlayerFieldPosition.FLAG_NONE, 4)
     }
@@ -251,7 +251,7 @@ internal class SwitchPlayersPositionTests : BaseUseCaseTests() {
         players.edit({ it.isCatcher() }) {
             copy(
                 flags = PlayerFieldPosition.FLAG_FLEX,
-                order = TeamStrategy.STANDARD.getDesignatedPlayerOrder(extraHitters)
+                order = PresetStrategies.CLASSIC.getDesignatedPlayerOrder(extraHitters)
             )
         }
 
@@ -262,7 +262,7 @@ internal class SwitchPlayersPositionTests : BaseUseCaseTests() {
             6,
             FieldPosition.CATCHER.id,
             PlayerFieldPosition.FLAG_FLEX,
-            TeamStrategy.STANDARD.getDesignatedPlayerOrder(extraHitters)
+            PresetStrategies.CLASSIC.getDesignatedPlayerOrder(extraHitters)
         )
     }
 
@@ -278,7 +278,7 @@ internal class SwitchPlayersPositionTests : BaseUseCaseTests() {
         players.edit({ it.isCatcher() }) {
             copy(
                 flags = PlayerFieldPosition.FLAG_FLEX,
-                order = TeamStrategy.STANDARD.getDesignatedPlayerOrder(extraHitters)
+                order = PresetStrategies.CLASSIC.getDesignatedPlayerOrder(extraHitters)
             )
         }
 
@@ -288,7 +288,7 @@ internal class SwitchPlayersPositionTests : BaseUseCaseTests() {
             6,
             FieldPosition.CATCHER.id,
             PlayerFieldPosition.FLAG_FLEX,
-            TeamStrategy.STANDARD.getDesignatedPlayerOrder(extraHitters)
+            PresetStrategies.CLASSIC.getDesignatedPlayerOrder(extraHitters)
         )
         assertVerification(2, 2, FieldPosition.DP_DH.id, PlayerFieldPosition.FLAG_NONE, 8)
     }
