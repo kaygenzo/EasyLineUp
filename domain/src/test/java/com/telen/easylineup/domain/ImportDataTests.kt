@@ -495,7 +495,7 @@ internal class ImportDataTests {
     }
 
     @Test
-    fun aStrategyThisVersionCannotDrawIsLeftOut() = runTest {
+    fun anInvalidStrategyIsLeftOut() = runTest {
         listOf(
             shift.copy(matchType = 42),
             shift.copy(positions = emptyList()),
@@ -503,7 +503,11 @@ internal class ImportDataTests {
             shift.copy(positions = shift.positions + shift.positions.first()),
             // a defender missing, or standing outside the field
             shift.copy(positions = shift.positions.drop(1)),
-            shift.copy(positions = shift.positions.map { it.copy(x = 110f) })
+            shift.copy(positions = shift.positions.map { it.copy(x = 110f) }),
+            // nothing to show it by in a list, nor to find it by
+            shift.copy(name = null),
+            shift.copy(name = ""),
+            shift.copy(name = " \t\n ")
         ).forEach { broken ->
             importWithStrategies(listOf(broken), strategyHash = "shift")
             assertTrue(strategies.strategies.value.none { it.hash == "shift" })

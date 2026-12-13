@@ -156,6 +156,13 @@ fun DefenseStrategy.toStrategyExport(): StrategyExport = StrategyExport(
 )
 
 /**
+ * Whether [name] can name a team's own strategy: something to show in a list and find by a
+ * search, so not missing, empty or only whitespace. The rule a strategy read from a file must
+ * meet, and the one a form creating a strategy checks before saving it.
+ */
+fun isValidStrategyName(name: String?): Boolean = !name.isNullOrBlank()
+
+/**
  * Whether this strategy can be drawn for its match type: it places the same defenders as one of
  * that match type's predefined strategies - only where they stand may differ - each inside the
  * field (0 to 100 on both axes). The DP is optional, and only allowed where that predefined
@@ -177,10 +184,12 @@ fun DefenseStrategy.hasValidLayout(): Boolean {
 
 /**
  * The strategy a file describes, as a new one of team [teamId] (its id is left to the database),
- * or null when this version of the app can't draw it: a match type or position it doesn't know,
- * a position given twice or a substitute, or a layout that isn't valid (see [hasValidLayout]).
+ * or null when it isn't valid: a match type or position this version of the app doesn't know, a
+ * position given twice or a substitute, a layout it can't draw (see [hasValidLayout]), or a
+ * name missing or blank (see [isValidStrategyName]).
  */
 fun StrategyExport.toDefenseStrategy(teamId: Long): DefenseStrategy? {
+    if (!isValidStrategyName(name)) return null
     val matchType = MatchType.entries.firstOrNull { it.id == matchType } ?: return null
     val strategyPositions = positions.map { export ->
         val position = FieldPosition.getFieldPositionById(export.position) ?: return null

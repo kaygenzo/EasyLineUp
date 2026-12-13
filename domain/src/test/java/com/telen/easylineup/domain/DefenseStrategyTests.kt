@@ -15,6 +15,7 @@ import com.telen.easylineup.domain.model.availableFor
 import com.telen.easylineup.domain.model.defaultMatchType
 import com.telen.easylineup.domain.model.hasValidLayout
 import com.telen.easylineup.domain.model.isUsableBy
+import com.telen.easylineup.domain.model.isValidStrategyName
 import com.telen.easylineup.domain.model.matchTypes
 import com.telen.easylineup.domain.model.strategyFor
 import com.telen.easylineup.domain.model.supportsDesignatedPlayer
@@ -69,6 +70,14 @@ internal class DefenseStrategyTests {
             listOf(zebra, custom, PresetStrategies.CLASSIC, alpha, PresetStrategies.FIVE_MAN)
                 .availableFor(MatchType.CLASSIC)
         )
+    }
+
+    @Test
+    fun aStrategyNameNeedsMoreThanWhitespace() {
+        listOf(null, "", " ", "\t\n", "\u00A0 ").forEach {
+            assertFalse("'$it'", isValidStrategyName(it))
+        }
+        listOf("Shift", " Shift A ", "5").forEach { assertTrue(it, isValidStrategyName(it)) }
     }
 
     @Test
