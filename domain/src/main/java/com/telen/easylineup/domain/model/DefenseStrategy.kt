@@ -113,12 +113,16 @@ fun usableStrategyFor(
 }
 
 /**
- * The strategies to pick from for a lineup of [matchType]: presets first, archived ones left
- * out, in the order they were given.
+ * The strategies to pick from for a lineup of [matchType], archived ones left out: presets
+ * first, in the order they were given, then the team's own by name, so a long list reads
+ * alphabetically.
  */
 fun List<DefenseStrategy>.availableFor(matchType: MatchType): List<DefenseStrategy> {
-    return filter { it.matchType == matchType && !it.archived }
-        .sortedBy { if (it.isPreset) 0 else 1 }
+    val (presets, customs) = filter { it.matchType == matchType && !it.archived }
+        .partition { it.isPreset }
+    return presets + customs.sortedWith(
+        compareBy(String.CASE_INSENSITIVE_ORDER) { it.name.orEmpty() }
+    )
 }
 
 /**

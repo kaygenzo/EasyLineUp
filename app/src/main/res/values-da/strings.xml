@@ -79,6 +79,8 @@
     <string name="lineup_creation_date_disabled_hint">Vælg først en turnering</string>
     <string name="lineup_creation_tournament_sheet_title">Vælg en turnering</string>
     <string name="lineup_creation_tournament_search_placeholder">Søg i turneringer…</string>
+    <string name="lineup_creation_strategy_sheet_title">Vælg en strategi</string>
+    <string name="lineup_creation_strategy_search_placeholder">Søg i strategier…</string>
     <string name="lineup_creation_tournament_create_row">Opret en ny turnering</string>
     <string name="lineup_creation_tournament_create_named_row">Opret “%1$s”</string>
     <string name="lineup_creation_tournament_selected_pill">Valgt</string>

@@ -96,6 +96,8 @@
     <string name="lineup_creation_date_disabled_hint">Choose a tournament first</string>
     <string name="lineup_creation_tournament_sheet_title">Pick a tournament</string>
     <string name="lineup_creation_tournament_search_placeholder">Search tournaments…</string>
+    <string name="lineup_creation_strategy_sheet_title">Pick a strategy</string>
+    <string name="lineup_creation_strategy_search_placeholder">Search strategies…</string>
     <string name="lineup_creation_tournament_create_row">Create a new tournament</string>
     <string name="lineup_creation_tournament_create_named_row">Create “%1$s”</string>
     <string name="lineup_creation_tournament_selected_pill">Selected</string>

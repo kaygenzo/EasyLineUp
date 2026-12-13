@@ -48,7 +48,6 @@ import com.telen.easylineup.domain.Constants
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.RosterPlayerStatus
 import com.telen.easylineup.domain.model.TeamRosterSummary
-import com.telen.easylineup.domain.model.DefenseStrategy
 import com.telen.easylineup.domain.model.MatchType
 import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.TeamType
@@ -86,7 +85,7 @@ fun LineupCreationScreen(
     onDateClick: () -> Unit,
     onRosterClick: () -> Unit,
     onMatchTypeSelected: (MatchType) -> Unit,
-    onStrategySelected: (DefenseStrategy) -> Unit,
+    onStrategyClick: () -> Unit,
     onExtraHittersSelected: (Int) -> Unit,
     onCancelClick: () -> Unit,
     onSaveClick: () -> Unit
@@ -190,14 +189,16 @@ fun LineupCreationScreen(
             Spacer(modifier = Modifier.height(20.dp))
         }
 
-        val strategies = state.availableStrategies
-        if (strategies.size > 1) {
-            SegmentedRow(
+        // A field opening a searchable sheet, not a row of chips: a team may have imported
+        // more strategies than one line's width holds.
+        if (state.availableStrategies.size > 1) {
+            val strategyLabel = state.strategy.label()
+            SelectField(
                 label = stringResource(R.string.form_lineup_creation_strategy_label),
-                options = strategies.map { it.label() },
-                selectedIndex = strategies.indexOfFirst { it.id == state.strategy.id }
-                    .coerceAtLeast(0),
-                onSelect = { index -> onStrategySelected(strategies[index]) }
+                value = strategyLabel,
+                placeholder = strategyLabel,
+                subLabel = null,
+                onClick = onStrategyClick
             )
             Spacer(modifier = Modifier.height(20.dp))
         }
@@ -331,7 +332,7 @@ private fun LineupCreationScreenPreview() {
             onDateClick = {},
             onRosterClick = {},
             onMatchTypeSelected = {},
-            onStrategySelected = {},
+            onStrategyClick = {},
             onExtraHittersSelected = {},
             onCancelClick = {},
             onSaveClick = {}
@@ -361,7 +362,7 @@ private fun LineupCreationScreenEmptyPreview() {
             onDateClick = {},
             onRosterClick = {},
             onMatchTypeSelected = {},
-            onStrategySelected = {},
+            onStrategyClick = {},
             onExtraHittersSelected = {},
             onCancelClick = {},
             onSaveClick = {}

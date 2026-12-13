@@ -227,7 +227,7 @@ private fun MiniDateChipPreview() {
 }
 
 @Composable
-private fun SelectedPill() {
+internal fun SelectedPill() {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(50))

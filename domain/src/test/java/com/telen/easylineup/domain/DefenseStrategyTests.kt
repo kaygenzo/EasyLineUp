@@ -61,6 +61,17 @@ internal class DefenseStrategyTests {
     }
 
     @Test
+    fun theTeamsOwnStrategiesComeAfterThePresetsByName() {
+        val zebra = custom.copy(id = 1_003L, hash = "zebra", name = "zebra")
+        val alpha = custom.copy(id = 1_004L, hash = "alpha", name = "Alpha")
+        assertEquals(
+            listOf(PresetStrategies.CLASSIC, PresetStrategies.FIVE_MAN, alpha, custom, zebra),
+            listOf(zebra, custom, PresetStrategies.CLASSIC, alpha, PresetStrategies.FIVE_MAN)
+                .availableFor(MatchType.CLASSIC)
+        )
+    }
+
+    @Test
     fun slowpitchAndBaseball5OnlyOfferTheirClassicStrategy() {
         assertEquals(listOf(PresetStrategies.SLOWPITCH), all.availableFor(MatchType.SLOWPITCH))
         assertEquals(listOf(PresetStrategies.BASEBALL_5), all.availableFor(MatchType.BASEBALL_5))

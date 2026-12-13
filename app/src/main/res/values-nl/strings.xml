@@ -80,6 +80,8 @@
     <string name="lineup_creation_date_disabled_hint">Kies eerst een toernooi</string>
     <string name="lineup_creation_tournament_sheet_title">Kies een toernooi</string>
     <string name="lineup_creation_tournament_search_placeholder">Toernooien zoeken…</string>
+    <string name="lineup_creation_strategy_sheet_title">Kies een strategie</string>
+    <string name="lineup_creation_strategy_search_placeholder">Strategieën zoeken…</string>
     <string name="lineup_creation_tournament_create_row">Nieuw toernooi maken</string>
     <string name="lineup_creation_tournament_create_named_row">“%1$s” maken</string>
     <string name="lineup_creation_tournament_selected_pill">Geselecteerd</string>

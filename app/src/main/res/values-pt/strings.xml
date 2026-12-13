@@ -80,6 +80,8 @@
     <string name="lineup_creation_date_disabled_hint">Escolha um torneio primeiro</string>
     <string name="lineup_creation_tournament_sheet_title">Escolha um torneio</string>
     <string name="lineup_creation_tournament_search_placeholder">Buscar torneios…</string>
+    <string name="lineup_creation_strategy_sheet_title">Escolha uma estratégia</string>
+    <string name="lineup_creation_strategy_search_placeholder">Buscar estratégias…</string>
     <string name="lineup_creation_tournament_create_row">Criar um novo torneio</string>
     <string name="lineup_creation_tournament_create_named_row">Criar “%1$s”</string>
     <string name="lineup_creation_tournament_selected_pill">Selecionado</string>

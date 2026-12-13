@@ -98,6 +98,7 @@ data class LineupCreationUiState(
     val extraHitters: Int = 0,
     val showTournamentSheet: Boolean = false,
     val showRosterSheet: Boolean = false,
+    val showStrategySheet: Boolean = false,
     val showDiscardSheet: Boolean = false,
     val showNewTournamentSheet: Boolean = false,
     val newTournamentName: String = "",
@@ -325,8 +326,16 @@ class LineupCreationViewModel(
         }
     }
 
+    fun onStrategySheetOpen() {
+        _uiState.update { it.copy(showStrategySheet = true) }
+    }
+
+    fun onStrategySheetDismiss() {
+        _uiState.update { it.copy(showStrategySheet = false) }
+    }
+
     fun onStrategySelected(strategy: DefenseStrategy) {
-        _uiState.update { it.copy(strategy = strategy) }
+        _uiState.update { it.copy(strategy = strategy, showStrategySheet = false) }
     }
 
     fun onExtraHittersSelected(count: Int) {

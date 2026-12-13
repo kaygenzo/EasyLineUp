@@ -81,6 +81,8 @@
     <string name="lineup_creation_date_disabled_hint">Pirmiausia pasirinkite turnyrą</string>
     <string name="lineup_creation_tournament_sheet_title">Pasirinkite turnyrą</string>
     <string name="lineup_creation_tournament_search_placeholder">Ieškoti turnyrų…</string>
+    <string name="lineup_creation_strategy_sheet_title">Pasirinkite strategiją</string>
+    <string name="lineup_creation_strategy_search_placeholder">Ieškoti strategijų…</string>
     <string name="lineup_creation_tournament_create_row">Sukurti naują turnyrą</string>
     <string name="lineup_creation_tournament_create_named_row">Sukurti „%1$s“</string>
     <string name="lineup_creation_tournament_selected_pill">Pasirinkta</string>

@@ -70,6 +70,8 @@
     <string name="lineup_creation_date_disabled_hint">请先选择赛事</string>
     <string name="lineup_creation_tournament_sheet_title">选择赛事</string>
     <string name="lineup_creation_tournament_search_placeholder">搜索赛事…</string>
+    <string name="lineup_creation_strategy_sheet_title">选择战术</string>
+    <string name="lineup_creation_strategy_search_placeholder">搜索战术…</string>
     <string name="lineup_creation_tournament_create_row">创建新赛事</string>
     <string name="lineup_creation_tournament_create_named_row">创建“%1$s”</string>
     <string name="lineup_creation_tournament_selected_pill">已选择</string>

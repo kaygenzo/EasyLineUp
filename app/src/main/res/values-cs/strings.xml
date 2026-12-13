@@ -79,6 +79,8 @@
     <string name="lineup_creation_date_disabled_hint">Nejdřív vyberte turnaj</string>
     <string name="lineup_creation_tournament_sheet_title">Vyberte turnaj</string>
     <string name="lineup_creation_tournament_search_placeholder">Hledat turnaje…</string>
+    <string name="lineup_creation_strategy_sheet_title">Vyberte strategii</string>
+    <string name="lineup_creation_strategy_search_placeholder">Hledat strategie…</string>
     <string name="lineup_creation_tournament_create_row">Vytvořit nový turnaj</string>
     <string name="lineup_creation_tournament_create_named_row">Vytvořit „%1$s“</string>
     <string name="lineup_creation_tournament_selected_pill">Vybráno</string>

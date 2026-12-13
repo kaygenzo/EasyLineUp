@@ -491,10 +491,24 @@ internal class LineupCreationViewModelTest {
     }
 
     @Test
-    fun shouldUpdateStrategy() = runTest {
+    fun shouldUpdateStrategyAndCloseItsSheet() = runTest {
+        viewModel.onStrategySheetOpen()
+        assertTrue(viewModel.uiState.value.showStrategySheet)
+
         viewModel.onStrategySelected(PresetStrategies.FIVE_MAN)
 
         assertEquals(PresetStrategies.FIVE_MAN, viewModel.uiState.value.strategy)
+        assertFalse(viewModel.uiState.value.showStrategySheet)
+    }
+
+    @Test
+    fun shouldDismissStrategySheetKeepingTheStrategy() = runTest {
+        viewModel.onStrategySheetOpen()
+
+        viewModel.onStrategySheetDismiss()
+
+        assertFalse(viewModel.uiState.value.showStrategySheet)
+        assertEquals(PresetStrategies.CLASSIC, viewModel.uiState.value.strategy)
     }
 
     @Test

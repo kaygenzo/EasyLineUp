@@ -78,6 +78,8 @@
     <string name="lineup_creation_date_disabled_hint">Alege mai întâi un turneu</string>
     <string name="lineup_creation_tournament_sheet_title">Alege un turneu</string>
     <string name="lineup_creation_tournament_search_placeholder">Caută turnee…</string>
+    <string name="lineup_creation_strategy_sheet_title">Alege o strategie</string>
+    <string name="lineup_creation_strategy_search_placeholder">Caută strategii…</string>
     <string name="lineup_creation_tournament_create_row">Creează un turneu nou</string>
     <string name="lineup_creation_tournament_create_named_row">Creează „%1$s”</string>
     <string name="lineup_creation_tournament_selected_pill">Selectat</string>

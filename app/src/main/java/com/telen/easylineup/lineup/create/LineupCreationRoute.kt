@@ -77,7 +77,7 @@ fun LineupCreationRoute(navController: NavController) {
         onDateClick = viewModel::onEventDateClick,
         onRosterClick = viewModel::onRosterSheetOpen,
         onMatchTypeSelected = viewModel::onMatchTypeSelected,
-        onStrategySelected = viewModel::onStrategySelected,
+        onStrategyClick = viewModel::onStrategySheetOpen,
         onExtraHittersSelected = viewModel::onExtraHittersSelected,
         onCancelClick = { handleCancel() },
         onSaveClick = viewModel::onSaveClick
@@ -90,6 +90,15 @@ fun LineupCreationRoute(navController: NavController) {
             onDismiss = viewModel::onTournamentSheetDismiss,
             onTournamentSelected = viewModel::onTournamentSelected,
             onCreateTournamentClick = viewModel::onNewTournamentSheetOpen
+        )
+    }
+
+    if (uiState.showStrategySheet) {
+        StrategyPickerSheet(
+            strategies = uiState.availableStrategies,
+            selectedStrategyId = uiState.strategy.id,
+            onDismiss = viewModel::onStrategySheetDismiss,
+            onStrategySelected = viewModel::onStrategySelected
         )
     }
 
