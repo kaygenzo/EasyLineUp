@@ -517,6 +517,13 @@ internal class ImportDataTests {
     }
 
     @Test
+    fun aStrategysNameIsKeptWithoutTheWhitespaceAroundIt() = runTest {
+        importWithStrategies(listOf(shift.copy(name = " \u00A0Shift A\t ")), strategyHash = "shift")
+
+        assertEquals("Shift A", strategies.strategies.value.single { it.hash == "shift" }.name)
+    }
+
+    @Test
     fun overwritingBringsBackTheFilesVersionOfAStrategy() = runTest {
         val local = requireNotNull(shift.toDefenseStrategy(1L)).copy(name = "Renamed")
         strategies.insertStrategy(local)

@@ -184,7 +184,8 @@ fun DefenseStrategy.hasValidLayout(): Boolean {
  * The strategy a file describes, as a new one of team [teamId] (its id is left to the database),
  * or null when it isn't valid: a match type or position this version of the app doesn't know, a
  * position given twice or a substitute, a layout it can't draw (see [hasValidLayout]), or a
- * name missing or blank (see [isValidStrategyName]).
+ * name missing or blank (see [isValidStrategyName]). The name is kept without the whitespace
+ * around it, which would only shift it in a list and sort it first.
  */
 fun StrategyExport.toDefenseStrategy(teamId: Long): DefenseStrategy? {
     if (!isValidStrategyName(name)) return null
@@ -203,7 +204,7 @@ fun StrategyExport.toDefenseStrategy(teamId: Long): DefenseStrategy? {
         hash = id,
         matchType = matchType,
         preset = null,
-        name = name,
+        name = name?.trim(),
         teamId = teamId,
         archived = archived,
         strategyPositions = strategyPositions
