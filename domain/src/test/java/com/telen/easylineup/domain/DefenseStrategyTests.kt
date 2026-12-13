@@ -65,9 +65,11 @@ internal class DefenseStrategyTests {
     fun theTeamsOwnStrategiesComeAfterThePresetsByName() {
         val zebra = custom.copy(id = 1_003L, hash = "zebra", name = "zebra")
         val alpha = custom.copy(id = 1_004L, hash = "alpha", name = "Alpha")
+        // accents aside too: "Écho" with the e's, not after the z's
+        val echo = custom.copy(id = 1_005L, hash = "echo", name = "Écho")
         assertEquals(
-            listOf(PresetStrategies.CLASSIC, PresetStrategies.FIVE_MAN, alpha, custom, zebra),
-            listOf(zebra, custom, PresetStrategies.CLASSIC, alpha, PresetStrategies.FIVE_MAN)
+            listOf(PresetStrategies.CLASSIC, PresetStrategies.FIVE_MAN, alpha, echo, custom, zebra),
+            listOf(zebra, echo, custom, PresetStrategies.CLASSIC, alpha, PresetStrategies.FIVE_MAN)
                 .availableFor(MatchType.CLASSIC)
         )
     }

@@ -17,6 +17,13 @@ private val combiningMarks = Regex("\\p{Mn}+")
 fun String.matchesSearch(query: String): Boolean =
     query.isBlank() || foldForSearch().contains(query.trim().foldForSearch())
 
+/**
+ * The order a person expects in a list of names: case and accents aside ("éclair" between
+ * "bravo" and "Zulu", not after it), the exact text only breaking a tie.
+ */
+val searchTextOrder: Comparator<String> =
+    compareBy<String> { it.foldForSearch() }.thenBy { it }
+
 private fun String.foldForSearch(): String =
     Normalizer.normalize(this, Normalizer.Form.NFD)
         .replace(combiningMarks, "")

@@ -114,15 +114,13 @@ fun usableStrategyFor(
 
 /**
  * The strategies to pick from for a lineup of [matchType], archived ones left out: presets
- * first, in the order they were given, then the team's own by name, so a long list reads
- * alphabetically.
+ * first, in the order they were given, then the team's own by name, case and accents aside
+ * (see [searchTextOrder]), so a long list reads alphabetically.
  */
 fun List<DefenseStrategy>.availableFor(matchType: MatchType): List<DefenseStrategy> {
     val (presets, customs) = filter { it.matchType == matchType && !it.archived }
         .partition { it.isPreset }
-    return presets + customs.sortedWith(
-        compareBy(String.CASE_INSENSITIVE_ORDER) { it.name.orEmpty() }
-    )
+    return presets + customs.sortedWith(compareBy(searchTextOrder) { it.name.orEmpty() })
 }
 
 /**
