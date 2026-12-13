@@ -11,7 +11,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.telen.easylineup.domain.model.Team
 import com.telen.easylineup.domain.model.TeamType
-import com.telen.easylineup.domain.usecases.IsTeamTypeChangeAffectingLineups
 import com.telen.easylineup.domain.usecases.SaveTeam
 import com.telen.easylineup.domain.usecases.StorePickedImage
 import com.telen.easylineup.domain.usecases.exceptions.NameEmptyException
@@ -34,12 +33,6 @@ sealed interface SetupEvent {
 
     /** The picked image couldn't be copied: the previous one, if any, is still there. */
     data object ImageCopyFailed : SetupEvent
-
-    /**
-     * Nothing saved yet: the edited team changes type while it has lineups, which keep the
-     * type they were made for. Saving goes on with [SetupViewModel.onTypeChangeConfirmed].
-     */
-    data object TypeChangeAffectsLineups : SetupEvent
 }
 
 /**
@@ -55,8 +48,7 @@ sealed interface SetupEvent {
 class SetupViewModel(
     private val savedStateHandle: SavedStateHandle,
     private val saveTeam: SaveTeam,
-    private val storePickedImage: StorePickedImage,
-    private val isTeamTypeChangeAffectingLineups: IsTeamTypeChangeAffectingLineups
+    private val storePickedImage: StorePickedImage
 ) : ViewModel() {
     private val _team: MutableSharedFlow<Team> =
         MutableSharedFlow(replay = 1, extraBufferCapacity = 1)
@@ -116,7 +108,11 @@ class SetupViewModel(
         _team.tryEmit(currentTeam)
     }
 
+    /** Only for a new team: an edited one keeps its type ([SaveTeam] ignores a change). */
     fun setTeamType(teamType: TeamType) {
+        if (currentTeam.id != 0L) {
+            return
+        }
         currentTeam = currentTeam.copy(type = teamType.id)
         _team.tryEmit(currentTeam)
     }
@@ -124,34 +120,16 @@ class SetupViewModel(
     /**
      * Saves in this ViewModel's scope, so a rotation or leaving can't cancel it halfway. Waits
      * for a picked image still being copied, or it would be left out. Ignored once a save is
-     * running or done: a second tap meanwhile would add a new team twice. A type change that
-     * affects the team's lineups asks first ([SetupEvent.TypeChangeAffectsLineups]).
+     * running or done: a second tap meanwhile would add a new team twice.
      */
     fun onSaveClicked() {
-        save(confirmTypeChange = false)
-    }
-
-    /** The user accepted that the team's lineups keep their former type: saves. */
-    fun onTypeChangeConfirmed() {
-        save(confirmTypeChange = true)
-    }
-
-    private fun save(confirmTypeChange: Boolean) {
         if (saveStarted) {
             return
         }
         saveStarted = true
         viewModelScope.launch {
             imageCopyJob?.join()
-            val team = currentTeam
-            if (!confirmTypeChange &&
-                isTeamTypeChangeAffectingLineups(team, originalType).getOrDefault(false)
-            ) {
-                saveStarted = false
-                _events.send(SetupEvent.TypeChangeAffectsLineups)
-                return@launch
-            }
-            saveTeam(team)
+            saveTeam(currentTeam)
                 .onSuccess { _events.send(SetupEvent.TeamSaved) }
                 .onFailure { throwable ->
                     saveStarted = false
@@ -171,20 +149,12 @@ class SetupViewModel(
      */
     fun setTeam(team: Team?) {
         if (!savedStateHandle.contains(KEY_TEAM)) {
-            team?.let {
-                currentTeam = it
-                savedStateHandle[KEY_ORIGINAL_TYPE] = it.type
-            }
+            team?.let { currentTeam = it }
         }
         _team.tryEmit(currentTeam)
     }
 
-    /** The edited team's type when the form opened; `null` for a new team. */
-    private val originalType: Int?
-        get() = savedStateHandle[KEY_ORIGINAL_TYPE]
-
     private companion object {
         const val KEY_TEAM = "team"
-        const val KEY_ORIGINAL_TYPE = "originalType"
     }
 }

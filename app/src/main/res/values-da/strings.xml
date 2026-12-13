@@ -348,12 +348,7 @@
         gemmes, før du gemmer holdopstillingen.</string>
     <string name="action_remove">Fjern</string>
     <string name="lineup_creation_roster_select_all">Vælg alle</string>
-    <string name="team_type_change_title">Skift holdtype?</string>
-    <string name="team_type_change_confirm">Skift</string>
     <string name="roster_message_no_phone">Ingen spillere har et telefonnummer endnu</string>
     <string name="roster_message_no_email">Ingen spillere har en e-mail endnu</string>
-    <string name="team_type_change_message">Dette hold har allerede opstillinger lavet til dets
-        nuværende type: deres positioner og slagrækkefølge passer måske ikke til den nye. Tjek dem
-        efter ændringen.</string>
     <string name="lineup_pdf_no_date">I/T</string>
 </resources>

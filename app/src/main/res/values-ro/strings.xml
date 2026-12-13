@@ -359,12 +359,7 @@
         salvează până nu salvezi formația.</string>
     <string name="action_remove">Elimină</string>
     <string name="lineup_creation_roster_select_all">Selectează tot</string>
-    <string name="team_type_change_title">Schimbi tipul echipei?</string>
-    <string name="team_type_change_confirm">Schimbă</string>
     <string name="roster_message_no_phone">Niciun jucător nu are încă un număr de telefon</string>
     <string name="roster_message_no_email">Niciun jucător nu are încă un e-mail</string>
-    <string name="team_type_change_message">Această echipă are deja formații create pentru tipul
-        actual: pozițiile și ordinea la bătaie s-ar putea să nu se potrivească noului tip.
-        Verifică-le după schimbare.</string>
     <string name="lineup_pdf_no_date">N/A</string>
 </resources>

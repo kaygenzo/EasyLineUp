@@ -430,12 +430,7 @@
         saved until you save the lineup.</string>
     <string name="action_remove">Remove</string>
     <string name="lineup_creation_roster_select_all">Select all</string>
-    <string name="team_type_change_title">Change the team type?</string>
-    <string name="team_type_change_confirm">Change</string>
     <string name="roster_message_no_phone">No player has a phone number yet</string>
     <string name="roster_message_no_email">No player has an email yet</string>
-    <string name="team_type_change_message">This team already has lineups, built for its current
-        type: their positions and batting order may not fit the new one. Check them after the
-        change.</string>
     <string name="lineup_pdf_no_date">N/A</string>
 </resources>

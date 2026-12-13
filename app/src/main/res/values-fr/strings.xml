@@ -423,12 +423,7 @@
         enregistré tant que le lineup ne l\'est pas.</string>
     <string name="action_remove">Retirer</string>
     <string name="lineup_creation_roster_select_all">Tout sélectionner</string>
-    <string name="team_type_change_title">Changer le type d\'équipe ?</string>
-    <string name="team_type_change_confirm">Changer</string>
     <string name="roster_message_no_phone">Aucun joueur n\'a de numéro renseigné</string>
     <string name="roster_message_no_email">Aucun joueur n\'a d\'e-mail renseigné</string>
-    <string name="team_type_change_message">Cette équipe a déjà des lineups, créées pour son type
-        actuel : leurs positions et leur ordre de frappe peuvent ne pas convenir au nouveau.
-        Vérifiez-les après le changement.</string>
     <string name="lineup_pdf_no_date">N/A</string>
 </resources>

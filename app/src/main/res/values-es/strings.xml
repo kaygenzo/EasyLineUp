@@ -363,12 +363,7 @@
         guarda nada hasta que guardes la alineación.</string>
     <string name="action_remove">Quitar</string>
     <string name="lineup_creation_roster_select_all">Seleccionar todo</string>
-    <string name="team_type_change_title">¿Cambiar el tipo de equipo?</string>
-    <string name="team_type_change_confirm">Cambiar</string>
     <string name="roster_message_no_phone">Ningún jugador tiene número de teléfono todavía</string>
     <string name="roster_message_no_email">Ningún jugador tiene correo electrónico todavía</string>
-    <string name="team_type_change_message">Este equipo ya tiene alineaciones creadas para su tipo
-        actual: sus posiciones y orden de bateo pueden no encajar con el nuevo. Revísalas después
-        del cambio.</string>
     <string name="lineup_pdf_no_date">N/D</string>
 </resources>

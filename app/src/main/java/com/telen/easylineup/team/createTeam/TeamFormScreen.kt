@@ -36,6 +36,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -112,7 +113,11 @@ fun TeamFormScreen(
                 onNameChanged = onNameChanged
             )
             Spacer(modifier = Modifier.height(18.dp))
-            TypeField(selectedType = state.teamType, onTypeSelected = onTypeSelected)
+            // a team's type is chosen once, at creation: its lineups are made for it
+            TypeField(
+                selectedType = state.teamType,
+                onTypeSelected = onTypeSelected.takeUnless { state.isEditing }
+            )
         }
         Column(modifier = Modifier.fillMaxSize()) {
             FormAppBar(
@@ -236,8 +241,9 @@ private fun NameFieldPreview() {
     }
 }
 
+/** [onTypeSelected] `null`: the type is shown but fixed, the other types faded. */
 @Composable
-private fun TypeField(selectedType: TeamType, onTypeSelected: (TeamType) -> Unit) {
+private fun TypeField(selectedType: TeamType, onTypeSelected: ((TeamType) -> Unit)?) {
     Column {
         Text(
             text = stringResource(R.string.team_form_type_label).uppercaseLocalized(),
@@ -250,8 +256,10 @@ private fun TypeField(selectedType: TeamType, onTypeSelected: (TeamType) -> Unit
                 TypeCard(
                     type = type,
                     selected = type == selectedType,
-                    onClick = { onTypeSelected(type) },
-                    modifier = Modifier.weight(1f)
+                    onClick = onTypeSelected?.let { select -> { select(type) } },
+                    modifier = Modifier
+                        .weight(1f)
+                        .alpha(if (onTypeSelected == null && type != selectedType) 0.4f else 1f)
                 )
             }
         }
@@ -266,11 +274,19 @@ private fun TypeFieldPreview() {
     }
 }
 
+@DugoutPreviews
+@Composable
+private fun TypeFieldFixedPreview() {
+    DugoutTheme {
+        TypeField(selectedType = TeamType.SOFTBALL, onTypeSelected = null)
+    }
+}
+
 @Composable
 private fun TypeCard(
     type: TeamType,
     selected: Boolean,
-    onClick: () -> Unit,
+    onClick: (() -> Unit)?,
     modifier: Modifier = Modifier
 ) {
     val borderColor = if (selected) {
@@ -288,7 +304,7 @@ private fun TypeCard(
             .clip(RoundedCornerShape(12.dp))
             .background(backgroundColor)
             .border(1.5.dp, borderColor, RoundedCornerShape(12.dp))
-            .clickable(onClick = onClick)
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .padding(vertical = 12.dp, horizontal = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {

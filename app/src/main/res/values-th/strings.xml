@@ -328,11 +328,7 @@
         จะยังไม่มีการบันทึกจนกว่าคุณจะบันทึกไลน์อัป</string>
     <string name="action_remove">นำออก</string>
     <string name="lineup_creation_roster_select_all">เลือกทั้งหมด</string>
-    <string name="team_type_change_title">เปลี่ยนประเภททีมไหม</string>
-    <string name="team_type_change_confirm">เปลี่ยน</string>
     <string name="roster_message_no_phone">ยังไม่มีผู้เล่นคนใดมีหมายเลขโทรศัพท์</string>
     <string name="roster_message_no_email">ยังไม่มีผู้เล่นคนใดมีอีเมล</string>
-    <string name="team_type_change_message">ทีมนี้มีไลน์อัปที่สร้างไว้สำหรับประเภทปัจจุบันแล้ว
-        ตำแหน่งและลำดับการตีอาจไม่เข้ากับประเภทใหม่ โปรดตรวจสอบหลังการเปลี่ยน</string>
     <string name="lineup_pdf_no_date">ไม่ระบุ</string>
 </resources>

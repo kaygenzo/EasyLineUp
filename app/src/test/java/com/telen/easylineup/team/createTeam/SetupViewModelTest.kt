@@ -6,16 +6,12 @@ package com.telen.easylineup.team.createTeam
 
 import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
-import com.telen.easylineup.domain.model.Lineup
 import com.telen.easylineup.domain.model.Team
 import com.telen.easylineup.domain.model.TeamType
-import com.telen.easylineup.domain.ports.repository.LineupRepository
-import com.telen.easylineup.domain.usecases.IsTeamTypeChangeAffectingLineups
 import com.telen.easylineup.domain.usecases.SaveTeam
 import com.telen.easylineup.domain.usecases.StorePickedImage
 import com.telen.easylineup.domain.usecases.exceptions.ImageCopyException
 import com.telen.easylineup.domain.usecases.exceptions.NameEmptyException
-import com.telen.easylineup.testDispatcherProvider
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -59,17 +55,13 @@ internal class SetupViewModelTest {
     lateinit var saveTeam: SaveTeam
 
     private val storePickedImage = Mockito.mock(StorePickedImage::class.java)
-    private val lineups = Mockito.mock(LineupRepository::class.java)
-    private val isTypeChangeAffectingLineups =
-        IsTeamTypeChangeAffectingLineups(lineups, testDispatcherProvider())
 
     lateinit var viewModel: SetupViewModel
 
     @Before
     fun setup() {
         Dispatchers.setMain(UnconfinedTestDispatcher())
-        viewModel = SetupViewModel(SavedStateHandle(), saveTeam, storePickedImage,
-            isTypeChangeAffectingLineups)
+        viewModel = SetupViewModel(SavedStateHandle(), saveTeam, storePickedImage)
     }
 
     @After
@@ -182,13 +174,13 @@ internal class SetupViewModelTest {
     @Test
     fun shouldRestoreTheTypedTeamAfterTheProcessWasKilled() = runTest {
         val handle = SavedStateHandle()
-        SetupViewModel(handle, saveTeam, storePickedImage, isTypeChangeAffectingLineups).apply {
+        SetupViewModel(handle, saveTeam, storePickedImage).apply {
             setTeam(null)
             setTeamName("Panthers")
             setTeamType(TeamType.SOFTBALL)
         }
 
-        val restored = SetupViewModel(handle, saveTeam, storePickedImage, isTypeChangeAffectingLineups)
+        val restored = SetupViewModel(handle, saveTeam, storePickedImage)
         restored.setTeam(null)
 
         assertEquals("Panthers", restored.observeTeamName().first())
@@ -236,47 +228,21 @@ internal class SetupViewModelTest {
     }
 
     @Test
-    fun aTypeChangeOnATeamWithLineupsAsksBeforeSaving() = runTest {
+    fun anEditedTeamKeepsItsType() = runTest {
         val team = Team(id = 3L, name = "Tigers", type = TeamType.BASEBALL.id, main = true)
-        runBlocking { Mockito.`when`(lineups.getLastLineup(3L)).thenReturn(Lineup(id = 7L)) }
-        val events = collectEvents(viewModel.events)
         viewModel.setTeam(team)
+
         viewModel.setTeamType(TeamType.BASEBALL_5)
 
-        viewModel.onSaveClicked()
-
-        assertEquals(listOf(SetupEvent.TypeChangeAffectsLineups), events)
-        verifyBlocking(saveTeam, never()) { invoke(any()) }
+        assertEquals(TeamType.BASEBALL, viewModel.observeTeamType().first())
     }
 
     @Test
-    fun aConfirmedTypeChangeSaves() = runTest {
-        val team = Team(id = 3L, name = "Tigers", type = TeamType.BASEBALL.id, main = true)
-        runBlocking {
-            Mockito.`when`(saveTeam(any())).thenReturn(Result.success(team))
-        }
-        val events = collectEvents(viewModel.events)
-        viewModel.setTeam(team)
+    fun aNewTeamTakesTheChosenType() = runTest {
+        viewModel.setTeam(null)
+
         viewModel.setTeamType(TeamType.BASEBALL_5)
 
-        viewModel.onTypeChangeConfirmed()
-
-        assertEquals(listOf(SetupEvent.TeamSaved), events)
-    }
-
-    @Test
-    fun aTypeChangeOnATeamWithoutLineupsSavesStraightAway() = runTest {
-        val team = Team(id = 3L, name = "Tigers", type = TeamType.BASEBALL.id, main = true)
-        runBlocking {
-            Mockito.`when`(lineups.getLastLineup(3L)).thenReturn(null)
-            Mockito.`when`(saveTeam(any())).thenReturn(Result.success(team))
-        }
-        val events = collectEvents(viewModel.events)
-        viewModel.setTeam(team)
-        viewModel.setTeamType(TeamType.SOFTBALL)
-
-        viewModel.onSaveClicked()
-
-        assertEquals(listOf(SetupEvent.TeamSaved), events)
+        assertEquals(TeamType.BASEBALL_5, viewModel.observeTeamType().first())
     }
 }

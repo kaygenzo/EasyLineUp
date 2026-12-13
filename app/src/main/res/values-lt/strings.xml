@@ -367,11 +367,7 @@
         neišsaugoma, kol neišsaugosite sudėties.</string>
     <string name="action_remove">Pašalinti</string>
     <string name="lineup_creation_roster_select_all">Pažymėti visus</string>
-    <string name="team_type_change_title">Keisti komandos tipą?</string>
-    <string name="team_type_change_confirm">Keisti</string>
     <string name="roster_message_no_phone">Dar nė vienas žaidėjas neturi telefono numerio</string>
     <string name="roster_message_no_email">Dar nė vienas žaidėjas neturi el. pašto</string>
-    <string name="team_type_change_message">Ši komanda jau turi sudėčių, sukurtų dabartiniam tipui:
-        jų pozicijos ir mušimo tvarka gali netikti naujam. Patikrinkite jas po pakeitimo.</string>
     <string name="lineup_pdf_no_date">N/A</string>
 </resources>

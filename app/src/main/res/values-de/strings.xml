@@ -365,12 +365,7 @@
         Gespeichert wird erst, wenn du die Aufstellung speicherst.</string>
     <string name="action_remove">Entfernen</string>
     <string name="lineup_creation_roster_select_all">Alle auswählen</string>
-    <string name="team_type_change_title">Teamtyp ändern?</string>
-    <string name="team_type_change_confirm">Ändern</string>
     <string name="roster_message_no_phone">Noch kein Spieler hat eine Telefonnummer</string>
     <string name="roster_message_no_email">Noch kein Spieler hat eine E-Mail-Adresse</string>
-    <string name="team_type_change_message">Dieses Team hat bereits Aufstellungen für seinen
-        aktuellen Typ: Positionen und Schlagreihenfolge passen eventuell nicht zum neuen. Prüfe sie
-        nach der Änderung.</string>
     <string name="lineup_pdf_no_date">k. A.</string>
 </resources>

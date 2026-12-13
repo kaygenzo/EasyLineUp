@@ -303,10 +303,7 @@
     <string name="dialog_remove_substitute_message">此後備將離開陣容。在你儲存陣容之前不會儲存任何內容。</string>
     <string name="action_remove">移除</string>
     <string name="lineup_creation_roster_select_all">全選</string>
-    <string name="team_type_change_title">要更改球隊類型嗎？</string>
-    <string name="team_type_change_confirm">更改</string>
     <string name="roster_message_no_phone">尚未有球員填寫電話號碼</string>
     <string name="roster_message_no_email">尚未有球員填寫電郵</string>
-    <string name="team_type_change_message">這支球隊已有為目前類型建立的陣容：守位和打序可能不適用於新類型。更改後請檢查。</string>
     <string name="lineup_pdf_no_date">不適用</string>
 </resources>

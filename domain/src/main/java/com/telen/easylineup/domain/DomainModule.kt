@@ -29,7 +29,6 @@ import com.telen.easylineup.domain.usecases.GetAllTeams
 import com.telen.easylineup.domain.usecases.GetBattersState
 import com.telen.easylineup.domain.usecases.GetDashboardTiles
 import com.telen.easylineup.domain.usecases.GetLineupStrategy
-import com.telen.easylineup.domain.usecases.IsTeamTypeChangeAffectingLineups
 import com.telen.easylineup.domain.usecases.GetDpAndFlexFromPlayersInField
 import com.telen.easylineup.domain.usecases.GetLineupById
 import com.telen.easylineup.domain.usecases.GetListAvailablePlayersForSelection
@@ -117,7 +116,6 @@ object DomainModule {
         single { DeletePlayerFieldPosition(get()) }
         single { GetListAvailablePlayersForSelection(get()) }
         single { SaveBattingOrderAndPositions(get(), get(), get(), get(), get()) }
-        single { IsTeamTypeChangeAffectingLineups(get(), get()) }
         single { DeleteLineup(get(), get(), get()) }
         single { DeleteOrphanStrategies(get(), get()) }
         single { GetLineupStrategy(get(), get()) }

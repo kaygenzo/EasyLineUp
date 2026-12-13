@@ -5,6 +5,7 @@
 package com.telen.easylineup.domain
 
 import org.mockito.kotlin.any
+import org.mockito.kotlin.argumentCaptor
 import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
 import com.telen.easylineup.domain.model.Team
@@ -53,7 +54,19 @@ internal class SaveTeamTests {
         Mockito.`when`(teamDao.updateTeam(any())).thenReturn(Unit)
         Mockito.`when`(teamDao.getTeams()).thenReturn(listOf(team))
         Mockito.`when`(teamDao.updateTeams(any())).thenReturn(Unit)
+        Mockito.lenient().`when`(teamDao.getTeamById(1L)).thenReturn(team)
     }
+    }
+
+    @Test
+    fun anUpdateKeepsTheStoredType() = runTest {
+        val saved = saveTeam(team.copy(name = "renamed", type = TeamType.BASEBALL_5.id))
+
+        assertEquals(TeamType.BASEBALL.id, saved.getOrThrow().type)
+        val captor = argumentCaptor<Team>()
+        verify(teamDao).updateTeam(captor.capture())
+        assertEquals("renamed", captor.firstValue.name)
+        assertEquals(TeamType.BASEBALL.id, captor.firstValue.type)
     }
 
     @Test

@@ -303,10 +303,7 @@
     <string name="dialog_remove_substitute_message">この控え選手はオーダーから外れます。オーダーを保存するまで何も保存されません。</string>
     <string name="action_remove">外す</string>
     <string name="lineup_creation_roster_select_all">すべて選択</string>
-    <string name="team_type_change_title">チームの種類を変更しますか？</string>
-    <string name="team_type_change_confirm">変更</string>
     <string name="roster_message_no_phone">電話番号が登録された選手はまだいません</string>
     <string name="roster_message_no_email">メールアドレスが登録された選手はまだいません</string>
-    <string name="team_type_change_message">このチームには現在の種類用に作成されたラインナップがあります。ポジションと打順が新しい種類に合わない場合があります。変更後に確認してください。</string>
     <string name="lineup_pdf_no_date">なし</string>
 </resources>

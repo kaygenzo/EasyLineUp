@@ -13,7 +13,9 @@ import com.telen.easylineup.domain.ports.repository.TeamRepository
 import kotlinx.coroutines.withContext
 
 /**
- * Validates the team name, inserts or updates it, then marks it as the current team.
+ * Validates the team name, inserts or updates it, then marks it as the current team. A team's
+ * type is chosen when it is created and never changes afterwards: an update keeps the stored
+ * one, since its lineups and strategies were made for it.
  */
 class SaveTeam(
     private val dao: TeamRepository,
@@ -38,8 +40,9 @@ class SaveTeam(
                     val withCreatedAt = typedTeam.copy(createdAt = clock.nowMillis())
                     withCreatedAt.copy(id = dao.insertTeam(withCreatedAt))
                 } else {
-                    dao.updateTeam(typedTeam)
-                    typedTeam
+                    val sameType = typedTeam.copy(type = dao.getTeamById(typedTeam.id).type)
+                    dao.updateTeam(sameType)
+                    sameType
                 }
 
                 saveCurrentTeam(savedTeam).getOrThrow()

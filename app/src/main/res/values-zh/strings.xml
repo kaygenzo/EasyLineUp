@@ -303,10 +303,7 @@
     <string name="dialog_remove_substitute_message">此替补将离开阵容。在你保存阵容之前不会保存任何内容。</string>
     <string name="action_remove">移除</string>
     <string name="lineup_creation_roster_select_all">全选</string>
-    <string name="team_type_change_title">要更改球队类型吗？</string>
-    <string name="team_type_change_confirm">更改</string>
     <string name="roster_message_no_phone">还没有球员填写电话号码</string>
     <string name="roster_message_no_email">还没有球员填写电子邮件</string>
-    <string name="team_type_change_message">这支球队已有为当前类型创建的阵容：守备位置和打序可能不适用于新类型。更改后请检查。</string>
     <string name="lineup_pdf_no_date">不适用</string>
 </resources>

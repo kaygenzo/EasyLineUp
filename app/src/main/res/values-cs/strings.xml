@@ -354,11 +354,7 @@
         dokud sestavu neuložíte.</string>
     <string name="action_remove">Odebrat</string>
     <string name="lineup_creation_roster_select_all">Vybrat vše</string>
-    <string name="team_type_change_title">Změnit typ týmu?</string>
-    <string name="team_type_change_confirm">Změnit</string>
     <string name="roster_message_no_phone">Zatím žádný hráč nemá telefonní číslo</string>
     <string name="roster_message_no_email">Zatím žádný hráč nemá e-mail</string>
-    <string name="team_type_change_message">Tento tým už má sestavy vytvořené pro jeho současný typ:
-        jejich pozice a pálkařské pořadí nemusí novému typu odpovídat. Po změně je zkontrolujte.</string>
     <string name="lineup_pdf_no_date">N/A</string>
 </resources>
