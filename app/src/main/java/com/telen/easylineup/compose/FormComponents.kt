@@ -78,6 +78,7 @@ fun SelectField(
     enabled: Boolean = true,
     isError: Boolean = false,
     errorText: String? = null,
+    singleLineValue: Boolean = false,
     onClick: () -> Unit
 ) {
     Column(modifier = modifier) {
@@ -114,7 +115,9 @@ fun SelectField(
                         MaterialTheme.typography.fieldText
                     } else {
                         MaterialTheme.typography.fieldPlaceholder
-                    }
+                    },
+                    maxLines = if (singleLineValue) 1 else Int.MAX_VALUE,
+                    overflow = TextOverflow.Ellipsis
                 )
                 subLabel?.let {
                     Text(

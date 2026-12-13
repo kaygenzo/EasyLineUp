@@ -145,7 +145,7 @@ private fun StrategyPickerRow(label: String, isSelected: Boolean, onClick: () ->
             text = label,
             color = MaterialTheme.colorScheme.onBackground,
             style = MaterialTheme.typography.rowTitle,
-            maxLines = 2,
+            maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f)
         )

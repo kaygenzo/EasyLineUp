@@ -198,6 +198,8 @@ fun LineupCreationScreen(
                 value = strategyLabel,
                 placeholder = strategyLabel,
                 subLabel = null,
+                // A name is one line, however long the file it came from made it.
+                singleLineValue = true,
                 onClick = onStrategyClick
             )
             Spacer(modifier = Modifier.height(20.dp))
