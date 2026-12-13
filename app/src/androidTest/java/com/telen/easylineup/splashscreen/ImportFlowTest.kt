@@ -183,10 +183,10 @@ class ImportFlowTest {
     }
 
     @Test
-    fun cancellingAfterARotationDoesNotOpenTheImportAgain() {
+    fun cancellingAfterARotationLeavesTheImport() {
         val file = exportToFile()
-        val splash = ActivityScenario.launch<SplashScreenActivity>(
-            Intent(context, SplashScreenActivity::class.java).setData(Uri.fromFile(file))
+        val importScreen = ActivityScenario.launch<ImportDataActivity>(
+            Intent(context, ImportDataActivity::class.java).setData(Uri.fromFile(file))
         )
         composeTestRule.waitForText(string(R.string.import_confirm_title))
 
@@ -197,7 +197,7 @@ class ImportFlowTest {
             .performClick()
 
         try {
-            composeTestRule.waitUntil(10_000) { splash.state == Lifecycle.State.DESTROYED }
+            composeTestRule.waitUntil(10_000) { importScreen.state == Lifecycle.State.DESTROYED }
         } finally {
             OrientationTestUtils.rotateToPortrait()
         }
@@ -211,7 +211,7 @@ class ImportFlowTest {
 
         // Not ActivityScenario, which would clear the task and Home with it.
         context.startActivity(
-            Intent(context, SplashScreenActivity::class.java)
+            Intent(context, ImportDataActivity::class.java)
                 .setData(Uri.fromFile(file))
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         )
@@ -219,5 +219,20 @@ class ImportFlowTest {
 
         ActivityTestUtils.waitForResumed(HomeActivity::class.java)
         assertEquals(1, ActivityTestUtils.count(HomeActivity::class.java))
+    }
+
+    @Test
+    fun openingTheSameFileAgainShowsTheImportAgain() {
+        val file = exportToFile()
+        val openFile = Intent(context, ImportDataActivity::class.java)
+            .setData(Uri.fromFile(file))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        context.startActivity(openFile)
+        confirmImport()
+        ActivityTestUtils.waitForResumed(HomeActivity::class.java)
+        assertEquals(0, ActivityTestUtils.count(ImportDataActivity::class.java))
+
+        context.startActivity(openFile)
+        composeTestRule.waitForText(string(R.string.import_confirm_title))
     }
 }

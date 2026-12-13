@@ -52,6 +52,26 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+        </activity>
+        <activity android:name=".team.createTeam.TeamCreationActivity"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:windowSoftInputMode="adjustPan"
+            android:exported="false"/>
+
+        <activity android:name=".login.LoginActivity"
+            android:theme="@style/AppTheme.NoActionBar.FullScreen"
+            android:exported="false"/>
+
+        <!-- Opened straight by a file, not through the splash screen: relinquishTaskIdentity
+             hands the task over to the Home the import ends on, so the task stops standing for
+             that file. Otherwise, opening the same file again would only bring the task back,
+             with no import. -->
+        <activity
+            android:name=".splashscreen.ImportDataActivity"
+            android:label="@string/app_launcher_name"
+            android:theme="@style/AppTheme.NoActionBar.FullScreen"
+            android:relinquishTaskIdentity="true"
+            android:exported="true">
             <!-- Opening an .elu file from another app. Only content:// URIs: a file:// one
                  throws FileUriExposedException in any sender targeting API 24+, and reading it
                  would need storage permission. Not BROWSABLE: a web link is never an .elu file
@@ -87,19 +107,6 @@
                     android:host="*" />
             </intent-filter>
         </activity>
-        <activity android:name=".team.createTeam.TeamCreationActivity"
-            android:theme="@style/AppTheme.NoActionBar"
-            android:windowSoftInputMode="adjustPan"
-            android:exported="false"/>
-
-        <activity android:name=".login.LoginActivity"
-            android:theme="@style/AppTheme.NoActionBar.FullScreen"
-            android:exported="false"/>
-
-        <activity
-            android:name=".splashscreen.ImportDataActivity"
-            android:theme="@style/AppTheme.NoActionBar.FullScreen"
-            android:exported="false"/>
         
         <provider
             android:authorities="@string/file_provider_authority"

@@ -4,7 +4,6 @@
 
 package com.telen.easylineup.splashscreen
 
-import android.net.Uri
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.telen.easylineup.HomeActivity
@@ -15,9 +14,11 @@ import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.io.File
 
-/** Where the app lands on launch: the screen every session starts from. */
+/**
+ * Where the app lands on launch: the screen every session starts from. A file opened from
+ * another app skips it, straight to the import (see `IntentFiltersTest`).
+ */
 @RunWith(AndroidJUnit4::class)
 class SplashScreenRoutingTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
@@ -43,17 +44,5 @@ class SplashScreenRoutingTest {
         ActivityTestUtils.launch(context, SplashScreenActivity::class.java)
 
         ActivityTestUtils.waitForResumed(LoginActivity::class.java)
-    }
-
-    @Test
-    fun goesToImportWhenOpenedWithAFile() {
-        runBlocking { DatabaseSeeder().seedCoreFixture() }
-        val file = File(context.cacheDir, "splash.elu").apply { writeText("""{"teams":[]}""") }
-
-        ActivityTestUtils.launch(context, SplashScreenActivity::class.java) {
-            data = Uri.fromFile(file)
-        }
-
-        ActivityTestUtils.waitForResumed(ImportDataActivity::class.java)
     }
 }

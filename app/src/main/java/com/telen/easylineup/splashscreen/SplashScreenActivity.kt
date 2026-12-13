@@ -6,9 +6,7 @@ package com.telen.easylineup.splashscreen
 
 import android.annotation.SuppressLint
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
 import com.telen.easylineup.BaseImportActivity
@@ -19,7 +17,8 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 
 /**
- * Pure bootstrap/routing - decides between Home, Login or an import flow. The system
+ * Pure bootstrap/routing - decides between Home and Login. A file opened from another app goes
+ * straight to [ImportDataActivity] instead (see the manifest). The system
  * SplashScreen API's own icon-on-background splash (Theme.App.Starting, set in the
  * manifest) stays up the whole time (setKeepOnScreenCondition { true }), so this
  * Activity never actually shows its own UI; it used to inflate a custom splashscreen.xml
@@ -29,34 +28,22 @@ import timber.log.Timber
 @SuppressLint("CustomSplashScreen")
 class SplashScreenActivity : BaseImportActivity() {
     private val splashViewModel by viewModel<SplashViewModel>()
-    private val activityResult =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-            finish()
-        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
         splashScreen.setKeepOnScreenCondition { true }
 
-        val data = intent.data
-        data?.let {
-            // Recreated, by a rotation during the import: it is open already, or just over.
-            if (savedInstanceState == null) {
-                launchImportActivity(it)
-            }
-        } ?: run {
-            lifecycleScope.launch {
-                splashViewModel.getTeam()
-                    .onSuccess { launchHome() }
-                    .onFailure {
-                        // No team is how every first launch starts, not an error.
-                        if (it !is NoCurrentTeamException) {
-                            Timber.e(it)
-                        }
-                        launchLoginScreen()
+        lifecycleScope.launch {
+            splashViewModel.getTeam()
+                .onSuccess { launchHome() }
+                .onFailure {
+                    // No team is how every first launch starts, not an error.
+                    if (it !is NoCurrentTeamException) {
+                        Timber.e(it)
                     }
-            }
+                    launchLoginScreen()
+                }
         }
     }
 
@@ -64,12 +51,5 @@ class SplashScreenActivity : BaseImportActivity() {
         val intent = Intent(this, LoginActivity::class.java)
         startActivity(intent)
         finish()
-    }
-
-    private fun launchImportActivity(data: Uri) {
-        val intent = Intent(this, ImportDataActivity::class.java).apply {
-            this.data = data
-        }
-        activityResult.launch(intent)
     }
 }

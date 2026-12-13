@@ -9,6 +9,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.telen.easylineup.splashscreen.ImportDataActivity
 import com.telen.easylineup.splashscreen.SplashScreenActivity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -55,17 +56,17 @@ class IntentFiltersTest {
     }
 
     @Test
-    fun anEluFileFromAContentProviderOpensTheSplashScreen() {
+    fun anEluFileFromAContentProviderOpensTheImport() {
         assertEquals(
-            listOf(SplashScreenActivity::class.java.name),
+            listOf(ImportDataActivity::class.java.name),
             resolvedActivities("content://com.android.providers.downloads.documents/team.elu")
         )
     }
 
     @Test
-    fun aBinaryFileSharedWithoutExtensionOpensTheSplashScreen() {
+    fun aBinaryFileSharedWithoutExtensionOpensTheImport() {
         assertEquals(
-            listOf(SplashScreenActivity::class.java.name),
+            listOf(ImportDataActivity::class.java.name),
             resolvedActivities(
                 "content://com.android.providers.downloads.documents/document/42",
                 "application/octet-stream"
