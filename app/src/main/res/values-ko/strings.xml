@@ -163,7 +163,9 @@
     <string name="data_transfer_count_players">선수</string>
     <string name="data_transfer_count_lineups">라인업</string>
     <string name="data_transfer_count_tournaments">대회</string>
+    <string name="data_transfer_count_strategies">전략</string>
     <string name="data_transfer_added_updated">%1$d개 추가 · %2$d개 업데이트</string>
+    <string name="data_transfer_added_updated_skipped">%1$d개 추가 · %2$d개 업데이트 · %3$d개 제외</string>
     <string name="export_confirm_title">모든 데이터 내보내기</string>
     <string name="export_confirm_message">%1$s만이 아니라 이 기기의 모든 팀을 하나의 .zip 파일로 저장합니다</string>
     <string name="export_confirm_footnote">다음으로 폴더를 선택합니다. 이 앱이 아닌 Android 기본 선택 화면입니다.</string>

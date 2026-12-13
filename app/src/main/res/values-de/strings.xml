@@ -186,7 +186,9 @@
     <string name="data_transfer_count_players">Spieler</string>
     <string name="data_transfer_count_lineups">Aufstellungen</string>
     <string name="data_transfer_count_tournaments">Turniere</string>
+    <string name="data_transfer_count_strategies">Strategien</string>
     <string name="data_transfer_added_updated">%1$d hinzugefügt · %2$d aktualisiert</string>
+    <string name="data_transfer_added_updated_skipped">%1$d hinzugefügt · %2$d aktualisiert · %3$d ignoriert</string>
     <string name="export_confirm_title">Alle Daten exportieren</string>
     <string name="export_confirm_message">Alle Teams auf diesem Gerät — nicht nur %1$s — in einer
         .zip-Datei gespeichert</string>

@@ -500,7 +500,10 @@ internal class ImportDataTests {
             shift.copy(matchType = 42),
             shift.copy(positions = emptyList()),
             shift.copy(positions = shift.positions + StrategyPositionExport(999, 1f, 1f)),
-            shift.copy(positions = shift.positions + shift.positions.first())
+            shift.copy(positions = shift.positions + shift.positions.first()),
+            // a defender missing, or standing outside the field
+            shift.copy(positions = shift.positions.drop(1)),
+            shift.copy(positions = shift.positions.map { it.copy(x = 110f) })
         ).forEach { broken ->
             importWithStrategies(listOf(broken), strategyHash = "shift")
             assertTrue(strategies.strategies.value.none { it.hash == "shift" })

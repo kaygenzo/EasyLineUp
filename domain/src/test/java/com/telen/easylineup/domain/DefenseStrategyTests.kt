@@ -5,11 +5,15 @@
 package com.telen.easylineup.domain
 
 import com.telen.easylineup.domain.model.DefenseStrategy
+import com.telen.easylineup.domain.model.FieldPosition
+import com.telen.easylineup.domain.model.FieldPositionCoordinate
+import com.telen.easylineup.domain.model.StrategyPosition
 import com.telen.easylineup.domain.model.MatchType
 import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.availableFor
 import com.telen.easylineup.domain.model.defaultMatchType
+import com.telen.easylineup.domain.model.hasValidLayout
 import com.telen.easylineup.domain.model.isUsableBy
 import com.telen.easylineup.domain.model.matchTypes
 import com.telen.easylineup.domain.model.strategyFor
@@ -180,4 +184,90 @@ internal class DefenseStrategyTests {
     }
 
     /** [preset]'s layout, as a team's own strategy of [matchType], changed by [change]. */
+    private fun layoutOf(
+        preset: DefenseStrategy,
+        matchType: MatchType = preset.matchType,
+        change: (List<StrategyPosition>) -> List<StrategyPosition> = { it }
+    ) = preset.copy(
+        id = 1001L,
+        hash = "own",
+        matchType = matchType,
+        preset = null,
+        teamId = 7L,
+        strategyPositions = change(preset.strategyPositions)
+    )
+
+    @Test
+    fun everyPredefinedLayoutIsValid() {
+        PresetStrategies.all.forEach { assertTrue(it.hash, it.hasValidLayout()) }
+    }
+
+    @Test
+    fun aPredefinedLayoutMovedAroundIsValid() {
+        val moved = layoutOf(PresetStrategies.BASEBALL_5) { positions ->
+            positions.map { it.copy(coordinate = FieldPositionCoordinate(20f, 80f)) }
+        }
+        assertTrue(moved.hasValidLayout())
+        // the five-man layout is one of the classic match type's
+        assertTrue(layoutOf(PresetStrategies.FIVE_MAN).hasValidLayout())
+    }
+
+    @Test
+    fun theDesignatedPlayerIsOptionalButNeverInBaseball5() {
+        val withoutDp = layoutOf(PresetStrategies.SLOWPITCH) { positions ->
+            positions.filterNot { it.position == FieldPosition.DP_DH }
+        }
+        assertTrue(withoutDp.hasValidLayout())
+        val baseball5WithDp = layoutOf(PresetStrategies.BASEBALL_5) { positions ->
+            positions + StrategyPosition(FieldPosition.DP_DH, FieldPositionCoordinate(0f, 100f))
+        }
+        assertFalse(baseball5WithDp.hasValidLayout())
+    }
+
+    @Test
+    fun aMissingOrExtraDefenderIsNotValid() {
+        val missing = layoutOf(PresetStrategies.BASEBALL_5) { positions ->
+            positions.filterNot { it.position == FieldPosition.MID_FIELDER }
+        }
+        assertFalse(missing.hasValidLayout())
+        // a pitcher and a catcher instead of the second base and the mid fielder
+        val swapped = layoutOf(PresetStrategies.BASEBALL_5) { positions ->
+            positions.filterNot {
+                it.position == FieldPosition.SECOND_BASE || it.position == FieldPosition.MID_FIELDER
+            } + listOf(
+                StrategyPosition(FieldPosition.PITCHER, FieldPositionCoordinate(50f, 50f)),
+                StrategyPosition(FieldPosition.CATCHER, FieldPositionCoordinate(50f, 90f))
+            )
+        }
+        assertFalse(swapped.hasValidLayout())
+        val extra = layoutOf(PresetStrategies.CLASSIC) { positions ->
+            positions +
+                StrategyPosition(FieldPosition.MID_FIELDER, FieldPositionCoordinate(50f, 35f))
+        }
+        assertFalse(extra.hasValidLayout())
+        val substitute = layoutOf(PresetStrategies.CLASSIC) { positions ->
+            positions + StrategyPosition(FieldPosition.SUBSTITUTE, FieldPositionCoordinate(0f, 0f))
+        }
+        assertFalse(substitute.hasValidLayout())
+    }
+
+    @Test
+    fun anotherMatchTypesLayoutIsNotValid() {
+        assertFalse(layoutOf(PresetStrategies.SLOWPITCH, MatchType.CLASSIC).hasValidLayout())
+        assertFalse(layoutOf(PresetStrategies.CLASSIC, MatchType.BASEBALL_5).hasValidLayout())
+    }
+
+    @Test
+    fun aDefenderOutsideTheFieldIsNotValid() {
+        listOf(
+            FieldPositionCoordinate(110f, 50f),
+            FieldPositionCoordinate(50f, -1f),
+            FieldPositionCoordinate(Float.NaN, 50f)
+        ).forEach { outside ->
+            val strategy = layoutOf(PresetStrategies.CLASSIC) { positions ->
+                positions.mapIndexed { i, it -> if (i == 0) it.copy(coordinate = outside) else it }
+            }
+            assertFalse(outside.toString(), strategy.hasValidLayout())
+        }
+    }
 }

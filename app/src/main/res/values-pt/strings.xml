@@ -189,7 +189,9 @@
     <string name="data_transfer_count_players">Jogadores</string>
     <string name="data_transfer_count_lineups">Escalações</string>
     <string name="data_transfer_count_tournaments">Torneios</string>
+    <string name="data_transfer_count_strategies">Estratégias</string>
     <string name="data_transfer_added_updated">%1$d adicionados · %2$d atualizados</string>
+    <string name="data_transfer_added_updated_skipped">%1$d adicionados · %2$d atualizados · %3$d ignorados</string>
     <string name="export_confirm_title">Exportar todos os dados</string>
     <string name="export_confirm_message">Todos os times deste dispositivo — não só %1$s — salvos em
         um único arquivo .zip</string>

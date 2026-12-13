@@ -161,7 +161,9 @@
     <string name="data_transfer_count_players">選手</string>
     <string name="data_transfer_count_lineups">オーダー</string>
     <string name="data_transfer_count_tournaments">大会</string>
+    <string name="data_transfer_count_strategies">戦術</string>
     <string name="data_transfer_added_updated">%1$d件追加 · %2$d件更新</string>
+    <string name="data_transfer_added_updated_skipped">%1$d件追加 · %2$d件更新 · %3$d件除外</string>
     <string name="export_confirm_title">すべてのデータを書き出す</string>
     <string name="export_confirm_message">%1$sだけでなく、この端末のすべてのチームを1つの.zipファイルに保存します</string>
     <string name="export_confirm_footnote">次に保存先フォルダを選びます。これはこのアプリではなく、Android標準の選択画面です。</string>

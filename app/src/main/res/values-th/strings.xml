@@ -170,7 +170,9 @@
     <string name="data_transfer_count_players">ผู้เล่น</string>
     <string name="data_transfer_count_lineups">ไลน์อัป</string>
     <string name="data_transfer_count_tournaments">ทัวร์นาเมนต์</string>
+    <string name="data_transfer_count_strategies">กลยุทธ์</string>
     <string name="data_transfer_added_updated">เพิ่ม %1$d · อัปเดต %2$d</string>
+    <string name="data_transfer_added_updated_skipped">เพิ่ม %1$d · อัปเดต %2$d · ข้าม %3$d</string>
     <string name="export_confirm_title">ส่งออกข้อมูลทั้งหมด</string>
     <string name="export_confirm_message">ทุกทีมในอุปกรณ์นี้ — ไม่ใช่แค่ %1$s — บันทึกเป็นไฟล์ .zip
         ไฟล์เดียว</string>

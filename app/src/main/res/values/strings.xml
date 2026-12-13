@@ -224,9 +224,13 @@
     <string name="data_transfer_count_players">Players</string>
     <string name="data_transfer_count_lineups">Lineups</string>
     <string name="data_transfer_count_tournaments">Tournaments</string>
+    <string name="data_transfer_count_strategies">Strategies</string>
     <string
         name="data_transfer_added_updated"
         tools:ignore="PluralsCandidate">%1$d added · %2$d updated</string>
+    <string
+        name="data_transfer_added_updated_skipped"
+        tools:ignore="PluralsCandidate">%1$d added · %2$d updated · %3$d ignored</string>
 
     <string name="export_confirm_title">Export all data</string>
     <string name="export_confirm_message">Every team on this device — not just %1$s — saved as

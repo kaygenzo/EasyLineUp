@@ -184,7 +184,9 @@
     <string name="data_transfer_count_players">Spelers</string>
     <string name="data_transfer_count_lineups">Opstellingen</string>
     <string name="data_transfer_count_tournaments">Toernooien</string>
+    <string name="data_transfer_count_strategies">Strategieën</string>
     <string name="data_transfer_added_updated">%1$d toegevoegd · %2$d bijgewerkt</string>
+    <string name="data_transfer_added_updated_skipped">%1$d toegevoegd · %2$d bijgewerkt · %3$d genegeerd</string>
     <string name="export_confirm_title">Alle gegevens exporteren</string>
     <string name="export_confirm_message">Alle teams op dit apparaat — niet alleen %1$s — opgeslagen
         als één .zip-bestand</string>

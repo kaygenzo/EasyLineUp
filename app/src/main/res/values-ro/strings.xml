@@ -187,7 +187,9 @@
     <string name="data_transfer_count_players">Jucători</string>
     <string name="data_transfer_count_lineups">Formații</string>
     <string name="data_transfer_count_tournaments">Turnee</string>
+    <string name="data_transfer_count_strategies">Strategii</string>
     <string name="data_transfer_added_updated">%1$d adăugate · %2$d actualizate</string>
+    <string name="data_transfer_added_updated_skipped">%1$d adăugate · %2$d actualizate · %3$d ignorate</string>
     <string name="export_confirm_title">Exportă toate datele</string>
     <string name="export_confirm_message">Toate echipele de pe acest dispozitiv — nu doar %1$s —
         salvate într-un singur fișier .zip</string>

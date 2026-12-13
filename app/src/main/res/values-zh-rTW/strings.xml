@@ -161,7 +161,9 @@
     <string name="data_transfer_count_players">球員</string>
     <string name="data_transfer_count_lineups">陣容</string>
     <string name="data_transfer_count_tournaments">賽事</string>
+    <string name="data_transfer_count_strategies">戰術</string>
     <string name="data_transfer_added_updated">新增 %1$d · 更新 %2$d</string>
+    <string name="data_transfer_added_updated_skipped">新增 %1$d · 更新 %2$d · 已略過 %3$d</string>
     <string name="export_confirm_title">匯出所有資料</string>
     <string name="export_confirm_message">此裝置上的所有球隊(不只是 %1$s)儲存為一個 .zip 檔案</string>
     <string name="export_confirm_footnote">接著需要選擇資料夾——使用的是 Android 內建的選擇器,而非本應用程式。</string>

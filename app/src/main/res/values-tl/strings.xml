@@ -188,7 +188,9 @@
     <string name="data_transfer_count_players">Mga manlalaro</string>
     <string name="data_transfer_count_lineups">Mga lineup</string>
     <string name="data_transfer_count_tournaments">Mga torneo</string>
+    <string name="data_transfer_count_strategies">Mga estratehiya</string>
     <string name="data_transfer_added_updated">%1$d naidagdag · %2$d na-update</string>
+    <string name="data_transfer_added_updated_skipped">%1$d naidagdag · %2$d na-update · %3$d nilaktawan</string>
     <string name="export_confirm_title">I-export ang lahat ng data</string>
     <string name="export_confirm_message">Bawat koponan sa device na ito — hindi lang ang %1$s —
         naka-save bilang isang .zip file</string>

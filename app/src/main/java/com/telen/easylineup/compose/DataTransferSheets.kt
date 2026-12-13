@@ -45,6 +45,8 @@ private val DataTransferPreviewImportResult = ImportResult().apply {
     players.recordUpdate()
     lineups.recordInsert()
     tournaments.recordUpdate()
+    strategies.recordInsert()
+    strategies.recordSkip()
 }
 
 @Composable
@@ -117,6 +119,25 @@ private fun ImportResultGrid(result: ImportResult, modifier: Modifier = Modifier
                 modifier = Modifier.weight(1f),
                 label = stringResource(R.string.data_transfer_count_tournaments),
                 value = format(result.tournaments.inserted, result.tournaments.updated),
+                tabular = false
+            )
+        }
+        // most files have none: a team's own strategies can't be made in the app yet
+        val strategies = result.strategies
+        if (strategies.inserted + strategies.updated + strategies.skipped > 0) {
+            InfoCell(
+                modifier = Modifier.fillMaxWidth(),
+                label = stringResource(R.string.data_transfer_count_strategies),
+                value = if (strategies.skipped > 0) {
+                    stringResource(
+                        R.string.data_transfer_added_updated_skipped,
+                        strategies.inserted,
+                        strategies.updated,
+                        strategies.skipped
+                    )
+                } else {
+                    format(strategies.inserted, strategies.updated)
+                },
                 tabular = false
             )
         }

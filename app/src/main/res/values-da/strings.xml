@@ -184,7 +184,9 @@
     <string name="data_transfer_count_players">Spillere</string>
     <string name="data_transfer_count_lineups">Opstillinger</string>
     <string name="data_transfer_count_tournaments">Turneringer</string>
+    <string name="data_transfer_count_strategies">Strategier</string>
     <string name="data_transfer_added_updated">%1$d tilføjet · %2$d opdateret</string>
+    <string name="data_transfer_added_updated_skipped">%1$d tilføjet · %2$d opdateret · %3$d ignoreret</string>
     <string name="export_confirm_title">Eksportér alle data</string>
     <string name="export_confirm_message">Alle hold på denne enhed — ikke kun %1$s — gemt som én
         .zip-fil</string>

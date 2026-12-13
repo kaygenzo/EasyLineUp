@@ -152,9 +152,29 @@ fun DefenseStrategy.toStrategyExport(): StrategyExport = StrategyExport(
 )
 
 /**
+ * Whether this strategy can be drawn for its match type: it places the same defenders as one of
+ * that match type's predefined strategies - only where they stand may differ - each inside the
+ * field (0 to 100 on both axes). The DP is optional, and only allowed where that predefined
+ * strategy has one: a defender missing would leave its player off the field, one too many
+ * would draw a spot the game doesn't have.
+ */
+fun DefenseStrategy.hasValidLayout(): Boolean {
+    val inField = strategyPositions.all {
+        it.coordinate.x in 0f..100f && it.coordinate.y in 0f..100f
+    }
+    val onlySpots = positions.none { it.isSubstitute() }
+    val defenders = positions.filter { it.isDefensePlayer() }.toSet()
+    return inField && onlySpots && PresetStrategies.all.any { preset ->
+        preset.matchType == matchType &&
+            preset.positions.filter { it.isDefensePlayer() }.toSet() == defenders &&
+            (!supportsDesignatedPlayer() || preset.supportsDesignatedPlayer())
+    }
+}
+
+/**
  * The strategy a file describes, as a new one of team [teamId] (its id is left to the database),
  * or null when this version of the app can't draw it: a match type or position it doesn't know,
- * or a position given twice.
+ * a position given twice or a substitute, or a layout that isn't valid (see [hasValidLayout]).
  */
 fun StrategyExport.toDefenseStrategy(teamId: Long): DefenseStrategy? {
     val matchType = MatchType.entries.firstOrNull { it.id == matchType } ?: return null
@@ -176,5 +196,5 @@ fun StrategyExport.toDefenseStrategy(teamId: Long): DefenseStrategy? {
         teamId = teamId,
         archived = archived,
         strategyPositions = strategyPositions
-    )
+    ).takeIf { it.hasValidLayout() }
 }

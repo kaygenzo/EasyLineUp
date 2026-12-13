@@ -191,7 +191,9 @@
     <string name="data_transfer_count_players">Hráči</string>
     <string name="data_transfer_count_lineups">Sestavy</string>
     <string name="data_transfer_count_tournaments">Turnaje</string>
+    <string name="data_transfer_count_strategies">Strategie</string>
     <string name="data_transfer_added_updated">Přidáno %1$d · aktualizováno %2$d</string>
+    <string name="data_transfer_added_updated_skipped">Přidáno %1$d · aktualizováno %2$d · ignorováno %3$d</string>
     <string name="export_confirm_title">Exportovat všechna data</string>
     <string name="export_confirm_message">Všechny týmy v tomto zařízení — nejen %1$s — uložené v
         jednom souboru .zip</string>

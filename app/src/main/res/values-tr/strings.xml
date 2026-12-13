@@ -182,7 +182,9 @@
     <string name="data_transfer_count_players">Oyuncular</string>
     <string name="data_transfer_count_lineups">Dizilişler</string>
     <string name="data_transfer_count_tournaments">Turnuvalar</string>
+    <string name="data_transfer_count_strategies">Stratejiler</string>
     <string name="data_transfer_added_updated">%1$d eklendi · %2$d güncellendi</string>
+    <string name="data_transfer_added_updated_skipped">%1$d eklendi · %2$d güncellendi · %3$d yok sayıldı</string>
     <string name="export_confirm_title">Tüm verileri dışa aktar</string>
     <string name="export_confirm_message">Bu cihazdaki tüm takımlar — yalnızca %1$s değil — tek bir
         .zip dosyasına kaydedilir</string>

@@ -210,7 +210,9 @@
     <string name="data_transfer_count_players">Joueurs</string>
     <string name="data_transfer_count_lineups">Compositions</string>
     <string name="data_transfer_count_tournaments">Tournois</string>
+    <string name="data_transfer_count_strategies">Stratégies</string>
     <string name="data_transfer_added_updated">%1$d ajouté(s) · %2$d mis à jour</string>
+    <string name="data_transfer_added_updated_skipped">%1$d ajouté(s) · %2$d mis à jour · %3$d ignoré(s)</string>
 
     <string name="export_confirm_title">Exporter toutes les données</string>
     <string name="export_confirm_message">Chaque équipe sur cet appareil — pas seulement %1$s —

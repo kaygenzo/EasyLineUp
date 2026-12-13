@@ -193,7 +193,9 @@
     <string name="data_transfer_count_players">Giocatori</string>
     <string name="data_transfer_count_lineups">Formazioni</string>
     <string name="data_transfer_count_tournaments">Tornei</string>
+    <string name="data_transfer_count_strategies">Strategie</string>
     <string name="data_transfer_added_updated">%1$d aggiunti · %2$d aggiornati</string>
+    <string name="data_transfer_added_updated_skipped">%1$d aggiunti · %2$d aggiornati · %3$d ignorati</string>
     <string name="export_confirm_title">Esporta tutti i dati</string>
     <string name="export_confirm_message">Tutte le squadre su questo dispositivo — non solo %1$s —
         salvate in un unico file .zip</string>

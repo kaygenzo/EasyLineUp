@@ -195,7 +195,9 @@
     <string name="data_transfer_count_players">Žaidėjai</string>
     <string name="data_transfer_count_lineups">Rikiuotės</string>
     <string name="data_transfer_count_tournaments">Turnyrai</string>
+    <string name="data_transfer_count_strategies">Strategijos</string>
     <string name="data_transfer_added_updated">Pridėta %1$d · atnaujinta %2$d</string>
+    <string name="data_transfer_added_updated_skipped">Pridėta %1$d · atnaujinta %2$d · praleista %3$d</string>
     <string name="export_confirm_title">Eksportuoti visus duomenis</string>
     <string name="export_confirm_message">Visos komandos šiame įrenginyje — ne tik %1$s — išsaugotos
         viename .zip faile</string>
