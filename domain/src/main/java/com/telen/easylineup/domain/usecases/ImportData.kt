@@ -84,7 +84,18 @@ class ImportResult(
     val playerPositions: ImportCounts = ImportCounts(),
     val playerNumberOverlays: ImportCounts = ImportCounts(),
     val strategies: ImportCounts = ImportCounts()
-)
+) {
+    /**
+     * How many of a team's own strategies the file holds, whatever became of them: one already
+     * here, and left as it is, is neither inserted, updated nor skipped.
+     */
+    var strategiesInFile: Int = 0
+        private set
+
+    fun recordStrategyInFile() {
+        strategiesInFile++
+    }
+}
 
 class ImportData(
     private val teamDao: TeamRepository,
@@ -127,6 +138,7 @@ class ImportData(
 
                     // before the lineups, which point at them by hash
                     teamExport.strategies.forEach { strategyExport ->
+                        result.recordStrategyInFile()
                         processStrategy(
                             strategyExport,
                             team,

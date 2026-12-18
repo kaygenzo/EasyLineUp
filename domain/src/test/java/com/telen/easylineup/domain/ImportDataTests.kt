@@ -491,6 +491,7 @@ internal class ImportDataTests {
         assertTrue(strategies.strategies.value.none { it.hash == "shift" })
         assertEquals(0 to 0, strategyCounts())
         assertEquals(1, requireNotNull(lastResult).strategies.skipped)
+        assertEquals(1, requireNotNull(lastResult).strategiesInFile)
         assertEquals(PresetStrategies.FIVE_MAN_ID, lineup.strategyId)
     }
 
@@ -543,6 +544,15 @@ internal class ImportDataTests {
 
         assertEquals("Renamed", strategies.strategies.value.single { it.hash == "shift" }.name)
         assertEquals(0 to 0, strategyCounts())
+        // still told apart from a file with none, for the summary to show them
+        assertEquals(1, requireNotNull(lastResult).strategiesInFile)
+    }
+
+    @Test
+    fun aFileWithNoStrategyHasNoneCounted() = runTest {
+        importWithStrategies(emptyList(), strategyHash = null)
+
+        assertEquals(0, requireNotNull(lastResult).strategiesInFile)
     }
 
     @Test
