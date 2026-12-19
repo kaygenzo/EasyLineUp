@@ -10,6 +10,7 @@ import com.telen.easylineup.domain.model.PlayerWithPosition
 import com.telen.easylineup.domain.model.isAssigned
 import com.telen.easylineup.domain.model.isDefensePlayer
 import com.telen.easylineup.domain.model.isSubstitute
+import com.telen.easylineup.domain.model.searchTextOrder
 import com.telen.easylineup.domain.ports.DispatcherProvider
 import kotlinx.coroutines.withContext
 
@@ -58,7 +59,7 @@ class GetListAvailablePlayersForSelection(
             } else if (!firstHasPosition && secondHasPosition) {
                 1
             } else {
-                position1.playerName.compareTo(position2.playerName, ignoreCase = true)
+                searchTextOrder.compare(position1.playerName, position2.playerName)
             }
         }
     }

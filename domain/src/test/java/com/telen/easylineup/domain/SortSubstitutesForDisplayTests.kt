@@ -73,6 +73,20 @@ internal class SortSubstitutesForDisplayTests {
 
         assertEquals(listOf("Amy", "Zoe"), result.map { it.playerName })
     }
+
+    @Test
+    fun shouldSortAccentedNamesWithTheirLetter() {
+        val players = listOf(
+            player(1L, "Zoé", order = 0),
+            player(2L, "Éric", order = 0),
+            player(3L, "Amy", order = 0)
+        )
+
+        val result = sortSubstitutesForDisplay(players)
+
+        assertEquals(listOf("Amy", "Éric", "Zoé"), result.map { it.playerName })
+    }
+
     @Test
     fun shouldListTheBenchAfterThoseWhoBat() {
         // on the bench only: order 0, which must not put them first

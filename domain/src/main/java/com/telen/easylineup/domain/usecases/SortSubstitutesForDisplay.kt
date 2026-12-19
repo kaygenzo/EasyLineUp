@@ -6,6 +6,7 @@ package com.telen.easylineup.domain.usecases
 
 import com.telen.easylineup.domain.model.PlayerWithPosition
 import com.telen.easylineup.domain.model.isSubstitute
+import com.telen.easylineup.domain.model.searchTextOrder
 
 /**
  * The lineup's substitutes, batting order first (so the row reads left-to-right in the order
@@ -17,7 +18,8 @@ class SortSubstitutesForDisplay {
         return players.filter { it.isSubstitute() }
             // those who bat first, in their batting order, then the bench (order 0)
             .sortedWith(
-                compareBy({ it.order <= 0 }, { it.order }, { it.playerName.lowercase() })
+                compareBy<PlayerWithPosition>({ it.order <= 0 }, { it.order })
+                    .thenBy(searchTextOrder) { it.playerName }
             )
     }
 }

@@ -56,4 +56,11 @@ internal class PlayerTournamentStatsProfileTests {
 
         assertEquals(listOf("Adam", "bob", "zoe"), profiles.sortedByName().map { it.playerName })
     }
+
+    @Test
+    fun sortedByNameIgnoresAccents() {
+        val profiles = listOf(profile("Zoé"), profile("Éric"), profile("Bob"))
+
+        assertEquals(listOf("Bob", "Éric", "Zoé"), profiles.sortedByName().map { it.playerName })
+    }
 }

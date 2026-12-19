@@ -32,6 +32,6 @@ data class PlayerTournamentStatsProfile(
 fun List<PlayerTournamentStatsProfile>.playedPositions(): List<FieldPosition> =
     flatMap { it.positionCounts.keys }.distinct().sortedBy { it.id }
 
-/** Alphabetical (case-insensitive), the order a coach scans a list of names in. */
+/** Alphabetical (see [searchTextOrder]), the order a coach scans a list of names in. */
 fun List<PlayerTournamentStatsProfile>.sortedByName(): List<PlayerTournamentStatsProfile> =
-    sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.playerName })
+    sortedWith(compareBy(searchTextOrder) { it.playerName })

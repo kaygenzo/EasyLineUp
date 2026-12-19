@@ -86,6 +86,16 @@ internal class GetListAvailablePlayersForSelectionTests : BaseUseCaseTests() {
     }
 
     @Test
+    fun shouldSortPlayersByNameWhateverTheAccents() = runTest {
+        val bench = listOf("Zoé", "Éric", "Amy").mapIndexed { index, name ->
+            generate(index + 1L, null, PlayerFieldPosition.FLAG_NONE, 0, 0)
+                .copy(playerName = name)
+        }
+        val result = startUseCase(position = FieldPosition.CATCHER, players = bench)
+        Assert.assertEquals(listOf("Amy", "Éric", "Zoé"), result.getOrNull()?.map { it.playerName })
+    }
+
+    @Test
     fun shouldReturnEmptyListWhenRosterIsEmpty() = runTest {
         lineup = lineup.copy(roster = emptySet())
         val result = startUseCase(position = FieldPosition.SECOND_BASE)

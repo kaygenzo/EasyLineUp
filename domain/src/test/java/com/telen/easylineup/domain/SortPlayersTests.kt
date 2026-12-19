@@ -32,6 +32,15 @@ internal class SortPlayersTests {
     }
 
     @Test
+    fun shouldSortAccentedNamesWithTheirLetter() {
+        val players = listOf("Zoé", "Éric", "Leo", "Fred", "Léa").map { player(it, 1) }
+
+        val result = sortPlayers(players, PlayerSortType.ALPHA)
+
+        assertEquals(listOf("Éric", "Fred", "Léa", "Leo", "Zoé"), result.map { it.name })
+    }
+
+    @Test
     fun shouldSortByShirtNumber() {
         val players = listOf(player("bob", 9), player("Alice", 2), player("charlie", 5))
 
