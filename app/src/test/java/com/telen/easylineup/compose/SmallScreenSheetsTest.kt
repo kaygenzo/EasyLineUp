@@ -20,11 +20,13 @@ import androidx.test.core.app.ApplicationProvider
 import com.telen.easylineup.R
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.RosterPlayerStatus
+import com.telen.easylineup.domain.model.Team
 import com.telen.easylineup.domain.model.TeamRosterSummary
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.Tournament
 import com.telen.easylineup.lineup.edition.EditLineupSheet
 import com.telen.easylineup.lineup.edition.EditLineupStep
+import com.telen.easylineup.team.swap.SwapTeamSheet
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -81,6 +83,32 @@ class SmallScreenSheetsTest(qualifiers: String, fontScale: Float) {
             .assertIsDisplayed()
     }
 
+    @Test
+    fun switchingTeamKeepsCreateOnScreenAndTheLastTeamInReach() {
+        var created = 0
+        var picked: Team? = null
+        setThemedContent {
+            SwapTeamSheet(
+                teams = List(TEAM_COUNT) { index ->
+                    Team(id = index + 1L, name = "Team ${index + 1}", type = TeamType.BASEBALL.id)
+                },
+                onDismiss = {},
+                onTeamClick = { picked = it },
+                onCreateTeamClick = { created++ }
+            )
+        }
+
+        node(string(R.string.switch_team_sheet_create_row))
+            .assertIsDisplayed()
+            .performClick()
+        assertEquals(1, created)
+        node("Team $TEAM_COUNT")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .performClick()
+        assertEquals(TEAM_COUNT.toLong(), picked?.id)
+    }
+
     @Composable
     private fun EditLineup(onSaveClick: () -> Unit) {
         EditLineupSheet(
@@ -116,6 +144,8 @@ class SmallScreenSheetsTest(qualifiers: String, fontScale: Float) {
     }
 
     companion object {
+        private const val TEAM_COUNT = 12
+
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0}, font x{1}")
         fun parameters(): List<Array<Any>> =

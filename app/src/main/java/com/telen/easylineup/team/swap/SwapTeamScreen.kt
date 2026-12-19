@@ -16,12 +16,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,8 +58,10 @@ fun SwapTeamSheet(
     onTeamClick: (Team) -> Unit,
     onCreateTeamClick: () -> Unit
 ) {
+    // Opened whole, never half: half open, a long list left "create a team" out of sight.
     DugoutBottomSheet(
         onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         containerColor = MaterialTheme.colorScheme.surface
     ) {
         SwitchTeamSheetContent(
@@ -120,9 +125,16 @@ fun SwitchTeamSheetContent(
                 modifier = Modifier.padding(vertical = 12.dp)
             )
         } else {
-            teams.forEach { team ->
-                TeamRow(team = team, onClick = { onTeamClick(team) })
-                RowDivider()
+            // Only the teams scroll, in the height the title and "create a team" leave them.
+            Column(
+                modifier = Modifier
+                    .weight(1f, fill = false)
+                    .verticalScroll(rememberScrollState())
+            ) {
+                teams.forEach { team ->
+                    TeamRow(team = team, onClick = { onTeamClick(team) })
+                    RowDivider()
+                }
             }
         }
 
@@ -247,6 +259,20 @@ private fun CreateTeamRow(onClick: () -> Unit) {
 private fun CreateTeamRowPreview() {
     DugoutTheme {
         CreateTeamRow(onClick = {})
+    }
+}
+
+@DugoutPreviews
+@Composable
+private fun SwitchTeamSheetContentManyTeamsPreview() {
+    DugoutTheme {
+        SwitchTeamSheetContent(
+            teams = List(12) { index ->
+                Team(id = index + 1L, name = "Riverside ${index + 1}", type = TeamType.BASEBALL.id)
+            },
+            onTeamClick = {},
+            onCreateTeamClick = {}
+        )
     }
 }
 
