@@ -7,7 +7,7 @@ package com.telen.easylineup.player
 import android.widget.Toast
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -15,6 +15,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -48,13 +49,18 @@ fun PlayerDetailsRoute(navController: NavController, initialPlayerId: Long) {
     var pendingDeletePlayerId by rememberSaveable { mutableStateOf<Long?>(null) }
     var showDeleteSheet by rememberSaveable { mutableStateOf(false) }
 
+    // The player on screen, rather than their page: renaming them or editing their number can
+    // move them in the roster, and their old page then shows somebody else.
+    var shownPlayerId by rememberSaveable { mutableStateOf(initialPlayerId) }
+
     val ids = remember(teamUiState.players) { teamUiState.players.map { it.id } }
     if (ids.isNotEmpty()) {
-        val pagerState = rememberPagerState(
-            initialPage = remember(ids) {
-                ids.indexOf(initialPlayerId).coerceAtLeast(0)
-            }
-        ) { ids.size }
+        val pagerState = remember(ids) {
+            PagerState(currentPage = ids.indexOf(shownPlayerId).coerceAtLeast(0)) { ids.size }
+        }
+        LaunchedEffect(pagerState) {
+            snapshotFlow { pagerState.currentPage }.collect { shownPlayerId = ids[it] }
+        }
         HorizontalPager(
             state = pagerState,
             modifier = Modifier.fillMaxSize()

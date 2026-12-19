@@ -17,6 +17,7 @@ import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
 import androidx.test.espresso.Espresso.closeSoftKeyboard
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.telen.easylineup.HomeActivity
@@ -98,6 +99,26 @@ class PlayerProfileScreenTest {
 
         composeTestRule.waitForText("Starter 1 Edited")
         composeTestRule.onNodeWithText("Starter 1 Edited").assertIsDisplayed()
+    }
+
+    /** The new name moves the player to the end of the roster, their profile must follow. */
+    @Test
+    fun renamingAPlayerKeepsTheirProfileOnScreenAtItsNewPlace() {
+        composeTestRule.onNodeWithContentDescription(string(R.string.action_edit)).performClick()
+        composeTestRule.waitForText(string(R.string.player_form_title_edit))
+
+        composeTestRule.onNodeWithTag(PlayerFormTestTags.NAME_FIELD).performTextClearance()
+        composeTestRule.onNodeWithTag(PlayerFormTestTags.NAME_FIELD).performTextInput("Zoe")
+        composeTestRule.onNodeWithText(string(R.string.save_button)).performClick()
+
+        composeTestRule.waitForAbsence(string(R.string.player_form_title_edit))
+        composeTestRule.waitForText("Zoe")
+        composeTestRule.onNodeWithText("Zoe").assertIsDisplayed()
+        composeTestRule.onNodeWithText("1000").assertIsDisplayed()
+
+        composeTestRule.onRoot().performTouchInput { swipeRight() }
+        composeTestRule.waitForText("Substitute 2")
+        composeTestRule.onNodeWithText("Substitute 2").assertIsDisplayed()
     }
 
     @Test
