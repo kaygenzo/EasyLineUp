@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -48,6 +49,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.telen.easylineup.R
 import com.telen.easylineup.compose.DugoutCard
@@ -312,6 +314,9 @@ private fun TournamentsEmptyStatePreview() {
     }
 }
 
+/** The narrowest ticket with its actions beside its text, rather than under it. */
+private val TICKET_INLINE_ACTIONS_MIN_WIDTH = 330.dp
+
 @Composable
 private fun TournamentTicketCard(
     item: TournamentItem,
@@ -352,83 +357,43 @@ private fun TournamentTicketCard(
         borderAlpha = 0.85f,
         borderColor = if (selected) MaterialTheme.colorScheme.primary else null
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(IntrinsicSize.Min)
-                .clickable { if (onSelect != null) onSelect() else expanded = !expanded },
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            TicketDateChip(item.getStart())
-
+        BoxWithConstraints {
+            // Beside the text, the actions left a landscape phone's narrow pane so little room
+            // that words broke in the middle: there they go under it.
+            val actionsBelow = maxWidth < TICKET_INLINE_ACTIONS_MIN_WIDTH
+            val actions: @Composable () -> Unit = {
+                TicketActions(
+                    onStatsClick = onStatsClick,
+                    onDeleteClick = onDeleteClick,
+                    chevronRotation = if (onSelect == null) chevronRotation else null
+                )
+            }
             Row(
                 modifier = Modifier
-                    .weight(1f)
-                    .padding(vertical = 12.dp, horizontal = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    .fillMaxWidth()
+                    .height(IntrinsicSize.Min)
+                    .clickable { if (onSelect != null) onSelect() else expanded = !expanded },
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = item.tournament.name,
-                        color = MaterialTheme.colorScheme.onBackground,
-                        style = MaterialTheme.typography.rowTitle
-                    )
-                    Text(
-                        text = pluralStringResource(
-                            R.plurals.tournaments_list_lineups_count,
-                            item.lineups.size,
-                            item.lineups.size
-                        ),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                        style = MaterialTheme.typography.rowSubtitle
-                    )
-                    item.tournament.address?.let { address ->
-                        Row(
-                            modifier = Modifier
-                                .clickable(enabled = mapLocation != null) {
-                                    mapLocation?.let(onMapClick)
-                                }
-                                .padding(top = 3.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(5.dp)
-                        ) {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_place_outline_24dp),
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(15.dp)
-                            )
-                            Text(
-                                text = address,
-                                color = MaterialTheme.colorScheme.primary,
-                                style = MaterialTheme.typography.rowSubtitle,
-                            )
+                TicketDateChip(item.getStart())
+
+                Row(
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(vertical = 12.dp, horizontal = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        TicketText(item = item, mapLocation = mapLocation, onMapClick = onMapClick)
+                        if (actionsBelow) {
+                            Spacer(modifier = Modifier.height(10.dp))
+                            actions()
                         }
                     }
-                }
-
-                HeaderActionIconChip(
-                    icon = R.drawable.ic_show_chart_outline_24dp,
-                    contentDescription = stringResource(
-                        R.string.tournaments_list_stats_content_description
-                    ),
-                    onClick = onStatsClick
-                )
-                HeaderActionIconChip(
-                    icon = R.drawable.ic_delete_outline_24dp,
-                    contentDescription = stringResource(R.string.action_delete),
-                    onClick = onDeleteClick
-                )
-                if (onSelect == null) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_chevron_down_24dp),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier
-                            .size(16.dp)
-                            .rotate(chevronRotation)
-                    )
+                    if (!actionsBelow) {
+                        actions()
+                    }
                 }
             }
         }
@@ -516,6 +481,28 @@ private fun TournamentTicketCardPreview() {
     }
 }
 
+/** In a landscape phone's narrow pane: the actions under the text. */
+@DugoutPreviews
+@Composable
+private fun TournamentTicketCardNarrowPreview() {
+    DugoutTheme {
+        Box(modifier = Modifier.width(240.dp)) {
+            TournamentTicketCard(
+                item = PREVIEW_TOURNAMENT_ITEM,
+                strategies = PREVIEW_STRATEGIES,
+                mapLocation = null,
+                onLineupClick = {},
+                onEditLineupClick = {},
+                onStatsClick = {},
+                onDeleteClick = {},
+                onMapClick = {},
+                selected = true,
+                onSelect = {}
+            )
+        }
+    }
+}
+
 /** Selected in the wide list-detail: highlighted, and no expand chevron. */
 @DugoutPreviews
 @Composable
@@ -588,6 +575,106 @@ private fun TournamentTicketCardEmptyPreview() {
             onDeleteClick = {},
             onMapClick = {}
         )
+    }
+}
+
+/** The tournament's name, its number of lineups and, if it has one, its address. */
+@Composable
+private fun TicketText(
+    item: TournamentItem,
+    mapLocation: GeoLocation?,
+    onMapClick: (GeoLocation) -> Unit
+) {
+    Column {
+        Text(
+            text = item.tournament.name,
+            color = MaterialTheme.colorScheme.onBackground,
+            style = MaterialTheme.typography.rowTitle
+        )
+        Text(
+            text = pluralStringResource(
+                R.plurals.tournaments_list_lineups_count,
+                item.lineups.size,
+                item.lineups.size
+            ),
+            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+            style = MaterialTheme.typography.rowSubtitle
+        )
+        item.tournament.address?.let { address ->
+            Row(
+                modifier = Modifier
+                    .clickable(enabled = mapLocation != null) {
+                        mapLocation?.let(onMapClick)
+                    }
+                    .padding(top = 3.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(5.dp)
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_place_outline_24dp),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(15.dp)
+                )
+                Text(
+                    text = address,
+                    color = MaterialTheme.colorScheme.primary,
+                    style = MaterialTheme.typography.rowSubtitle,
+                )
+            }
+        }
+    }
+}
+
+@DugoutPreviews
+@Composable
+private fun TicketTextPreview() {
+    DugoutTheme {
+        TicketText(item = PREVIEW_TOURNAMENT_ITEM, mapLocation = null, onMapClick = {})
+    }
+}
+
+/** A ticket's buttons, then the expand chevron unless [chevronRotation] is null. */
+@Composable
+private fun TicketActions(
+    onStatsClick: () -> Unit,
+    onDeleteClick: () -> Unit,
+    chevronRotation: Float?
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        HeaderActionIconChip(
+            icon = R.drawable.ic_show_chart_outline_24dp,
+            contentDescription = stringResource(
+                R.string.tournaments_list_stats_content_description
+            ),
+            onClick = onStatsClick
+        )
+        HeaderActionIconChip(
+            icon = R.drawable.ic_delete_outline_24dp,
+            contentDescription = stringResource(R.string.action_delete),
+            onClick = onDeleteClick
+        )
+        chevronRotation?.let { rotation ->
+            Icon(
+                painter = painterResource(R.drawable.ic_chevron_down_24dp),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier
+                    .size(16.dp)
+                    .rotate(rotation)
+            )
+        }
+    }
+}
+
+@DugoutPreviews
+@Composable
+private fun TicketActionsPreview() {
+    DugoutTheme {
+        TicketActions(onStatsClick = {}, onDeleteClick = {}, chevronRotation = 0f)
     }
 }
 
@@ -679,9 +766,11 @@ private fun LineupRow(
                 color = MaterialTheme.colorScheme.onBackground,
                 style = MaterialTheme.typography.rowTitle,
             )
-            Row(
+            // Badges that don't fit go to a next line, whole, rather than shrink and break.
+            FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalAlignment = Alignment.CenterVertically
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                itemVerticalAlignment = Alignment.CenterVertically
             ) {
                 val eventDate = lineup.eventTimeInMillis.takeIf { it > 0L }
                     ?: lineup.createdTimeInMillis
@@ -743,7 +832,9 @@ private fun LineupBadge(text: String) {
         Text(
             text = text,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            style = MaterialTheme.typography.chipLabel
+            style = MaterialTheme.typography.chipLabel,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
         )
     }
 }
