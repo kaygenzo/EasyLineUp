@@ -307,6 +307,11 @@
     <string name="roster_player_bats">Batea %1$s</string>
     <string name="roster_player_throws">Lanza %1$s</string>
     <string name="player_profile_position_usage_label">Uso de posiciones</string>
+    <string name="position_usage_grouping_action">Acerca de las posiciones agrupadas</string>
+    <string name="position_usage_grouping_message">
+        Algunas posiciones se agrupan para facilitar la lectura: LF, CF y RF también cuentan
+        los partidos de slowpitch, donde LCF y RCF cuentan como CF.
+    </string>
     <string name="player_profile_empty_title">Aún no ha jugado</string>
     <string name="player_profile_empty_message">Aparece en cuanto esté en una alineación</string>
     <string name="tournament_stats_empty_message">Aparece en cuanto haya al menos un jugador en una

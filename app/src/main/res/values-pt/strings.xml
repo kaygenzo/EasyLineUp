@@ -306,6 +306,11 @@
     <string name="roster_player_bats">Rebate %1$s</string>
     <string name="roster_player_throws">Arremessa %1$s</string>
     <string name="player_profile_position_usage_label">Uso por posição</string>
+    <string name="position_usage_grouping_action">Sobre as posições agrupadas</string>
+    <string name="position_usage_grouping_message">
+        Algumas posições são agrupadas para facilitar a leitura: LF, CF e RF também contam
+        os jogos de slowpitch, em que LCF e RCF contam como CF.
+    </string>
     <string name="player_profile_empty_title">Nenhum jogo ainda</string>
     <string name="player_profile_empty_message">Aparece assim que estiver em uma escalação</string>
     <string name="tournament_stats_empty_message">Aparece assim que pelo menos um jogador estiver

@@ -259,6 +259,10 @@
     <string name="roster_player_bats">%1$s打</string>
     <string name="roster_player_throws">%1$s投</string>
     <string name="player_profile_position_usage_label">各位置出场</string>
+    <string name="position_usage_grouping_action">关于合并的位置</string>
+    <string name="position_usage_grouping_message">
+        为便于阅读，部分位置已合并：LF、CF 和 RF 也包含慢投比赛，其中 LCF 和 RCF 计为 CF。
+    </string>
     <string name="player_profile_empty_title">还没有出场</string>
     <string name="player_profile_empty_message">进入阵容后即会显示</string>
     <string name="tournament_stats_empty_message">至少有一名球员进入阵容后即会显示</string>

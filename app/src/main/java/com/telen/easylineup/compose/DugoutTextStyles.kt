@@ -100,6 +100,9 @@ val Typography.message: TextStyle get() = bodyMedium
 /** The small print at the bottom of a sheet or a section. */
 val Typography.footnote: TextStyle get() = bodySmall
 
+/** The short explanation an information icon shows, in a bubble next to it. */
+val Typography.tooltip: TextStyle get() = bodySmall
+
 // Forms
 
 /** The uppercase label above a form's field. */

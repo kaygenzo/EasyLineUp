@@ -301,6 +301,11 @@
     <string name="roster_player_bats">Pumapalo %1$s</string>
     <string name="roster_player_throws">Bumabato %1$s</string>
     <string name="player_profile_position_usage_label">Paggamit ayon sa posisyon</string>
+    <string name="position_usage_grouping_action">Tungkol sa mga pinagsamang posisyon</string>
+    <string name="position_usage_grouping_message">
+        Pinagsama ang ilang posisyon para mas madaling basahin: kasama rin sa LF, CF at RF
+        ang mga laro sa slowpitch, kung saan binibilang na CF ang LCF at RCF.
+    </string>
     <string name="player_profile_empty_title">Wala pang nilarong laro</string>
     <string name="player_profile_empty_message">Lalabas kapag nasa isang lineup na</string>
     <string name="tournament_stats_empty_message">Lalabas kapag may kahit isang manlalaro na sa

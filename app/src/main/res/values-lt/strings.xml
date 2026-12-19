@@ -313,6 +313,11 @@
     <string name="roster_player_bats">Muša %1$s</string>
     <string name="roster_player_throws">Meta %1$s</string>
     <string name="player_profile_position_usage_label">Žaidimas pozicijose</string>
+    <string name="position_usage_grouping_action">Apie sugrupuotas pozicijas</string>
+    <string name="position_usage_grouping_message">
+        Kai kurios pozicijos sugrupuotos, kad būtų lengviau skaityti: LF, CF ir RF apima ir
+        slowpitch rungtynes, kuriose LCF ir RCF skaičiuojamos kaip CF.
+    </string>
     <string name="player_profile_empty_title">Rungtynių dar nėra</string>
     <string name="player_profile_empty_message">Atsiras, kai žaidėjas pateks į rikiuotę</string>
     <string name="tournament_stats_empty_message">Atsiras, kai bent vienas žaidėjas pateks į

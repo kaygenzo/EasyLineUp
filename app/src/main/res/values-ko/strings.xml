@@ -265,6 +265,10 @@
     <string name="roster_player_bats">%1$s타</string>
     <string name="roster_player_throws">%1$s투</string>
     <string name="player_profile_position_usage_label">포지션별 출전</string>
+    <string name="position_usage_grouping_action">묶인 포지션 안내</string>
+    <string name="position_usage_grouping_message">
+        보기 쉽도록 일부 포지션을 묶었습니다. LF, CF, RF에는 슬로피치 경기도 포함되며, LCF와 RCF는 CF로 집계됩니다.
+    </string>
     <string name="player_profile_empty_title">아직 출전 기록이 없습니다</string>
     <string name="player_profile_empty_message">라인업에 들어가면 표시됩니다</string>
     <string name="tournament_stats_empty_message">라인업에 선수가 한 명 이상 들어가면 표시됩니다</string>

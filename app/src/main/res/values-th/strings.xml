@@ -278,6 +278,11 @@
     <string name="roster_player_bats">ตี %1$s</string>
     <string name="roster_player_throws">ขว้าง %1$s</string>
     <string name="player_profile_position_usage_label">การลงเล่นแต่ละตำแหน่ง</string>
+    <string name="position_usage_grouping_action">เกี่ยวกับตำแหน่งที่รวมกัน</string>
+    <string name="position_usage_grouping_message">
+        บางตำแหน่งถูกรวมกันเพื่อให้อ่านง่ายขึ้น: LF, CF และ RF นับรวมเกมสโลว์พิตช์ด้วย โดย
+        LCF และ RCF นับเป็น CF
+    </string>
     <string name="player_profile_empty_title">ยังไม่เคยลงเล่น</string>
     <string name="player_profile_empty_message">จะแสดงเมื่ออยู่ในไลน์อัป</string>
     <string name="tournament_stats_empty_message">จะแสดงเมื่อมีผู้เล่นอย่างน้อยหนึ่งคนอยู่ในไลน์อัป</string>

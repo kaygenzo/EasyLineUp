@@ -334,6 +334,11 @@
     <string name="roster_player_bats">Frappe %1$s</string>
     <string name="roster_player_throws">Lance %1$s</string>
     <string name="player_profile_position_usage_label">Postes joués</string>
+    <string name="position_usage_grouping_action">À propos des postes regroupés</string>
+    <string name="position_usage_grouping_message">
+        Certains postes sont regroupés pour plus de lisibilité : LF, CF et RF comptent aussi
+        les matchs de slowpitch, où LCF et RCF comptent comme CF.
+    </string>
     <string name="player_profile_empty_title">Aucun match joué</string>
     <string name="player_profile_empty_message">Apparaît une fois ce joueur aligné.</string>
     <string name="tournament_stats_empty_message">Apparaît une fois au moins un joueur

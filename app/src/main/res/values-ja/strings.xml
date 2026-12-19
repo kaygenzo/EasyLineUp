@@ -259,6 +259,10 @@
     <string name="roster_player_bats">%1$s打ち</string>
     <string name="roster_player_throws">%1$s投げ</string>
     <string name="player_profile_position_usage_label">ポジション別出場</string>
+    <string name="position_usage_grouping_action">まとめられたポジションについて</string>
+    <string name="position_usage_grouping_message">
+        見やすくするため、一部のポジションをまとめています。LF、CF、RFにはスローピッチの試合も含まれ、LCFとRCFはCFとして数えます。
+    </string>
     <string name="player_profile_empty_title">まだ出場がありません</string>
     <string name="player_profile_empty_message">オーダーに入ると表示されます</string>
     <string name="tournament_stats_empty_message">少なくとも1人がオーダーに入ると表示されます</string>

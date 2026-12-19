@@ -259,6 +259,10 @@
     <string name="roster_player_bats">%1$s打</string>
     <string name="roster_player_throws">%1$s投</string>
     <string name="player_profile_position_usage_label">各位置出賽</string>
+    <string name="position_usage_grouping_action">關於合併的位置</string>
+    <string name="position_usage_grouping_message">
+        為方便閱讀，部分位置已合併：LF、CF 和 RF 也包含慢速壘球比賽，其中 LCF 和 RCF 計為 CF。
+    </string>
     <string name="player_profile_empty_title">還沒有出賽</string>
     <string name="player_profile_empty_message">加入陣容後就會顯示</string>
     <string name="tournament_stats_empty_message">至少有一名球員加入陣容後就會顯示</string>

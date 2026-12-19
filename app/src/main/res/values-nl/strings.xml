@@ -309,6 +309,11 @@
     <string name="roster_player_bats">Slaat %1$s</string>
     <string name="roster_player_throws">Werpt %1$s</string>
     <string name="player_profile_position_usage_label">Inzet per positie</string>
+    <string name="position_usage_grouping_action">Over de gegroepeerde posities</string>
+    <string name="position_usage_grouping_message">
+        Sommige posities zijn gegroepeerd voor de leesbaarheid: LF, CF en RF tellen ook
+        slowpitch-wedstrijden mee, waarin LCF en RCF als CF tellen.
+    </string>
     <string name="player_profile_empty_title">Nog geen wedstrijden</string>
     <string name="player_profile_empty_message">Verschijnt zodra de speler in een opstelling
         staat</string>

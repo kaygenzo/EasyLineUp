@@ -302,6 +302,11 @@
     <string name="roster_player_bats">Pálí %1$s</string>
     <string name="roster_player_throws">Hází %1$s</string>
     <string name="player_profile_position_usage_label">Nasazení podle pozic</string>
+    <string name="position_usage_grouping_action">O sloučených pozicích</string>
+    <string name="position_usage_grouping_message">
+        Některé pozice jsou pro přehlednost sloučené: LF, CF a RF zahrnují i zápasy ve
+        slowpitchi, kde se LCF a RCF počítají jako CF.
+    </string>
     <string name="player_profile_empty_title">Zatím žádné zápasy</string>
     <string name="player_profile_empty_message">Zobrazí se, jakmile bude v sestavě</string>
     <string name="tournament_stats_empty_message">Zobrazí se, jakmile bude v sestavě alespoň jeden

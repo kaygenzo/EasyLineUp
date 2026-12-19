@@ -310,6 +310,11 @@
     <string name="roster_player_bats">Schlägt %1$s</string>
     <string name="roster_player_throws">Wirft %1$s</string>
     <string name="player_profile_position_usage_label">Einsatz nach Position</string>
+    <string name="position_usage_grouping_action">Zu den zusammengefassten Positionen</string>
+    <string name="position_usage_grouping_message">
+        Einige Positionen sind zur besseren Übersicht zusammengefasst: LF, CF und RF zählen
+        auch Slowpitch-Spiele, in denen LCF und RCF als CF zählen.
+    </string>
     <string name="player_profile_empty_title">Noch keine Spiele</string>
     <string name="player_profile_empty_message">Erscheint, sobald der Spieler in einer Aufstellung
         steht</string>

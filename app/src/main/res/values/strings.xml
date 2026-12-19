@@ -364,6 +364,11 @@
     <string name="roster_player_bats">Bats %1$s</string>
     <string name="roster_player_throws">Throws %1$s</string>
     <string name="player_profile_position_usage_label">Position usage</string>
+    <string name="position_usage_grouping_action">About the grouped positions</string>
+    <string name="position_usage_grouping_message">
+        Some positions are grouped to keep the chart easy to read: LF, CF and RF also count
+        slowpitch games, where LCF and RCF count as CF.
+    </string>
     <string name="player_profile_empty_title">No games played yet</string>
     <string name="player_profile_empty_message">Shows up once they\'re in a lineup</string>
     <string name="tournament_stats_empty_message">Shows up once at least one player is in a

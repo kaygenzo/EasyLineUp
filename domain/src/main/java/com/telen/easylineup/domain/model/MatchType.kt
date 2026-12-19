@@ -34,6 +34,13 @@ fun TeamType.matchTypes(): List<MatchType> = when (this) {
     else -> listOf(MatchType.CLASSIC, MatchType.SLOWPITCH)
 }
 
+/**
+ * Whether this type of team's statistics count some positions together (see
+ * [statisticsPosition]): only where slowpitch, with its own outfield, can be played.
+ */
+val TeamType.groupsStatisticsPositions: Boolean
+    get() = MatchType.SLOWPITCH in matchTypes()
+
 /** The match type a new lineup of a team of this type starts with. */
 val TeamType.defaultMatchType: MatchType
     get() = matchTypes().first()

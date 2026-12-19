@@ -47,6 +47,7 @@ import com.telen.easylineup.compose.DugoutTheme
 import com.telen.easylineup.compose.PlayerPhotoTile
 import com.telen.easylineup.compose.PositionUsageChart
 import com.telen.easylineup.compose.PositionUsageEmptyState
+import com.telen.easylineup.compose.PositionUsageTitle
 import com.telen.easylineup.compose.ScreenHeader
 import com.telen.easylineup.compose.SelectField
 import com.telen.easylineup.compose.StatChip
@@ -59,6 +60,7 @@ import com.telen.easylineup.compose.uppercaseLocalized
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.PlayingTimeSummary
 import com.telen.easylineup.domain.model.TeamType
+import com.telen.easylineup.domain.model.groupsStatisticsPositions
 import kotlin.math.roundToInt
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentListOf
@@ -277,12 +279,10 @@ private fun PositionUsageCard(
 ) {
     DugoutCard {
         Column(modifier = Modifier.padding(14.dp)) {
-            Text(
-                text = stringResource(
-                    R.string.player_profile_position_usage_label
-                ).uppercaseLocalized(),
-                color = MaterialTheme.colorScheme.primary,
-                style = MaterialTheme.typography.sectionLabel
+            val hasPositions = selectedPlayer != null &&
+                selectedPlayer.positionCounts.values.sum() > 0
+            PositionUsageTitle(
+                showGroupingInfo = hasPositions && teamType.groupsStatisticsPositions
             )
             Spacer(modifier = Modifier.height(10.dp))
             SelectField(
@@ -294,7 +294,7 @@ private fun PositionUsageCard(
                 modifier = Modifier.testTag(TournamentStatisticsTestTags.PLAYER_SELECT_FIELD)
             )
             Spacer(modifier = Modifier.height(14.dp))
-            if (selectedPlayer == null || selectedPlayer.positionCounts.values.sum() == 0) {
+            if (!hasPositions) {
                 PositionUsageEmptyState()
             } else {
                 PositionUsageChart(

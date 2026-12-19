@@ -308,6 +308,11 @@
     <string name="roster_player_bats">Batte %1$s</string>
     <string name="roster_player_throws">Lancia %1$s</string>
     <string name="player_profile_position_usage_label">Impiego per ruolo</string>
+    <string name="position_usage_grouping_action">Informazioni sui ruoli raggruppati</string>
+    <string name="position_usage_grouping_message">
+        Alcuni ruoli sono raggruppati per facilitare la lettura: LF, CF e RF contano anche
+        le partite di slowpitch, dove LCF e RCF contano come CF.
+    </string>
     <string name="player_profile_empty_title">Ancora nessuna partita</string>
     <string name="player_profile_empty_message">Compare appena è in una formazione</string>
     <string name="tournament_stats_empty_message">Compare appena almeno un giocatore è in una

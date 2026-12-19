@@ -298,6 +298,11 @@
     <string name="roster_player_bats">Vuruş %1$s</string>
     <string name="roster_player_throws">Atış %1$s</string>
     <string name="player_profile_position_usage_label">Pozisyona göre oynama</string>
+    <string name="position_usage_grouping_action">Gruplanan pozisyonlar hakkında</string>
+    <string name="position_usage_grouping_message">
+        Grafiğin kolay okunması için bazı pozisyonlar gruplandı: LF, CF ve RF, LCF ve RCF
+        pozisyonlarının CF sayıldığı slowpitch maçlarını da içerir.
+    </string>
     <string name="player_profile_empty_title">Henüz maç yok</string>
     <string name="player_profile_empty_message">Bir dizilişe girince görünür</string>
     <string name="tournament_stats_empty_message">En az bir oyuncu dizilişe girince görünür</string>

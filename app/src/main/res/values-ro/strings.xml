@@ -304,6 +304,11 @@
     <string name="roster_player_bats">Bate %1$s</string>
     <string name="roster_player_throws">Aruncă %1$s</string>
     <string name="player_profile_position_usage_label">Folosire pe poziții</string>
+    <string name="position_usage_grouping_action">Despre pozițiile grupate</string>
+    <string name="position_usage_grouping_message">
+        Unele poziții sunt grupate pentru lizibilitate: LF, CF și RF includ și meciurile de
+        slowpitch, unde LCF și RCF se numără ca CF.
+    </string>
     <string name="player_profile_empty_title">Încă niciun meci</string>
     <string name="player_profile_empty_message">Apare după ce intră într-o formație</string>
     <string name="tournament_stats_empty_message">Apare după ce cel puțin un jucător intră într-o

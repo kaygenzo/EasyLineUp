@@ -14,6 +14,7 @@ import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.availableFor
 import com.telen.easylineup.domain.model.defaultMatchType
 import com.telen.easylineup.domain.model.hasValidLayout
+import com.telen.easylineup.domain.model.groupsStatisticsPositions
 import com.telen.easylineup.domain.model.isUsableBy
 import com.telen.easylineup.domain.model.isValidStrategyName
 import com.telen.easylineup.domain.model.matchTypes
@@ -86,6 +87,13 @@ internal class DefenseStrategyTests {
     fun slowpitchAndBaseball5OnlyOfferTheirClassicStrategy() {
         assertEquals(listOf(PresetStrategies.SLOWPITCH), all.availableFor(MatchType.SLOWPITCH))
         assertEquals(listOf(PresetStrategies.BASEBALL_5), all.availableFor(MatchType.BASEBALL_5))
+    }
+
+    @Test
+    fun onlyATeamThatCanPlaySlowpitchGroupsItsStatisticsPositions() {
+        assertTrue(TeamType.BASEBALL.groupsStatisticsPositions)
+        assertTrue(TeamType.SOFTBALL.groupsStatisticsPositions)
+        assertFalse(TeamType.BASEBALL_5.groupsStatisticsPositions)
     }
 
     @Test

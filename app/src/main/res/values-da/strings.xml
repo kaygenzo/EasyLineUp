@@ -293,6 +293,11 @@
     <string name="roster_player_bats">Slår %1$s</string>
     <string name="roster_player_throws">Kaster %1$s</string>
     <string name="player_profile_position_usage_label">Brug efter position</string>
+    <string name="position_usage_grouping_action">Om de grupperede positioner</string>
+    <string name="position_usage_grouping_message">
+        Nogle positioner er grupperet, så diagrammet er lettere at læse: LF, CF og RF tæller
+        også slowpitch-kampe, hvor LCF og RCF tæller som CF.
+    </string>
     <string name="player_profile_empty_title">Ingen kampe endnu</string>
     <string name="player_profile_empty_message">Vises, så snart spilleren er med i en
         opstilling</string>
