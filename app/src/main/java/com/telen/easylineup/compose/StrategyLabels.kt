@@ -33,21 +33,6 @@ fun MatchType.label(): String = stringResource(labelRes())
 fun DefenseStrategy.label(): String =
     preset?.let { stringResource(it.labelRes()) } ?: name.orEmpty()
 
-/**
- * A strategy named with its match type, for a list mixing match types (a player's position
- * chart): "Classic", "Classic · 5th man", "Slowpitch". The preset classic strategy is just its
- * match type.
- */
-@Composable
-fun DefenseStrategy.labelWithMatchType(): String {
-    val matchTypeLabel = matchType.label()
-    return if (preset == PresetStrategy.CLASSIC) {
-        matchTypeLabel
-    } else {
-        stringResource(R.string.match_type_with_strategy, matchTypeLabel, label())
-    }
-}
-
 @DugoutPreviews
 @Composable
 private fun MatchTypeLabelPreview() {
@@ -61,13 +46,5 @@ private fun MatchTypeLabelPreview() {
 private fun DefenseStrategyLabelPreview() {
     DugoutTheme {
         Text(text = PresetStrategies.FIVE_MAN.label())
-    }
-}
-
-@DugoutPreviews
-@Composable
-private fun DefenseStrategyLabelWithMatchTypePreview() {
-    DugoutTheme {
-        Text(text = PresetStrategies.FIVE_MAN.labelWithMatchType())
     }
 }

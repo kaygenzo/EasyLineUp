@@ -135,14 +135,6 @@ fun List<DefenseStrategy>.strategyFor(
     return available.firstOrNull { it.id == current?.id } ?: available.firstOrNull()
 }
 
-/**
- * Every strategy a lineup of a team of [teamType] can be made with, match type after match type
- * (each one's presets first), archived ones left out.
- */
-fun List<DefenseStrategy>.availableFor(teamType: TeamType): List<DefenseStrategy> {
-    return teamType.matchTypes().flatMap { availableFor(it) }
-}
-
 fun DefenseStrategy.toStrategyExport(): StrategyExport = StrategyExport(
     id = hash,
     name = name,

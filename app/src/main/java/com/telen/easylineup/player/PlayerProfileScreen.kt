@@ -6,10 +6,7 @@ package com.telen.easylineup.player
 
 import android.net.Uri
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -23,7 +20,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -31,7 +27,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -47,18 +42,14 @@ import com.telen.easylineup.compose.PositionUsageChart
 import com.telen.easylineup.compose.PositionUsageEmptyState
 import com.telen.easylineup.compose.ScreenHeader
 import com.telen.easylineup.compose.TwoPaneRow
-import com.telen.easylineup.compose.chipLabel
 import com.telen.easylineup.compose.heroSubtitle
 import com.telen.easylineup.compose.heroTitle
 import com.telen.easylineup.compose.isWide
-import com.telen.easylineup.compose.labelWithMatchType
 import com.telen.easylineup.compose.sectionLabel
 import com.telen.easylineup.compose.shortLabel
 import com.telen.easylineup.compose.uppercaseLocalized
-import com.telen.easylineup.domain.model.DefenseStrategy
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.PlayerSide
-import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.Sex
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.usecases.GetMostPlayedPosition
@@ -76,13 +67,8 @@ data class PlayerProfileState(
     val phoneNumber: String,
     val positionsData: Map<FieldPosition, Int>,
     val gamesPlayed: Int = positionsData.values.sum(),
-    val teamType: TeamType,
-    val strategies: List<DefenseStrategy>,
-    val strategy: DefenseStrategy
-) {
-    val selectedStrategyIndex: Int
-        get() = strategies.indexOfFirst { it.id == strategy.id }.coerceAtLeast(0)
-}
+    val teamType: TeamType
+)
 
 /**
  * A player's profile. With no [onBackClick], it's the detail pane of the roster's list-detail
@@ -92,13 +78,10 @@ data class PlayerProfileState(
 @Composable
 fun PlayerProfileScreen(
     state: PlayerProfileState,
-    onStrategySelected: (Int) -> Unit,
     onBackClick: (() -> Unit)?,
     onEditClick: () -> Unit,
     onDeleteClick: () -> Unit
 ) {
-    val strategyOptions = state.strategies.map { it.labelWithMatchType() }
-
     val actions: @Composable RowScope.() -> Unit = {
         HeaderActionIconChip(
             icon = R.drawable.ic_edit_outline_24dp,
@@ -177,21 +160,13 @@ fun PlayerProfileScreen(
                     color = MaterialTheme.colorScheme.primary,
                     style = MaterialTheme.typography.sectionLabel
                 )
-                if (strategyOptions.size > 1) {
-                    Spacer(modifier = Modifier.height(10.dp))
-                    StrategyPillsRow(
-                        options = strategyOptions,
-                        selectedIndex = state.selectedStrategyIndex,
-                        onSelected = onStrategySelected
-                    )
-                }
                 Spacer(modifier = Modifier.height(14.dp))
                 if (state.positionsData.values.sum() == 0) {
                     PositionUsageEmptyState()
                 } else {
                     PositionUsageChart(
                         positionsData = state.positionsData,
-                        positions = state.strategy.positions.toList(),
+                        positions = state.positionsData.keys.toList(),
                         teamType = state.teamType
                     )
                 }
@@ -299,9 +274,7 @@ private fun ProfileHeaderPreview() {
                 email = "jonas.a@mail.com",
                 phoneNumber = "(555) 019-2231",
                 positionsData = mapOf(FieldPosition.SHORT_STOP to 15),
-                teamType = TeamType.BASEBALL,
-                strategies = PREVIEW_STRATEGIES,
-                strategy = PresetStrategies.CLASSIC
+                teamType = TeamType.BASEBALL
             )
         )
     }
@@ -332,73 +305,6 @@ private fun MostPlayedPositionLabelPreview() {
     }
 }
 
-@Composable
-private fun StrategyPillsRow(options: List<String>, selectedIndex: Int, onSelected: (Int) -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        options.forEachIndexed { index, label ->
-            StrategyPill(
-                text = label,
-                selected = index == selectedIndex,
-                onClick = { onSelected(index) }
-            )
-        }
-    }
-}
-
-@DugoutPreviews
-@Composable
-private fun StrategyPillsRowPreview() {
-    DugoutTheme {
-        StrategyPillsRow(
-            options = listOf("Standard", "Slowpitch"),
-            selectedIndex = 0,
-            onSelected = {}
-        )
-    }
-}
-
-@Composable
-private fun StrategyPill(text: String, selected: Boolean, onClick: () -> Unit) {
-    val backgroundColor = if (selected) {
-        MaterialTheme.colorScheme.primary
-    } else {
-        MaterialTheme.colorScheme.surface
-    }
-    val contentColor = if (selected) {
-        MaterialTheme.colorScheme.onPrimary
-    } else {
-        MaterialTheme.colorScheme.onSurfaceVariant
-    }
-    Box(
-        modifier = Modifier
-            .clip(RoundedCornerShape(50))
-            .background(backgroundColor)
-            .let {
-                if (selected) {
-                    it
-                } else {
-                    it.border(
-                        1.dp,
-                        MaterialTheme.colorScheme.outline.copy(alpha = 0.4f),
-                        RoundedCornerShape(50)
-                    )
-                }
-            }
-            .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 6.dp)
-    ) {
-        Text(text = text, color = contentColor, style = MaterialTheme.typography.chipLabel)
-    }
-}
-
-@DugoutPreviews
-@Composable
-private fun StrategyPillPreview() {
-    DugoutTheme {
-        StrategyPill(text = "Standard", selected = true, onClick = {})
-    }
-}
-
 internal const val EMPTY_MARKER = "-"
 
 @DugoutPreviews
@@ -423,11 +329,8 @@ private fun PlayerProfileScreenPreview() {
                     FieldPosition.DP_DH to 2,
                     FieldPosition.CENTER_FIELD to 1
                 ),
-                teamType = TeamType.BASEBALL,
-                strategies = PREVIEW_STRATEGIES,
-                strategy = PresetStrategies.CLASSIC
+                teamType = TeamType.BASEBALL
             ),
-            onStrategySelected = {},
             onBackClick = {},
             onEditClick = {},
             onDeleteClick = {}
@@ -457,11 +360,8 @@ private fun PlayerProfileScreenInPanePreview() {
                     FieldPosition.DP_DH to 2,
                     FieldPosition.CENTER_FIELD to 1
                 ),
-                teamType = TeamType.BASEBALL,
-                strategies = PREVIEW_STRATEGIES,
-                strategy = PresetStrategies.CLASSIC
+                teamType = TeamType.BASEBALL
             ),
-            onStrategySelected = {},
             onBackClick = null,
             onEditClick = {},
             onDeleteClick = {}
@@ -485,17 +385,11 @@ private fun PlayerProfileScreenEmptyPreview() {
                 email = "",
                 phoneNumber = "",
                 positionsData = emptyMap(),
-                teamType = TeamType.SOFTBALL,
-                strategies = PREVIEW_STRATEGIES,
-                strategy = PresetStrategies.SLOWPITCH
+                teamType = TeamType.SOFTBALL
             ),
-            onStrategySelected = {},
             onBackClick = {},
             onEditClick = {},
             onDeleteClick = {}
         )
     }
 }
-
-private val PREVIEW_STRATEGIES =
-    listOf(PresetStrategies.CLASSIC, PresetStrategies.FIVE_MAN, PresetStrategies.SLOWPITCH)

@@ -6,13 +6,11 @@ package com.telen.easylineup.player
 
 import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
-import com.telen.easylineup.FakeStrategyRepository
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerPositionsSummary
 import com.telen.easylineup.domain.model.PlayerSide
 import com.telen.easylineup.domain.model.PlayerSideSelection
-import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.Sex
 import com.telen.easylineup.domain.model.Team
 import com.telen.easylineup.domain.model.TeamType
@@ -22,7 +20,6 @@ import com.telen.easylineup.domain.usecases.EncodePlayerSideFlag
 import com.telen.easylineup.domain.usecases.GetPositionsSummaryForPlayer
 import com.telen.easylineup.domain.usecases.GetTeam
 import com.telen.easylineup.domain.usecases.ObservePlayer
-import com.telen.easylineup.domain.usecases.ObserveStrategies
 import com.telen.easylineup.domain.usecases.SavePlayer
 import com.telen.easylineup.domain.usecases.StorePickedImage
 import com.telen.easylineup.domain.usecases.ToggleFavoritePosition
@@ -130,8 +127,7 @@ internal class PlayerViewModelTest {
             encodePlayerSideFlagUseCase,
             decodePlayerSideFlagUseCase,
             toggleFavoritePositionUseCase,
-            storePickedImage,
-            ObserveStrategies(FakeStrategyRepository())
+            storePickedImage
         )
     }
 
@@ -354,13 +350,6 @@ internal class PlayerViewModelTest {
     }
 
     @Test
-    fun shouldUpdateStrategy() {
-        viewModel.onStrategySelected(PresetStrategies.BASEBALL_5)
-
-        assertEquals(PresetStrategies.BASEBALL_5, viewModel.uiState.value.strategy)
-    }
-
-    @Test
     fun shouldSucceedOnSaveClickWhenValidationPasses() = runTest {
         runBlocking {
             Mockito.`when`(
@@ -488,22 +477,18 @@ internal class PlayerViewModelTest {
         encodePlayerSideFlagUseCase,
         decodePlayerSideFlagUseCase,
         toggleFavoritePositionUseCase,
-        storePickedImage,
-        ObserveStrategies(FakeStrategyRepository())
+        storePickedImage
     )
 
     @Test
-    fun shouldResolveTheStrategyFromTheTeamType() = runTest {
+    fun shouldResolveTheTeamType() = runTest {
         runBlocking {
             Mockito.`when`(getTeamUseCase()).thenReturn(
                 Result.success(Team(id = 1L, name = "B5", type = TeamType.BASEBALL_5.id))
             )
         }
 
-        val state = buildViewModel().uiState.value
-
-        assertEquals(TeamType.BASEBALL_5, state.teamType)
-        assertEquals(PresetStrategies.BASEBALL_5, state.strategy)
+        assertEquals(TeamType.BASEBALL_5, buildViewModel().uiState.value.teamType)
     }
 
     @Test
@@ -512,7 +497,7 @@ internal class PlayerViewModelTest {
             Mockito.`when`(getTeamUseCase()).thenReturn(Result.failure(Exception("boom")))
         }
 
-        assertEquals(PresetStrategies.CLASSIC, buildViewModel().uiState.value.strategy)
+        assertEquals(TeamType.getTypeById(0), buildViewModel().uiState.value.teamType)
     }
 
     @Test
@@ -623,8 +608,7 @@ internal class PlayerViewModelTest {
         encodePlayerSideFlagUseCase,
         decodePlayerSideFlagUseCase,
         toggleFavoritePositionUseCase,
-        storePickedImage,
-        ObserveStrategies(FakeStrategyRepository())
+        storePickedImage
     )
 
     @Test

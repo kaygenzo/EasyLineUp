@@ -80,6 +80,36 @@ internal class GetPositionsSummaryForPlayerTests {
     }
 
     @Test
+    fun shouldCountTheSlowpitchOutfieldWithTheClassicOne() = runTest {
+        val held = listOf(
+            FieldPosition.SLOWPITCH_RF,
+            FieldPosition.RIGHT_FIELD,
+            FieldPosition.SLOWPITCH_LCF,
+            FieldPosition.CENTER_FIELD,
+            FieldPosition.SLOWPITCH_RCF,
+            FieldPosition.SLOWPITCH_LF,
+            FieldPosition.LEFT_FIELD,
+            FieldPosition.PITCHER
+        )
+        Mockito.`when`(playerFieldPositionsDao.getAllPositionsForPlayer(1L))
+            .thenReturn(held.map { PositionWithLineup(position = it.id) })
+
+        val summary = getPositionsSummaryForPlayer(1L).getOrThrow()
+
+        // as a list: the chart's columns come in this order
+        Assert.assertEquals(
+            listOf(
+                FieldPosition.PITCHER to 1,
+                FieldPosition.LEFT_FIELD to 2,
+                FieldPosition.CENTER_FIELD to 3,
+                FieldPosition.RIGHT_FIELD to 2
+            ),
+            summary.positionCounts.toList()
+        )
+        Assert.assertEquals(8, summary.gamesPlayed)
+    }
+
+    @Test
     fun shouldCountTheGamesPlayedOnTheFieldOrBattingAsASubstitute() = runTest {
         // 9 on the field (the DP included) and one on the bench only, then one batting sub
         Assert.assertEquals(9, getPositionsSummaryForPlayer(1L).getOrThrow().gamesPlayed)

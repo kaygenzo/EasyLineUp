@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -31,12 +32,9 @@ import com.telen.easylineup.utils.StringResourcesProviderImpl
 
 /**
  * A per-position usage bar chart - one bar per entry in [positions], tallest bar highlighted,
- * count printed above each bar. Originally built for the player-profile screen's all-time usage
- * (callers there pass `state.strategy.positions`, since a single strategy's columns is exactly
- * right once a selector resolves which strategy); the tournament statistics screen instead passes
- * the union of positions actually played across the tournament, since defaulting to one strategy's
- * column set would silently hide real data for a team that played under a different strategy
- * (e.g. softball's 4-outfielder Slowpitch vs the usual 3) or mixed strategies across lineups.
+ * count printed above each bar. Callers pass the positions actually played, every strategy
+ * together, rather than one strategy's columns, which would silently hide the others' data: the
+ * player's own on their profile, anyone's in the tournament on its statistics.
  */
 @Composable
 fun PositionUsageChart(
@@ -85,6 +83,7 @@ fun PositionUsageChart(
                         }
                         Box(
                             modifier = Modifier
+                                .widthIn(max = 40.dp)
                                 .fillMaxWidth()
                                 .height(barHeight)
                                 .clip(RoundedCornerShape(topStart = 5.dp, topEnd = 5.dp))

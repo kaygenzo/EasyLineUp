@@ -108,6 +108,30 @@ internal class GetTournamentPlayerStatsTests {
         assertEquals(0, nakamura.totalGames)
         assertTrue(nakamura.positionCounts.isEmpty())
     }
+
+    @Test
+    fun theSlowpitchOutfieldCountsWithTheClassicOne() = runTest {
+        val held = listOf(
+            FieldPosition.SLOWPITCH_LCF,
+            FieldPosition.SLOWPITCH_RCF,
+            FieldPosition.CENTER_FIELD,
+            FieldPosition.SLOWPITCH_LF
+        )
+        Mockito.`when`(lineupDao.getAllPlayerPositionsForTournament(tournament.id, team.id))
+            .thenReturn(
+                held.map {
+                    PlayerInLineup(position = it.id, playerName = "Jonas Alvarez", playerId = 1L)
+                }
+            )
+
+        val alvarez = getTournamentPlayerStats(tournament).getOrThrow().single()
+
+        assertEquals(
+            mapOf(FieldPosition.LEFT_FIELD to 1, FieldPosition.CENTER_FIELD to 3),
+            alvarez.positionCounts
+        )
+    }
+
     @Test
     fun aBattingSubstitutePlayedTheGameWithoutHoldingAPosition() = runTest {
         Mockito.`when`(lineupDao.getAllPlayerPositionsForTournament(tournament.id, team.id))

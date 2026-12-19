@@ -9,15 +9,11 @@ import androidx.core.net.toUri
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.telen.easylineup.domain.model.DefenseStrategy
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.Player
 import com.telen.easylineup.domain.model.PlayerSide
-import com.telen.easylineup.domain.model.PresetStrategies
 import com.telen.easylineup.domain.model.Sex
 import com.telen.easylineup.domain.model.TeamType
-import com.telen.easylineup.domain.model.availableFor
-import com.telen.easylineup.domain.model.defaultMatchType
 import com.telen.easylineup.domain.model.matches
 import com.telen.easylineup.domain.model.shirtNumberDigits
 import com.telen.easylineup.domain.model.toPositionsMask
@@ -27,7 +23,6 @@ import com.telen.easylineup.domain.usecases.EncodePlayerSideFlag
 import com.telen.easylineup.domain.usecases.GetPositionsSummaryForPlayer
 import com.telen.easylineup.domain.usecases.GetTeam
 import com.telen.easylineup.domain.usecases.ObservePlayer
-import com.telen.easylineup.domain.usecases.ObserveStrategies
 import com.telen.easylineup.domain.usecases.SavePlayer
 import com.telen.easylineup.domain.usecases.StorePickedImage
 import com.telen.easylineup.domain.usecases.ToggleFavoritePosition
@@ -35,9 +30,6 @@ import com.telen.easylineup.domain.usecases.exceptions.InvalidEmailException
 import com.telen.easylineup.domain.usecases.exceptions.InvalidPhoneException
 import com.telen.easylineup.domain.usecases.exceptions.NameEmptyException
 import java.io.Serializable
-import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
-import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -78,10 +70,6 @@ data class PlayerUiState(
     val positionsData: Map<FieldPosition, Int> = emptyMap(),
     val gamesPlayed: Int = 0,
     val teamType: TeamType = TeamType.getTypeById(0),
-
-    /** The strategies the position chart can show, every match type of the team's type. */
-    val strategies: ImmutableList<DefenseStrategy> = persistentListOf(),
-    val strategy: DefenseStrategy = PresetStrategies.CLASSIC,
     val battingSide: PlayerSide? = null,
     val pitchingSide: PlayerSide? = null
 ) {
@@ -141,8 +129,7 @@ class PlayerViewModel(
     private val encodePlayerSideFlagUseCase: EncodePlayerSideFlag,
     private val decodePlayerSideFlagUseCase: DecodePlayerSideFlag,
     private val toggleFavoritePositionUseCase: ToggleFavoritePosition,
-    private val storePickedImage: StorePickedImage,
-    private val observeStrategies: ObserveStrategies
+    private val storePickedImage: StorePickedImage
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(PlayerUiState())
     val uiState: StateFlow<PlayerUiState> = _uiState.asStateFlow()
@@ -169,26 +156,7 @@ class PlayerViewModel(
         viewModelScope.launch {
             getTeamUseCase()
                 .onSuccess { team ->
-                    val resolvedType = TeamType.getTypeById(team.type)
-                    _uiState.update {
-                        it.copy(
-                            teamType = resolvedType,
-                            strategy = PresetStrategies.defaultFor(resolvedType.defaultMatchType)
-                        )
-                    }
-                    observeStrategies(team.id).catch { Timber.e(it) }
-                        .onEach { all ->
-                            val strategies = all.availableFor(resolvedType)
-                            _uiState.update { state ->
-                                state.copy(
-                                    strategies = strategies.toImmutableList(),
-                                    strategy = strategies.firstOrNull { it.id == state.strategy.id }
-                                        ?: strategies.firstOrNull()
-                                        ?: state.strategy
-                                )
-                            }
-                        }
-                        .launchIn(viewModelScope)
+                    _uiState.update { it.copy(teamType = TeamType.getTypeById(team.type)) }
                 }
                 .onFailure { Timber.e(it) }
         }
@@ -324,10 +292,6 @@ class PlayerViewModel(
 
     fun onPhoneChanged(phone: String) {
         _uiState.update { it.copy(phone = phone, phoneError = false) }
-    }
-
-    fun onStrategySelected(strategy: DefenseStrategy) {
-        _uiState.update { it.copy(strategy = strategy) }
     }
 
     /**

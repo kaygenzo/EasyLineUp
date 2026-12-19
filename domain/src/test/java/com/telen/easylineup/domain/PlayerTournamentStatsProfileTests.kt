@@ -38,9 +38,9 @@ internal class PlayerTournamentStatsProfileTests {
 
     @Test
     fun playedPositionsKeepAPositionOnlyOneStrategyHas() {
-        val slowpitch = profile("a", FieldPosition.SLOWPITCH_RF)
+        val fiveMan = profile("a", FieldPosition.MID_FIELDER)
 
-        assertEquals(listOf(FieldPosition.SLOWPITCH_RF), listOf(slowpitch).playedPositions())
+        assertEquals(listOf(FieldPosition.MID_FIELDER), listOf(fiveMan).playedPositions())
     }
 
     @Test

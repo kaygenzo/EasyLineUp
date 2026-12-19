@@ -89,14 +89,6 @@ internal class DefenseStrategyTests {
     }
 
     @Test
-    fun aTeamTypeOffersEveryMatchTypesStrategies() {
-        assertEquals(
-            listOf(PresetStrategies.CLASSIC, PresetStrategies.FIVE_MAN, PresetStrategies.SLOWPITCH),
-            PresetStrategies.all.availableFor(TeamType.SOFTBALL)
-        )
-    }
-
-    @Test
     fun changingTheMatchTypeKeepsAStrategyStillAvailable() {
         assertEquals(
             PresetStrategies.FIVE_MAN,

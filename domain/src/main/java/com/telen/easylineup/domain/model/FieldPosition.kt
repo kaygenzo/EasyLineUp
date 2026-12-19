@@ -72,6 +72,23 @@ fun Collection<FieldPosition>.toPositionsMask(): Int {
 }
 
 /**
+ * The position a player's statistics count this one as. Slowpitch has its own outfield, with four
+ * players instead of three: its left and right fielders count with the classic ones, and its two
+ * center fielders (left-center and right-center) with the classic center fielder.
+ */
+val FieldPosition.statisticsPosition: FieldPosition
+    get() = when (this) {
+        FieldPosition.SLOWPITCH_LF -> FieldPosition.LEFT_FIELD
+        FieldPosition.SLOWPITCH_LCF, FieldPosition.SLOWPITCH_RCF -> FieldPosition.CENTER_FIELD
+        FieldPosition.SLOWPITCH_RF -> FieldPosition.RIGHT_FIELD
+        else -> this
+    }
+
+/** How many times each [statisticsPosition] was held, in field order, whatever the strategy. */
+fun List<FieldPosition>.countByStatisticsPosition(): Map<FieldPosition, Int> =
+    groupingBy { it.statisticsPosition }.eachCount().toSortedMap()
+
+/**
  * @property x
  * @property y
  */

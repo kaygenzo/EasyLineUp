@@ -336,8 +336,6 @@
     <string name="match_type_slowpitch">Slowpitch</string>
     <string name="strategy_classic">Classic</string>
     <string name="strategy_five_man">5th man</string>
-    <!-- A strategy named with its match type: "Classic · 5th man" -->
-    <string name="match_type_with_strategy" translatable="false">%1$s · %2$s</string>
 
     <string name="roster_sort_by_name">By name</string>
     <string name="roster_sort_by_number">By number</string>

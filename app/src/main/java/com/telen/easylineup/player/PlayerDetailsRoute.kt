@@ -167,7 +167,6 @@ internal fun PlayerProfilePage(
     onEditRequested: (Long) -> Unit,
     onDeleteRequested: (Long) -> Unit
 ) {
-    val analytics = koinInject<AnalyticsTracker>()
     val viewModel = koinViewModel<PlayerViewModel>(key = playerId.toString()) {
         parametersOf(playerId)
     }
@@ -186,14 +185,8 @@ internal fun PlayerProfilePage(
             phoneNumber = state.phone,
             positionsData = state.positionsData,
             gamesPlayed = state.gamesPlayed,
-            teamType = state.teamType,
-            strategies = state.strategies,
-            strategy = state.strategy
+            teamType = state.teamType
         ),
-        onStrategySelected = { index ->
-            analytics.onClick("click_player_details_strategy_selected")
-            state.strategies.getOrNull(index)?.let(viewModel::onStrategySelected)
-        },
         onBackClick = onBackClick,
         onEditClick = { onEditRequested(playerId) },
         onDeleteClick = { onDeleteRequested(playerId) }

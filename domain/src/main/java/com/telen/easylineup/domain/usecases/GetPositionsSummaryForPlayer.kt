@@ -6,6 +6,7 @@ package com.telen.easylineup.domain.usecases
 
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.PlayerPositionsSummary
+import com.telen.easylineup.domain.model.countByStatisticsPosition
 import com.telen.easylineup.domain.model.isSubstitute
 import com.telen.easylineup.domain.model.playedTheGame
 import com.telen.easylineup.domain.ports.DispatcherProvider
@@ -26,8 +27,7 @@ class GetPositionsSummaryForPlayer(
                     positionCounts = list
                         .mapNotNull { FieldPosition.getFieldPositionById(it.position) }
                         .filterNot { it.isSubstitute() }
-                        .groupingBy { it }
-                        .eachCount()
+                        .countByStatisticsPosition()
                 )
             }
         }

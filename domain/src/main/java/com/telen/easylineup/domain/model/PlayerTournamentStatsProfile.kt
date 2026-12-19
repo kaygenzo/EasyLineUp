@@ -26,8 +26,8 @@ data class PlayerTournamentStatsProfile(
 
 /**
  * The positions actually played by anyone in this tournament, in field order - not one
- * strategy's theoretical set: a team that played under more than one strategy (e.g. softball's
- * Slowpitch, with 4 outfielders instead of 3) would otherwise lose real data.
+ * strategy's theoretical set: a team that played under more than one strategy (e.g. a 5th man)
+ * would otherwise lose real data.
  */
 fun List<PlayerTournamentStatsProfile>.playedPositions(): List<FieldPosition> =
     flatMap { it.positionCounts.keys }.distinct().sortedBy { it.id }

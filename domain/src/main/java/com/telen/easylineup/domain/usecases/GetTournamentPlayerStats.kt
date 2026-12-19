@@ -7,6 +7,7 @@ package com.telen.easylineup.domain.usecases
 import com.telen.easylineup.domain.model.FieldPosition
 import com.telen.easylineup.domain.model.PlayerTournamentStats
 import com.telen.easylineup.domain.model.Tournament
+import com.telen.easylineup.domain.model.countByStatisticsPosition
 import com.telen.easylineup.domain.model.isSubstitute
 import com.telen.easylineup.domain.model.playedTheGame
 import com.telen.easylineup.domain.ports.DispatcherProvider
@@ -52,7 +53,7 @@ class GetTournamentPlayerStats(
                         playerId = playerId,
                         playerName = name,
                         totalGames = playerIdToGames[playerId] ?: 0,
-                        positionCounts = positions.groupingBy { it }.eachCount()
+                        positionCounts = positions.countByStatisticsPosition()
                     )
                 }
             }
