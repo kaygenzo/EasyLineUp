@@ -107,7 +107,7 @@ class TeamViewModel(
             }
             .onEach { players ->
                 rawPlayers = players
-                applySort()
+                showPlayers(_uiState.value.sortType)
             }
             .launchIn(viewModelScope)
     }
@@ -137,13 +137,13 @@ class TeamViewModel(
     }
 
     fun setSortType(sortType: PlayerSortType) {
-        _uiState.update { it.copy(sortType = sortType) }
-        applySort()
+        showPlayers(sortType)
     }
 
-    private fun applySort() {
-        val sorted = sortPlayersUseCase(rawPlayers, _uiState.value.sortType)
-        _uiState.update { it.copy(isLoading = false, players = sorted.toImmutableList()) }
+    /** The sort and the players it orders change together: no state pairs one with the other's. */
+    private fun showPlayers(sortType: PlayerSortType) {
+        val sorted = sortPlayersUseCase(rawPlayers, sortType).toImmutableList()
+        _uiState.update { it.copy(isLoading = false, sortType = sortType, players = sorted) }
     }
 
     /** Deletes [team] in this ViewModel's scope, so leaving the screen can't cancel it. */

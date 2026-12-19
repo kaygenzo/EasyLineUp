@@ -96,6 +96,20 @@ class RosterScreenTest {
     }
 
     @Test
+    fun changingTheSortShowsTheListFromItsTop() {
+        composeTestRule.onNodeWithTag(RosterTestTags.PLAYER_LIST)
+            .performScrollToNode(hasText("Substitute 2"))
+        composeTestRule.onNodeWithText("Starter 1").assertDoesNotExist()
+
+        composeTestRule
+            .onNodeWithText(string(R.string.roster_sort_by_number).uppercase())
+            .performClick()
+
+        composeTestRule.waitForText("Starter 1")
+        composeTestRule.onNodeWithText("Starter 1").assertIsDisplayed()
+    }
+
+    @Test
     fun playerRowNavigatesToPlayerDetailsAndBack() {
         composeTestRule.onNodeWithText("Starter 1").performClick()
         // PlayerProfileScreen reuses the exact same "Roster" title text (both are R.string.
