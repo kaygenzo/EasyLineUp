@@ -363,6 +363,10 @@
     <string name="defense_turn_off_dh_message">%1$s et %2$s passent tous les deux sur le banc. %1$s
         continue de frapper seulement si une place de frappeur supplémentaire est libre, et la
         position de %2$s sur le terrain reste vide.</string>
+    <string name="defense_turn_off_dh_pitcher_stays">%1$s reste lanceur et prend la place de
+        %2$s dans l\'ordre de frappe.</string>
+    <string name="defense_turn_off_dh_benched">%1$s passe sur le banc, et continue de frapper
+        seulement si une place de frappeur supplémentaire est libre.</string>
     <string name="defense_turn_off_dh_confirm">Désactiver</string>
     <string name="defense_keep_dh_on">Garder le DH actif</string>
     <string name="defense_keep_dp_flex_on">Garder le DP/Flex actif</string>

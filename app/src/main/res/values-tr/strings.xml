@@ -322,6 +322,10 @@
     <string name="defense_turn_off_dh_message">%1$s ve %2$s yedek kulübesine geçer. %1$s yalnızca
         boş bir ek vurucu yeri varsa vurmaya devam eder ve %2$s oyuncusunun saha pozisyonu boş
         kalır.</string>
+    <string name="defense_turn_off_dh_pitcher_stays">%1$s atıcı olarak kalır ve vuruş sırasında
+        %2$s oyuncusunun yerini alır.</string>
+    <string name="defense_turn_off_dh_benched">%1$s yedek kulübesine geçer ve yalnızca boş bir
+        ek vurucu yeri varsa vurmaya devam eder.</string>
     <string name="defense_turn_off_dh_confirm">Kapat</string>
     <string name="defense_keep_dh_on">DH açık kalsın</string>
     <string name="defense_keep_dp_flex_on">DP/Flex açık kalsın</string>

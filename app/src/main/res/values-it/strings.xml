@@ -336,6 +336,10 @@
     <string name="defense_turn_off_dh_message">%1$s e %2$s vanno entrambi in panchina. %1$s continua
         a battere solo se c\'è un posto libero per un battitore extra, e la posizione in campo di
         %2$s resta vuota.</string>
+    <string name="defense_turn_off_dh_pitcher_stays">%1$s continua a lanciare e prende il posto
+        di %2$s nell\'ordine di battuta.</string>
+    <string name="defense_turn_off_dh_benched">%1$s va in panchina e continua a battere solo se
+        c\'è un posto libero per un battitore extra.</string>
     <string name="defense_turn_off_dh_confirm">Disattiva</string>
     <string name="defense_keep_dh_on">Mantieni il DH</string>
     <string name="defense_keep_dp_flex_on">Mantieni DP/Flex</string>

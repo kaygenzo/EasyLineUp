@@ -331,6 +331,10 @@
     <string name="defense_turn_off_dh_message">Pupunta sa bench sina %1$s at %2$s. Patuloy na papalo
         si %1$s kung may bakanteng puwesto lang para sa extra hitter, at maiiwang bakante ang
         posisyon ni %2$s sa field.</string>
+    <string name="defense_turn_off_dh_pitcher_stays">Mananatiling pitcher si %1$s at kukunin
+        niya ang puwesto ni %2$s sa batting order.</string>
+    <string name="defense_turn_off_dh_benched">Pupunta sa bench si %1$s, at patuloy na papalo
+        kung may bakanteng puwesto lang para sa extra hitter.</string>
     <string name="defense_turn_off_dh_confirm">I-off</string>
     <string name="defense_keep_dh_on">Panatilihin ang DH</string>
     <string name="defense_keep_dp_flex_on">Panatilihin ang DP/Flex</string>

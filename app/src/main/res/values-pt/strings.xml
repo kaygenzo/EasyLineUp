@@ -333,6 +333,10 @@
     <string name="defense_turn_off_dh_message">%1$s e %2$s vão ambos para o banco. %1$s continua
         rebatendo só se houver uma vaga de rebatedor extra livre, e a posição de %2$s no campo fica
         vazia.</string>
+    <string name="defense_turn_off_dh_pitcher_stays">%1$s continua arremessando e assume o lugar
+        de %2$s na ordem de rebatida.</string>
+    <string name="defense_turn_off_dh_benched">%1$s vai para o banco e continua rebatendo só se
+        houver uma vaga de rebatedor extra livre.</string>
     <string name="defense_turn_off_dh_confirm">Desativar</string>
     <string name="defense_keep_dh_on">Manter o DH</string>
     <string name="defense_keep_dp_flex_on">Manter DP/Flex</string>

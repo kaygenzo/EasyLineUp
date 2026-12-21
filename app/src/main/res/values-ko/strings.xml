@@ -286,6 +286,10 @@
     <string name="defense_turn_off_dh_title_softball">DP/Flex를 끌까요?</string>
     <string name="defense_turn_off_dh_message">%1$s와 %2$s 모두 벤치로 갑니다. %1$s는 추가 타자 자리가 비어 있을 때만 계속
         타격하고, %2$s의 수비 위치는 비게 됩니다.</string>
+    <string name="defense_turn_off_dh_pitcher_stays">%1$s 선수는 계속 투수를 맡고, %2$s 선수의 타순에
+        들어갑니다.</string>
+    <string name="defense_turn_off_dh_benched">%1$s 선수는 벤치로 가며, 추가 타자 자리가 비어 있을 때만 계속
+        타격합니다.</string>
     <string name="defense_turn_off_dh_confirm">끄기</string>
     <string name="defense_keep_dh_on">DH 유지</string>
     <string name="defense_keep_dp_flex_on">DP/Flex 유지</string>

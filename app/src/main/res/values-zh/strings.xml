@@ -280,6 +280,8 @@
     <string name="defense_turn_off_dh_title_softball">关闭 DP/Flex?</string>
     <string name="defense_turn_off_dh_message">%1$s 和 %2$s 都会回到替补席。只有在仍有额外打者名额时，%1$s 才会继续击球，而 %2$s
         的守备位置会空出来。</string>
+    <string name="defense_turn_off_dh_pitcher_stays">%1$s 继续担任投手，并接替 %2$s 的棒次。</string>
+    <string name="defense_turn_off_dh_benched">%1$s 会回到替补席，只有在仍有额外打者名额时才会继续击球。</string>
     <string name="defense_turn_off_dh_confirm">关闭</string>
     <string name="defense_keep_dh_on">保留 DH</string>
     <string name="defense_keep_dp_flex_on">保留 DP/Flex</string>

@@ -300,6 +300,10 @@
     <string name="defense_turn_off_dh_title_softball">ปิด DP/Flex ใช่ไหม</string>
     <string name="defense_turn_off_dh_message">%1$s และ %2$s จะไปนั่งสำรองทั้งคู่ %1$s
         จะได้ตีต่อเฉพาะเมื่อมีที่ว่างสำหรับผู้ตีเพิ่ม และตำแหน่งในสนามของ %2$s จะว่างลง</string>
+    <string name="defense_turn_off_dh_pitcher_stays">%1$s ยังคงเป็นพิตเชอร์ และรับลำดับการตีแทน
+        %2$s</string>
+    <string name="defense_turn_off_dh_benched">%1$s จะไปนั่งสำรอง
+        และจะได้ตีต่อเฉพาะเมื่อมีที่ว่างสำหรับผู้ตีเพิ่ม</string>
     <string name="defense_turn_off_dh_confirm">ปิด</string>
     <string name="defense_keep_dh_on">ใช้ DH ต่อ</string>
     <string name="defense_keep_dp_flex_on">ใช้ DP/Flex ต่อ</string>

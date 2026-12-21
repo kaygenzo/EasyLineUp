@@ -339,6 +339,10 @@
     <string name="defense_turn_off_dh_title_softball">Išjungti DP/Flex?</string>
     <string name="defense_turn_off_dh_message">%1$s ir %2$s abu eina ant suolo. %1$s toliau muša tik
         jei yra laisva papildomo mušėjo vieta, o %2$s pozicija aikštėje lieka tuščia.</string>
+    <string name="defense_turn_off_dh_pitcher_stays">%1$s lieka metiku ir mušimo eilėje užima
+        vietą, kurią turi %2$s.</string>
+    <string name="defense_turn_off_dh_benched">%1$s eina ant suolo ir toliau muša tik jei yra
+        laisva papildomo mušėjo vieta.</string>
     <string name="defense_turn_off_dh_confirm">Išjungti</string>
     <string name="defense_keep_dh_on">Palikti DH</string>
     <string name="defense_keep_dp_flex_on">Palikti DP/Flex</string>

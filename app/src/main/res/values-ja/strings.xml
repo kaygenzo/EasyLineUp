@@ -279,6 +279,8 @@
     <string name="defense_turn_off_dh_title_baseball">DHをオフにしますか?</string>
     <string name="defense_turn_off_dh_title_softball">DP/Flexをオフにしますか?</string>
     <string name="defense_turn_off_dh_message">%1$sと%2$sは両方ともベンチに下がります。%1$sは追加打者の枠が空いている場合のみ打順に残り、%2$sの守備位置は空きになります。</string>
+    <string name="defense_turn_off_dh_pitcher_stays">%1$sは投手のまま、%2$sの打順に入ります。</string>
+    <string name="defense_turn_off_dh_benched">%1$sはベンチに下がり、追加打者の枠が空いている場合のみ打順に残ります。</string>
     <string name="defense_turn_off_dh_confirm">オフにする</string>
     <string name="defense_keep_dh_on">DHを続ける</string>
     <string name="defense_keep_dp_flex_on">DP/Flexを続ける</string>

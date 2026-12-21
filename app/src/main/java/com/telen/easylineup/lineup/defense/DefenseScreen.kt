@@ -69,6 +69,7 @@ import com.telen.easylineup.compose.ModeBadge
 import com.telen.easylineup.compose.buttonLabel
 import com.telen.easylineup.compose.chipLabel
 import com.telen.easylineup.compose.footnote
+import com.telen.easylineup.compose.message
 import com.telen.easylineup.compose.rowSubtitle
 import com.telen.easylineup.compose.rowTitle
 import com.telen.easylineup.domain.model.DefenseStrategy
@@ -263,19 +264,23 @@ fun DhToggle(
         return
     }
     var showDisableDhConfirm by rememberSaveable { mutableStateOf(false) }
+    val dpPlayer = players.firstOrNull { it.isDpDh() }
     DhToggleRow(
         teamType = teamType,
         checked = lineupMode == MODE_ENABLED,
         onCheckedChange = { checked ->
-            if (checked) onLineupModeChanged(true) else showDisableDhConfirm = true
+            // Without a DP/DH yet, nobody leaves the batting order: nothing to warn about.
+            if (checked || dpPlayer == null) {
+                onLineupModeChanged(checked)
+            } else {
+                showDisableDhConfirm = true
+            }
         },
         showDescription = !compact,
         modifier = modifier
     )
 
-    if (showDisableDhConfirm) {
-        val dpPlayer = players.firstOrNull { it.isDpDh() }
-        val flexPlayer = players.firstOrNull { it.isFlex() }
+    if (showDisableDhConfirm && dpPlayer != null) {
         val isSoftball = teamType == TeamType.SOFTBALL
         ConfirmSheet(
             title = stringResource(
@@ -285,10 +290,10 @@ fun DhToggle(
                     R.string.defense_turn_off_dh_title_baseball
                 }
             ),
-            message = stringResource(
-                R.string.defense_turn_off_dh_message,
-                dpPlayer?.playerName.orEmpty(),
-                flexPlayer?.playerName.orEmpty()
+            message = turnOffDhMessage(
+                dpName = dpPlayer.playerName,
+                flexName = players.firstOrNull { it.isFlex() }?.playerName,
+                isSoftball = isSoftball
             ),
             confirmLabel = stringResource(R.string.defense_turn_off_dh_confirm),
             cancelLabel = stringResource(
@@ -300,6 +305,24 @@ fun DhToggle(
                 onLineupModeChanged(false)
             }
         )
+    }
+}
+
+/**
+ * Who goes to the bench when the DP/DH is turned off: both of them in softball; in baseball the
+ * DH only, as the pitcher, if there is one, keeps pitching and bats again.
+ */
+@Composable
+private fun turnOffDhMessage(dpName: String, flexName: String?, isSoftball: Boolean): String {
+    val benched = stringResource(R.string.defense_turn_off_dh_benched, dpName)
+    return when {
+        flexName == null -> benched
+        isSoftball -> stringResource(R.string.defense_turn_off_dh_message, dpName, flexName)
+        else -> stringResource(
+            R.string.defense_turn_off_dh_pitcher_stays,
+            flexName,
+            dpName
+        ) + "\n" + benched
     }
 }
 
@@ -911,6 +934,17 @@ private val DefensePreviewPlayers = listOf(
     previewPlayer(4L, "Alex Kim", FieldPosition.SUBSTITUTE, 10),
     previewPlayer(5L, "Noa Martin", FieldPosition.SUBSTITUTE, 0)
 )
+
+@DugoutPreviews
+@Composable
+private fun TurnOffDhMessagePreview() {
+    DugoutTheme {
+        Text(
+            text = turnOffDhMessage("Sam Rivera", "Mia Chen", isSoftball = false),
+            style = MaterialTheme.typography.message
+        )
+    }
+}
 
 @DugoutPreviews
 @Composable

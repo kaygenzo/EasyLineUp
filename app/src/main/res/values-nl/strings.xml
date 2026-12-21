@@ -336,6 +336,10 @@
     <string name="defense_turn_off_dh_message">%1$s en %2$s gaan allebei naar de bank. %1$s blijft
         alleen slaan als er een plek voor een extra slagman vrij is, en de veldpositie van %2$s
         blijft leeg.</string>
+    <string name="defense_turn_off_dh_pitcher_stays">%1$s blijft werper en neemt de plek van
+        %2$s in de slagvolgorde over.</string>
+    <string name="defense_turn_off_dh_benched">%1$s gaat naar de bank en blijft alleen slaan als
+        er een plek voor een extra slagman vrij is.</string>
     <string name="defense_turn_off_dh_confirm">Uitzetten</string>
     <string name="defense_keep_dh_on">DH behouden</string>
     <string name="defense_keep_dp_flex_on">DP/Flex behouden</string>

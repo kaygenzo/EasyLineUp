@@ -15,6 +15,7 @@ import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.getDesignatedPlayerOrder
 import com.telen.easylineup.domain.model.isDpDhOrFlex
 import com.telen.easylineup.domain.model.isPitcher
+import com.telen.easylineup.domain.model.isSubstitute
 import com.telen.easylineup.domain.usecases.UpdatePlayersWithLineupMode
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert
@@ -164,17 +165,100 @@ internal class UpdatePlayersWithLineupModeTests {
         Assert.assertEquals(PlayerFieldPosition.FLAG_FLEX, pitcher.flags)
     }
 
-    @Test
-    fun shouldDeletePitcherAndDpifAssignedAndDpDisabled() = runTest {
+    /** Baseball: the pitcher is the flex, with the DH, if any, batting at [dhOrder]. */
+    private fun turnOnDh(dhOrder: Int?) {
         players.edit(0) {
             copy(
                 position = FieldPosition.PITCHER.id,
+                order = 10,
                 flags = PlayerFieldPosition.FLAG_FLEX
             )
         }
-        players.edit(1) { copy(position = FieldPosition.DP_DH.id) }
+        dhOrder?.let {
+            players.edit(4) { copy(position = FieldPosition.DP_DH.id, order = it) }
+        }
+    }
+
+    private fun assertPitcherBatsAt(order: Int) {
+        val pitcher = players.first { it.isPitcher() }
+        Assert.assertEquals("toto", pitcher.playerName)
+        Assert.assertEquals(order, pitcher.order)
+        Assert.assertEquals(PlayerFieldPosition.FLAG_NONE, pitcher.flags)
+        Assert.assertNull(players.firstOrNull { it.isDpDhOrFlex() })
+    }
+
+    @Test
+    fun theBaseballPitcherTakesTheDhSlotWhenTheDhIsTurnedOff() = runTest {
+        turnOnDh(dhOrder = 1)
 
         startUseCase(TeamType.BASEBALL, lineupMode = false)
+
+        assertPitcherBatsAt(1)
+        val formerDh = players[4]
+        Assert.assertTrue(formerDh.isSubstitute())
+        Assert.assertEquals(0, formerDh.order)
+        Assert.assertEquals(listOf(2, 4, 6), players.subList(1, 4).map { it.order })
+    }
+
+    @Test
+    fun theBaseballPitcherTakesBackTheFreeSlotWithoutADh() = runTest {
+        // batters 1, 2 and 4: the pitcher used to bat third
+        players.edit(1) { copy(order = 1) }
+        players.edit(2) { copy(order = 2) }
+        players.edit(3) { copy(order = 4) }
+        turnOnDh(dhOrder = null)
+
+        startUseCase(TeamType.BASEBALL, lineupMode = false)
+
+        assertPitcherBatsAt(3)
+    }
+
+    @Test
+    fun theBaseballPitcherBatsLastWithoutADhNorAFreeSlot() = runTest {
+        players.edit(1) { copy(order = 1) }
+        players.edit(2) { copy(order = 2) }
+        players.edit(3) { copy(order = 3) }
+        turnOnDh(dhOrder = null)
+
+        startUseCase(TeamType.BASEBALL, lineupMode = false)
+
+        assertPitcherBatsAt(4)
+    }
+
+    @Test
+    fun theFormerDhKeepsBattingInAFreeExtraHitterSlot() = runTest {
+        lineup = lineup.copy(extraHitters = 1)
+        players.edit(1) { copy(order = 1) }
+        players.edit(2) { copy(order = 2) }
+        players.edit(3) { copy(order = 4) }
+        turnOnDh(dhOrder = 3)
+
+        startUseCase(TeamType.BASEBALL, lineupMode = false)
+
+        assertPitcherBatsAt(3)
+        Assert.assertTrue(players[4].isSubstitute())
+        Assert.assertEquals(5, players[4].order)
+    }
+
+    @Test
+    fun theDhSlotClosesWithoutAPitcher() = runTest {
+        players.edit(0) { copy(position = FieldPosition.SECOND_BASE.id, order = 3) }
+        players.edit(1) { copy(order = 1) }
+        players.edit(2) { copy(order = 4) }
+        players.edit(3) { copy(order = 5) }
+        players.edit(4) { copy(position = FieldPosition.DP_DH.id, order = 2) }
+
+        startUseCase(TeamType.BASEBALL, lineupMode = false)
+
+        Assert.assertNull(players.firstOrNull { it.isDpDhOrFlex() })
+        Assert.assertEquals(listOf(2, 1, 3, 4, 0), players.map { it.order })
+    }
+
+    @Test
+    fun theSoftballFlexStillGoesToTheBenchWithTheDp() = runTest {
+        turnOnDh(dhOrder = 1)
+
+        startUseCase(TeamType.SOFTBALL, lineupMode = false)
 
         Assert.assertNull(players.firstOrNull { it.isPitcher() })
         Assert.assertNull(players.firstOrNull { it.isDpDhOrFlex() })

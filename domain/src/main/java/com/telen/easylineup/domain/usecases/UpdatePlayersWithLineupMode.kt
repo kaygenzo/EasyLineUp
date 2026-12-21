@@ -14,8 +14,10 @@ import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.domain.model.batIfExtraHitterSlotFree
 import com.telen.easylineup.domain.model.closeBattingSlot
 import com.telen.easylineup.domain.model.getDesignatedPlayerOrder
+import com.telen.easylineup.domain.model.getNextAvailableOrder
 import com.telen.easylineup.domain.model.isDpDh
 import com.telen.easylineup.domain.model.isDpDhOrFlex
+import com.telen.easylineup.domain.model.isFlex
 import com.telen.easylineup.domain.model.isPitcher
 import com.telen.easylineup.domain.model.reset
 import com.telen.easylineup.domain.model.update
@@ -55,15 +57,22 @@ class UpdatePlayersWithLineupMode(private val dispatcherProvider: DispatcherProv
                 }
 
                 MODE_DISABLED -> {
-                    // both go to the bench, and the batters after the DP move up into its slot;
-                    // the former DP then follows the substitutes' rule, the flex stays on the
-                    // bench only
+                    // the DP goes to the bench, then follows the substitutes' rule
                     val dpIndex = draft.indexOfFirst { it.isDpDh() }
                     val dpOrder = draft.getOrNull(dpIndex)?.order ?: 0
+                    // in baseball the DH only ever bats for the pitcher, who keeps pitching and
+                    // bats again; in softball the flex can be anyone, and goes to the bench too
+                    val pitcherIndex = draft.indexOfFirst { it.isPitcher() && it.isFlex() }
+                        .takeIf { teamType == TeamType.BASEBALL.id } ?: -1
                     draft.indices
-                        .filter { draft[it].isDpDhOrFlex() }
+                        .filter { it != pitcherIndex && draft[it].isDpDhOrFlex() }
                         .forEach { draft.update(it) { player -> player.reset() } }
-                    draft.closeBattingSlot(dpOrder)
+                    if (pitcherIndex >= 0) {
+                        draft.batAgain(pitcherIndex, dpOrder)
+                    } else {
+                        // nobody takes the DP's slot: the batters after it move up
+                        draft.closeBattingSlot(dpOrder)
+                    }
                     draft.batIfExtraHitterSlotFree(
                         dpIndex,
                         strategy.batterSize,
@@ -73,5 +82,15 @@ class UpdatePlayersWithLineupMode(private val dispatcherProvider: DispatcherProv
             }
             draft
         }
+    }
+
+    /**
+     * The pitcher at [index] bats again: in the DH's slot, [dhOrder], or without a DH in the
+     * first free one - the slot they left when the DH was turned on.
+     */
+    private fun MutableList<PlayerWithPosition>.batAgain(index: Int, dhOrder: Int) {
+        update(index) { it.copy(order = 0, flags = PlayerFieldPosition.FLAG_NONE) }
+        val order = dhOrder.takeIf { it > 0 } ?: getNextAvailableOrder()
+        update(index) { it.copy(order = order) }
     }
 }

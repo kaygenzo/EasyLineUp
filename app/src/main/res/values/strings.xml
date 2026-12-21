@@ -391,6 +391,10 @@
     <string name="defense_turn_off_dh_message">%1$s and %2$s both go to the bench. %1$s keeps
         batting only if an extra-hitter slot is free, and the field position %2$s held is left
         empty.</string>
+    <string name="defense_turn_off_dh_pitcher_stays">%1$s keeps pitching and takes %2$s\'s spot
+        in the batting order.</string>
+    <string name="defense_turn_off_dh_benched">%1$s goes to the bench, and keeps batting only if
+        an extra-hitter slot is free.</string>
     <string name="defense_turn_off_dh_confirm">Turn off</string>
     <string name="defense_keep_dh_on">Keep DH on</string>
     <string name="defense_keep_dp_flex_on">Keep DP/Flex on</string>

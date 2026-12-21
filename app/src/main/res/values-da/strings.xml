@@ -320,6 +320,10 @@
     <string name="defense_turn_off_dh_title_softball">Slå DP/Flex fra?</string>
     <string name="defense_turn_off_dh_message">%1$s og %2$s går begge på bænken. %1$s slår kun
         videre, hvis der er en ledig plads til en ekstra batter, og positionen %2$s havde, står tom.</string>
+    <string name="defense_turn_off_dh_pitcher_stays">%1$s bliver som pitcher og overtager
+        pladsen fra %2$s i slagrækkefølgen.</string>
+    <string name="defense_turn_off_dh_benched">%1$s går på bænken og slår kun videre, hvis der
+        er en ledig plads til en ekstra batter.</string>
     <string name="defense_turn_off_dh_confirm">Slå fra</string>
     <string name="defense_keep_dh_on">Behold DH</string>
     <string name="defense_keep_dp_flex_on">Behold DP/Flex</string>

@@ -337,6 +337,10 @@
     <string name="defense_turn_off_dh_message">%1$s und %2$s kommen beide auf die Bank. %1$s schlägt
         nur weiter, wenn ein Platz für einen zusätzlichen Schlagmann frei ist, und die Feldposition
         von %2$s bleibt leer.</string>
+    <string name="defense_turn_off_dh_pitcher_stays">%1$s bleibt Pitcher und übernimmt den Platz
+        von %2$s in der Schlagreihenfolge.</string>
+    <string name="defense_turn_off_dh_benched">%1$s kommt auf die Bank und schlägt nur weiter,
+        wenn ein Platz für einen zusätzlichen Schlagmann frei ist.</string>
     <string name="defense_turn_off_dh_confirm">Ausschalten</string>
     <string name="defense_keep_dh_on">DH behalten</string>
     <string name="defense_keep_dp_flex_on">DP/Flex behalten</string>

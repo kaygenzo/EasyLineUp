@@ -326,6 +326,10 @@
     <string name="defense_turn_off_dh_title_softball">Vypnout DP/Flex?</string>
     <string name="defense_turn_off_dh_message">%1$s i %2$s půjdou na lavičku. %1$s bude dál pálit,
         jen pokud je volné místo pro dalšího pálkaře, a pozice, kterou hrál %2$s, zůstane prázdná.</string>
+    <string name="defense_turn_off_dh_pitcher_stays">%1$s zůstává na nadhozu a v pálkařském
+        pořadí přebírá místo, které má %2$s.</string>
+    <string name="defense_turn_off_dh_benched">%1$s půjde na lavičku a bude dál pálit, jen pokud
+        je volné místo pro dalšího pálkaře.</string>
     <string name="defense_turn_off_dh_confirm">Vypnout</string>
     <string name="defense_keep_dh_on">Ponechat DH</string>
     <string name="defense_keep_dp_flex_on">Ponechat DP/Flex</string>

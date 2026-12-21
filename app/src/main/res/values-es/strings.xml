@@ -334,6 +334,10 @@
     <string name="defense_turn_off_dh_message">%1$s y %2$s pasan al banquillo. %1$s sigue bateando
         solo si hay un puesto de bateador extra libre, y la posición de %2$s en el campo queda
         vacía.</string>
+    <string name="defense_turn_off_dh_pitcher_stays">%1$s sigue lanzando y ocupa el puesto de
+        %2$s en el orden al bate.</string>
+    <string name="defense_turn_off_dh_benched">%1$s pasa al banquillo y sigue bateando solo si
+        hay un puesto de bateador extra libre.</string>
     <string name="defense_turn_off_dh_confirm">Desactivar</string>
     <string name="defense_keep_dh_on">Mantener el DH</string>
     <string name="defense_keep_dp_flex_on">Mantener DP/Flex</string>
