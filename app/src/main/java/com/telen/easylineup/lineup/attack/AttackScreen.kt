@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -31,9 +32,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -41,8 +42,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -76,6 +76,11 @@ internal object AttackTestTags {
     fun dragHandle(playerId: Long): String = "attack_drag_handle_$playerId"
 }
 
+private val ROW_SPACING = 12.dp
+
+/** How fast the list scrolls at most, with a batter held against its edge: about 6 rows. */
+private val DRAG_SCROLL_PER_SECOND = 400.dp
+
 /**
  * The batting-order list - one composable for both the fixed and the editable mode, branching
  * on `editable`: "not draggable" and "no handle drawn" are the same fact, not two independently
@@ -91,14 +96,23 @@ fun AttackScreen(
     header: (@Composable RowScope.() -> Unit)? = null,
     swapBattersOrder: SwapBattersOrder = SwapBattersOrder()
 ) {
-    var localBatters by remember { mutableStateOf(batters) }
-    var draggedId by remember { mutableStateOf<Long?>(null) }
-    var dragOffsetPx by remember { mutableFloatStateOf(0f) }
-    var rowHeightPx by remember { mutableFloatStateOf(0f) }
+    val listState = rememberLazyListState()
+    val density = LocalDensity.current
+    val drag = remember(listState, density) {
+        BattingOrderDragState(
+            initialBatters = batters,
+            listState = listState,
+            rowSpacingPx = with(density) { ROW_SPACING.toPx() },
+            maxScrollPxPerSecond = with(density) { DRAG_SCROLL_PER_SECOND.toPx() },
+            swapBattersOrder = swapBattersOrder
+        )
+    }
+    val currentOnReorder by rememberUpdatedState(onReorder)
 
-    LaunchedEffect(batters) {
-        if (draggedId == null) {
-            localBatters = batters
+    LaunchedEffect(drag, batters) { drag.sync(batters) }
+    LaunchedEffect(drag, drag.draggedId) {
+        if (drag.draggedId != null) {
+            drag.followLayout { currentOnReorder(it) }
         }
     }
 
@@ -153,63 +167,24 @@ fun AttackScreen(
                 .fillMaxWidth()
                 .weight(1f)
                 .testTag(AttackTestTags.BATTING_ORDER),
+            state = listState,
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(ROW_SPACING)
         ) {
-            items(localBatters, key = { batter -> batter.playerId }) { batter ->
-                val isDragged = batter.playerId == draggedId
+            items(drag.batters, key = { batter -> batter.playerId }) { batter ->
+                val isDragged = batter.playerId == drag.draggedId
                 BatterRow(
                     batter = batter,
                     editable = editable,
                     modifier = Modifier
-                        .onGloballyPositioned { coordinates ->
-                            if (rowHeightPx == 0f) {
-                                rowHeightPx = coordinates.size.height.toFloat()
-                            }
-                        }
                         .zIndex(if (isDragged) 1f else 0f)
                         .graphicsLayer {
-                            translationY = if (isDragged) dragOffsetPx else 0f
+                            translationY = if (isDragged) drag.drawnOffsetPx else 0f
                         }
                         .then(if (isDragged) Modifier else Modifier.animateItem()),
-                    onDragStart = {
-                        if (batter.canMove) {
-                            draggedId = batter.playerId
-                            dragOffsetPx = 0f
-                        }
-                    },
-                    onDrag = { delta ->
-                        if (draggedId == null || rowHeightPx == 0f) return@BatterRow
-                        dragOffsetPx += delta
-                        while (true) {
-                            val fromIndex =
-                                localBatters.indexOfFirst { it.playerId == draggedId }
-                            val direction = if (dragOffsetPx > 0) 1 else -1
-                            val targetIndex = fromIndex + direction
-                            if (fromIndex == -1 ||
-                                targetIndex !in localBatters.indices ||
-                                kotlin.math.abs(dragOffsetPx) < rowHeightPx
-                            ) {
-                                break
-                            }
-                            val fromBatter = localBatters[fromIndex]
-                            val targetBatter = localBatters[targetIndex]
-                            if (fromBatter.canMove && targetBatter.canMove) {
-                                val (swappedFrom, swappedTarget) =
-                                    swapBattersOrder(fromBatter, targetBatter)
-                                localBatters = localBatters.toMutableList().apply {
-                                    this[fromIndex] = swappedTarget
-                                    this[targetIndex] = swappedFrom
-                                }
-                                onReorder(listOf(swappedFrom, swappedTarget))
-                            }
-                            dragOffsetPx -= rowHeightPx * direction
-                        }
-                    },
-                    onDragEnd = {
-                        draggedId = null
-                        dragOffsetPx = 0f
-                    }
+                    onDragStart = { drag.start(batter) },
+                    onDrag = { delta -> drag.dragBy(delta) { currentOnReorder(it) } },
+                    onDragEnd = { drag.end() }
                 )
             }
         }
