@@ -17,7 +17,7 @@ internal class RoomLineupTest {
             teamId = 2L,
             tournamentId = 3L,
             mode = 1,
-            strategy = 2,
+            strategyId = 2L,
             extraHitters = 1,
             eventTimeInMillis = 1000L,
             createdTimeInMillis = 2000L,
@@ -33,7 +33,7 @@ internal class RoomLineupTest {
         assertEquals(room.teamId, domain.teamId)
         assertEquals(room.tournamentId, domain.tournamentId)
         assertEquals(room.mode, domain.mode)
-        assertEquals(room.strategy, domain.strategy)
+        assertEquals(room.strategyId, domain.strategyId)
         assertEquals(room.extraHitters, domain.extraHitters)
         assertEquals(room.eventTimeInMillis, domain.eventTimeInMillis)
         assertEquals(room.createdTimeInMillis, domain.createdTimeInMillis)
@@ -50,7 +50,7 @@ internal class RoomLineupTest {
             teamId = 2L,
             tournamentId = 3L,
             mode = 1,
-            strategy = 2,
+            strategyId = 2L,
             extraHitters = 1,
             eventTimeInMillis = 1000L,
             createdTimeInMillis = 2000L,
@@ -66,7 +66,7 @@ internal class RoomLineupTest {
         assertEquals(domain.teamId, room.teamId)
         assertEquals(domain.tournamentId, room.tournamentId)
         assertEquals(domain.mode, room.mode)
-        assertEquals(domain.strategy, room.strategy)
+        assertEquals(domain.strategyId, room.strategyId)
         assertEquals(domain.extraHitters, room.extraHitters)
         assertEquals(domain.eventTimeInMillis, room.eventTimeInMillis)
         assertEquals(domain.createdTimeInMillis, room.createdTimeInMillis)

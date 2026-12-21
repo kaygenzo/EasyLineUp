@@ -21,7 +21,7 @@ internal class RoomTournamentWithLineupTest {
             lineupName = "Lineup",
             lineupId = 5L,
             lineupMode = 1,
-            lineupStrategy = 2,
+            lineupStrategyId = 2L,
             lineupExtraHittersSize = 1,
             x = 0.5f,
             y = 0.75f,
@@ -43,7 +43,7 @@ internal class RoomTournamentWithLineupTest {
         assertEquals(room.lineupName, domain.lineupName)
         assertEquals(room.lineupId, domain.lineupId)
         assertEquals(room.lineupMode, domain.lineupMode)
-        assertEquals(room.lineupStrategy, domain.lineupStrategy)
+        assertEquals(room.lineupStrategyId, domain.lineupStrategyId)
         assertEquals(room.lineupExtraHittersSize, domain.lineupExtraHittersSize)
         assertEquals(room.x, domain.x)
         assertEquals(room.y, domain.y)
