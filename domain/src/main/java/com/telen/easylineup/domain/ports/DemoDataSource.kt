@@ -7,14 +7,21 @@ package com.telen.easylineup.domain.ports
 import com.telen.easylineup.domain.model.export.ExportBase
 
 /**
- * The demo build's own data set, an export file it ships with and imports on its first launch
- * (see [com.telen.easylineup.domain.usecases.SeedDemoData]). Any other build has none.
+ * The demo build's own data set, an export file it ships with and imports on its first launch (see
+ * [com.telen.easylineup.domain.usecases.SeedDemoData]). Any other build has none.
  */
 interface DemoDataSource {
-    /** The data set, if this build has one it hasn't imported yet: else null. */
+    /**
+     * Returns the data set still to import.
+     *
+     * @return the data set, or null if this build has none or has already imported it
+     * @throws Exception if the data set can't be read or is not a valid export
+     */
     fun pending(): DemoData?
 
-    /** Remembers the data set was imported, so it never is again. */
+    /**
+     * Remembers that the data set was imported, so that [pending] never returns it again.
+     */
     fun markImported()
 }
 
