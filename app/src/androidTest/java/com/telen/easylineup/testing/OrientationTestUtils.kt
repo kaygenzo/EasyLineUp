@@ -10,6 +10,9 @@ import androidx.test.uiautomator.UiDevice
 /**
  * Rotates the device under test via [UiDevice] - the modern, Compose-compatible replacement
  * for the old (deleted) Espresso `OrientationChangeAction`.
+ *
+ * By the screen's shape, never `setOrientationNatural()`/`setOrientationLeft()`: a tablet's
+ * natural orientation is landscape, so those two did the opposite of what the test asked for.
  */
 object OrientationTestUtils {
     // Rotation is asynchronous at the window-manager level - UiDevice's own waitForIdle can
@@ -21,12 +24,12 @@ object OrientationTestUtils {
         get() = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
 
     fun rotateToLandscape() {
-        device.setOrientationLeft()
+        device.setOrientationLandscape()
         device.waitForIdle(SETTLE_TIMEOUT_MILLIS)
     }
 
     fun rotateToPortrait() {
-        device.setOrientationNatural()
+        device.setOrientationPortrait()
         device.waitForIdle(SETTLE_TIMEOUT_MILLIS)
     }
 }
