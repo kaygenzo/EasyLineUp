@@ -26,6 +26,7 @@ import com.telen.easylineup.testing.SeedDatabaseRule
 import com.telen.easylineup.testing.TestFixtures
 import com.telen.easylineup.testing.UI_TIMEOUT_MILLIS
 import com.telen.easylineup.testing.inject
+import com.telen.easylineup.testing.pickTournamentWithKeyboardUp
 import com.telen.easylineup.testing.string
 import com.telen.easylineup.testing.waitForAbsence
 import com.telen.easylineup.testing.waitForText
@@ -127,9 +128,10 @@ class LineupCreationScreenTest {
         composeTestRule
             .onNodeWithText(string(R.string.lineup_creation_new_tournament_name_placeholder))
             .performTextInput("Winter Cup")
+        // Not a tap, with the keyboard up: see the next test.
         composeTestRule
             .onNodeWithText(string(R.string.lineup_creation_new_tournament_save))
-            .performClick()
+            .performSemanticsAction(SemanticsActions.OnClick)
 
         composeTestRule.waitForText("Winter Cup")
         composeTestRule.onNodeWithText("Winter Cup").assertIsDisplayed()
@@ -186,12 +188,7 @@ class LineupCreationScreenTest {
         composeTestRule
             .onNodeWithText(string(R.string.lineup_creation_name_placeholder))
             .performTextInput("Scrimmage")
-        composeTestRule
-            .onNodeWithText(string(R.string.lineup_creation_tournament_placeholder))
-            .performClick()
-        composeTestRule.waitForText(string(R.string.lineup_creation_tournament_sheet_title))
-        composeTestRule.onNodeWithText(TestFixtures.TOURNAMENT_NAME).performClick()
-        composeTestRule.waitForAbsence(string(R.string.lineup_creation_tournament_sheet_title))
+        composeTestRule.pickTournamentWithKeyboardUp()
 
         composeTestRule.onNodeWithText(string(R.string.lineup_creation_save)).performClick()
 
@@ -203,12 +200,7 @@ class LineupCreationScreenTest {
         composeTestRule
             .onNodeWithText(string(R.string.lineup_creation_name_placeholder))
             .performTextInput("Scrimmage")
-        composeTestRule
-            .onNodeWithText(string(R.string.lineup_creation_tournament_placeholder))
-            .performClick()
-        composeTestRule.waitForText(string(R.string.lineup_creation_tournament_sheet_title))
-        composeTestRule.onNodeWithText(TestFixtures.TOURNAMENT_NAME).performClick()
-        composeTestRule.waitForAbsence(string(R.string.lineup_creation_tournament_sheet_title))
+        composeTestRule.pickTournamentWithKeyboardUp()
         // The extra-hitters row sits below the fold on small screens (and further once the
         // keyboard is up): scroll the form to it, as a user would, before tapping.
         composeTestRule.onNodeWithText("2").performScrollTo().performClick()

@@ -4,10 +4,13 @@
 
 package com.telen.easylineup.testing
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import com.telen.easylineup.R
 
 /** From the dashboard to the fixture lineup's screen, for tests that start on that lineup. */
@@ -31,4 +34,18 @@ fun ComposeTestRule.showOffense() {
     if (tab.fetchSemanticsNodes().isNotEmpty()) {
         tab.onFirst().scrollToAndClick()
     }
+}
+
+/**
+ * On the lineup creation form, picks the fixture's tournament in the picker sheet, right after
+ * typing in a field. The keyboard then closes while the sheet opens: the sheet is still moving,
+ * and a tap injected where the row was can land above the sheet, which closes it with nothing
+ * picked. The row's click is invoked through its semantics action instead.
+ */
+fun ComposeTestRule.pickTournamentWithKeyboardUp() {
+    onNodeWithText(string(R.string.lineup_creation_tournament_placeholder)).performClick()
+    waitForText(string(R.string.lineup_creation_tournament_sheet_title))
+    onNodeWithText(TestFixtures.TOURNAMENT_NAME)
+        .performSemanticsAction(SemanticsActions.OnClick)
+    waitForAbsence(string(R.string.lineup_creation_tournament_sheet_title))
 }

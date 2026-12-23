@@ -19,6 +19,7 @@ import com.telen.easylineup.testing.OrientationTestUtils
 import com.telen.easylineup.testing.SeedDatabaseRule
 import com.telen.easylineup.testing.TestFixtures
 import com.telen.easylineup.testing.inject
+import com.telen.easylineup.testing.pickTournamentWithKeyboardUp
 import com.telen.easylineup.testing.string
 import com.telen.easylineup.testing.waitForAbsence
 import com.telen.easylineup.testing.waitForText
@@ -62,12 +63,7 @@ class Baseball5LineupCreationTest {
         composeTestRule
             .onNodeWithText(string(R.string.lineup_creation_name_placeholder))
             .performTextInput("Scrimmage")
-        composeTestRule
-            .onNodeWithText(string(R.string.lineup_creation_tournament_placeholder))
-            .performClick()
-        composeTestRule.waitForText(string(R.string.lineup_creation_tournament_sheet_title))
-        composeTestRule.onNodeWithText(TestFixtures.TOURNAMENT_NAME).performClick()
-        composeTestRule.waitForAbsence(string(R.string.lineup_creation_tournament_sheet_title))
+        composeTestRule.pickTournamentWithKeyboardUp()
         composeTestRule.onNodeWithText(string(R.string.lineup_creation_save)).performClick()
         composeTestRule.waitForAbsence(string(R.string.lineup_creation_header_title))
 
