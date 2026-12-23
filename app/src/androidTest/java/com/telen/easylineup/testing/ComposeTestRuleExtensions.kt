@@ -4,8 +4,10 @@
 
 package com.telen.easylineup.testing
 
+import android.os.SystemClock
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.ComposeTestRule
@@ -21,6 +23,8 @@ import androidx.compose.ui.test.performScrollTo
  * on the API 28 one took longer. A test that passes doesn't wait any longer for it.
  */
 const val UI_TIMEOUT_MILLIS = 10_000L
+
+private const val RETRY_MILLIS = 50L
 
 /**
  * Polls for a node with [text] instead of asserting immediately - a screen's first render (a
@@ -95,10 +99,44 @@ fun ComposeTestRule.waitForAbsence(
  * `performScrollTo` alone would fail on a node with no scrollable ancestor.
  */
 fun SemanticsNodeInteraction.scrollToAndClick(): SemanticsNodeInteraction {
+    waitUntilInTree()
     if (hasScrollableAncestor()) {
         performScrollTo()
     }
+    waitUntilDisplayed()
     return performClick()
+}
+
+/**
+ * `assertIsDisplayed()`, but waiting for the node to be on screen instead of checking once. A
+ * node is in the tree - so `waitForText` returns - before it is laid out, and what a screen
+ * loads comes a few frames after its header: on a slow emulator a check made in between fails.
+ * Tests use this one, never `assertIsDisplayed()`. The failure is the original assertion's.
+ */
+fun SemanticsNodeInteraction.waitUntilDisplayed(
+    timeoutMillis: Long = UI_TIMEOUT_MILLIS
+): SemanticsNodeInteraction = retryUntil(timeoutMillis) { assertIsDisplayed() }
+
+private fun SemanticsNodeInteraction.waitUntilInTree(): SemanticsNodeInteraction =
+    retryUntil(UI_TIMEOUT_MILLIS) { assertExists() }
+
+/** Runs [check] until it passes; past [timeoutMillis] its own failure is thrown. */
+private fun retryUntil(
+    timeoutMillis: Long,
+    check: () -> SemanticsNodeInteraction,
+): SemanticsNodeInteraction {
+    val deadline = SystemClock.uptimeMillis() + timeoutMillis
+    while (SystemClock.uptimeMillis() < deadline) {
+        try {
+            return check()
+        } catch (_: AssertionError) {
+            // Not there yet.
+        } catch (_: IllegalStateException) {
+            // No screen at all: an Activity is being recreated.
+        }
+        SystemClock.sleep(RETRY_MILLIS)
+    }
+    return check()
 }
 
 /** [scrollToAndClick]'s check: whether any ancestor can scroll. */

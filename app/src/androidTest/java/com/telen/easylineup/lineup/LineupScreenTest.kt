@@ -7,7 +7,6 @@ package com.telen.easylineup.lineup
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasTestTag
@@ -37,6 +36,7 @@ import com.telen.easylineup.testing.string
 import com.telen.easylineup.testing.waitForAbsence
 import com.telen.easylineup.testing.waitForTag
 import com.telen.easylineup.testing.waitForText
+import com.telen.easylineup.testing.waitUntilDisplayed
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Before
@@ -90,12 +90,12 @@ class LineupScreenTest {
     fun rendersLineupFromFixtureInViewMode() {
         // ScreenHeader's eyebrow always renders uppercased (see RosterScreenTest for the same
         // gotcha) - the lineup name shown in the Tournaments list beforehand is exact-case.
-        composeTestRule.onNodeWithText(TestFixtures.LINEUP_NAME.uppercase()).assertIsDisplayed()
+        composeTestRule.onNodeWithText(TestFixtures.LINEUP_NAME.uppercase()).waitUntilDisplayed()
         composeTestRule
             .onNodeWithText(string(R.string.new_lineup_tab_field_defense))
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
         composeTestRule.onNodeWithTag(DefenseTestTags.marker(FieldPosition.PITCHER.id))
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
         // View mode: no Save/Cancel form bar.
         composeTestRule.onNodeWithText(string(R.string.action_save_lineup)).assertDoesNotExist()
     }
@@ -106,7 +106,7 @@ class LineupScreenTest {
             .onNodeWithText(string(R.string.new_lineup_tab_field_offense).uppercase())
             .scrollToAndClick()
         composeTestRule.waitForText(string(R.string.new_lineup_tab_field_offense))
-        composeTestRule.onNodeWithText("Starter 1").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Starter 1").waitUntilDisplayed()
     }
 
     @Test
@@ -120,7 +120,7 @@ class LineupScreenTest {
             .onNodeWithContentDescription(string(R.string.attack_legend_content_description))
             .scrollToAndClick()
         composeTestRule.waitForText(string(android.R.string.ok))
-        composeTestRule.onNodeWithText(string(R.string.attack_legend_title)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(string(R.string.attack_legend_title)).waitUntilDisplayed()
 
         composeTestRule.onNodeWithText(string(android.R.string.ok)).scrollToAndClick()
         composeTestRule.waitForAbsence(string(android.R.string.ok))
@@ -129,7 +129,7 @@ class LineupScreenTest {
     @Test
     fun editPillEntersEditModeWithFormBar() {
         composeTestRule.openLineupEdit()
-        composeTestRule.onNodeWithText(string(R.string.action_save_lineup)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(string(R.string.action_save_lineup)).waitUntilDisplayed()
     }
 
     @Test
@@ -140,8 +140,8 @@ class LineupScreenTest {
         composeTestRule.onNodeWithTag(FieldPosition.PITCHER.markerTag).scrollToAndClick()
         composeTestRule.waitForText(string(R.string.defense_select_player_sheet_title))
 
-        composeTestRule.onNodeWithText("Substitute 1").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Substitute 2").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Substitute 1").waitUntilDisplayed()
+        composeTestRule.onNodeWithText("Substitute 2").waitUntilDisplayed()
 
         composeTestRule.onNodeWithText("Substitute 1").scrollToAndClick()
         composeTestRule.waitForAbsence(string(R.string.defense_select_player_sheet_title))
@@ -175,7 +175,7 @@ class LineupScreenTest {
             .onNodeWithText(string(R.string.new_lineup_tab_field_offense).uppercase())
             .scrollToAndClick()
         composeTestRule.waitForText(string(R.string.new_lineup_tab_field_offense))
-        composeTestRule.onNodeWithText("Substitute 1").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Substitute 1").waitUntilDisplayed()
     }
 
     @Test
@@ -201,7 +201,7 @@ class LineupScreenTest {
         composeTestRule.waitUntil(UI_TIMEOUT_MILLIS) {
             composeTestRule.onAllNodes(inBattingOrder).fetchSemanticsNodes().isNotEmpty()
         }
-        composeTestRule.onNode(inBattingOrder).assertIsDisplayed()
+        composeTestRule.onNode(inBattingOrder).waitUntilDisplayed()
     }
 
     @Test
@@ -231,7 +231,7 @@ class LineupScreenTest {
             .onNodeWithText(string(R.string.new_lineup_tab_field_offense).uppercase())
             .scrollToAndClick()
         composeTestRule.waitForText(string(R.string.new_lineup_tab_field_offense))
-        composeTestRule.onNodeWithText("Substitute 1").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Substitute 1").waitUntilDisplayed()
     }
 
     @Test
@@ -270,7 +270,7 @@ class LineupScreenTest {
         composeTestRule.waitForTag(FieldPosition.PITCHER.markerTag)
         composeTestRule.onNodeWithTag(FieldPosition.PITCHER.markerTag).scrollToAndClick()
         composeTestRule.waitForText(string(R.string.defense_select_player_sheet_title))
-        composeTestRule.onNodeWithText("Substitute 1").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Substitute 1").waitUntilDisplayed()
     }
 
     @Test
@@ -307,7 +307,7 @@ class LineupScreenTest {
         composeTestRule.onNodeWithText(string(R.string.action_discard)).scrollToAndClick()
 
         composeTestRule.waitForText(string(R.string.new_lineup_tab_field_defense))
-        composeTestRule.onNodeWithText(string(R.string.action_save_lineup)).assertDoesNotExist()
+        composeTestRule.waitForAbsence(string(R.string.action_save_lineup))
     }
 
     @Test
@@ -333,7 +333,7 @@ class LineupScreenTest {
         // tournament had only this lineup, and a tournament with no lineup is not listed.
         composeTestRule.waitForText(string(R.string.tournaments_list_header_title))
         composeTestRule.waitForText(string(R.string.tournaments_list_empty_title))
-        composeTestRule.onNodeWithText(TestFixtures.TOURNAMENT_NAME).assertDoesNotExist()
+        composeTestRule.waitForAbsence(TestFixtures.TOURNAMENT_NAME)
     }
 
     @Test
@@ -342,12 +342,10 @@ class LineupScreenTest {
 
         // No tabbar: the lineup's name is the header's title, and both screens are on it.
         composeTestRule.waitForText(TestFixtures.LINEUP_NAME)
-        composeTestRule.onNodeWithText(TestFixtures.LINEUP_NAME).assertIsDisplayed()
-        composeTestRule
-            .onNodeWithText(string(R.string.new_lineup_tab_field_offense).uppercase())
-            .assertDoesNotExist()
-        composeTestRule.onNodeWithTag(FieldPosition.PITCHER.markerTag).assertIsDisplayed()
-        composeTestRule.onNodeWithTag(AttackTestTags.BATTING_ORDER).assertIsDisplayed()
+        composeTestRule.onNodeWithText(TestFixtures.LINEUP_NAME).waitUntilDisplayed()
+        composeTestRule.waitForAbsence(string(R.string.new_lineup_tab_field_offense).uppercase())
+        composeTestRule.onNodeWithTag(FieldPosition.PITCHER.markerTag).waitUntilDisplayed()
+        composeTestRule.onNodeWithTag(AttackTestTags.BATTING_ORDER).waitUntilDisplayed()
 
         OrientationTestUtils.rotateToPortrait()
         composeTestRule.waitForText(string(R.string.new_lineup_tab_field_defense))
@@ -363,7 +361,7 @@ class LineupScreenTest {
         composeTestRule.onNodeWithText(string(R.string.cancel_button)).assertDoesNotExist()
         composeTestRule.onNodeWithText(string(R.string.action_save_lineup)).scrollToAndClick()
         composeTestRule.waitForAbsence(string(R.string.action_save_lineup))
-        composeTestRule.onNodeWithText(string(R.string.action_edit)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(string(R.string.action_edit)).waitUntilDisplayed()
     }
 
 }

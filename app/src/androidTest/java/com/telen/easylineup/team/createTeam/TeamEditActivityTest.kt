@@ -5,7 +5,6 @@
 package com.telen.easylineup.team.createTeam
 
 import android.content.Intent
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.core.app.ActivityScenario
@@ -17,6 +16,7 @@ import com.telen.easylineup.domain.Constants
 import com.telen.easylineup.domain.model.Team
 import com.telen.easylineup.domain.model.TeamType
 import com.telen.easylineup.testing.string
+import com.telen.easylineup.testing.waitUntilDisplayed
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -56,8 +56,8 @@ class TeamEditActivityTest {
 
     @Test
     fun rendersEditTitleWithThePassedTeamPreFilled() {
-        composeTestRule.onNodeWithText(string(R.string.team_form_title_edit)).assertIsDisplayed()
-        composeTestRule.onNodeWithText("Riverside Hawks").assertIsDisplayed()
+        composeTestRule.onNodeWithText(string(R.string.team_form_title_edit)).waitUntilDisplayed()
+        composeTestRule.onNodeWithText("Riverside Hawks").waitUntilDisplayed()
     }
 }
 

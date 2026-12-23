@@ -4,7 +4,6 @@
 
 package com.telen.easylineup.login
 
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -15,6 +14,7 @@ import com.telen.easylineup.testing.SeedDatabaseRule
 import com.telen.easylineup.testing.string
 import com.telen.easylineup.testing.waitForAbsence
 import com.telen.easylineup.testing.waitForText
+import com.telen.easylineup.testing.waitUntilDisplayed
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -37,8 +37,8 @@ class WelcomeScreenTest {
 
     @Test
     fun rendersWelcomeActions() {
-        composeTestRule.onNodeWithText(string(R.string.login_create)).assertIsDisplayed()
-        composeTestRule.onNodeWithText(string(R.string.login_import)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(string(R.string.login_create)).waitUntilDisplayed()
+        composeTestRule.onNodeWithText(string(R.string.login_import)).waitUntilDisplayed()
     }
 
     @Test
@@ -55,6 +55,6 @@ class WelcomeScreenTest {
         composeTestRule.onNodeWithText(string(R.string.action_discard)).performClick()
 
         composeTestRule.waitForAbsence(string(R.string.team_form_title_create))
-        composeTestRule.onNodeWithText(string(R.string.login_create)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(string(R.string.login_create)).waitUntilDisplayed()
     }
 }

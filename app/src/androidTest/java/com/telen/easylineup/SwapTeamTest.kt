@@ -4,7 +4,6 @@
 
 package com.telen.easylineup
 
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -14,6 +13,7 @@ import com.telen.easylineup.testing.TestFixtures
 import com.telen.easylineup.testing.string
 import com.telen.easylineup.testing.waitForAbsence
 import com.telen.easylineup.testing.waitForText
+import com.telen.easylineup.testing.waitUntilDisplayed
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -42,7 +42,7 @@ class SwapTeamTest {
         composeTestRule.onNodeWithText(TestFixtures.SECOND_TEAM_NAME).performClick()
 
         composeTestRule.waitForAbsence(TestFixtures.TEAM_NAME)
-        composeTestRule.onNodeWithText(TestFixtures.SECOND_TEAM_NAME).assertIsDisplayed()
+        composeTestRule.onNodeWithText(TestFixtures.SECOND_TEAM_NAME).waitUntilDisplayed()
     }
 
     /**
@@ -66,7 +66,7 @@ class SwapTeamTest {
         composeTestRule.onNodeWithText(string(R.string.title_team).uppercase()).performClick()
         composeTestRule.waitForText(string(R.string.title_team))
         composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithText(FIRST_TEAM_PLAYER).assertDoesNotExist()
+        composeTestRule.waitForAbsence(FIRST_TEAM_PLAYER)
     }
 
     private companion object {

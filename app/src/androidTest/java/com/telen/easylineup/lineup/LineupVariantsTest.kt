@@ -4,7 +4,6 @@
 
 package com.telen.easylineup.lineup
 
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -26,6 +25,7 @@ import com.telen.easylineup.testing.scrollToAndClick
 import com.telen.easylineup.testing.string
 import com.telen.easylineup.testing.waitForTag
 import com.telen.easylineup.testing.waitForText
+import com.telen.easylineup.testing.waitUntilDisplayed
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -65,7 +65,7 @@ class LineupVariantsTest(private val teamType: TeamType, private val strategy: D
             val tag = DefenseTestTags.marker(position.id)
             composeTestRule.waitForTag(tag)
             // The field can run past the bottom of the screen (small phone, tablet in landscape).
-            composeTestRule.onNodeWithTag(tag).performScrollTo().assertIsDisplayed()
+            composeTestRule.onNodeWithTag(tag).performScrollTo().waitUntilDisplayed()
         }
     }
 

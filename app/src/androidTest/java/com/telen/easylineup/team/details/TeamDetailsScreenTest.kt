@@ -4,7 +4,6 @@
 
 package com.telen.easylineup.team.details
 
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -20,6 +19,7 @@ import com.telen.easylineup.testing.pluralString
 import com.telen.easylineup.testing.string
 import com.telen.easylineup.testing.waitForAbsence
 import com.telen.easylineup.testing.waitForText
+import com.telen.easylineup.testing.waitUntilDisplayed
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -67,35 +67,35 @@ class TeamDetailsScreenTest {
 
     @Test
     fun rendersTeamStatsFromFixture() {
-        composeTestRule.onNodeWithText(TestFixtures.TEAM_NAME).assertIsDisplayed()
+        composeTestRule.onNodeWithText(TestFixtures.TEAM_NAME).waitUntilDisplayed()
         // STANDARD strategy fixture: 10 starters + 2 substitutes = 12 players, no tournaments.
         composeTestRule
             .onNodeWithText(pluralString(R.plurals.team_details_roster_count, 12, 12))
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
         composeTestRule
             .onNodeWithText(string(R.string.team_details_delete_title))
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
     }
 
     @Test
     fun deleteRowOpensConfirmationAndCancelDismissesIt() {
         composeTestRule.onNodeWithText(string(R.string.team_details_delete_title)).performClick()
         composeTestRule.waitForText(string(R.string.cancel_button))
-        composeTestRule.onNodeWithText(TestFixtures.TEAM_NAME).assertIsDisplayed()
+        composeTestRule.onNodeWithText(TestFixtures.TEAM_NAME).waitUntilDisplayed()
 
         composeTestRule.onNodeWithText(string(R.string.cancel_button)).performClick()
         composeTestRule.waitForAbsence(string(R.string.dialog_delete_cannot_undo_message))
         // Still on TeamDetails, nothing deleted.
         composeTestRule
             .onNodeWithText(string(R.string.team_details_delete_title))
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
     }
 
     @Test
     fun backIconNavigatesToSettings() {
         composeTestRule.onNodeWithContentDescription(string(R.string.generic_back)).performClick()
         composeTestRule.waitForAbsence(string(R.string.team_details_delete_title))
-        composeTestRule.onNodeWithText(string(R.string.title_settings)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(string(R.string.title_settings)).waitUntilDisplayed()
     }
 
     @Test
@@ -109,7 +109,7 @@ class TeamDetailsScreenTest {
         composeTestRule
             .onNodeWithText(string(R.string.team_details_delete_title))
             .performScrollTo()
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
 
         OrientationTestUtils.rotateToPortrait()
         composeTestRule.waitForIdle()

@@ -8,7 +8,6 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -30,6 +29,7 @@ import com.telen.easylineup.testing.pickTournamentWithKeyboardUp
 import com.telen.easylineup.testing.string
 import com.telen.easylineup.testing.waitForAbsence
 import com.telen.easylineup.testing.waitForText
+import com.telen.easylineup.testing.waitUntilDisplayed
 import com.telen.easylineup.utils.DATE_SKELETON_WEEKDAY_DAY_MONTH
 import com.telen.easylineup.utils.formatLocalizedDate
 import java.util.Calendar
@@ -83,13 +83,13 @@ class LineupCreationScreenTest {
     fun rendersDefaultsFromFixture() {
         composeTestRule
             .onNodeWithText(string(R.string.lineup_creation_header_title))
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
         composeTestRule
             .onNodeWithText(string(R.string.lineup_creation_tournament_placeholder))
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
         composeTestRule
             .onNodeWithText(string(R.string.lineup_creation_roster_selected_format, 12, 12))
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
     }
 
     @Test
@@ -97,7 +97,7 @@ class LineupCreationScreenTest {
         composeTestRule
             .onNodeWithText(string(R.string.lineup_creation_name_placeholder))
             .performTextInput("Scrimmage")
-        composeTestRule.onNodeWithText("Scrimmage").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Scrimmage").waitUntilDisplayed()
     }
 
     @Test
@@ -110,7 +110,7 @@ class LineupCreationScreenTest {
         composeTestRule.onNodeWithText(TestFixtures.TOURNAMENT_NAME).performClick()
 
         composeTestRule.waitForAbsence(string(R.string.lineup_creation_tournament_sheet_title))
-        composeTestRule.onNodeWithText(TestFixtures.TOURNAMENT_NAME).assertIsDisplayed()
+        composeTestRule.onNodeWithText(TestFixtures.TOURNAMENT_NAME).waitUntilDisplayed()
     }
 
     @Test
@@ -134,7 +134,7 @@ class LineupCreationScreenTest {
             .performSemanticsAction(SemanticsActions.OnClick)
 
         composeTestRule.waitForText("Winter Cup")
-        composeTestRule.onNodeWithText("Winter Cup").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Winter Cup").waitUntilDisplayed()
     }
 
     @Test
@@ -160,7 +160,7 @@ class LineupCreationScreenTest {
         composeTestRule.waitForText(string(R.string.lineup_creation_error_tournament_name_taken))
         composeTestRule
             .onNodeWithText(string(R.string.lineup_creation_new_tournament_title))
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
     }
 
     @Test
@@ -219,7 +219,7 @@ class LineupCreationScreenTest {
         composeTestRule.waitForText(string(R.string.lineup_creation_error_name_empty))
         composeTestRule
             .onNodeWithText(string(R.string.lineup_creation_header_title))
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
     }
 
     @Test
@@ -233,7 +233,7 @@ class LineupCreationScreenTest {
         composeTestRule.waitForText(string(R.string.lineup_creation_error_tournament_missing))
         composeTestRule
             .onNodeWithText(string(R.string.lineup_creation_header_title))
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
     }
 
     @Test
@@ -295,7 +295,7 @@ class LineupCreationScreenTest {
         composeTestRule.waitForText(string(R.string.lineup_creation_header_title))
         composeTestRule
             .onNodeWithText(string(R.string.lineup_creation_header_title))
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
 
         OrientationTestUtils.rotateToPortrait()
         composeTestRule.waitForIdle()

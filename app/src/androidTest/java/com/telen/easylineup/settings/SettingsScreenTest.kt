@@ -4,7 +4,6 @@
 
 package com.telen.easylineup.settings
 
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -24,6 +23,7 @@ import com.telen.easylineup.testing.scrollToAndClick
 import com.telen.easylineup.testing.string
 import com.telen.easylineup.testing.waitForAbsence
 import com.telen.easylineup.testing.waitForText
+import com.telen.easylineup.testing.waitUntilDisplayed
 import com.telen.easylineup.utils.SharedPreferencesUserPreferencesStore
 import org.junit.After
 import org.junit.Before
@@ -75,13 +75,13 @@ class SettingsScreenTest {
 
     @Test
     fun rendersSettingsFromFixture() {
-        composeTestRule.onNodeWithText(TestFixtures.TEAM_NAME).assertIsDisplayed()
+        composeTestRule.onNodeWithText(TestFixtures.TEAM_NAME).waitUntilDisplayed()
         composeTestRule
             .onNodeWithText(string(R.string.setting_day_night_style_description))
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
         composeTestRule
             .onNodeWithText(string(R.string.lineup_theme_system_value))
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
     }
 
     @Test
@@ -95,7 +95,7 @@ class SettingsScreenTest {
         composeTestRule.waitForAbsence(string(R.string.lineup_theme_system_value))
         composeTestRule
             .onNodeWithText(string(R.string.lineup_theme_night_value))
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
     }
 
     @Test
@@ -117,17 +117,17 @@ class SettingsScreenTest {
                     hasClickAction().not()
             )
             .performScrollTo()
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
         composeTestRule
             .onNodeWithText(string(R.string.export_confirm_action))
             .performScrollTo()
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
 
         composeTestRule.onNodeWithText(string(R.string.cancel_button)).scrollToAndClick()
         composeTestRule.waitForAbsence(string(R.string.export_confirm_title))
         composeTestRule
             .onNodeWithText(string(R.string.setting_export_data_description))
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
     }
 
     @Test
@@ -141,7 +141,7 @@ class SettingsScreenTest {
         composeTestRule.waitForAbsence(string(R.string.dialog_delete_cannot_undo_message))
         composeTestRule
             .onNodeWithText(string(R.string.setting_delete_data_description))
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
     }
 
     @Test
@@ -151,7 +151,7 @@ class SettingsScreenTest {
             .performScrollTo()
             .scrollToAndClick()
         composeTestRule.waitForText(string(R.string.libraries_title))
-        composeTestRule.onNodeWithText("AndroidX Activity").assertIsDisplayed()
+        composeTestRule.onNodeWithText("AndroidX Activity").waitUntilDisplayed()
 
         composeTestRule.onNodeWithText(string(android.R.string.ok)).scrollToAndClick()
         composeTestRule.waitForAbsence(string(R.string.libraries_title))
@@ -163,7 +163,7 @@ class SettingsScreenTest {
             .onNodeWithContentDescription(string(R.string.generic_back))
             .scrollToAndClick()
         composeTestRule.waitForAbsence(string(R.string.setting_day_night_style_description))
-        composeTestRule.onNodeWithText(TestFixtures.TEAM_NAME).assertIsDisplayed()
+        composeTestRule.onNodeWithText(TestFixtures.TEAM_NAME).waitUntilDisplayed()
     }
 
     @Test
@@ -175,7 +175,7 @@ class SettingsScreenTest {
         composeTestRule
             .onNodeWithText(string(R.string.setting_day_night_style_description))
             .performScrollTo()
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
 
         OrientationTestUtils.rotateToPortrait()
         composeTestRule.waitForIdle()

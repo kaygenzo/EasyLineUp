@@ -4,7 +4,6 @@
 
 package com.telen.easylineup.dashboard
 
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -14,6 +13,7 @@ import com.telen.easylineup.testing.SeedDatabaseRule
 import com.telen.easylineup.testing.TestFixtures
 import com.telen.easylineup.testing.string
 import com.telen.easylineup.testing.waitForText
+import com.telen.easylineup.testing.waitUntilDisplayed
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -39,6 +39,6 @@ class DashboardEmptyStateTest {
 
         composeTestRule
             .onNodeWithText(string(R.string.dashboard_hero_empty_title))
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
     }
 }

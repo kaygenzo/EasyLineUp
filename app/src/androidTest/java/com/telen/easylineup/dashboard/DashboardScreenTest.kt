@@ -4,7 +4,6 @@
 
 package com.telen.easylineup.dashboard
 
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -25,6 +24,7 @@ import com.telen.easylineup.testing.string
 import com.telen.easylineup.testing.waitForAbsence
 import com.telen.easylineup.testing.waitForDisplayed
 import com.telen.easylineup.testing.waitForText
+import com.telen.easylineup.testing.waitUntilDisplayed
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Before
@@ -61,10 +61,10 @@ class DashboardScreenTest {
 
     @Test
     fun rendersTeamStatsFromFixture() {
-        composeTestRule.onNodeWithText(TestFixtures.TEAM_NAME).assertIsDisplayed()
-        composeTestRule.onNodeWithText(TestFixtures.LINEUP_NAME).assertIsDisplayed()
-        composeTestRule.onNodeWithText("12").assertIsDisplayed()
-        composeTestRule.onNodeWithText(string(R.string.title_baseball)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(TestFixtures.TEAM_NAME).waitUntilDisplayed()
+        composeTestRule.onNodeWithText(TestFixtures.LINEUP_NAME).waitUntilDisplayed()
+        composeTestRule.onNodeWithText("12").waitUntilDisplayed()
+        composeTestRule.onNodeWithText(string(R.string.title_baseball)).waitUntilDisplayed()
     }
 
     @Test
@@ -93,7 +93,7 @@ class DashboardScreenTest {
         composeTestRule.onNodeWithTag(DashboardTestTags.SHIRT_NUMBER_FIELD).performImeAction()
 
         composeTestRule.waitForText("Starter 2")
-        composeTestRule.onNodeWithText("Starter 2").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Starter 2").waitUntilDisplayed()
 
         composeTestRule
             .onNodeWithText(string(R.string.dashboard_lookup_hint).uppercase())
@@ -140,7 +140,7 @@ class DashboardScreenTest {
         composeTestRule.waitForText("Starter 2", useUnmergedTree = true)
         composeTestRule.onNodeWithText("Starter 2", useUnmergedTree = true)
             .performScrollTo()
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
 
         OrientationTestUtils.rotateToPortrait()
         composeTestRule.waitForIdle()

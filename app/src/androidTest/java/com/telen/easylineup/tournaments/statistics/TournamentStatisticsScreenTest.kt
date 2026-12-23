@@ -5,7 +5,6 @@
 package com.telen.easylineup.tournaments.statistics
 
 import androidx.compose.ui.test.assert
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.filterToOne
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
@@ -28,6 +27,7 @@ import com.telen.easylineup.testing.scrollToAndClick
 import com.telen.easylineup.testing.string
 import com.telen.easylineup.testing.waitForAbsence
 import com.telen.easylineup.testing.waitForText
+import com.telen.easylineup.testing.waitUntilDisplayed
 import com.telen.easylineup.tournaments.statistics.TournamentStatisticsTestTags.PLAYER_SELECT_FIELD
 import org.junit.After
 import org.junit.Before
@@ -78,17 +78,17 @@ class TournamentStatisticsScreenTest {
         // ScreenHeader's eyebrow always renders uppercased (see RosterScreenTest for the same
         // gotcha).
         composeTestRule.onNodeWithText(TestFixtures.TOURNAMENT_NAME.uppercase())
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
         composeTestRule
             .onNodeWithText(string(R.string.title_tournament_statistics))
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
         // The fixture's single lineup gives every starter exactly one game played - all tie,
         // so their row order isn't guaranteed, hence the scroll-to instead of a cold assert.
         // "Starter 1" also happens to be the position-usage field's default selection, so two
         // matches exist - the playing-time list's own row is always the first in tree order.
         composeTestRule.onAllNodesWithText("Starter 1").onFirst()
             .performScrollTo()
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
     }
 
     @Test
@@ -107,7 +107,7 @@ class TournamentStatisticsScreenTest {
         composeTestRule.waitForAbsence(string(R.string.defense_select_player_sheet_title))
         composeTestRule.onNodeWithTag(PLAYER_SELECT_FIELD)
             .assert(hasAnyDescendant(hasText("Starter 2")))
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
     }
 
     @Test
@@ -125,7 +125,7 @@ class TournamentStatisticsScreenTest {
         composeTestRule.waitForIdle()
 
         composeTestRule.waitForText(string(R.string.title_tournament_statistics))
-        composeTestRule.onAllNodesWithText("Starter 1").onFirst().assertIsDisplayed()
+        composeTestRule.onAllNodesWithText("Starter 1").onFirst().waitUntilDisplayed()
 
         OrientationTestUtils.rotateToPortrait()
         composeTestRule.waitForIdle()

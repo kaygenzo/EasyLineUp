@@ -5,7 +5,6 @@
 package com.telen.easylineup.player
 
 import androidx.compose.ui.test.assertCountEquals
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -29,6 +28,7 @@ import com.telen.easylineup.testing.pressBack
 import com.telen.easylineup.testing.string
 import com.telen.easylineup.testing.waitForAbsence
 import com.telen.easylineup.testing.waitForText
+import com.telen.easylineup.testing.waitUntilDisplayed
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -73,8 +73,8 @@ class PlayerProfileScreenTest {
 
     @Test
     fun rendersPlayerProfileFromFixture() {
-        composeTestRule.onNodeWithText("Starter 1").assertIsDisplayed()
-        composeTestRule.onNodeWithText("1000").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Starter 1").waitUntilDisplayed()
+        composeTestRule.onNodeWithText("1000").waitUntilDisplayed()
         // No email/phone in the fixture - both InfoCells render the same "-" empty marker.
         composeTestRule.onAllNodesWithText("-").assertCountEquals(2)
     }
@@ -84,7 +84,7 @@ class PlayerProfileScreenTest {
         composeTestRule.onRoot().performTouchInput { swipeLeft() }
 
         composeTestRule.waitForText("Starter 10")
-        composeTestRule.onNodeWithText("Starter 10").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Starter 10").waitUntilDisplayed()
     }
 
     @Test
@@ -98,7 +98,7 @@ class PlayerProfileScreenTest {
         composeTestRule.onNodeWithText(string(R.string.save_button)).performClick()
 
         composeTestRule.waitForText("Starter 1 Edited")
-        composeTestRule.onNodeWithText("Starter 1 Edited").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Starter 1 Edited").waitUntilDisplayed()
     }
 
     /** The new name moves the player to the end of the roster, their profile must follow. */
@@ -113,12 +113,12 @@ class PlayerProfileScreenTest {
 
         composeTestRule.waitForAbsence(string(R.string.player_form_title_edit))
         composeTestRule.waitForText("Zoe")
-        composeTestRule.onNodeWithText("Zoe").assertIsDisplayed()
-        composeTestRule.onNodeWithText("1000").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Zoe").waitUntilDisplayed()
+        composeTestRule.onNodeWithText("1000").waitUntilDisplayed()
 
         composeTestRule.onRoot().performTouchInput { swipeRight() }
         composeTestRule.waitForText("Substitute 2")
-        composeTestRule.onNodeWithText("Substitute 2").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Substitute 2").waitUntilDisplayed()
     }
 
     @Test
@@ -130,7 +130,7 @@ class PlayerProfileScreenTest {
         composeTestRule.onNodeWithText(string(R.string.save_button)).performClick()
 
         composeTestRule.waitForText(string(R.string.player_creation_error_name_empty))
-        composeTestRule.onNodeWithText(string(R.string.player_form_title_edit)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(string(R.string.player_form_title_edit)).waitUntilDisplayed()
     }
 
     @Test
@@ -151,7 +151,7 @@ class PlayerProfileScreenTest {
 
         // Dismissing the confirm sheet must not have discarded the in-progress edit.
         composeTestRule.waitForAbsence(string(R.string.action_keep_editing))
-        composeTestRule.onNodeWithText("Unsaved Name").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Unsaved Name").waitUntilDisplayed()
 
         closeSoftKeyboard()
         pressBack()
@@ -159,7 +159,7 @@ class PlayerProfileScreenTest {
         composeTestRule.onNodeWithText(string(R.string.action_discard)).performClick()
 
         composeTestRule.waitForText("Starter 1")
-        composeTestRule.onNodeWithText("Starter 1").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Starter 1").waitUntilDisplayed()
     }
 
     @Test
@@ -179,7 +179,7 @@ class PlayerProfileScreenTest {
         composeTestRule.waitForIdle()
 
         composeTestRule.waitForText("Starter 1")
-        composeTestRule.onNodeWithText("1000").assertIsDisplayed()
+        composeTestRule.onNodeWithText("1000").waitUntilDisplayed()
 
         OrientationTestUtils.rotateToPortrait()
         composeTestRule.waitForIdle()

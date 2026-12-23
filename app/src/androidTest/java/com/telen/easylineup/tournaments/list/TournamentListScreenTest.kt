@@ -4,7 +4,6 @@
 
 package com.telen.easylineup.tournaments.list
 
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
@@ -24,6 +23,7 @@ import com.telen.easylineup.testing.scrollToAndClick
 import com.telen.easylineup.testing.string
 import com.telen.easylineup.testing.waitForAbsence
 import com.telen.easylineup.testing.waitForText
+import com.telen.easylineup.testing.waitUntilDisplayed
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -63,10 +63,10 @@ class TournamentListScreenTest {
 
     @Test
     fun rendersTournamentFromFixture() {
-        composeTestRule.onNodeWithText(TestFixtures.TOURNAMENT_NAME).assertIsDisplayed()
+        composeTestRule.onNodeWithText(TestFixtures.TOURNAMENT_NAME).waitUntilDisplayed()
         composeTestRule
             .onNodeWithText(string(R.string.tournaments_list_search_placeholder))
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
     }
 
     @Test
@@ -81,7 +81,7 @@ class TournamentListScreenTest {
     fun expandingTicketShowsLineupRow() {
         composeTestRule.onNodeWithText(TestFixtures.TOURNAMENT_NAME).scrollToAndClick()
         composeTestRule.waitForText(TestFixtures.LINEUP_NAME)
-        composeTestRule.onNodeWithText(TestFixtures.LINEUP_NAME).assertIsDisplayed()
+        composeTestRule.onNodeWithText(TestFixtures.LINEUP_NAME).waitUntilDisplayed()
     }
 
     @Test
@@ -164,8 +164,8 @@ class TournamentListScreenTest {
         // its lineups on the right.
         composeTestRule.waitForText(TestFixtures.LINEUP_NAME)
         composeTestRule.onAllNodesWithText(TestFixtures.TOURNAMENT_NAME).onFirst()
-            .assertIsDisplayed()
-        composeTestRule.onNodeWithText(TestFixtures.LINEUP_NAME).assertIsDisplayed()
+            .waitUntilDisplayed()
+        composeTestRule.onNodeWithText(TestFixtures.LINEUP_NAME).waitUntilDisplayed()
 
         OrientationTestUtils.rotateToPortrait()
         composeTestRule.waitForIdle()

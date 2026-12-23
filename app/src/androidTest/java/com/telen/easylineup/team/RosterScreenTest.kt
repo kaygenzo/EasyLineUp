@@ -4,7 +4,6 @@
 
 package com.telen.easylineup.team
 
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -29,6 +28,7 @@ import com.telen.easylineup.testing.string
 import com.telen.easylineup.testing.waitForAbsence
 import com.telen.easylineup.testing.waitForDisplayed
 import com.telen.easylineup.testing.waitForText
+import com.telen.easylineup.testing.waitUntilDisplayed
 import java.util.Locale
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -74,20 +74,20 @@ class RosterScreenTest {
         // The header's own eyebrow renders the team name uppercased (ScreenHeader), unlike
         // Dashboard's un-uppercased header - using the wrong case here would silently match a
         // stale, not-yet-disposed Dashboard node instead of this screen's own.
-        composeTestRule.onNodeWithText(TestFixtures.TEAM_NAME.uppercase()).assertIsDisplayed()
+        composeTestRule.onNodeWithText(TestFixtures.TEAM_NAME.uppercase()).waitUntilDisplayed()
         composeTestRule
             .onNodeWithText(string(R.string.roster_sort_by_name).uppercase())
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
         composeTestRule
             .onNodeWithText(string(R.string.roster_sort_by_number).uppercase())
-            .assertIsDisplayed()
-        composeTestRule.onNodeWithText("Starter 1").assertIsDisplayed()
+            .waitUntilDisplayed()
+        composeTestRule.onNodeWithText("Starter 1").waitUntilDisplayed()
         // Last row in the LazyColumn - not yet composed at all at the initial scroll position
         // (virtualization), so a plain performScrollTo() has nothing to scroll to yet;
         // performScrollToNode scrolls the list incrementally until it appears.
         composeTestRule.onNodeWithTag(RosterTestTags.PLAYER_LIST)
             .performScrollToNode(hasText("Substitute 2"))
-        composeTestRule.onNodeWithText("Substitute 2", useUnmergedTree = true).assertIsDisplayed()
+        composeTestRule.onNodeWithText("Substitute 2", useUnmergedTree = true).waitUntilDisplayed()
     }
 
     @Test
@@ -121,7 +121,7 @@ class RosterScreenTest {
             .performClick()
 
         composeTestRule.waitForText("Starter 1")
-        composeTestRule.onNodeWithText("Starter 1").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Starter 1").waitUntilDisplayed()
     }
 
     /** Adds [count] players, last by name and by number; returns the very last one's name. */
@@ -152,7 +152,7 @@ class RosterScreenTest {
         pressBack()
 
         composeTestRule.waitForText(string(R.string.roster_sort_by_name).uppercase())
-        composeTestRule.onNodeWithText(string(R.string.title_team)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(string(R.string.title_team)).waitUntilDisplayed()
     }
 
     @Test
@@ -169,7 +169,7 @@ class RosterScreenTest {
         composeTestRule.onNodeWithText(string(R.string.action_discard)).performClick()
 
         composeTestRule.waitForText(string(R.string.title_team))
-        composeTestRule.onNodeWithText(string(R.string.title_team)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(string(R.string.title_team)).waitUntilDisplayed()
     }
 
     @Test
@@ -195,7 +195,7 @@ class RosterScreenTest {
                     .performScrollToNode(hasText("Brand New Player"))
             }.isSuccess
         }
-        composeTestRule.onNodeWithText("Brand New Player").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Brand New Player").waitUntilDisplayed()
     }
 
     @Test
@@ -207,7 +207,7 @@ class RosterScreenTest {
         composeTestRule.waitForDisplayed(string(R.string.roster_message_phone_count, 0, 12))
         composeTestRule
             .onNodeWithText(string(R.string.roster_message_email_count, 0, 12))
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
 
         // Both counts are 0 in the fixture, so these are no-ops in RosterRoute (no intent is
         // launched) - safe to tap without leaving the app.
@@ -236,7 +236,7 @@ class RosterScreenTest {
         composeTestRule.waitForIdle()
 
         composeTestRule.waitForText(TestFixtures.TEAM_NAME.uppercase())
-        composeTestRule.onNodeWithText(string(R.string.title_team)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(string(R.string.title_team)).waitUntilDisplayed()
 
         OrientationTestUtils.rotateToPortrait()
         composeTestRule.waitForIdle()

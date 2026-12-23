@@ -4,7 +4,6 @@
 
 package com.telen.easylineup.team.createTeam
 
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -21,6 +20,7 @@ import com.telen.easylineup.testing.UI_TIMEOUT_MILLIS
 import com.telen.easylineup.testing.string
 import com.telen.easylineup.testing.waitForAbsence
 import com.telen.easylineup.testing.waitForText
+import com.telen.easylineup.testing.waitUntilDisplayed
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -45,14 +45,14 @@ class TeamCreationActivityTest {
 
     @Test
     fun rendersCreateTeamForm() {
-        composeTestRule.onNodeWithText(string(R.string.team_form_title_create)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(string(R.string.team_form_title_create)).waitUntilDisplayed()
         composeTestRule
             .onNodeWithText(string(R.string.title_baseball).uppercase())
-            .assertIsDisplayed()
+            .waitUntilDisplayed()
         composeTestRule
             .onNodeWithText(string(R.string.title_softball).uppercase())
-            .assertIsDisplayed()
-        composeTestRule.onNodeWithText(string(R.string.save_button)).assertIsDisplayed()
+            .waitUntilDisplayed()
+        composeTestRule.onNodeWithText(string(R.string.save_button)).waitUntilDisplayed()
     }
 
     @Test
@@ -73,7 +73,7 @@ class TeamCreationActivityTest {
         composeTestRule.onNodeWithText(string(R.string.save_button)).performClick()
 
         composeTestRule.waitForText(string(R.string.team_creation_error_name_empty))
-        composeTestRule.onNodeWithText(string(R.string.team_form_title_create)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(string(R.string.team_form_title_create)).waitUntilDisplayed()
     }
 
     @Test
@@ -85,7 +85,7 @@ class TeamCreationActivityTest {
 
         composeTestRule.onNodeWithText(string(R.string.action_keep_editing)).performClick()
         composeTestRule.waitForAbsence(string(R.string.action_keep_editing))
-        composeTestRule.onNodeWithText(string(R.string.team_form_title_create)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(string(R.string.team_form_title_create)).waitUntilDisplayed()
     }
 
     @Test

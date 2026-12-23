@@ -5,7 +5,6 @@
 package com.telen.easylineup.lineup
 
 import androidx.compose.ui.test.assertCountEquals
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -29,6 +28,7 @@ import com.telen.easylineup.testing.scrollToAndClick
 import com.telen.easylineup.testing.string
 import com.telen.easylineup.testing.waitForAbsence
 import com.telen.easylineup.testing.waitForText
+import com.telen.easylineup.testing.waitUntilDisplayed
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -73,8 +73,8 @@ class ExtraHittersTest {
 
         composeTestRule.onNode(hasScrollToNodeAction())
             .performScrollToNode(hasText("Substitute 2"))
-        composeTestRule.onNodeWithText("Substitute 1").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Substitute 2").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Substitute 1").waitUntilDisplayed()
+        composeTestRule.onNodeWithText("Substitute 2").waitUntilDisplayed()
         composeTestRule
             .onAllNodesWithText(string(R.string.attack_extra_hitter_suffix), substring = true)
             .assertCountEquals(2)

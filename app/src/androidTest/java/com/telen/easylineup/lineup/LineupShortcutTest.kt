@@ -53,8 +53,7 @@ class LineupShortcutTest {
         composeTestRule.onNodeWithText(string(R.string.action_delete)).performClick()
 
         composeTestRule.waitForText(dashboardMarker)
-        composeTestRule.onNodeWithText(string(R.string.tournaments_list_header_title))
-            .assertDoesNotExist()
+        composeTestRule.waitForAbsence(string(R.string.tournaments_list_header_title))
     }
 
     @Test
