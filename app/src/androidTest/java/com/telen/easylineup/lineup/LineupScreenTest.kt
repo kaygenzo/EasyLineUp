@@ -29,6 +29,7 @@ import com.telen.easylineup.testing.SeedDatabaseRule
 import com.telen.easylineup.testing.TestFixtures
 import com.telen.easylineup.testing.UI_TIMEOUT_MILLIS
 import com.telen.easylineup.testing.inject
+import com.telen.easylineup.testing.openLineupEdit
 import com.telen.easylineup.testing.pressBack
 import com.telen.easylineup.testing.scrollToAndClick
 import com.telen.easylineup.testing.showOffense
@@ -127,15 +128,13 @@ class LineupScreenTest {
 
     @Test
     fun editPillEntersEditModeWithFormBar() {
-        composeTestRule.onNodeWithText(string(R.string.action_edit)).scrollToAndClick()
-        composeTestRule.waitForText(string(R.string.action_save_lineup))
+        composeTestRule.openLineupEdit()
         composeTestRule.onNodeWithText(string(R.string.action_save_lineup)).assertIsDisplayed()
     }
 
     @Test
     fun tappingPositionInEditModeOpensAvailablePlayersSheet() {
-        composeTestRule.onNodeWithText(string(R.string.action_edit)).scrollToAndClick()
-        composeTestRule.waitForText(string(R.string.action_save_lineup))
+        composeTestRule.openLineupEdit()
 
         composeTestRule.waitForTag(FieldPosition.PITCHER.markerTag)
         composeTestRule.onNodeWithTag(FieldPosition.PITCHER.markerTag).scrollToAndClick()
@@ -153,8 +152,7 @@ class LineupScreenTest {
         // This flow's post-save navigation once crashed off the main thread, when the save ran
         // in the screen's own coroutine scope; it now runs in LineupViewModel's scope and
         // reports back with LineupEvent.Saved, collected on the main thread.
-        composeTestRule.onNodeWithText(string(R.string.action_edit)).scrollToAndClick()
-        composeTestRule.waitForText(string(R.string.action_save_lineup))
+        composeTestRule.openLineupEdit()
 
         composeTestRule.waitForTag(FieldPosition.PITCHER.markerTag)
         composeTestRule.onNodeWithTag(FieldPosition.PITCHER.markerTag).scrollToAndClick()
@@ -182,8 +180,7 @@ class LineupScreenTest {
 
     @Test
     fun anUnsavedReassignmentSurvivesARotation() {
-        composeTestRule.onNodeWithText(string(R.string.action_edit)).scrollToAndClick()
-        composeTestRule.waitForText(string(R.string.action_save_lineup))
+        composeTestRule.openLineupEdit()
 
         composeTestRule.waitForTag(FieldPosition.PITCHER.markerTag)
         composeTestRule.onNodeWithTag(FieldPosition.PITCHER.markerTag).scrollToAndClick()
@@ -209,8 +206,7 @@ class LineupScreenTest {
 
     @Test
     fun changingTheRosterKeepsTheOtherUnsavedChanges() {
-        composeTestRule.onNodeWithText(string(R.string.action_edit)).scrollToAndClick()
-        composeTestRule.waitForText(string(R.string.action_save_lineup))
+        composeTestRule.openLineupEdit()
 
         composeTestRule.waitForTag(FieldPosition.PITCHER.markerTag)
         composeTestRule.onNodeWithTag(FieldPosition.PITCHER.markerTag).scrollToAndClick()
@@ -246,8 +242,7 @@ class LineupScreenTest {
             val lineup = lineups.getLineupById(fixture.lineupId)
             lineups.updateLineup(lineup.copy(roster = fixture.playerIds.dropLast(2).toSet()))
         }
-        composeTestRule.onNodeWithText(string(R.string.action_edit)).scrollToAndClick()
-        composeTestRule.waitForText(string(R.string.action_save_lineup))
+        composeTestRule.openLineupEdit()
 
         composeTestRule
             .onNodeWithContentDescription(string(R.string.action_edit_roster))
@@ -280,8 +275,7 @@ class LineupScreenTest {
 
     @Test
     fun tappingDpDhInEditModeOpensLinkSheet() {
-        composeTestRule.onNodeWithText(string(R.string.action_edit)).scrollToAndClick()
-        composeTestRule.waitForText(string(R.string.action_save_lineup))
+        composeTestRule.openLineupEdit()
 
         // The fixture's lineup starts with DH/DP mode off, which forces the DP_DH marker to
         // a disabled NONE state regardless of its assigned player - the "Use DH" toggle must
@@ -298,8 +292,7 @@ class LineupScreenTest {
 
     @Test
     fun cancelInEditModeShowsDiscardConfirmation() {
-        composeTestRule.onNodeWithText(string(R.string.action_edit)).scrollToAndClick()
-        composeTestRule.waitForText(string(R.string.action_save_lineup))
+        composeTestRule.openLineupEdit()
 
         // The sheet asks only once something changed: leaving an untouched edit just leaves.
         composeTestRule.waitForTag(FieldPosition.PITCHER.markerTag)
@@ -319,8 +312,7 @@ class LineupScreenTest {
 
     @Test
     fun cancelInEditModeWithNothingChangedLeavesWithoutAsking() {
-        composeTestRule.onNodeWithText(string(R.string.action_edit)).scrollToAndClick()
-        composeTestRule.waitForText(string(R.string.action_save_lineup))
+        composeTestRule.openLineupEdit()
 
         pressBack()
 
@@ -365,10 +357,9 @@ class LineupScreenTest {
     fun landscapeEditModeSavesFromTheHeader() {
         OrientationTestUtils.rotateToLandscape()
         composeTestRule.waitForText(TestFixtures.LINEUP_NAME)
-        composeTestRule.onNodeWithText(string(R.string.action_edit)).scrollToAndClick()
+        composeTestRule.openLineupEdit()
 
         // The Save button sits in the header there, no bottom bar with a Cancel button.
-        composeTestRule.waitForText(string(R.string.action_save_lineup))
         composeTestRule.onNodeWithText(string(R.string.cancel_button)).assertDoesNotExist()
         composeTestRule.onNodeWithText(string(R.string.action_save_lineup)).scrollToAndClick()
         composeTestRule.waitForAbsence(string(R.string.action_save_lineup))

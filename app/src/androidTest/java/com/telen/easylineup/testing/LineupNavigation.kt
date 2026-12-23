@@ -13,6 +13,9 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import com.telen.easylineup.R
 
+/** What the field shows for the fixture's first starter, "Starter 1". */
+private const val FIRST_STARTER_LABEL = "S1"
+
 /** From the dashboard to the fixture lineup's screen, for tests that start on that lineup. */
 fun ComposeTestRule.openFixtureLineup() {
     OrientationTestUtils.rotateToPortrait()
@@ -23,6 +26,19 @@ fun ComposeTestRule.openFixtureLineup() {
     waitForText(TestFixtures.LINEUP_NAME)
     onNodeWithText(TestFixtures.LINEUP_NAME).scrollToAndClick()
     waitForText(string(R.string.new_lineup_tab_field_defense))
+}
+
+/**
+ * From a fixture lineup's screen to its edit screen, once that one has read the lineup. Its
+ * buttons are there before that, but do nothing yet: on a slow emulator a tap on Save or on the
+ * DH toggle was lost. Both screens are in the tree while they slide, so the first one has to be
+ * gone before a player on screen means that the edit screen is loaded.
+ */
+fun ComposeTestRule.openLineupEdit() {
+    onNodeWithText(string(R.string.action_edit)).scrollToAndClick()
+    waitForText(string(R.string.action_save_lineup))
+    waitForAbsence(string(R.string.action_edit))
+    waitForText(FIRST_STARTER_LABEL)
 }
 
 /**

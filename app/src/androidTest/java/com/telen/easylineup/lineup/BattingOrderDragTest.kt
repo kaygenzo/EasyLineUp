@@ -18,10 +18,10 @@ import com.telen.easylineup.lineup.attack.AttackTestTags
 import com.telen.easylineup.testing.SeedDatabaseRule
 import com.telen.easylineup.testing.inject
 import com.telen.easylineup.testing.openFixtureLineup
+import com.telen.easylineup.testing.openLineupEdit
 import com.telen.easylineup.testing.string
 import com.telen.easylineup.testing.waitForAbsence
 import com.telen.easylineup.testing.waitForTag
-import com.telen.easylineup.testing.waitForText
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -50,8 +50,7 @@ class BattingOrderDragTest {
     @Before
     fun openEditableOffense() {
         composeTestRule.openFixtureLineup()
-        composeTestRule.onNodeWithText(string(R.string.action_edit)).performClick()
-        composeTestRule.waitForText(string(R.string.action_save_lineup))
+        composeTestRule.openLineupEdit()
         composeTestRule
             .onNodeWithText(string(R.string.new_lineup_tab_field_offense).uppercase())
             .performClick()

@@ -31,6 +31,7 @@ import com.telen.easylineup.testing.SeedDatabaseRule
 import com.telen.easylineup.testing.TestFixtures
 import com.telen.easylineup.testing.ThemeTestUtils
 import com.telen.easylineup.testing.UI_TIMEOUT_MILLIS
+import com.telen.easylineup.testing.openLineupEdit
 import com.telen.easylineup.testing.pressBack
 import com.telen.easylineup.testing.showOffense
 import com.telen.easylineup.testing.string
@@ -240,8 +241,7 @@ class ScreenGalleryTest(
         composeTestRule.waitForText("Starter 1")
         capture("lineup_offense")
 
-        text(string(R.string.action_edit)).performClick()
-        composeTestRule.waitForText(string(R.string.action_save_lineup))
+        composeTestRule.openLineupEdit()
         capture("lineup_edition")
         pressBack()
         composeTestRule.waitForText(string(R.string.action_discard))

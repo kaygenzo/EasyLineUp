@@ -14,6 +14,7 @@ import com.telen.easylineup.R
 import com.telen.easylineup.testing.OrientationTestUtils
 import com.telen.easylineup.testing.SeedDatabaseRule
 import com.telen.easylineup.testing.TestFixtures
+import com.telen.easylineup.testing.openLineupEdit
 import com.telen.easylineup.testing.pressBack
 import com.telen.easylineup.testing.string
 import com.telen.easylineup.testing.waitForAbsence
@@ -58,8 +59,7 @@ class LineupShortcutTest {
 
     @Test
     fun savingAnEditReturnsToTheLineupThenTheDashboard() {
-        composeTestRule.onNodeWithText(string(R.string.action_edit)).performClick()
-        composeTestRule.waitForText(string(R.string.action_save_lineup))
+        composeTestRule.openLineupEdit()
         composeTestRule.onNodeWithText(string(R.string.action_save_lineup)).performClick()
         composeTestRule.waitForAbsence(string(R.string.action_save_lineup))
         composeTestRule.waitForText(string(R.string.new_lineup_tab_field_defense))

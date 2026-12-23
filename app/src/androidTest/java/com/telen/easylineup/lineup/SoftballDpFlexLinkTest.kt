@@ -21,6 +21,7 @@ import com.telen.easylineup.lineup.defense.DefenseTestTags
 import com.telen.easylineup.testing.SeedDatabaseRule
 import com.telen.easylineup.testing.inject
 import com.telen.easylineup.testing.openFixtureLineup
+import com.telen.easylineup.testing.openLineupEdit
 import com.telen.easylineup.testing.scrollToAndClick
 import com.telen.easylineup.testing.string
 import com.telen.easylineup.testing.waitForAbsence
@@ -53,8 +54,7 @@ class SoftballDpFlexLinkTest {
     @Before
     fun openDpFlexSheet() {
         composeTestRule.openFixtureLineup()
-        composeTestRule.onNodeWithText(string(R.string.action_edit)).scrollToAndClick()
-        composeTestRule.waitForText(string(R.string.action_save_lineup))
+        composeTestRule.openLineupEdit()
         composeTestRule.onNodeWithTag(DefenseTestTags.DH_TOGGLE).scrollToAndClick()
         composeTestRule.waitForText("Starter 10")
         composeTestRule.onNodeWithText("Starter 10").scrollToAndClick()
