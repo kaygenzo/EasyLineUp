@@ -4,7 +4,6 @@
 
 package com.telen.easylineup
 
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -14,6 +13,8 @@ import com.telen.easylineup.testing.SeedDatabaseRule
 import com.telen.easylineup.testing.TestFixtures
 import com.telen.easylineup.testing.pressBack
 import com.telen.easylineup.testing.string
+import com.telen.easylineup.testing.waitForAbsence
+import com.telen.easylineup.testing.waitForDisplayed
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -47,23 +48,21 @@ class HomeActivityNavigationTest {
 
     @Test
     fun bottomNavSwitchesBetweenTopLevelScreens() {
-        composeTestRule.onNodeWithText(TestFixtures.TEAM_NAME).assertIsDisplayed()
+        composeTestRule.waitForDisplayed(TestFixtures.TEAM_NAME)
 
         composeTestRule.onNodeWithText(string(R.string.title_team).uppercase()).performClick()
-        composeTestRule.onNodeWithText(string(R.string.title_team)).assertIsDisplayed()
+        composeTestRule.waitForDisplayed(string(R.string.title_team))
 
         composeTestRule.onNodeWithText(string(R.string.title_lineups).uppercase()).performClick()
-        composeTestRule
-            .onNodeWithText(string(R.string.tournaments_list_header_title))
-            .assertIsDisplayed()
+        composeTestRule.waitForDisplayed(string(R.string.tournaments_list_header_title))
 
         composeTestRule.onNodeWithText(string(R.string.title_settings).uppercase()).performClick()
-        composeTestRule.onNodeWithText(string(R.string.title_settings)).assertIsDisplayed()
+        composeTestRule.waitForDisplayed(string(R.string.title_settings))
 
         composeTestRule
             .onNodeWithText(string(R.string.title_last_lineup).uppercase())
             .performClick()
-        composeTestRule.onNodeWithText(TestFixtures.TEAM_NAME).assertIsDisplayed()
+        composeTestRule.waitForDisplayed(TestFixtures.TEAM_NAME)
     }
 
     @Test
@@ -73,13 +72,11 @@ class HomeActivityNavigationTest {
         // The Dashboard header behind the sheet still carries the team name too, so there are
         // two matching nodes once the sheet is open - the sheet's own title is enough to prove
         // it opened.
-        composeTestRule.onNodeWithText(string(R.string.switch_team_sheet_title)).assertIsDisplayed()
+        composeTestRule.waitForDisplayed(string(R.string.switch_team_sheet_title))
 
         pressBack()
 
-        composeTestRule
-            .onNodeWithText(string(R.string.switch_team_sheet_title))
-            .assertDoesNotExist()
-        composeTestRule.onNodeWithText(TestFixtures.TEAM_NAME).assertIsDisplayed()
+        composeTestRule.waitForAbsence(string(R.string.switch_team_sheet_title))
+        composeTestRule.waitForDisplayed(TestFixtures.TEAM_NAME)
     }
 }

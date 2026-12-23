@@ -6,10 +6,12 @@ package com.telen.easylineup.testing
 
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 
@@ -38,6 +40,16 @@ fun ComposeTestRule.waitForText(
     waitUntilOrDump(timeoutMillis, "text \"$text\"") {
         onAllNodesWithText(text, useUnmergedTree = useUnmergedTree)
             .fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+    }
+}
+
+/**
+ * Polls for the node with [text] to be on screen, not only in the tree: a sheet's title is in
+ * the tree before the sheet has slid up.
+ */
+fun ComposeTestRule.waitForDisplayed(text: String, timeoutMillis: Long = UI_TIMEOUT_MILLIS) {
+    waitUntilOrDump(timeoutMillis, "\"$text\" to be displayed") {
+        onNodeWithText(text).isDisplayed()
     }
 }
 

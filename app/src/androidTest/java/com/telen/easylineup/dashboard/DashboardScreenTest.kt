@@ -22,6 +22,8 @@ import com.telen.easylineup.testing.TestFixtures
 import com.telen.easylineup.testing.inject
 import com.telen.easylineup.testing.pressBack
 import com.telen.easylineup.testing.string
+import com.telen.easylineup.testing.waitForAbsence
+import com.telen.easylineup.testing.waitForDisplayed
 import com.telen.easylineup.testing.waitForText
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -68,17 +70,17 @@ class DashboardScreenTest {
     @Test
     fun rosterSizeStatNavigatesToRoster() {
         composeTestRule.onNodeWithText("12").performClick()
-        composeTestRule.onNodeWithText(string(R.string.title_team)).assertIsDisplayed()
+        composeTestRule.waitForDisplayed(string(R.string.title_team))
     }
 
     @Test
     fun lastLineupCardNavigatesAwayAndBackRestoresDashboard() {
         composeTestRule.onNodeWithText(TestFixtures.LINEUP_NAME).performClick()
-        composeTestRule.onNodeWithText(TestFixtures.TEAM_NAME).assertDoesNotExist()
+        composeTestRule.waitForAbsence(TestFixtures.TEAM_NAME)
 
         pressBack()
 
-        composeTestRule.onNodeWithText(TestFixtures.TEAM_NAME).assertIsDisplayed()
+        composeTestRule.waitForDisplayed(TestFixtures.TEAM_NAME)
     }
 
     @Test
@@ -97,9 +99,7 @@ class DashboardScreenTest {
             .onNodeWithText(string(R.string.dashboard_lookup_hint).uppercase())
             .performClick()
 
-        composeTestRule
-            .onNodeWithText(string(R.string.shirt_number_history_title, "#02"))
-            .assertIsDisplayed()
+        composeTestRule.waitForDisplayed(string(R.string.shirt_number_history_title, "#02"))
     }
 
     @Test
@@ -113,7 +113,7 @@ class DashboardScreenTest {
         composeTestRule
             .onNodeWithText(string(R.string.dashboard_lookup_hint).uppercase())
             .performClick()
-        composeTestRule.onNodeWithText(string(R.string.generic_not_found)).assertIsDisplayed()
+        composeTestRule.waitForDisplayed(string(R.string.generic_not_found))
     }
 
     @Test
