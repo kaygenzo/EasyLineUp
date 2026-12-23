@@ -185,7 +185,8 @@ fun LineupRoute(
         onAddSubstitute = { handlePositionClicked(FieldPosition.SUBSTITUTE) },
         onLineupModeChanged = viewModel::onLineupModeChanged,
         batters = state.batters,
-        onReorder = viewModel::onBattersChanged
+        onReorder = viewModel::onBattersChanged,
+        isLoading = state.isLoading
     )
 
     state.availablePlayersEvent?.let { event ->

@@ -164,6 +164,7 @@ fun DefenseScreen(
     onSubstituteLongClicked: (Player) -> Unit,
     onAddSubstitute: () -> Unit,
     onLineupModeChanged: (Boolean) -> Unit,
+    isLoading: Boolean = false,
     sideBySide: Boolean = false,
     sortSubstitutesForDisplay: SortSubstitutesForDisplay = SortSubstitutesForDisplay()
 ) {
@@ -192,7 +193,8 @@ fun DefenseScreen(
                     teamType = teamType,
                     lineupMode = lineupMode,
                     onLineupModeChanged = onLineupModeChanged,
-                    modifier = Modifier.padding(bottom = 12.dp)
+                    modifier = Modifier.padding(bottom = 12.dp),
+                    enabled = !isLoading
                 )
             }
 
@@ -248,7 +250,7 @@ fun DefenseScreen(
  * The DP/DH (softball: DP/Flex) on-off row, with the confirmation turning it off asks for: in
  * the defense screen in portrait, above the batting order when the lineup shows both side by
  * side ([compact]: no explanation line under it then). Nothing where the strategy has no DP/DH
- * (Baseball 5): hidden, not just disabled.
+ * (Baseball 5): hidden, not just disabled. Not [enabled], the switch is greyed out.
  */
 @Composable
 fun DhToggle(
@@ -258,7 +260,8 @@ fun DhToggle(
     lineupMode: Int,
     onLineupModeChanged: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
-    compact: Boolean = false
+    compact: Boolean = false,
+    enabled: Boolean = true
 ) {
     if (!strategy.supportsDesignatedPlayer()) {
         return
@@ -277,6 +280,7 @@ fun DhToggle(
             }
         },
         showDescription = !compact,
+        enabled = enabled,
         modifier = modifier
     )
 
@@ -332,7 +336,8 @@ private fun DhToggleRow(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
-    showDescription: Boolean = true
+    showDescription: Boolean = true,
+    enabled: Boolean = true
 ) {
     val isSoftball = teamType == TeamType.SOFTBALL
     Row(
@@ -377,6 +382,7 @@ private fun DhToggleRow(
         Switch(
             checked = checked,
             onCheckedChange = onCheckedChange,
+            enabled = enabled,
             modifier = Modifier.testTag(DefenseTestTags.DH_TOGGLE)
         )
     }
@@ -951,6 +957,19 @@ private fun TurnOffDhMessagePreview() {
 private fun DhToggleRowPreview() {
     DugoutTheme {
         DhToggleRow(teamType = TeamType.BASEBALL, checked = true, onCheckedChange = {})
+    }
+}
+
+@DugoutPreviews
+@Composable
+private fun DhToggleRowDisabledPreview() {
+    DugoutTheme {
+        DhToggleRow(
+            teamType = TeamType.BASEBALL,
+            checked = false,
+            onCheckedChange = {},
+            enabled = false
+        )
     }
 }
 

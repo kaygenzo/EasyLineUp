@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -98,28 +99,36 @@ private fun PaneColumn(
 
 /**
  * A header's filled action pill (Edit, Save): where a wide screen puts the Save its portrait
- * layout pins to a bottom bar, so no bar takes the little height a landscape phone has.
+ * layout pins to a bottom bar, so no bar takes the little height a landscape phone has. Not
+ * [enabled], it is greyed out like a Material button.
  */
 @Composable
-fun HeaderPill(label: String, onClick: () -> Unit, showChevron: Boolean = false) {
+fun HeaderPill(
+    label: String,
+    onClick: () -> Unit,
+    showChevron: Boolean = false,
+    enabled: Boolean = true
+) {
+    val colors = ButtonDefaults.buttonColors()
+    val contentColor = if (enabled) colors.contentColor else colors.disabledContentColor
     Row(
         modifier = Modifier
             .clip(RoundedCornerShape(10.dp))
-            .background(MaterialTheme.colorScheme.primary)
-            .clickable(onClick = onClick)
+            .background(if (enabled) colors.containerColor else colors.disabledContainerColor)
+            .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 13.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(3.dp)
     ) {
         Text(
             text = label,
-            color = MaterialTheme.colorScheme.onPrimary,
+            color = contentColor,
             style = MaterialTheme.typography.headerActionLabel
         )
         if (showChevron) {
             Text(
                 text = "›",
-                color = MaterialTheme.colorScheme.onPrimary,
+                color = contentColor,
                 style = MaterialTheme.typography.headerActionLabel
             )
         }
@@ -142,5 +151,13 @@ private fun TwoPaneRowPreview() {
 private fun HeaderPillPreview() {
     DugoutTheme {
         HeaderPill(label = "Save", onClick = {})
+    }
+}
+
+@DugoutPreviews
+@Composable
+private fun HeaderPillDisabledPreview() {
+    DugoutTheme {
+        HeaderPill(label = "Save", onClick = {}, enabled = false)
     }
 }

@@ -73,6 +73,9 @@ internal object LineupTestTags {
  * as the legacy screen had them: no tabbar then, and the header shows the lineup's name. In
  * edit mode the Save button moves up into the header too (the close icon already cancels), so a
  * 360 dp tall landscape phone doesn't lose another bar's height under the two screens.
+ *
+ * While [isLoading], Save and the DP/DH toggle are greyed out: there is no lineup to save or to
+ * change yet.
  */
 @Composable
 fun LineupScreen(
@@ -100,7 +103,8 @@ fun LineupScreen(
     onAddSubstitute: () -> Unit,
     onLineupModeChanged: (Boolean) -> Unit,
     batters: List<BatterState>,
-    onReorder: (List<BatterState>) -> Unit
+    onReorder: (List<BatterState>) -> Unit,
+    isLoading: Boolean = false
 ) {
     val defense: @Composable (Boolean) -> Unit = { sideBySide ->
         DefenseScreen(
@@ -117,6 +121,7 @@ fun LineupScreen(
             onSubstituteLongClicked = onSubstituteLongClicked,
             onAddSubstitute = onAddSubstitute,
             onLineupModeChanged = onLineupModeChanged,
+            isLoading = isLoading,
             sideBySide = sideBySide
         )
     }
@@ -136,7 +141,8 @@ fun LineupScreen(
                         teamType = teamType,
                         lineupMode = lineupMode,
                         onLineupModeChanged = onLineupModeChanged,
-                        compact = true
+                        compact = true,
+                        enabled = !isLoading
                     )
                 }
             } else {
@@ -158,7 +164,8 @@ fun LineupScreen(
         onEditClick = onEditClick,
         onEditRosterClick = onEditRosterClick,
         defense = defense,
-        attack = attack
+        attack = attack,
+        saveEnabled = !isLoading
     )
 }
 
@@ -177,7 +184,8 @@ private fun LineupLayout(
     onEditClick: () -> Unit,
     onEditRosterClick: () -> Unit,
     defense: @Composable (sideBySide: Boolean) -> Unit,
-    attack: @Composable (sideBySide: Boolean) -> Unit
+    attack: @Composable (sideBySide: Boolean) -> Unit,
+    saveEnabled: Boolean = true
 ) {
     BoxWithConstraints(
         modifier = Modifier
@@ -207,7 +215,8 @@ private fun LineupLayout(
                 onShareLineup = onShareLineup,
                 onDeleteClick = onDeleteClick,
                 onEditClick = onEditClick,
-                onEditRosterClick = onEditRosterClick
+                onEditRosterClick = onEditRosterClick,
+                saveEnabled = saveEnabled
             )
             if (sideBySide) {
                 BoxWithConstraints(modifier = Modifier.weight(1f)) {
@@ -236,7 +245,11 @@ private fun LineupLayout(
                 }
             }
             if (editable && !sideBySide) {
-                LineupFormBar(onCancelClick = onCancelClick, onSaveClick = onSaveClick)
+                LineupFormBar(
+                    onCancelClick = onCancelClick,
+                    onSaveClick = onSaveClick,
+                    saveEnabled = saveEnabled
+                )
             }
         }
     }
@@ -259,7 +272,8 @@ private fun LineupHeader(
     onShareLineup: () -> Unit,
     onDeleteClick: () -> Unit,
     onEditClick: () -> Unit,
-    onEditRosterClick: () -> Unit
+    onEditRosterClick: () -> Unit,
+    saveEnabled: Boolean = true
 ) {
     ScreenHeader(
         icon = if (editable) R.drawable.ic_close_24dp else R.drawable.ic_arrow_left_white_24dp,
@@ -285,7 +299,8 @@ private fun LineupHeader(
                     Spacer(modifier = Modifier.width(8.dp))
                     HeaderPill(
                         label = stringResource(R.string.action_save_lineup),
-                        onClick = onSaveClick
+                        onClick = onSaveClick,
+                        enabled = saveEnabled
                     )
                 }
             } else {
@@ -373,7 +388,8 @@ private fun LineupTabItem(
 private fun LineupFormBar(
     onCancelClick: () -> Unit,
     onSaveClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    saveEnabled: Boolean = true
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
@@ -400,6 +416,7 @@ private fun LineupFormBar(
             Button(
                 onClick = onSaveClick,
                 modifier = Modifier.weight(2f),
+                enabled = saveEnabled,
                 shape = RoundedCornerShape(12.dp)
             ) {
                 Text(
@@ -631,5 +648,13 @@ private fun LineupTabItemPreview() {
 private fun LineupFormBarPreview() {
     DugoutTheme {
         LineupFormBar(onCancelClick = {}, onSaveClick = {})
+    }
+}
+
+@DugoutPreviews
+@Composable
+private fun LineupFormBarLoadingPreview() {
+    DugoutTheme {
+        LineupFormBar(onCancelClick = {}, onSaveClick = {}, saveEnabled = false)
     }
 }
