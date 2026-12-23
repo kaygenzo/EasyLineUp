@@ -16,15 +16,21 @@ import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.telen.easylineup.HomeActivity
 import com.telen.easylineup.R
+import com.telen.easylineup.domain.model.Player
+import com.telen.easylineup.domain.ports.repository.PlayerRepository
 import com.telen.easylineup.player.PlayerFormTestTags
 import com.telen.easylineup.testing.OrientationTestUtils
 import com.telen.easylineup.testing.SeedDatabaseRule
 import com.telen.easylineup.testing.TestFixtures
 import com.telen.easylineup.testing.UI_TIMEOUT_MILLIS
+import com.telen.easylineup.testing.inject
 import com.telen.easylineup.testing.pressBack
 import com.telen.easylineup.testing.string
 import com.telen.easylineup.testing.waitForAbsence
+import com.telen.easylineup.testing.waitForDisplayed
 import com.telen.easylineup.testing.waitForText
+import java.util.Locale
+import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -43,6 +49,8 @@ class RosterScreenTest {
 
     @get:Rule(order = 1)
     val composeTestRule = createAndroidComposeRule<HomeActivity>()
+
+    private val players: PlayerRepository by inject()
 
     @Before
     fun openRoster() {
@@ -87,18 +95,25 @@ class RosterScreenTest {
         composeTestRule
             .onNodeWithText(string(R.string.roster_sort_by_number).uppercase())
             .performClick()
-        composeTestRule.onNodeWithText("Starter 1").assertIsDisplayed()
+        composeTestRule.waitForDisplayed("Starter 1")
 
         composeTestRule
             .onNodeWithText(string(R.string.roster_sort_by_name).uppercase())
             .performClick()
-        composeTestRule.onNodeWithText("Starter 1").assertIsDisplayed()
+        composeTestRule.waitForDisplayed("Starter 1")
     }
 
     @Test
     fun changingTheSortShowsTheListFromItsTop() {
-        composeTestRule.onNodeWithTag(RosterTestTags.PLAYER_LIST)
-            .performScrollToNode(hasText("Substitute 2"))
+        // The fixture's 12 players all but fit on a tablet in portrait, where the first one is
+        // still visible once scrolled to the last: enough players to scroll on any screen.
+        val lastPlayer = addPlayersSortedLast(30)
+        composeTestRule.waitUntil(UI_TIMEOUT_MILLIS) {
+            runCatching {
+                composeTestRule.onNodeWithTag(RosterTestTags.PLAYER_LIST)
+                    .performScrollToNode(hasText(lastPlayer))
+            }.isSuccess
+        }
         composeTestRule.onNodeWithText("Starter 1").assertDoesNotExist()
 
         composeTestRule
@@ -107,6 +122,24 @@ class RosterScreenTest {
 
         composeTestRule.waitForText("Starter 1")
         composeTestRule.onNodeWithText("Starter 1").assertIsDisplayed()
+    }
+
+    /** Adds [count] players, last by name and by number; returns the very last one's name. */
+    private fun addPlayersSortedLast(count: Int): String {
+        val names = (1..count).map { "Zoe %02d".format(Locale.ROOT, it) }
+        runBlocking {
+            names.forEachIndexed { index, name ->
+                players.insertPlayer(
+                    Player(
+                        teamId = seedRule.fixture.teamId,
+                        name = name,
+                        shirtNumber = 100 + index,
+                        licenseNumber = (3000 + index).toString()
+                    )
+                )
+            }
+        }
+        return names.last()
     }
 
     @Test
@@ -171,9 +204,7 @@ class RosterScreenTest {
             .onNodeWithContentDescription(string(R.string.roster_message_team_content_description))
             .performClick()
 
-        composeTestRule
-            .onNodeWithText(string(R.string.roster_message_phone_count, 0, 12))
-            .assertIsDisplayed()
+        composeTestRule.waitForDisplayed(string(R.string.roster_message_phone_count, 0, 12))
         composeTestRule
             .onNodeWithText(string(R.string.roster_message_email_count, 0, 12))
             .assertIsDisplayed()
@@ -181,13 +212,13 @@ class RosterScreenTest {
         // Both counts are 0 in the fixture, so these are no-ops in RosterRoute (no intent is
         // launched) - safe to tap without leaving the app.
         composeTestRule.onNodeWithText(string(R.string.roster_message_text_label)).performClick()
-        composeTestRule.onNodeWithText(string(R.string.title_team)).assertIsDisplayed()
+        composeTestRule.waitForDisplayed(string(R.string.title_team))
 
         composeTestRule
             .onNodeWithContentDescription(string(R.string.roster_message_team_content_description))
             .performClick()
         composeTestRule.onNodeWithText(string(R.string.roster_message_email_label)).performClick()
-        composeTestRule.onNodeWithText(string(R.string.title_team)).assertIsDisplayed()
+        composeTestRule.waitForDisplayed(string(R.string.title_team))
 
         composeTestRule
             .onNodeWithContentDescription(string(R.string.roster_message_team_content_description))
@@ -196,7 +227,7 @@ class RosterScreenTest {
         // The resulting Toast is a separate system window, outside Compose's own semantics
         // tree - not asserted here; the sheet dismissing (back to the Roster header) is what's
         // actually under test.
-        composeTestRule.onNodeWithText(string(R.string.title_team)).assertIsDisplayed()
+        composeTestRule.waitForDisplayed(string(R.string.title_team))
     }
 
     @Test
