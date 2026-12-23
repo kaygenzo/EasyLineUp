@@ -62,7 +62,8 @@ class DemoDataTest {
     fun theFirstLaunchLandsOnHomeWithTheDataSet() {
         ActivityTestUtils.launch(context, SplashScreenActivity::class.java)
 
-        ActivityTestUtils.waitForResumed(HomeActivity::class.java)
+        // The import comes first, and it is slow on an emulator that has just started.
+        ActivityTestUtils.waitForResumed(HomeActivity::class.java, IMPORT_TIMEOUT_MILLIS)
         assertEquals("DC Univers", runBlocking { teams.getTeams() }.single { it.main }.name)
     }
 
@@ -126,6 +127,7 @@ class DemoDataTest {
     }
 
     private companion object {
+        const val IMPORT_TIMEOUT_MILLIS = 60_000L
         const val DAY = 24 * 60 * 60 * 1000L
 
         /** The strategies demo.elu has lineups for, team type by team type. */
