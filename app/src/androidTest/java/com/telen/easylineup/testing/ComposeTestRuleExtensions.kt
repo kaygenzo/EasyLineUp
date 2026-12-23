@@ -6,6 +6,7 @@ package com.telen.easylineup.testing
 
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -25,6 +26,9 @@ const val UI_TIMEOUT_MILLIS = 10_000L
  * (another coroutine launch) both land on a later frame than the triggering action returns, so
  * a plain `waitForIdle()` followed by an assertion can race it. Every core-screen test's first
  * interaction after launch/navigation should go through this instead of asserting cold.
+ *
+ * No screen at all counts as "not there yet": right after a rotation the old Activity is gone
+ * and the new one hasn't drawn, and `fetchSemanticsNodes()` would throw instead of waiting.
  */
 fun ComposeTestRule.waitForText(
     text: String,
@@ -33,7 +37,7 @@ fun ComposeTestRule.waitForText(
 ) {
     waitUntilOrDump(timeoutMillis, "text \"$text\"") {
         onAllNodesWithText(text, useUnmergedTree = useUnmergedTree)
-            .fetchSemanticsNodes().isNotEmpty()
+            .fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
     }
 }
 
@@ -44,7 +48,8 @@ fun ComposeTestRule.waitForText(
  */
 fun ComposeTestRule.waitForTag(tag: String, timeoutMillis: Long = UI_TIMEOUT_MILLIS) {
     waitUntilOrDump(timeoutMillis, "tag \"$tag\"") {
-        onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+        onAllNodesWithTag(tag)
+            .fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
     }
 }
 
@@ -53,6 +58,9 @@ fun ComposeTestRule.waitForTag(tag: String, timeoutMillis: Long = UI_TIMEOUT_MIL
  * immediately - Navigation Compose's default per-destination exit transition keeps the screen
  * being left around (just no longer displayed) for its own animation, so the previous screen's
  * content is still in the tree, not yet gone, right after a navigating click returns.
+ *
+ * A screen has to be up: while an Activity is being recreated nothing is found, which doesn't
+ * mean that the text is gone.
  */
 fun ComposeTestRule.waitForAbsence(
     text: String,
@@ -60,8 +68,10 @@ fun ComposeTestRule.waitForAbsence(
     timeoutMillis: Long = UI_TIMEOUT_MILLIS
 ) {
     waitUntilOrDump(timeoutMillis, "\"$text\" to disappear") {
-        onAllNodesWithText(text, useUnmergedTree = useUnmergedTree)
-            .fetchSemanticsNodes().isEmpty()
+        onAllNodes(isRoot())
+            .fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty() &&
+            onAllNodesWithText(text, useUnmergedTree = useUnmergedTree)
+                .fetchSemanticsNodes(atLeastOneRootRequired = false).isEmpty()
     }
 }
 
