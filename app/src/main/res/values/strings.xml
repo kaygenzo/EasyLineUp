@@ -61,7 +61,8 @@
     <string name="dialog_delete_player_title">Delete player ?</string>
     <string name="dialog_delete_tournament_title">Delete tournament %s ?</string>
     <string name="dialog_delete_substitute_title">Remove %1$s?</string>
-    <string name="dialog_delete_cannot_undo_message">This action cannot be undo, are you sure ?</string>
+    <string name="dialog_delete_cannot_undo_message">This action cannot be undone. Are
+        you sure?</string>
 
     <string name="tile_most_used_player_games_played">Games played</string>
     <string name="tile_last_lineup_header">Last lineup</string>
