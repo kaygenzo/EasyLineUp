@@ -286,6 +286,8 @@ dependencies {
 
     implementation libs.timber
     implementation libs.coil
+    // Photos given as a web link: Coil 3 loads none without it.
+    implementation libs.coil.network
     implementation libs.koin
     implementation libs.koin.androidx.compose
     implementation libs.koin.androidx.workmanager

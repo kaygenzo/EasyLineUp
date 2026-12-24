@@ -95,6 +95,7 @@ val openSourceLibraries: List<OpenSourceLibrary> = listOf(
     ),
     OpenSourceLibrary("Koin", "https://github.com/InsertKoinIO/koin", OpenSourceLicense.APACHE2),
     OpenSourceLibrary("Coil", "https://github.com/coil-kt/coil", OpenSourceLicense.APACHE2),
+    OpenSourceLibrary("OkHttp", "https://github.com/square/okhttp", OpenSourceLicense.APACHE2),
     OpenSourceLibrary(
         "Timber",
         "https://github.com/JakeWharton/timber",
