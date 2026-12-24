@@ -64,7 +64,7 @@ class DemoDataTest {
 
         // The import comes first, and it is slow on an emulator that has just started.
         ActivityTestUtils.waitForResumed(HomeActivity::class.java, IMPORT_TIMEOUT_MILLIS)
-        assertEquals("DC Univers", runBlocking { teams.getTeams() }.single { it.main }.name)
+        assertEquals("Riverside Foxes", runBlocking { teams.getTeams() }.single { it.main }.name)
     }
 
     @Test

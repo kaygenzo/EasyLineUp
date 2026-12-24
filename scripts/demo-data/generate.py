@@ -46,9 +46,9 @@ UNKNOWN, MALE, FEMALE = 0, 1, 2
 LEFT, RIGHT, BOTH = 1, 2, 3
 
 
-def pexels(photo, suffix="jpeg"):
-    return ("https://images.pexels.com/photos/%d/pexels-photo-%d.%s"
-            "?auto=compress&cs=tinysrgb&dpr=2&w=500" % (photo, photo, suffix))
+def pexels(photo):
+    return ("https://images.pexels.com/photos/%d/pexels-photo-%d.jpeg"
+            "?auto=compress&cs=tinysrgb&dpr=2&w=500" % (photo, photo))
 
 
 def mask(*positions):
@@ -60,8 +60,7 @@ def mask(*positions):
 
 # The roster every team gets a copy of. Every kind of player on purpose: men, women and players
 # whose sex isn't given; an email, a phone, both or neither; one position, several, all of them
-# or none; a throwing and batting side or not; a photo or not; a license number or not; and two
-# players sharing a shirt number (24).
+# or none; a throwing and batting side or not; a photo or not; a license number or not.
 # name, number, license, photo, sex, positions, pitching, batting, email, phone
 ALL = mask(P, C, B1, B2, B3, SS, LF, CF, RF, MID, SP_LCF, SP_RCF)
 PLAYERS = [
@@ -71,7 +70,7 @@ PLAYERS = [
      "bernard@example.com", None),
     ("Chrystel", 24, "4", pexels(774909), FEMALE, mask(B1, P), LEFT, LEFT,
      None, "+33 6 12 34 56 03"),
-    ("Damien", 1, "5", pexels(25758, "jpg"), MALE, mask(B2, SS), RIGHT, BOTH,
+    ("Damien", 1, "5", pexels(220453), MALE, mask(B2, SS), RIGHT, BOTH,
      None, None),
     ("Estelle", 2, "6", pexels(733872), FEMALE, mask(SS, B2, B3), RIGHT, RIGHT,
      "estelle@example.com", "+33 6 12 34 56 05"),
@@ -93,7 +92,7 @@ PLAYERS = [
      "marine@example.com", "+33 6 12 34 56 13"),
     ("Nora", 23, "", pexels(1898998), FEMALE, mask(B1), RIGHT, 0,
      "nora@example.com", None),
-    ("OBrian", 24, "16", pexels(1139743), MALE, mask(P, RF), RIGHT, RIGHT,
+    ("OBrian", 8, "16", pexels(1139743), MALE, mask(P, RF), RIGHT, RIGHT,
      None, "+33 6 12 34 56 15"),
     ("Pascal", 25, "17", None, MALE, mask(C, B1), RIGHT, RIGHT,
      None, None),
@@ -107,48 +106,46 @@ PLAYERS = [
      None, None),
 ]
 
-BATMAN = "https://cdn.tomsguide.fr/content/uploads/sites/2/2016/10/batman3.jpg"
-
 # Lineups: name, strategy, extra hitters, DH/DP-Flex on, roster (None for the whole team, else
 # how many players), event day and hour from the tournament's start, [number overrides],
 # "partial" for a defense left half empty, "empty" for a lineup nobody was put in yet.
 # Tournaments: name, start day and end day from ANCHOR (None: no dates), address, lineups.
 TEAMS = [
-    ("DC Univers", SOFTBALL, BATMAN, True, 400, [
-        ("Paris Series", -24, -22, "Stade Pershing, Paris", [
-            ("Game 1 - Standard", "STANDARD", 0, False, None, 0, 10, []),
-            ("Game 2 - DP/Flex", "STANDARD", 3, True, None, 0, 14, []),
-            ("Game 3 - 5-man", "FIVE_MAN_STANDARD", 0, False, 16, 1, 9, []),
-            ("Game 4 - Slowpitch", "SLOWPITCH", 3, False, None, 1, 13, [("Chrystel", 42)]),
-            ("Final - Slowpitch DP/Flex", "SLOWPITCH", UNLIMITED, True, None, 2, 15, []),
+    ("Riverside Foxes", SOFTBALL, None, True, 400, [
+        ("Diamond Cup", -24, -22, "Devon Park, Oklahoma City", [
+            ("Pool game 1", "STANDARD", 0, False, None, 0, 10, []),
+            ("Pool game 2", "STANDARD", 3, True, None, 0, 14, []),
+            ("Quarter-final", "FIVE_MAN_STANDARD", 0, False, 16, 1, 9, []),
+            ("Semi-final", "SLOWPITCH", 3, False, None, 1, 13, [("Chrystel", 42)]),
+            ("Final", "SLOWPITCH", UNLIMITED, True, None, 2, 15, []),
         ]),
-        ("London Series", 6, 8, "Farnham Park, Slough", [
-            ("Day 1 - Unlimited", "STANDARD", UNLIMITED, False, 18, 0, 10, []),
-            ("Day 1 - 5-man DP/Flex", "FIVE_MAN_STANDARD", 3, True, None, 0, 15, []),
-            ("Day 2 - 5-man unlimited", "FIVE_MAN_STANDARD", UNLIMITED, False, None, 1, 11,
+        ("Club Championship", 6, 8, "Yokohama Stadium, Yokohama", [
+            ("Opening game", "STANDARD", UNLIMITED, False, 18, 0, 10, []),
+            ("Evening game", "FIVE_MAN_STANDARD", 3, True, None, 0, 15, []),
+            ("Morning game", "FIVE_MAN_STANDARD", UNLIMITED, False, None, 1, 11,
              ["partial"]),
-            ("Day 2 - Slowpitch", "SLOWPITCH", 0, False, 14, 1, 16, ["empty"]),
+            ("Closing game", "SLOWPITCH", 0, False, 14, 1, 16, ["empty"]),
         ]),
     ]),
-    ("Gotham Knights", BASEBALL, None, False, 300, [
-        ("AllStars Series", -10, -9, "Stade Daniel Hebert, Rouen", [
+    ("Harbour Owls", BASEBALL, None, False, 300, [
+        ("Coastal League", -10, -9, "Hanshin Koshien Stadium, Nishinomiya", [
             ("Opening game", "STANDARD", 0, False, None, 0, 11, []),
-            ("Game 2 - DH", "STANDARD", 3, True, None, 0, 15, [("OBrian", 42)]),
-            ("Game 3 - 5-man", "FIVE_MAN_STANDARD", UNLIMITED, False, 15, 1, 10, []),
+            ("Second game", "STANDARD", 3, True, None, 0, 15, [("OBrian", 42)]),
+            ("Third game", "FIVE_MAN_STANDARD", UNLIMITED, False, 15, 1, 10, []),
         ]),
-        ("Winter Classic", None, None, None, [
-            ("Scrimmage - 5-man DH", "FIVE_MAN_STANDARD", 0, True, None, None, None, []),
-            ("Scrimmage - 5-man", "FIVE_MAN_STANDARD", 3, False, None, None, None, ["partial"]),
-            ("Scrimmage - Unlimited DH", "STANDARD", UNLIMITED, True, 17, None, None, []),
+        ("Friendly games", None, None, None, [
+            ("Training match 1", "FIVE_MAN_STANDARD", 0, True, None, None, None, []),
+            ("Training match 2", "FIVE_MAN_STANDARD", 3, False, None, None, None, ["partial"]),
+            ("Training match 3", "STANDARD", UNLIMITED, True, 17, None, None, []),
         ]),
     ]),
-    ("Metropolis Five", BASEBALL_5, None, False, 200, [
-        ("Awesome Tournament", -3, -2, "Gymnase Japy, Paris", [
+    ("Metro Five", BASEBALL_5, None, False, 200, [
+        ("City Cup", -3, -2, "Fenway Park, Boston", [
             ("Pool A", "B5_DEFAULT", 0, False, 8, 0, 10, []),
             ("Pool B", "B5_DEFAULT", 3, False, None, 0, 14, [("Damien", 11)]),
             ("Semi-final", "B5_DEFAULT", UNLIMITED, False, None, 1, 11, []),
         ]),
-        ("Urban Cup", 13, 13, None, [
+        ("Indoor Open", 13, 13, None, [
             ("Round 1", "B5_DEFAULT", 3, False, 10, 0, 10, ["partial"]),
             ("Round 2", "B5_DEFAULT", UNLIMITED, False, None, 0, 15, ["empty"]),
             ("Final", "B5_DEFAULT", 0, False, None, 0, 18, []),
